@@ -136,10 +136,11 @@ Singleton {
     property color surfaceContainer: currentThemeData.surfaceContainer
     property color surfaceContainerHigh: currentThemeData.surfaceContainerHigh
     property color surfaceContainerHighest: currentThemeData.surfaceContainerHighest || surfaceContainerHigh
-    readonly property color hostSurface: surface
-    readonly property color cardSurface: surfaceContainer
-    readonly property color chipSurface: surfaceContainerHigh
-    readonly property color chipSurfaceNested: surfaceContainerHighest
+    readonly property var surfaceLadder: Tonal.surfaceLadder(surface, surfaceContainerLow, surfaceContainer, surfaceContainerHigh, surfaceContainerHighest)
+    readonly property color hostSurface: surfaceLadder.host
+    readonly property color cardSurface: surfaceLadder.card
+    readonly property color chipSurface: surfaceLadder.chip
+    readonly property color chipSurfaceNested: surfaceLadder.nested
     readonly property color tooltipSurface: inverseSurface
     readonly property color tooltipText: Contrast.readableOn(tooltipSurface, [inverseOnSurface].concat(onContainerCandidates))
     property color inverseSurface: currentThemeData.inverseSurface || surfaceText
@@ -230,6 +231,13 @@ Singleton {
     property real fontSizeDisplayLarge: Math.round(fontScale * 57)
 
     readonly property real radiusStrength: SettingsData.radiusStrength
+
+    readonly property bool classicStyle: SettingsData.interfaceStyle === "classic"
+    readonly property bool shapeMorph: !classicStyle
+    readonly property bool pillControls: !classicStyle
+    readonly property real sliderHandleWidthPressed: shapeMorph ? 2 : 4
+    readonly property real sliderTrackHeightS: classicStyle ? 16 : 24
+    readonly property real sliderHandleHeightS: classicStyle ? 28 : 36
 
     readonly property int densityLevel: {
         switch (SettingsData.density) {

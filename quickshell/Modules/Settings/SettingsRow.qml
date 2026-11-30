@@ -16,13 +16,17 @@ T.Control {
     property string title: ""
     property string subtitle: ""
     property string iconName: ""
+    property color iconColor: Style.primary
     property bool clickable: false
     property bool showChevron: false
     property bool resettable: false
+    property bool stackable: false
+    property bool forceStacked: false
+    readonly property bool stacked: hasText && (forceStacked || stackable && width < Style.smallBreakpoint)
     property real paddingH: Style.spacingL + Style.spacingXS + EditorMetrics.densityStepS
     property real paddingV: Style.spacingM + EditorMetrics.densityStepS
     property real minHeight: subtitle !== "" ? EditorMetrics.settingsRowMinHeightTwoLine : EditorMetrics.settingsRowMinHeight
-    property color rowColor: Style.foregroundColor(Style.cardSurface, true)
+    property color rowColor: Style.foregroundColor(Style.chipSurface, true)
 
     default property alias trailing: trailingSlot.data
     property alias body: bodySlot.data
@@ -153,7 +157,7 @@ T.Control {
             id: headerLine
 
             width: parent.width
-            implicitHeight: Math.max(textColumn.implicitHeight, trailingArea.implicitHeight, leadingIcon.visible ? leadingIcon.implicitHeight : 0)
+            implicitHeight: root.stacked ? textColumn.implicitHeight + Style.spacingM + trailingArea.implicitHeight : Math.max(textColumn.implicitHeight, trailingArea.implicitHeight, leadingIcon.visible ? leadingIcon.implicitHeight : 0)
             height: Math.max(implicitHeight, (root.hasText || trailingSlot.children.length > 0 ? root.minHeight : 0) - root.paddingV * 2)
 
             DIcon {
@@ -163,7 +167,7 @@ T.Control {
                 anchors.verticalCenter: parent.verticalCenter
                 name: root.iconName
                 size: Style.iconSize
-                color: Style.primary
+                color: root.iconColor
                 visible: root.iconName !== ""
                 opacity: root.enabled ? 1 : root.disabledOpacity
             }
@@ -173,9 +177,10 @@ T.Control {
 
                 anchors.left: leadingIcon.visible ? leadingIcon.right : parent.left
                 anchors.leftMargin: leadingIcon.visible ? Style.spacingL : 0
-                anchors.right: resetButton.active ? resetButton.left : (trailingArea.visible ? trailingArea.left : parent.right)
-                anchors.rightMargin: resetButton.active || trailingArea.visible ? Style.spacingL : 0
-                anchors.verticalCenter: parent.verticalCenter
+                anchors.right: resetButton.active ? resetButton.left : (trailingArea.visible && !root.stacked ? trailingArea.left : parent.right)
+                anchors.rightMargin: resetButton.active || (trailingArea.visible && !root.stacked) ? Style.spacingL : 0
+                anchors.top: root.stacked ? parent.top : undefined
+                anchors.verticalCenter: root.stacked ? undefined : parent.verticalCenter
                 spacing: Style.spacingXXS
                 opacity: root.enabled ? 1 : root.disabledOpacity
                 visible: root.hasText
@@ -205,9 +210,9 @@ T.Control {
             Loader {
                 id: resetButton
 
-                anchors.right: trailingArea.visible ? trailingArea.left : parent.right
-                anchors.rightMargin: trailingArea.visible ? Style.spacingS : 0
-                anchors.verticalCenter: parent.verticalCenter
+                anchors.right: trailingArea.visible && !root.stacked ? trailingArea.left : parent.right
+                anchors.rightMargin: trailingArea.visible && !root.stacked ? Style.spacingS : 0
+                anchors.verticalCenter: root.stacked ? textColumn.verticalCenter : parent.verticalCenter
                 active: root.resettable
                 visible: active
 
@@ -223,8 +228,9 @@ T.Control {
             Row {
                 id: trailingArea
 
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
+                // Positioned, not anchored: swapping left and right anchors stretches the row for a frame and it keeps that width.
+                x: root.stacked !== I18n.isRtl ? 0 : parent.width - width
+                y: root.stacked ? parent.height - height : (parent.height - height) / 2
                 spacing: Style.spacingS
                 visible: trailingSlot.children.length > 0 || root.showChevron
 

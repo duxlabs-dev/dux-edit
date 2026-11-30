@@ -11,8 +11,15 @@ DListView {
 
     property var pages: []
     property string current: ""
+    property bool expressive: false
+    property var matchCounts: ({})
+    property bool showSearch: false
+    property string query: ""
+    property color rowColor: Style.foregroundColor(Style.hostChipSurface, true)
 
     signal pageSelected(string id)
+    signal queryEdited(string query)
+    signal searchAccepted
 
     function step(delta) {
         const next = Math.max(0, Math.min(count - 1, currentIndex + delta));
@@ -45,45 +52,93 @@ DListView {
         event.accepted = true;
     }
 
-    delegate: DListItem {
-        id: item
+    header: root.showSearch ? searchHeader : null
+    delegate: root.expressive ? expressiveItem : classicItem
 
-        required property int index
-        required property var modelData
+    Component {
+        id: searchHeader
 
-        width: root.width
-        height: EditorMetrics.settingsRowMinHeight
-        isSelected: root.currentIndex === index
-        firstInGroup: index === 0
-        lastInGroup: index === root.count - 1
-        tooltipText: modelData.hint
-        Accessible.name: modelData.title
-        Accessible.description: modelData.hint
-        onClicked: root.pageSelected(modelData.id)
+        Item {
+            width: root.width
+            height: field.height + Style.spacingM
 
-        DIcon {
-            id: icon
+            SettingsSearchField {
+                id: field
 
-            anchors.left: parent.left
-            anchors.leftMargin: Style.spacingL
-            anchors.verticalCenter: parent.verticalCenter
-            name: item.modelData.icon
-            size: Style.iconSize
-            color: item.isSelected ? Style.accentOnSelectedContainer : Style.primary
+                width: parent.width
+                query: root.query
+                onQueryEdited: text => root.queryEdited(text)
+                onAccepted: root.searchAccepted()
+            }
         }
+    }
 
-        StyledText {
-            anchors.left: icon.right
-            anchors.leftMargin: Style.spacingM
-            anchors.right: parent.right
-            anchors.rightMargin: Style.spacingL
-            anchors.verticalCenter: parent.verticalCenter
-            text: item.modelData.title
-            color: item.contentColor
-            font.pixelSize: Style.fontSizeMedium
-            font.weight: Style.fontWeightMedium
-            elide: Text.ElideRight
-            horizontalAlignment: Text.AlignLeft
+    Component {
+        id: expressiveItem
+
+        DNavListItem {
+            required property int index
+            required property var modelData
+
+            width: root.width
+            height: Math.max(EditorMetrics.settingsRowMinHeight, implicitHeight)
+            isSelected: root.currentIndex === index
+            firstInGroup: index === 0
+            lastInGroup: index === root.count - 1
+            iconName: modelData.icon
+            title: modelData.title
+            subtitle: modelData.hint
+            accent: modelData.accent
+            surfaceColor: root.rowColor
+            count: root.matchCounts[modelData.id] ?? -1
+            onClicked: root.pageSelected(modelData.id)
+        }
+    }
+
+    Component {
+        id: classicItem
+
+        DListItem {
+            id: item
+
+            required property int index
+            required property var modelData
+
+            width: root.width
+            height: EditorMetrics.settingsRowMinHeight
+            isSelected: root.currentIndex === index
+            firstInGroup: index === 0
+            lastInGroup: index === root.count - 1
+            tooltipText: modelData.hint
+            surfaceColor: root.rowColor
+            Accessible.name: modelData.title
+            Accessible.description: modelData.hint
+            onClicked: root.pageSelected(modelData.id)
+
+            DIcon {
+                id: icon
+
+                anchors.left: parent.left
+                anchors.leftMargin: Style.spacingL
+                anchors.verticalCenter: parent.verticalCenter
+                name: item.modelData.icon
+                size: Style.iconSize
+                color: item.isSelected ? Style.accentOnSelectedContainer : Style.primary
+            }
+
+            StyledText {
+                anchors.left: icon.right
+                anchors.leftMargin: Style.spacingM
+                anchors.right: parent.right
+                anchors.rightMargin: Style.spacingL
+                anchors.verticalCenter: parent.verticalCenter
+                text: item.modelData.title
+                color: item.contentColor
+                font.pixelSize: Style.fontSizeMedium
+                font.weight: Style.fontWeightMedium
+                elide: Text.ElideRight
+                horizontalAlignment: Text.AlignLeft
+            }
         }
     }
 }

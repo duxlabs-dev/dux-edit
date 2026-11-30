@@ -27,6 +27,18 @@ FloatingWindow {
     readonly property bool dialogOpen: prompt.opened || inputDialog.opened
     readonly property int recentLimit: 10
     readonly property real menuWidth: Style.spacingXL * 12
+    readonly property var previewModes: ["off", "split", "full"]
+    readonly property var previewIcons: ["edit_note", "vertical_split", "visibility"]
+    readonly property var previewLabels: [I18n.tr("Edit", "Markdown view showing only the editor"), I18n.tr("Split", "Markdown view showing the editor and the preview side by side"), I18n.tr("Preview", "Markdown view showing only the preview")]
+    readonly property bool markdownDoc: doc?.isMarkdown ?? false
+    // The restored size until the window is mapped, so the header does not animate in from a zero width.
+    readonly property real headerWidth: width > 0 ? width : implicitWidth
+    readonly property bool compactHeader: headerWidth < Style.mediumBreakpoint
+    readonly property bool narrowHeader: headerWidth < Style.smallBreakpoint
+    readonly property bool headerMotion: !Style.reduceMotion && !Style.motionOff
+    readonly property real cardInset: EditorMetrics.cardInset(headerWidth)
+    readonly property bool showTabs: !(Documents.simple && Documents.tabs.length === 1)
+    readonly property bool canSave: doc !== null && doc.loaded && (doc.dirty || (doc.isDraft && doc.charCount > 0))
 
     function canCall(name) {
         return typeof doc?.editor?.[name] === "function";
@@ -57,7 +69,6 @@ FloatingWindow {
         doc?.editor?.focusEditor();
     }
 
-
     function droppedPaths(urls) {
         const paths = [];
         for (const url of urls) {
@@ -72,10 +83,32 @@ FloatingWindow {
     function cyclePreview() {
         if (!doc?.isMarkdown)
             return;
-        const modes = ["off", "split", "full"];
-        doc.previewMode = modes[(modes.indexOf(doc.previewMode) + 1) % modes.length];
+        setPreviewMode(previewModes[(previewModes.indexOf(doc.previewMode) + 1) % previewModes.length]);
+    }
+
+    function setPreviewMode(mode) {
+        if (!doc?.isMarkdown || doc.previewMode === mode)
+            return;
+        doc.previewMode = mode;
         doc.previewChosen = true;
         Documents.storeSession();
+    }
+
+    function choosePreviewMode(mode) {
+        setPreviewMode(mode);
+        // A full preview hides the editor, which must not take the keys.
+        if (mode !== "full")
+            doc?.editor?.focusEditor();
+    }
+
+    function saveFromHeader() {
+        runAction("save");
+        doc?.editor?.focusEditor();
+    }
+
+    function openMenuBelow(menu, button) {
+        const point = button.mapToItem(root, button.width, button.height);
+        menu.openAt(point.x - menu.width, point.y);
     }
 
     function cycleTab(step) {
@@ -322,6 +355,30 @@ FloatingWindow {
         }
     }
 
+    component HeaderSlot: Item {
+        id: slot
+
+        required property bool shown
+        property real reveal: shown ? 1 : 0
+        readonly property Item control: children.length > 0 ? children[0] : null
+
+        anchors.verticalCenter: parent?.verticalCenter
+        width: (control?.width ?? 0) * reveal
+        height: control?.height ?? 0
+        visible: reveal > 0
+        opacity: reveal
+        clip: reveal < 1
+
+        Behavior on reveal {
+            enabled: window.headerMotion
+
+            DAnim {
+                duration: Style.expressiveDurations.expressiveEffects
+                easing.bezierCurve: Style.expressiveCurves.expressiveEffects
+            }
+        }
+    }
+
     FloatingWindowControls {
         id: windowControls
         targetWindow: window
@@ -348,51 +405,99 @@ FloatingWindow {
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
+            verticalPadding: Style.spacingS
             controls: windowControls
-            title: window.title
+            // Drawn by titleRow instead, next to its save button.
+            title: ""
             titleAlignment: Text.AlignLeft
             onCloseRequested: window.closeRequested(false)
 
-            DActionButton {
+            // Faded and disabled under settings rather than hidden: a header with no actions collapses under compositor decorations.
+            Row {
                 anchors.verticalCenter: parent.verticalCenter
-                iconName: "add"
-                tooltipText: I18n.tr("New", "tooltip on the button creating a document")
-                onClicked: Documents.newDraft()
-            }
+                opacity: window.settingsOpen ? 0 : 1
+                enabled: !window.settingsOpen
+                spacing: Style.spacingXS
 
-            DActionButton {
-                anchors.verticalCenter: parent.verticalCenter
-                iconName: "folder_open"
-                tooltipText: I18n.tr("Open", "tooltip on the button opening files")
-                onClicked: Documents.openWithDialog()
-            }
+                HeaderSlot {
+                    shown: window.markdownDoc && !window.compactHeader
 
-            DActionButton {
-                anchors.verticalCenter: parent.verticalCenter
-                iconName: "save"
-                enabled: window.doc?.loaded ?? false
-                tooltipText: I18n.tr("Save", "tooltip on the save button")
-                onClicked: Documents.saveCurrent()
-            }
-
-            DActionButton {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: window.doc?.isMarkdown ?? false
-                iconName: window.doc?.previewMode === "off" ? "visibility" : "visibility_off"
-                tooltipText: I18n.tr("Preview", "tooltip on the button cycling the Markdown preview")
-                onClicked: window.cyclePreview()
-            }
-
-            DActionButton {
-                id: menuButton
-
-                anchors.verticalCenter: parent.verticalCenter
-                iconName: "more_vert"
-                tooltipText: I18n.tr("Menu", "tooltip on the window menu button")
-                onClicked: {
-                    const point = menuButton.mapToItem(root, menuButton.width, menuButton.height);
-                    windowMenu.openAt(point.x - windowMenu.width, point.y);
+                    DButtonGroup {
+                        size: "small"
+                        iconOnly: true
+                        minButtonWidth: Style.buttonHeightXS
+                        buttonPadding: Style.spacingS
+                        optionIconSize: Style.iconSizeMedium
+                        currentIndex: window.previewModes.indexOf(window.doc?.previewMode ?? "off")
+                        model: window.previewModes.map((mode, index) => ({
+                                    "icon": window.previewIcons[index],
+                                    "text": window.previewLabels[index]
+                                }))
+                        onSelectionChanged: (index, selected) => {
+                            if (selected)
+                                window.choosePreviewMode(window.previewModes[index]);
+                        }
+                    }
                 }
+
+                HeaderSlot {
+                    shown: window.markdownDoc && window.compactHeader && !window.narrowHeader
+
+                    DActionButton {
+                        id: previewButton
+
+                        iconName: window.previewIcons[Math.max(0, window.previewModes.indexOf(window.doc?.previewMode ?? "off"))]
+                        tooltipText: I18n.tr("Markdown View", "tooltip on the button choosing between the editor and the Markdown preview")
+                        onClicked: window.openMenuBelow(previewMenu, previewButton)
+                    }
+                }
+
+                DActionButton {
+                    id: menuButton
+
+                    anchors.verticalCenter: parent.verticalCenter
+                    iconName: "more_vert"
+                    tooltipText: I18n.tr("Menu", "tooltip on the window menu button")
+                    onClicked: window.openMenuBelow(windowMenu, menuButton)
+                }
+            }
+        }
+
+        // Stays the window drag area; only the save button takes presses.
+        Row {
+            id: titleRow
+
+            anchors.left: header.left
+            anchors.leftMargin: header.edgeInset
+            anchors.verticalCenter: header.verticalCenter
+            width: Math.max(0, header.width - header.edgeInset - header.buttonsReserve)
+            spacing: Style.spacingXS
+            visible: !window.settingsOpen
+            LayoutMirroring.enabled: I18n.isRtl
+            LayoutMirroring.childrenInherit: true
+
+            DActionButton {
+                id: titleSaveButton
+
+                anchors.verticalCenter: parent.verticalCenter
+                visible: window.doc?.dirty ?? false
+                enabled: window.canSave
+                iconName: "save"
+                iconColor: Style.primary
+                tooltipText: Shortcuts.hint("save") ? I18n.tr("Save (%1)", "tooltip on the save button by the title; %1 is its shortcut").arg(Shortcuts.hint("save")) : I18n.tr("Save", "tooltip on the save button by the title")
+                onClicked: window.saveFromHeader()
+            }
+
+            StyledText {
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.max(0, titleRow.width - (titleSaveButton.visible ? titleSaveButton.width + titleRow.spacing : 0))
+                visible: !header.compositorDecorated
+                text: window.title
+                font.pixelSize: Style.fontSizeLarge
+                font.weight: Style.fontWeightMedium
+                color: Style.surfaceText
+                elide: Text.ElideRight
+                wrapMode: Text.NoWrap
             }
         }
 
@@ -404,104 +509,117 @@ FloatingWindow {
             anchors.top: header.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.leftMargin: Style.spacingS
-            anchors.rightMargin: Style.spacingS
-            visible: !(Documents.simple && Documents.tabs.length === 1)
+            anchors.leftMargin: window.cardInset
+            anchors.rightMargin: window.cardInset
+            visible: window.showTabs
             height: visible ? implicitHeight : 0
             onRenameRequested: target => window.renameDraft(target)
         }
 
-        ConflictBanner {
-            id: banner
+        Rectangle {
+            id: card
 
             opacity: window.settingsOpen ? 0 : 1
             anchors.top: tabStrip.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            doc: window.doc
-        }
+            anchors.bottom: parent.bottom
+            anchors.topMargin: window.showTabs ? Style.spacingXS : 0
+            anchors.leftMargin: window.cardInset
+            anchors.rightMargin: window.cardInset
+            anchors.bottomMargin: window.cardInset
+            radius: EditorMetrics.cardRadius
+            // Solid while the window is see-through, so text never sits on the desktop.
+            color: Style.foregroundColor(Style.cardSurface, true)
+            clip: true
 
-        Rectangle {
-            id: lostBanner
+            ConflictBanner {
+                id: banner
 
-            opacity: window.settingsOpen ? 0 : 1
-            anchors.top: banner.bottom
-            anchors.left: parent.left
-            anchors.right: parent.right
-            visible: Backend.lost
-            implicitHeight: visible ? lostText.implicitHeight + Style.spacingS * 2 : 0
-            height: implicitHeight
-            color: Style.errorContainer
-
-            StyledText {
-                id: lostText
-
+                anchors.top: parent.top
                 anchors.left: parent.left
                 anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.leftMargin: Style.spacingM
-                anchors.rightMargin: Style.spacingM
-                text: I18n.tr("Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.", "banner shown when the backend process died")
-                color: Style.onErrorContainer
-                font.pixelSize: Style.fontSizeMedium
-                wrapMode: Text.WordWrap
+                anchors.margins: visible ? Style.spacingS : 0
+                radius: Style.cornerRadiusM
+                doc: window.doc
             }
-        }
 
-        Item {
-            id: content
-
-            opacity: window.settingsOpen ? 0 : 1
-            anchors.top: lostBanner.bottom
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.bottom: status.top
-
-            // Keeps text on a solid surface when the window is see-through.
             Rectangle {
-                anchors.fill: parent
-                color: Style.foregroundColor(Style.hostSurface, true)
+                id: lostBanner
+
+                anchors.top: banner.bottom
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.margins: visible ? Style.spacingS : 0
+                visible: Backend.lost
+                implicitHeight: visible ? lostText.implicitHeight + Style.spacingS * 2 : 0
+                height: implicitHeight
+                radius: Style.cornerRadiusM
+                color: Style.errorContainer
+
+                StyledText {
+                    id: lostText
+
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.leftMargin: Style.spacingM
+                    anchors.rightMargin: Style.spacingM
+                    text: I18n.tr("Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.", "banner shown when the backend process died")
+                    color: Style.onErrorContainer
+                    font.pixelSize: Style.fontSizeMedium
+                    wrapMode: Text.WordWrap
+                }
             }
 
-            Repeater {
-                model: Documents.tabModel
+            Item {
+                id: content
 
-                Loader {
-                    id: paneLoader
+                anchors.top: lostBanner.bottom
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.bottom: status.top
 
-                    required property string tabId
-                    required property int index
-                    readonly property EditorDocument doc: Documents.byTabId(tabId)
+                Repeater {
+                    model: Documents.tabModel
 
-                    anchors.fill: parent
-                    // An editor holds roughly 80 MB per MB of text, so tabs load on first use.
-                    active: paneLoader.doc !== null && (paneLoader.doc.loaded || paneLoader.doc.loading)
-                    visible: paneLoader.index === Documents.currentIndex
-                    onLoaded: paneLoader.focusIfShown()
-                    onVisibleChanged: paneLoader.focusIfShown()
+                    Loader {
+                        id: paneLoader
 
-                    function focusIfShown() {
-                        if (!paneLoader.visible || window.settingsOpen)
-                            return;
-                        paneLoader.item?.focusEditor();
-                    }
+                        required property string tabId
+                        required property int index
+                        readonly property EditorDocument doc: Documents.byTabId(tabId)
 
-                    sourceComponent: EditorPane {
-                        doc: paneLoader.doc
+                        anchors.fill: parent
+                        // An editor holds roughly 80 MB per MB of text, so tabs load on first use.
+                        active: paneLoader.doc !== null && (paneLoader.doc.loaded || paneLoader.doc.loading)
+                        visible: paneLoader.index === Documents.currentIndex
+                        onLoaded: paneLoader.focusIfShown()
+                        onVisibleChanged: paneLoader.focusIfShown()
+
+                        function focusIfShown() {
+                            if (!paneLoader.visible || window.settingsOpen)
+                                return;
+                            paneLoader.item?.focusEditor();
+                        }
+
+                        sourceComponent: EditorPane {
+                            doc: paneLoader.doc
+                        }
                     }
                 }
             }
-        }
 
-        StatusBar {
-            id: status
+            StatusBar {
+                id: status
 
-            opacity: window.settingsOpen ? 0 : 1
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            doc: window.doc
-            simple: Documents.simple
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                sheetHost: root
+                doc: window.doc
+                simple: Documents.simple
+            }
         }
 
         Loader {
@@ -566,6 +684,47 @@ FloatingWindow {
             width: window.menuWidth
 
             FileMenuItem {
+                iconName: "folder_open"
+                text: I18n.tr("Open…", "window menu item that opens files")
+                shortcutText: Shortcuts.hint("open")
+                onClicked: window.menuAction(windowMenu, "open")
+            }
+
+            FileMenuItem {
+                iconName: "history"
+                enabled: SessionData.recentFiles.length > 0
+                submenu: true
+                text: I18n.tr("Open Recent", "window menu item")
+                onClicked: windowMenu.openSubmenu(recentMenu)
+            }
+
+            FileMenuItem {
+                iconName: "save"
+                enabled: window.canSave
+                text: I18n.tr("Save", "window menu item")
+                shortcutText: Shortcuts.hint("save")
+                onClicked: window.menuAction(windowMenu, "save")
+            }
+
+            FileMenuItem {
+                iconName: "save_as"
+                enabled: window.doc?.loaded ?? false
+                text: I18n.tr("Save As…", "window menu item")
+                shortcutText: Shortcuts.hint("saveAs")
+                onClicked: window.menuAction(windowMenu, "saveAs")
+            }
+
+            FileMenuItem {
+                iconName: "restore_page"
+                enabled: window.doc !== null && window.doc.loaded && !window.doc.isDraft && window.doc.dirty
+                danger: true
+                text: I18n.tr("Discard Changes…", "window menu item that reloads the file and drops unsaved edits")
+                onClicked: window.menuAction(windowMenu, "discardChanges")
+            }
+
+            FileMenuDivider {}
+
+            FileMenuItem {
                 iconName: "undo"
                 enabled: window.hasEditor && window.doc.editor.canUndo
                 text: I18n.tr("Undo", "window menu item")
@@ -600,35 +759,11 @@ FloatingWindow {
             FileMenuDivider {}
 
             FileMenuItem {
-                iconName: "history"
-                enabled: SessionData.recentFiles.length > 0
-                submenu: true
-                text: I18n.tr("Open Recent", "window menu item")
-                onClicked: windowMenu.openSubmenu(recentMenu)
-            }
-
-            FileMenuItem {
                 iconName: "tab"
                 enabled: Documents.closedTabs.length > 0
                 text: I18n.tr("Reopen Closed Tab", "window menu item")
                 shortcutText: Shortcuts.hint("reopenTab")
                 onClicked: window.menuAction(windowMenu, "reopenTab")
-            }
-
-            FileMenuItem {
-                iconName: "save_as"
-                enabled: window.doc?.loaded ?? false
-                text: I18n.tr("Save As…", "window menu item")
-                shortcutText: Shortcuts.hint("saveAs")
-                onClicked: window.menuAction(windowMenu, "saveAs")
-            }
-
-            FileMenuItem {
-                iconName: "restore_page"
-                visible: window.doc !== null && window.doc.loaded && !window.doc.isDraft && window.doc.dirty
-                danger: true
-                text: I18n.tr("Discard Changes…", "window menu item that reloads the file and drops unsaved edits")
-                onClicked: window.menuAction(windowMenu, "discardChanges")
             }
 
             FileMenuDivider {}
@@ -658,6 +793,14 @@ FloatingWindow {
             }
 
             FileMenuDivider {}
+
+            FileMenuItem {
+                iconName: window.previewIcons[Math.max(0, window.previewModes.indexOf(window.doc?.previewMode ?? "off"))]
+                visible: window.narrowHeader && window.markdownDoc
+                submenu: true
+                text: I18n.tr("Markdown View", "window menu item choosing between the editor and the Markdown preview")
+                onClicked: windowMenu.openSubmenu(previewMenu)
+            }
 
             FileMenuItem {
                 iconName: "wrap_text"
@@ -730,6 +873,29 @@ FloatingWindow {
                     onClicked: {
                         windowMenu.close();
                         modelData.run?.();
+                    }
+                }
+            }
+        }
+
+        FileMenu {
+            id: previewMenu
+
+            width: window.menuWidth
+
+            Repeater {
+                model: window.previewModes
+
+                FileMenuItem {
+                    required property string modelData
+                    required property int index
+
+                    iconName: window.previewIcons[index]
+                    checked: window.doc?.previewMode === modelData
+                    text: window.previewLabels[index]
+                    onClicked: {
+                        previewMenu.close();
+                        window.choosePreviewMode(modelData);
                     }
                 }
             }
@@ -853,10 +1019,12 @@ FloatingWindow {
         }
 
         Toast {
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.bottom: status.top
+            anchors.left: card.left
+            anchors.right: card.right
+            anchors.bottom: card.bottom
+            anchors.bottomMargin: status.height
             height: Style.fieldHeightLarge + Style.spacingL * 2
+            z: 1500
         }
 
         PromptDialog {

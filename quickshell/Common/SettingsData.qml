@@ -37,6 +37,10 @@ Singleton {
     property alias spellcheckStrings: adapter.spellcheckStrings
 
     property alias markdownPreviewMode: adapter.markdownPreviewMode
+    property alias markdownSplitRatio: adapter.markdownSplitRatio
+    property alias markdownStackRatio: adapter.markdownStackRatio
+    property alias formatToolbar: adapter.formatToolbar
+    property alias formatToolbarCollapsed: adapter.formatToolbarCollapsed
 
     property alias enabledPlugins: adapter.enabledPlugins
 
@@ -45,6 +49,7 @@ Singleton {
     property alias presetTheme: adapter.presetTheme
     property alias language: adapter.language
 
+    property alias interfaceStyle: adapter.interfaceStyle
     property alias density: adapter.density
     property alias radiusStrength: adapter.radiusStrength
     property alias fontSource: adapter.fontSource
@@ -128,6 +133,11 @@ Singleton {
         motionDuration = Defaults.motionStep(saved.animationDuration);
     }
 
+    function adoptLegacyToolbar(): void {
+        if (formatToolbar === "side")
+            formatToolbar = "right";
+    }
+
     function flush(): void {
         store.flush();
     }
@@ -140,7 +150,10 @@ Singleton {
 
         name: "settings"
         path: AppPaths.settingsFile
-        parse: text => root.adoptLegacyAnimationDuration(store.objectFrom(text))
+        parse: text => {
+            root.adoptLegacyAnimationDuration(store.objectFrom(text));
+            root.adoptLegacyToolbar();
+        }
 
         adapter: JsonAdapter {
             id: adapter
@@ -175,6 +188,11 @@ Singleton {
 
             // "off" | "split" | "full": what a Markdown tab opens with.
             property string markdownPreviewMode: "off"
+            property real markdownSplitRatio: 0.5
+            property real markdownStackRatio: 0.5
+            // "bottom" | "top" | "left" | "right" | "off"
+            property string formatToolbar: "bottom"
+            property bool formatToolbarCollapsed: false
 
             // Plugin id to true.
             property var enabledPlugins: ({})
@@ -187,6 +205,8 @@ Singleton {
             // Empty follows the system locale.
             property string language: ""
 
+            // "expressive" | "classic"
+            property string interfaceStyle: "expressive"
             // "spacious" | "comfortable" | "compact" | "dense"
             property string density: "comfortable"
             property int radiusStrength: 50

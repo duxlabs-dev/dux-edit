@@ -15,6 +15,7 @@ SettingsRow {
     signal valueChanged(string value)
 
     title: text
+    stackable: true
     subtitle: description
     onCurrentValueChanged: dropdown.currentValue = currentValue
 
@@ -24,7 +25,7 @@ SettingsRow {
         enabled: root.enabled
         backgroundColor: Style.chipSurfaceNested
         Accessible.name: root.text
-        width: Math.min(dropdownWidth, root.width - root.paddingH * 2)
+        width: root.stacked ? root.width - root.paddingH * 2 : Math.min(dropdownWidth, root.width - root.paddingH * 2)
         Component.onCompleted: currentValue = root.currentValue
         onValueChanged: value => root.valueChanged(value)
     }

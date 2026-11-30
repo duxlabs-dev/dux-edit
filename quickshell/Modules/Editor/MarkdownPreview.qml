@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import qs.Common
 import qs.DCommon.Common
+import qs.DCommon.FileBrowser
 import qs.DCommon.Widgets
 import qs.Services
 import "../../Common/SyntaxPalette.js" as SyntaxPalette
@@ -18,6 +19,8 @@ Item {
     property string message: ""
     property bool rendering: false
     property bool stale: true
+    // The rich text relays out in full on a width change, so it follows the width once a resize settles.
+    property real layoutWidth: 0
 
     readonly property bool shown: visible
     readonly property var paletteNames: Highlight.paletteNames
@@ -91,9 +94,14 @@ Item {
         Documents.openMarkdownLink(link, directory);
     }
 
-    function copy(text, done) {
-        Quickshell.clipboardText = text;
-        ToastService.showInfo(done);
+    function copyHtml() {
+        Quickshell.clipboardText = html;
+        ToastService.showInfo(I18n.tr("HTML copied", "toast after copying the preview HTML"));
+    }
+
+    function openMenu(x, y) {
+        const point = previewText.mapToItem(root, x, y);
+        menu.openAt(point.x, point.y);
     }
 
     onShownChanged: {
@@ -103,7 +111,10 @@ Item {
     onPaletteNamesChanged: restyle()
     onCodeBackgroundChanged: restyle()
     onLinkColorChanged: restyle()
-    Component.onCompleted: render()
+    Component.onCompleted: {
+        layoutWidth = flickable.width;
+        render();
+    }
 
     Timer {
         id: renderTimer
@@ -111,29 +122,10 @@ Item {
         onTriggered: root.render()
     }
 
-    Row {
-        id: header
-
-        anchors.top: parent.top
-        anchors.right: parent.right
-        anchors.margins: Style.spacingS
-        spacing: Style.spacingXS
-
-        DButton {
-            text: I18n.tr("Copy Text", "markdown preview button")
-            variant: "text"
-            iconName: "content_copy"
-            enabled: root.html !== ""
-            onClicked: root.copy(previewText.getText(0, previewText.length), I18n.tr("Text copied", "toast after copying the preview text"))
-        }
-
-        DButton {
-            text: I18n.tr("Copy HTML", "markdown preview button")
-            variant: "text"
-            iconName: "code"
-            enabled: root.html !== ""
-            onClicked: root.copy(root.html, I18n.tr("HTML copied", "toast after copying the preview HTML"))
-        }
+    Timer {
+        id: resizeTimer
+        interval: Timing.settleShort
+        onTriggered: root.layoutWidth = flickable.width
     }
 
     StyledText {
@@ -148,23 +140,32 @@ Item {
     DFlickable {
         id: flickable
 
-        anchors.top: header.bottom
-        anchors.topMargin: Style.spacingS
+        anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         clip: true
+        fadeSideInset: EditorMetrics.cardRadius
         visible: root.message === ""
         contentWidth: width
         contentHeight: previewText.height
 
+        onWidthChanged: {
+            if (root.layoutWidth > 0) {
+                resizeTimer.restart();
+                return;
+            }
+            root.layoutWidth = width;
+        }
+
         TextEdit {
             id: previewText
 
-            width: flickable.width
+            width: root.layoutWidth
             padding: EditorMetrics.padding
             readOnly: true
             selectByMouse: true
+            persistentSelection: true
             textFormat: TextEdit.RichText
             wrapMode: TextEdit.Wrap
             text: root.html
@@ -178,6 +179,50 @@ Item {
 
             HoverHandler {
                 cursorShape: previewText.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.IBeamCursor
+            }
+
+            TapHandler {
+                acceptedButtons: Qt.RightButton
+                onTapped: eventPoint => root.openMenu(eventPoint.position.x, eventPoint.position.y)
+            }
+        }
+    }
+
+    FileMenu {
+        id: menu
+
+        readonly property bool hasSelection: previewText.selectionEnd > previewText.selectionStart
+
+        FileMenuItem {
+            iconName: "content_copy"
+            text: I18n.tr("Copy", "edit menu action")
+            enabled: menu.hasSelection
+            onClicked: {
+                menu.close();
+                previewText.copy();
+            }
+        }
+
+        FileMenuItem {
+            iconName: "code"
+            text: I18n.tr("Copy HTML", "markdown preview context menu action")
+            enabled: root.html !== ""
+            onClicked: {
+                menu.close();
+                root.copyHtml();
+            }
+        }
+
+        FileMenuDivider {}
+
+        FileMenuItem {
+            iconName: "select_all"
+            text: I18n.tr("Select All", "edit menu action")
+            enabled: previewText.length > 0
+            onClicked: {
+                menu.close();
+                previewText.forceActiveFocus();
+                previewText.selectAll();
             }
         }
     }

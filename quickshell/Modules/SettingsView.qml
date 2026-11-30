@@ -20,60 +20,126 @@ Rectangle {
     // "" is the category list when narrow; wide shows the first category instead.
     property string page: ""
     property bool forward: true
-    readonly property bool wide: width >= EditorMetrics.settingsSplitMinWidth
+    readonly property bool wide: width >= Style.mediumBreakpoint
     readonly property string shownPage: page !== "" || !wide ? page : pages[0].id
     readonly property bool motion: !Style.reduceMotion
+    readonly property bool expressive: SettingsData.interfaceStyle !== "classic"
+    readonly property real sidebarWidth: EditorMetrics.settingsSidebarWidth + (expressive ? Style.avatarSize + Style.spacingM : 0)
+    readonly property real inset: EditorMetrics.cardInset(width)
+
+    property string query: ""
+    readonly property string needle: query.trim().toLowerCase()
+    readonly property bool searching: expressive && needle !== ""
+    readonly property var matchCounts: {
+        const counts = {};
+        if (!searching)
+            return counts;
+        for (const entry of pages)
+            counts[entry.id] = 0;
+        for (const entry of searchIndex) {
+            if (!`${entry.label}\n${entry.keywords}`.toLowerCase().includes(needle))
+                continue;
+            counts[entry.page] += 1;
+        }
+        return counts;
+    }
+    readonly property var shownPages: searching ? pages.filter(entry => matchCounts[entry.id] > 0 || entry.title.toLowerCase().includes(needle) || entry.hint.toLowerCase().includes(needle)) : pages
 
     readonly property var pages: [
         {
             "id": "appearance",
             "icon": "palette",
+            "accent": "purple",
             "title": I18n.tr("Appearance", "settings category"),
-            "hint": I18n.tr("View mode, colors, fonts and density", "settings category description")
+            "hint": I18n.tr("Style, theme, fonts and density", "settings category description")
         },
         {
             "id": "window",
             "icon": "animation",
+            "accent": "pink",
             "title": I18n.tr("Window and Motion", "settings category"),
             "hint": I18n.tr("Opacity, blur, animations and focus ring", "settings category description")
         },
         {
             "id": "editor",
             "icon": "edit_note",
+            "accent": "blue",
             "title": I18n.tr("Editor", "settings category"),
             "hint": I18n.tr("Font, line numbers, wrapping and indentation", "settings category description")
         },
         {
             "id": "files",
             "icon": "folder",
+            "accent": "teal",
             "title": I18n.tr("Files", "settings category"),
             "hint": I18n.tr("Autosave, session and closing the window", "settings category description")
         },
         {
             "id": "highlight",
             "icon": "format_color_text",
+            "accent": "orange",
             "title": I18n.tr("Highlighting", "settings category"),
             "hint": I18n.tr("Syntax highlighting and its colors", "settings category description")
         },
         {
             "id": "spell",
             "icon": "spellcheck",
+            "accent": "green",
             "title": I18n.tr("Spellcheck", "settings category"),
             "hint": I18n.tr("Language and what gets checked", "settings category description")
         },
         {
             "id": "plugins",
             "icon": "extension",
+            "accent": "yellow",
             "title": I18n.tr("Plugins", "settings category"),
             "hint": I18n.tr("Installed plugins and their settings", "settings category description")
         },
         {
             "id": "shortcuts",
             "icon": "keyboard",
+            "accent": "red",
             "title": I18n.tr("Keyboard Shortcuts", "settings category"),
             "hint": I18n.tr("Every shortcut, searchable", "settings category description")
         }
     ]
+
+    // Row titles and descriptions with the same strings and contexts as the pages below, so searching never builds a page.
+    // The QML engine has no Array.flatMap, hence the spread concats.
+    readonly property var searchIndex: [].concat(...[
+        {
+            "page": "appearance",
+            "rows": [[I18n.tr("Style", "interface style setting name"), [I18n.tr("Classic keeps one corner radius on controls, drops the change of shape on press and uses plain settings categories.", "interface style setting description"), I18n.tr("Expressive", "interface style option"), I18n.tr("Classic", "interface style option")].join("\n")], [I18n.tr("Mode", "setting name"), [I18n.tr("Simple hides the status details and a lone tab.", "setting description"), I18n.tr("Advanced", "view mode"), I18n.tr("Simple", "view mode")].join("\n")], [I18n.tr("Theme", "setting name"), [I18n.tr("Auto", "theme mode"), I18n.tr("Light", "theme mode"), I18n.tr("Dark", "theme mode")].join("\n")], [I18n.tr("Color Source", "setting name"), [I18n.tr("Follow %1 colors, falling back to a preset.", "color source description, %1 is Dux Shell").arg("Dux Shell"), I18n.tr("Use a bundled color palette.", "color source description"), I18n.tr("Auto", "color source"), I18n.tr("Preset", "color source")].join("\n")], [I18n.tr("Preset", "setting name"), I18n.tr("Also used when Dux Shell colors are not available.", "setting description")], [I18n.tr("Interface Font", "setting name"), [I18n.tr("Automatic follows the Dux Shell fonts when it publishes them.", "setting description"), I18n.tr("Automatic", "interface font source"), I18n.tr("System", "interface font source"), I18n.tr("Built-in", "interface font source")].join("\n")], [I18n.tr("Font Weight", "setting name")], [I18n.tr("Font Scale", "setting name")], [I18n.tr("Corner Rounding", "setting name"), I18n.tr("50 is the %1 default.", "corner rounding description, %1 is Material").arg("Material")], [I18n.tr("Interface Density", "setting name"), I18n.tr("Room around controls and rows.", "setting description")], [I18n.tr("Method", "text rendering setting name"), I18n.tr("How interface text is drawn. Document text is not affected.", "setting description")], [I18n.tr("Quality", "text rendering setting name")]]
+        },
+        {
+            "page": "window",
+            "rows": [[I18n.tr("Opacity", "window opacity setting name"), I18n.tr("Lets the desktop show through the window.", "setting description")], [I18n.tr("Foreground Layers", "setting name"), I18n.tr("Keeps the document and panels solid when the window is see-through.", "setting description")], [I18n.tr("Layer Opacity", "foreground layer opacity setting name")], [I18n.tr("Background Blur", "setting name"), I18n.tr("Blurs what shows through the window. Needs an opacity below 100%.", "setting description")], [I18n.tr("Duration", "animation duration setting name")], [I18n.tr("Spring", "spring bounce setting name")], [I18n.tr("Ripple Effects", "setting name")], [I18n.tr("Reduce Motion", "setting name")], [I18n.tr("Focus Ring", "setting name"), I18n.tr("Outlines the control that has keyboard focus.", "setting description")], [I18n.tr("Thickness", "focus ring thickness setting name")], [I18n.tr("Color", "focus ring color setting name")], [I18n.tr("Scrollbars", "setting name")], [I18n.tr("Scroll Shadows", "setting name"), I18n.tr("Fades the edges of lists that scroll.", "setting description")]]
+        },
+        {
+            "page": "editor",
+            "rows": [[I18n.tr("Monospace Font", "setting name")], [I18n.tr("Font Family", "setting name")], [I18n.tr("Font Size", "setting name")], [I18n.tr("Line Numbers", "setting name")], [I18n.tr("Highlight Current Line", "setting name")], [I18n.tr("Minimap", "setting name"), I18n.tr("A scaled overview of the text beside the editor.", "setting description")], [I18n.tr("Wrap Lines", "setting name"), I18n.tr("Automatic wraps prose and Markdown and leaves code unwrapped.", "setting description")], [I18n.tr("Tab Width", "setting name")], [I18n.tr("Insert Spaces", "setting name"), I18n.tr("The Tab key inserts spaces instead of a tab.", "setting description")], [I18n.tr("%1 keys", "toggle label for vim style navigation, %1 is Vim").arg("Vim")], [I18n.tr("Markdown Preview", "setting name"), I18n.tr("How a Markdown document opens.", "setting description")], [I18n.tr("Formatting Toolbar", "setting name"), I18n.tr("Buttons for bold, lists, links and more in Markdown and new documents.", "setting description")]]
+        },
+        {
+            "page": "files",
+            "rows": [[I18n.tr("Autosave", "setting name"), I18n.tr("Save files two seconds after the last edit.", "setting description")], [I18n.tr("Restore Session", "setting name"), I18n.tr("Reopen the last tabs on start. Unsaved work is always kept.", "setting description")], [I18n.tr("Closing the Window", "setting name")], [I18n.tr("DMS Notes", "setting name"), I18n.tr("Copy the tabs and settings of the DMS notepad.", "setting description")]]
+        },
+        {
+            "page": "highlight",
+            "rows": [[I18n.tr("Syntax Highlighting", "setting name")], [I18n.tr("Custom Colors", "setting name"), I18n.tr("Colors follow the theme until you change them.", "setting description")]]
+        },
+        {
+            "page": "spell",
+            "rows": [[I18n.tr("Check Spelling", "setting name")], [I18n.tr("Language", "setting name")], [I18n.tr("Check String Literals", "setting name"), I18n.tr("Also check text inside quotes in code.", "setting description")]]
+        },
+        {
+            "page": "shortcuts",
+            "rows": [[I18n.tr("%1 keys", "toggle label for vim style navigation, %1 is Vim").arg("Vim")]].concat([].concat(...Array.from(Shortcuts.groups).map(group => Shortcuts.inGroup(group.id, SettingsData.vimKeys))).map(entry => [entry.label]), Array.from(PluginService.commands).filter(command => !!command.shortcut).map(command => [command.title]))
+        }
+    ].map(group => group.rows.map(row => ({
+                "page": group.page,
+                "label": row[0],
+                "keywords": row[1] ?? ""
+            }))))
 
     function pageIndex(id) {
         return pages.findIndex(entry => entry.id === id);
@@ -121,7 +187,21 @@ Rectangle {
         case "shortcuts":
             return shortcutsPage;
         }
-        return categoriesPage;
+        return expressive ? navigationPage : categoriesPage;
+    }
+
+    function openFirstMatch() {
+        if (shownPages.length === 0)
+            return;
+        open(shownPages[0].id);
+    }
+
+    onWideChanged: {
+        if (!motion)
+            return;
+        enter.restart();
+        if (wide)
+            sidebarEnter.restart();
     }
 
     function presetLabel(name) {
@@ -150,8 +230,7 @@ Rectangle {
         return StockTheme.presetLabel(name);
     }
 
-    // Solid like the editor while the window is see-through.
-    color: Style.foregroundColor(Style.hostSurface, true)
+    color: "transparent"
     Keys.onEscapePressed: back()
 
     Item {
@@ -160,7 +239,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        height: Style.buttonHeightS + Style.spacingS * 2
+        height: (root.expressive ? Style.fieldHeightLarge : Style.buttonHeightS) + Style.spacingS * 2
 
         DActionButton {
             id: backButton
@@ -174,15 +253,30 @@ Rectangle {
             onClicked: root.back()
         }
 
-        StyledText {
+        SettingsSearchField {
+            id: searchField
+
             anchors.left: backButton.right
             anchors.leftMargin: Style.spacingS
+            anchors.verticalCenter: parent.verticalCenter
+            width: sidebar.anchors.leftMargin + sidebar.width - backButton.anchors.leftMargin - backButton.width - anchors.leftMargin
+            visible: root.expressive && root.wide
+            query: root.query
+            onQueryEdited: text => root.query = text
+            onAccepted: root.openFirstMatch()
+        }
+
+        StyledText {
+            readonly property real pageInset: host.x + (host.width - Math.min(host.width - Style.spacingL * 2, EditorMetrics.settingsPageWidth)) / 2
+
+            anchors.left: searchField.visible ? parent.left : backButton.right
+            anchors.leftMargin: searchField.visible ? pageInset : Style.spacingS
             anchors.right: parent.right
             anchors.rightMargin: Style.spacingL
             anchors.verticalCenter: parent.verticalCenter
             text: root.pages.find(entry => entry.id === root.shownPage)?.title ?? I18n.tr("Settings", "settings page title")
             color: Style.surfaceText
-            font.pixelSize: Style.fontSizeXLarge
+            font.pixelSize: root.expressive ? Style.fontSizeXXLarge : Style.fontSizeXLarge
             elide: Text.ElideRight
             horizontalAlignment: Text.AlignLeft
         }
@@ -192,25 +286,53 @@ Rectangle {
         id: sidebar
 
         anchors.left: parent.left
-        anchors.top: header.bottom
-        anchors.bottom: parent.bottom
-        anchors.leftMargin: Style.spacingL
-        anchors.topMargin: Style.spacingXS
-        width: EditorMetrics.settingsSidebarWidth
+        anchors.top: host.top
+        anchors.bottom: host.bottom
+        anchors.leftMargin: root.inset
+        width: root.sidebarWidth
         visible: root.wide
-        pages: root.pages
+        transform: Translate {
+            id: sidebarShift
+        }
+        expressive: root.expressive
+        pages: root.shownPages
+        matchCounts: root.matchCounts
         current: root.shownPage
         onPageSelected: id => root.open(id)
     }
 
-    Item {
+    ParallelAnimation {
+        id: sidebarEnter
+
+        DAnim {
+            target: sidebarShift
+            property: "x"
+            from: (I18n.isRtl ? 1 : -1) * Style.spacingXL * 2
+            to: 0
+            duration: Style.expressiveDurations.expressiveFastSpatial
+            easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
+        }
+
+        DAnim {
+            target: sidebar
+            property: "opacity"
+            from: 0
+            to: 1
+            duration: Style.expressiveDurations.expressiveEffects
+            easing.bezierCurve: Style.expressiveCurves.expressiveEffects
+        }
+    }
+
+    // Positions, not switched anchors: the sidebar comes and goes with the width.
+    Rectangle {
         id: host
 
-        anchors.left: root.wide ? sidebar.right : parent.left
-        anchors.right: parent.right
-        anchors.top: header.bottom
-        anchors.bottom: parent.bottom
-        anchors.leftMargin: root.wide ? Style.spacingS : 0
+        x: root.wide ? sidebar.x + sidebar.width + root.inset : root.inset
+        y: header.height + Style.spacingXS
+        width: Math.max(0, root.width - x - root.inset)
+        height: Math.max(0, root.height - y - root.inset)
+        radius: EditorMetrics.cardRadius
+        color: Style.foregroundColor(Style.cardSurface, true)
         clip: true
 
         Loader {
@@ -250,6 +372,28 @@ Rectangle {
     }
 
     Component {
+        id: navigationPage
+
+        Item {
+            SettingsSidebar {
+                anchors.fill: parent
+                anchors.leftMargin: Style.spacingL
+                anchors.rightMargin: Style.spacingL
+                anchors.topMargin: Style.spacingL
+                rowColor: Style.foregroundColor(Style.chipSurface, true)
+                expressive: true
+                showSearch: true
+                query: root.query
+                pages: root.shownPages
+                matchCounts: root.matchCounts
+                onQueryEdited: text => root.query = text
+                onSearchAccepted: root.openFirstMatch()
+                onPageSelected: id => root.open(id)
+            }
+        }
+    }
+
+    Component {
         id: categoriesPage
 
         SettingsPage {
@@ -277,11 +421,20 @@ Rectangle {
 
         SettingsPage {
             SettingsCard {
-                title: I18n.tr("View", "settings section")
+                title: I18n.tr("Interface", "settings section")
 
-                SettingsDropdownRow {
+                SettingsButtonGroupRow {
+                    text: I18n.tr("Style", "interface style setting name")
+                    description: I18n.tr("Classic keeps one corner radius on controls, drops the change of shape on press and uses plain settings categories.", "interface style setting description")
+                    options: [I18n.tr("Expressive", "interface style option"), I18n.tr("Classic", "interface style option")]
+                    optionValues: ["expressive", "classic"]
+                    currentValue: SettingsData.interfaceStyle
+                    onValueChanged: value => SettingsData.interfaceStyle = value
+                }
+
+                SettingsButtonGroupRow {
                     text: I18n.tr("Mode", "setting name")
-                    description: I18n.tr("Simple hides the status details, line numbers and a lone tab.", "setting description")
+                    description: I18n.tr("Simple hides the status details and a lone tab.", "setting description")
                     options: [I18n.tr("Advanced", "view mode"), I18n.tr("Simple", "view mode")]
                     optionValues: ["advanced", "simple"]
                     currentValue: SettingsData.viewMode
@@ -290,28 +443,49 @@ Rectangle {
             }
 
             SettingsCard {
-                title: I18n.tr("Colors", "settings section")
+                title: I18n.tr("Theme", "settings section")
 
-                SettingsDropdownRow {
+                SettingsButtonGroupRow {
                     text: I18n.tr("Theme", "setting name")
-                    options: [I18n.tr("Follow System", "theme mode"), I18n.tr("Light", "theme mode"), I18n.tr("Dark", "theme mode")]
+                    description: {
+                        switch (SettingsData.themeMode) {
+                        case "light":
+                            return I18n.tr("Always use the light theme.", "theme mode setting description");
+                        case "dark":
+                            return I18n.tr("Always use the dark theme.", "theme mode setting description");
+                        }
+                        if (PortalService.scheme === "none")
+                            return I18n.tr("System preference unavailable, using dark.", "theme mode setting description");
+                        return I18n.tr("Following the system color scheme (currently %1).", "theme mode setting description, %1 is light or dark").arg(Style.isLightMode ? I18n.tr("light", "current color scheme in the theme mode description") : I18n.tr("dark", "current color scheme in the theme mode description"));
+                    }
+                    options: [I18n.tr("Auto", "theme mode"), I18n.tr("Light", "theme mode"), I18n.tr("Dark", "theme mode")]
                     optionValues: ["auto", "light", "dark"]
                     currentValue: SettingsData.themeMode
                     onValueChanged: value => SettingsData.themeMode = value
                 }
 
-                SettingsDropdownRow {
-                    text: I18n.tr("Colors", "setting name")
-                    description: I18n.tr("Dux Shell colors are used when the shell publishes them.", "setting description")
-                    options: [I18n.tr("Dux Shell", "color source"), I18n.tr("Preset", "color source")]
+                SettingsButtonGroupRow {
+                    text: I18n.tr("Color Source", "setting name")
+                    description: SettingsData.colorSource === "preset" ? I18n.tr("Use a bundled color palette.", "color source description") : I18n.tr("Follow %1 colors, falling back to a preset.", "color source description, %1 is Dux Shell").arg("Dux Shell")
+                    options: [I18n.tr("Auto", "color source"), I18n.tr("Preset", "color source")]
                     optionValues: ["auto", "preset"]
                     currentValue: SettingsData.colorSource
                     onValueChanged: value => SettingsData.colorSource = value
                 }
 
+                SettingsRow {
+                    // Style does not forward whether the Dux Shell colors loaded.
+                    readonly property bool shellColors: Style.theme?.colorsLoaded === true
+
+                    visible: SettingsData.colorSource === "auto"
+                    iconName: shellColors ? "check_circle" : "info"
+                    iconColor: shellColors ? Style.primary : Style.surfaceVariantText
+                    title: shellColors ? I18n.tr("Using %1 dynamic colors.", "auto color source status, %1 is Dux Shell").arg("Dux Shell") : I18n.tr("%1 not detected, using the %2 preset.", "auto color source status, %1 is Dux Shell, %2 is a preset name").arg("Dux Shell").arg(root.presetLabel(SettingsData.presetTheme))
+                }
+
                 SettingsDropdownRow {
                     text: I18n.tr("Preset", "setting name")
-                    description: I18n.tr("Also used when Dux Shell colors are not available.", "setting description")
+                    description: SettingsData.colorSource === "auto" ? I18n.tr("Also used when Dux Shell colors are not available.", "setting description") : ""
                     options: StockTheme.presetNames().map(name => root.presetLabel(name))
                     optionValues: StockTheme.presetNames()
                     currentValue: SettingsData.presetTheme
@@ -322,7 +496,7 @@ Rectangle {
             SettingsCard {
                 title: I18n.tr("Typography", "settings section")
 
-                SettingsDropdownRow {
+                SettingsButtonGroupRow {
                     text: I18n.tr("Interface Font", "setting name")
                     description: I18n.tr("Automatic follows the Dux Shell fonts when it publishes them.", "setting description")
                     options: [I18n.tr("Automatic", "interface font source"), I18n.tr("System", "interface font source"), I18n.tr("Built-in", "interface font source")]
@@ -650,6 +824,15 @@ Rectangle {
                     optionValues: ["off", "split", "full"]
                     currentValue: SettingsData.markdownPreviewMode
                     onValueChanged: value => SettingsData.markdownPreviewMode = value
+                }
+
+                SettingsDropdownRow {
+                    text: I18n.tr("Formatting Toolbar", "setting name")
+                    description: I18n.tr("Buttons for bold, lists, links and more in Markdown and new documents.", "setting description")
+                    options: [I18n.tr("Top", "formatting toolbar position"), I18n.tr("Bottom", "formatting toolbar position"), I18n.tr("Left", "formatting toolbar position"), I18n.tr("Right", "formatting toolbar position"), I18n.tr("Off", "formatting toolbar position")]
+                    optionValues: ["top", "bottom", "left", "right", "off"]
+                    currentValue: SettingsData.formatToolbar
+                    onValueChanged: value => SettingsData.formatToolbar = value
                 }
             }
         }

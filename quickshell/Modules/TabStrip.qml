@@ -8,7 +8,7 @@ import qs.DCommon.FileBrowser
 import qs.DCommon.Widgets
 import qs.Services
 
-// Document tabs as pills: scrolls sideways, drags to reorder, middle-click closes, double-click renames a draft.
+// Document tabs sharing the strip's width; it scrolls once they reach their minimum.
 // Not a DReorderList, which only lays out vertically.
 Item {
     id: row
@@ -20,8 +20,21 @@ Item {
     property real pressOffset: 0
     readonly property real tabSpacing: Style.spacingXS
     readonly property real tabHeight: Style.buttonHeightXS
-    readonly property real tabMaxWidth: Style.sidebarWidth
-    readonly property bool motion: !Style.reduceMotion
+    readonly property real tabMinWidth: Style.tabMinWidth * 2
+    readonly property real tabMaxWidth: Style.sidebarWidth * 1.25
+    readonly property bool motion: !Style.reduceMotion && !Style.motionOff
+    // Eased on its own, so tabs resize when one opens or closes but follow a window resize at once.
+    property real shownCount: Math.max(1, tabRepeater.count)
+    readonly property real tabWidth: Math.round(Math.max(tabMinWidth, Math.min(tabMaxWidth, (strip.width - (shownCount - 1) * tabSpacing) / shownCount)))
+
+    Behavior on shownCount {
+        enabled: row.motion
+
+        DAnim {
+            duration: Style.expressiveDurations.expressiveFastSpatial
+            easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
+        }
+    }
 
     signal renameRequested(var doc)
 
@@ -47,12 +60,14 @@ Item {
         }
         positions = next;
         strapline.width = Math.max(0, cursor - tabSpacing);
+        strip.contentX = Math.min(strip.contentX, Math.max(0, strapline.width - strip.width));
     }
 
     function reset() {
         draggingIndex = -1;
         order = identityOrder();
         layout();
+        Qt.callLater(row.revealCurrent);
     }
 
     function physicalX(logical, width) {
@@ -123,6 +138,15 @@ Item {
 
     readonly property int currentIndex: Documents.currentIndex
     onCurrentIndexChanged: reveal(currentIndex)
+    // Opened or shrinking tabs can push the current one out of view; look again once the positions are in.
+    onTabWidthChanged: {
+        if (draggingIndex < 0)
+            Qt.callLater(row.revealCurrent);
+    }
+
+    function revealCurrent() {
+        reveal(currentIndex);
+    }
 
     function openTabMenu(doc, item, point) {
         tabMenu.doc = doc;
@@ -154,6 +178,7 @@ Item {
         flickableDirection: Flickable.HorizontalFlick
         contentWidth: strapline.width
         contentHeight: height
+        onWidthChanged: row.revealCurrent()
 
         Behavior on contentX {
             enabled: row.motion && row.draggingIndex < 0
@@ -210,11 +235,11 @@ Item {
                     x: row.physicalX(dragging ? row.dragX : (row.positions[index] ?? 0), width)
                     z: dragging ? 1 : 0
                     focusPolicy: Qt.TabFocus
-                    implicitWidth: Math.max(Style.tabMinWidth, Math.min(row.tabMaxWidth, title.implicitWidth + dirtyDot.width + closeButton.width + Style.spacingL + Style.spacingXS))
+                    implicitWidth: row.tabWidth
                     y: (row.height - height) / 2
                     implicitHeight: row.tabHeight
-                    radius: Style.fullRadius(width, height)
-                    color: current ? Style.selectedColor(true) : (dragging ? Style.foregroundColor(Style.chipSurface, true) : "transparent")
+                    radius: Style.pillControls ? Style.fullRadius(width, height) : Style.cornerRadiusL
+                    color: current ? Style.selectedColor(true) : Style.foregroundColor(Style.hostChipSurface, true)
                     Accessible.role: Accessible.PageTab
                     Accessible.name: tab.doc?.title ?? ""
                     Accessible.selected: current
@@ -284,7 +309,6 @@ Item {
                         iconName: "close"
                         iconSize: Style.iconSizeSmall
                         iconColor: tab.contentColor
-                        opacity: tab.current || tab.hovered || hovered || visualFocus ? 1 : 0
                         tooltipText: I18n.tr("Close Tab", "tooltip on the button closing a tab")
                         onClicked: Documents.closeTab(tab.index, false)
                     }

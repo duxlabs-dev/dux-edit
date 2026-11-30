@@ -51,7 +51,7 @@ Item {
     readonly property string fontFamily: SettingsData.fontFamily || (SettingsData.useMonospace ? Style.monoFontFamily : Style.fontFamily)
     readonly property int fontSize: SettingsData.fontSize
     readonly property real padding: EditorMetrics.padding
-    readonly property bool gutterShown: SettingsData.showLineNumbers && !simple
+    readonly property bool gutterShown: SettingsData.showLineNumbers
     readonly property real screenWidth: Math.max(1, Screen.width)
 
     readonly property bool previewOpen: markdown && (root.doc.previewMode === "split" || root.doc.previewMode === "full")
@@ -59,6 +59,91 @@ Item {
     readonly property bool minimapOn: SettingsData.showMinimap && EditorMetrics.minimapSupported
     readonly property bool minimapReserved: minimapOn && !simple && !previewOnly
     readonly property bool minimapShown: minimapReserved && shown
+
+    readonly property bool formatTarget: markdown || (root.doc.isDraft && lexer === "plaintext")
+    readonly property bool toolbarOn: formatTarget && !simple && SettingsData.formatToolbar !== "off"
+    readonly property var formatActions: [
+        {
+            "id": "bold",
+            "icon": "format_bold",
+            "label": I18n.tr("Bold", "formatting toolbar button"),
+            "shortcut": "formatBold"
+        },
+        {
+            "id": "italic",
+            "icon": "format_italic",
+            "label": I18n.tr("Italic", "formatting toolbar button"),
+            "shortcut": "formatItalic"
+        },
+        {
+            "id": "underline",
+            "icon": "format_underlined",
+            "label": I18n.tr("Underline", "formatting toolbar button"),
+            "shortcut": "formatUnderline"
+        },
+        {
+            "id": "strike",
+            "icon": "strikethrough_s",
+            "label": I18n.tr("Strikethrough", "formatting toolbar button")
+        },
+        {
+            "id": "heading",
+            "icon": "title",
+            "label": I18n.tr("Heading", "formatting toolbar button")
+        },
+        {
+            "id": "bullet",
+            "icon": "format_list_bulleted",
+            "label": I18n.tr("Bulleted list", "formatting toolbar button")
+        },
+        {
+            "id": "number",
+            "icon": "format_list_numbered",
+            "label": I18n.tr("Numbered list", "formatting toolbar button")
+        },
+        {
+            "id": "quote",
+            "icon": "format_quote",
+            "label": I18n.tr("Quote", "formatting toolbar button")
+        },
+        {
+            "id": "code",
+            "icon": "code",
+            "label": I18n.tr("Code", "formatting toolbar button")
+        },
+        {
+            "id": "link",
+            "icon": "link",
+            "label": I18n.tr("Link", "formatting toolbar button"),
+            "shortcut": "formatLink"
+        },
+        {
+            "id": "image",
+            "icon": "image",
+            "label": I18n.tr("Image", "formatting toolbar button")
+        }
+    ]
+    readonly property real toolbarThickness: Style.buttonHeightM
+    readonly property real toolbarMargin: Style.spacingM
+    readonly property real scrollbarRoom: Style.scrollbarThickness + Style.scrollbarGap * 2
+    readonly property real railMinLength: 6 * Style.buttonHeightS + Style.spacingS * 3 + toolbarThickness
+    readonly property bool toolbarRailWanted: SettingsData.formatToolbar === "left" || SettingsData.formatToolbar === "right"
+    readonly property bool toolbarRailFits: toolbarOn && toolbarRailWanted && editorArea.width >= Style.smallBreakpoint && editorArea.height >= railMinLength + toolbarMargin * 2
+    // Held while the splitter drags, so crossing the breakpoint does not flip the rail and relayout the text each step.
+    property bool toolbarRailHeld: false
+    readonly property bool toolbarRail: splitter.dragging ? toolbarRailHeld : toolbarRailFits
+    readonly property string toolbarEdge: {
+        if (!toolbarOn)
+            return "";
+        if (toolbarRail)
+            return SettingsData.formatToolbar;
+        return SettingsData.formatToolbar === "top" ? "top" : "bottom";
+    }
+    readonly property real toolbarRoom: toolbarThickness + toolbarMargin
+    readonly property real toolbarLeftInset: toolbarEdge === "left" ? toolbarRoom : 0
+    readonly property real toolbarRightInset: toolbarEdge === "right" ? toolbarRoom + (minimapReserved ? 0 : scrollbarRoom) : 0
+    readonly property real toolbarTopInset: toolbarEdge === "top" ? toolbarRoom : 0
+    readonly property real toolbarBottomInset: toolbarEdge === "bottom" ? toolbarRoom + (wrapping ? 0 : scrollbarRoom) : 0
 
     readonly property bool highlightRequested: SettingsData.highlightEnabled
     readonly property bool highlightOn: highlightRequested && root.doc.tier === "exact"
@@ -361,6 +446,14 @@ Item {
                 return;
             joinLines();
             break;
+        case Qt.Key_B:
+        case Qt.Key_I:
+        case Qt.Key_U:
+        case Qt.Key_K:
+            if (mods !== Qt.ControlModifier || !formatTarget)
+                return;
+            format(formatKind(event.key));
+            break;
         case Qt.Key_Z:
             if (mods === Qt.ControlModifier)
                 undo();
@@ -463,6 +556,83 @@ Item {
         else
             textEdit.select(start, end);
         revealRect(textEdit.positionToRectangle(start));
+    }
+
+    function format(kind) {
+        if (!editable() || !formatTarget)
+            return;
+        switch (kind) {
+        case "bold":
+            applyPlan((index, read, anchor, cursor) => TextOps.wrapPlan(index, read, anchor, cursor, "**", "**", I18n.tr("bold text", "placeholder inserted by the bold button")));
+            break;
+        case "italic":
+            applyPlan((index, read, anchor, cursor) => TextOps.wrapPlan(index, read, anchor, cursor, "*", "*", I18n.tr("italic text", "placeholder inserted by the italic button")));
+            break;
+        case "underline":
+            applyPlan((index, read, anchor, cursor) => TextOps.wrapPlan(index, read, anchor, cursor, "<u>", "</u>", I18n.tr("underlined text", "placeholder inserted by the underline button")));
+            break;
+        case "strike":
+            applyPlan((index, read, anchor, cursor) => TextOps.wrapPlan(index, read, anchor, cursor, "~~", "~~", I18n.tr("struck text", "placeholder inserted by the strikethrough button")));
+            break;
+        case "code":
+            applyPlan((index, read, anchor, cursor) => TextOps.codePlan(index, read, anchor, cursor, I18n.tr("code", "placeholder inserted by the code button")));
+            break;
+        case "heading":
+        case "bullet":
+        case "number":
+        case "quote":
+            applyPlan((index, read, anchor, cursor) => TextOps.linePrefixPlan(index, read, anchor, cursor, kind));
+            break;
+        case "link":
+            applyPlan((index, read, anchor, cursor) => TextOps.linkPlan(index, read, anchor, cursor, I18n.tr("link text", "placeholder inserted by the link button"), "https://"));
+            break;
+        case "image":
+            pickImage();
+            return;
+        }
+        focusEditor();
+    }
+
+    function formatKind(key) {
+        switch (key) {
+        case Qt.Key_B:
+            return "bold";
+        case Qt.Key_I:
+            return "italic";
+        case Qt.Key_U:
+            return "underline";
+        case Qt.Key_K:
+            return "link";
+        }
+        return "";
+    }
+
+    // The pane can be gone by the time the chooser answers, so the answer goes to whichever editor the doc has.
+    function pickImage() {
+        const doc = root.doc;
+        Backend.call("dialog.openFiles", {
+            "title": I18n.tr("Insert Image", "file chooser title"),
+            "dir": doc.isDraft ? "" : AppPaths.dirName(doc.path),
+            "multiple": false
+        }, result => {
+            const editor = doc.editor;
+            if (!editor)
+                return;
+            if (!result.error && !result.ok && result.code === "NOPORTAL") {
+                editor.insertImage("");
+                return;
+            }
+            if (Documents.dialogOk(result))
+                editor.insertImage(result.paths?.[0] ?? "");
+        });
+    }
+
+    function insertImage(path) {
+        const dir = root.doc.isDraft ? "" : AppPaths.dirName(root.doc.path);
+        const destination = path ? TextOps.relativePath(dir, path) : "";
+        const alt = path ? AppPaths.baseName(path).replace(/\.[^.]+$/, "") : I18n.tr("image description", "placeholder alt text inserted by the image button");
+        applyPlan((index, read, anchor, cursor) => TextOps.imagePlan(index, read, anchor, cursor, alt, destination, "https://"));
+        focusEditor();
     }
 
     // Flips the Markdown task box on a 0-based source line, as one undoable edit.
@@ -1022,6 +1192,7 @@ Item {
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
+        anchors.margins: Style.spacingS
         active: false
         visible: root.findOpen
 
@@ -1033,13 +1204,16 @@ Item {
         }
     }
 
-    Item {
+    // A Rectangle: DScrollbar stops at a surface, so the editor's scrollbar stays inside it instead of moving out over the splitter.
+    Rectangle {
         id: editorArea
 
-        anchors.top: root.findOpen ? findLoader.bottom : parent.top
-        anchors.left: parent.left
-        anchors.bottom: parent.bottom
-        width: !root.previewOpen ? parent.width : root.previewOnly ? 0 : Math.round(parent.width / 2)
+        color: "transparent"
+
+        // A position, not a switched anchor: anchors swapped at runtime keep stale geometry.
+        y: root.findOpen ? findLoader.y + findLoader.height : 0
+        width: splitter.split ? splitter.editorWidth : root.previewOnly ? 0 : parent.width
+        height: splitter.split ? splitter.editorHeight : splitter.regionHeight
         visible: !root.previewOnly
 
         Gutter {
@@ -1108,6 +1282,10 @@ Item {
                 width: root.wrapping ? root.wrapWidth : Math.ceil((contentWidth + leftPadding + rightPadding + 1) / root.screenWidth) * root.screenWidth
                 height: Math.max(implicitHeight, flickable.height)
                 padding: root.padding
+                leftPadding: root.padding + root.toolbarLeftInset
+                rightPadding: root.padding + root.toolbarRightInset
+                topPadding: root.padding + root.toolbarTopInset
+                bottomPadding: root.padding + root.toolbarBottomInset
                 textFormat: TextEdit.PlainText
                 wrapMode: root.wrapping ? TextEdit.Wrap : TextEdit.NoWrap
                 readOnly: root.doc.readOnly || !root.doc.loaded
@@ -1146,6 +1324,9 @@ Item {
                         root.revealRect(cursorRectangle);
                 }
                 onTabStopDistanceChanged: root.refreshView(true)
+                onLeftPaddingChanged: root.refreshView(true)
+                onRightPaddingChanged: root.refreshView(true)
+                onTopPaddingChanged: root.refreshView(true)
                 onImplicitHeightChanged: root.refreshView(false)
 
                 Keys.onPressed: event => root.handleKey(event)
@@ -1199,25 +1380,125 @@ Item {
                 item.tabWidth = Qt.binding(() => root.indentWidth);
             }
         }
+
+        Loader {
+            id: toolbarLoader
+
+            // Positions instead of anchors: anchors swapped at runtime keep stale geometry.
+            x: {
+                switch (root.toolbarEdge) {
+                case "right":
+                    return minimapLoader.x - root.toolbarMargin - (root.minimapReserved ? 0 : root.scrollbarRoom) - width;
+                case "left":
+                    return flickable.x + root.toolbarMargin;
+                }
+                return flickable.x + (flickable.width - width) / 2;
+            }
+            y: {
+                switch (root.toolbarEdge) {
+                case "top":
+                    return root.toolbarMargin;
+                case "bottom":
+                    return parent.height - root.toolbarMargin - (root.wrapping ? 0 : root.scrollbarRoom) - height;
+                }
+                return (parent.height - height) / 2;
+            }
+            active: root.toolbarOn && root.shown && !root.previewOnly
+
+            sourceComponent: FormatToolbar {
+                editor: root
+                edge: root.toolbarEdge
+                maxLength: root.toolbarRail ? editorArea.height - root.toolbarMargin * 2 : flickable.width - root.toolbarMargin * 2
+            }
+        }
     }
 
-    Rectangle {
-        anchors.top: editorArea.top
-        anchors.bottom: parent.bottom
-        anchors.left: editorArea.right
-        width: EditorMetrics.dividerWidth
-        visible: root.previewOpen && !root.previewOnly
-        color: Style.outlineVariant
+    DSplitter {
+        id: splitter
+
+        readonly property real regionTop: editorArea.y
+        readonly property real regionHeight: Math.max(0, root.height - regionTop)
+        readonly property bool stacked: root.width < Math.max(Style.smallBreakpoint, EditorMetrics.splitMinWidth * 2 + thickness)
+        readonly property bool fits: !stacked || regionHeight >= EditorMetrics.splitMinHeight * 2 + thickness
+        readonly property bool split: root.previewOpen && !root.previewOnly && fits
+        property bool placed: false
+        property real stackMix: stacked ? 1 : 0
+        readonly property real mixed: Math.max(0, Math.min(1, stackMix))
+        readonly property real availableX: Math.max(0, root.width - thickness)
+        readonly property real availableY: Math.max(0, regionHeight - thickness)
+        property real dragRatio: -1
+        property real startSize: 0
+        // Side by side and stacked keep their own ratio, so a short stacked pane never overwrites the wide one.
+        readonly property real sideRatio: dragRatio >= 0 && !stacked ? dragRatio : SettingsData.markdownSplitRatio
+        readonly property real stackRatio: dragRatio >= 0 && stacked ? dragRatio : SettingsData.markdownStackRatio
+        readonly property real sideEditor: clamp(sideRatio * availableX, availableX, EditorMetrics.splitMinWidth)
+        readonly property real stackEditor: clamp(stackRatio * availableY, availableY, EditorMetrics.splitMinHeight)
+        readonly property real editorWidth: mix(sideEditor, root.width)
+        readonly property real editorHeight: mix(regionHeight, stackEditor)
+        readonly property real previewX: mix(sideEditor + thickness, 0)
+        readonly property real previewY: regionTop + mix(0, stackEditor + thickness)
+
+        function mix(side, stack) {
+            return side + (stack - side) * mixed;
+        }
+
+        function clamp(wanted, available, minimum) {
+            const least = Math.min(minimum, available / 2);
+            return Math.round(Math.max(least, Math.min(available - least, wanted)));
+        }
+
+        function store(value) {
+            if (stacked)
+                SettingsData.markdownStackRatio = value;
+            else
+                SettingsData.markdownSplitRatio = value;
+        }
+
+        function ratioFor(wanted) {
+            if (stacked)
+                return clamp(wanted, availableY, EditorMetrics.splitMinHeight) / Math.max(1, availableY);
+            return clamp(wanted, availableX, EditorMetrics.splitMinWidth) / Math.max(1, availableX);
+        }
+
+        x: mix(sideEditor, 0)
+        y: regionTop + mix(0, stackEditor)
+        width: mix(thickness, root.width)
+        height: mix(regionHeight, thickness)
+        visible: split
+        opacity: Math.abs(mixed * 2 - 1)
+        orientation: mixed >= 0.5 ? Qt.Vertical : Qt.Horizontal
+        keyStep: EditorMetrics.splitKeyStep
+        onStarted: {
+            startSize = stacked ? editorArea.height : editorArea.width;
+            root.toolbarRailHeld = root.toolbarRailFits;
+        }
+        onMoved: offset => dragRatio = ratioFor(startSize + offset)
+        onFinished: {
+            if (dragRatio < 0)
+                return;
+            store(dragRatio);
+            dragRatio = -1;
+        }
+        onStepped: delta => store(ratioFor((stacked ? editorArea.height : editorArea.width) + delta))
+        onReset: store(0.5)
+        onStackedChanged: dragRatio = -1
+        // The first layout after creation must not animate in from the other orientation.
+        Component.onCompleted: Qt.callLater(() => placed = true)
+
+        Behavior on stackMix {
+            enabled: splitter.placed && splitter.split && root.shown && !Style.reduceMotion && !Style.motionOff
+            DAnim {}
+        }
     }
 
     Loader {
         id: previewLoader
 
-        anchors.top: editorArea.top
-        anchors.bottom: parent.bottom
-        anchors.left: root.previewOnly ? parent.left : editorArea.right
-        anchors.leftMargin: root.previewOnly ? 0 : EditorMetrics.dividerWidth
-        anchors.right: parent.right
+        x: root.previewOnly ? 0 : splitter.previewX
+        y: root.previewOnly ? splitter.regionTop : splitter.previewY
+        width: root.width - x
+        height: root.height - y
+        visible: root.previewOnly || splitter.split
         active: root.previewOpen
 
         sourceComponent: MarkdownPreview {

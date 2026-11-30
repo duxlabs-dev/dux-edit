@@ -53,9 +53,7 @@ func Start(ctx context.Context, appID, version string) (*Backend, error) {
 	b.spell = spell.New(b.docs, b.highlight, b.bus.Publish, dictionary)
 	b.docs.AddListener(b.highlight)
 	b.docs.AddListener(b.spell)
-	b.scheme = colorscheme.New(func(s colorscheme.State) {
-		b.bus.Publish(colorscheme.Topic, schemePayload(s.Name()))
-	})
+	b.scheme = colorscheme.New(func(s colorscheme.State) { b.bus.Publish(colorscheme.Topic, s) })
 	b.takeOpenEnv()
 
 	b.server = ipc.NewServer(ipc.Config{
@@ -95,7 +93,7 @@ func (b *Backend) replayState(topics []string, _ *ipc.Subscriber) {
 		b.pending.Flush(b.bus)
 	}
 	if slices.Contains(topics, colorscheme.Topic) {
-		b.bus.Publish(colorscheme.Topic, schemePayload(b.scheme.Scheme()))
+		b.bus.Publish(colorscheme.Topic, b.scheme.State())
 	}
 }
 

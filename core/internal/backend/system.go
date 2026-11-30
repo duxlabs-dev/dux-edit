@@ -67,11 +67,8 @@ func (b *Backend) dialogSaveFile(ctx context.Context, p map[string]any) any {
 }
 
 func (b *Backend) systemColorScheme(context.Context, map[string]any) any {
-	return schemePayload(b.scheme.Scheme())
+	return b.scheme.State()
 }
-
-// The UI reads the scheme name, not colorscheme.State.
-func schemePayload(name string) map[string]any { return map[string]any{"scheme": name} }
 
 func (b *Backend) systemElevation(context.Context, map[string]any) any {
 	state := b.docs.Elevation()

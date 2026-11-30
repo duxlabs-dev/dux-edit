@@ -26,6 +26,10 @@ Singleton {
             "label": I18n.tr("Lines", "shortcut group")
         },
         {
+            "id": "format",
+            "label": I18n.tr("Markdown Formatting", "shortcut group")
+        },
+        {
             "id": "find",
             "label": I18n.tr("Find and Navigate", "shortcut group")
         },
@@ -246,6 +250,34 @@ Singleton {
             "unbound": true,
             "label": I18n.tr("Join lines", "shortcut description"),
             "vim": ["J"]
+        },
+        {
+            "id": "formatBold",
+            "group": "format",
+            "keys": ["Ctrl+B"],
+            "unbound": true,
+            "label": I18n.tr("Bold", "shortcut description")
+        },
+        {
+            "id": "formatItalic",
+            "group": "format",
+            "keys": ["Ctrl+I"],
+            "unbound": true,
+            "label": I18n.tr("Italic", "shortcut description")
+        },
+        {
+            "id": "formatUnderline",
+            "group": "format",
+            "keys": ["Ctrl+U"],
+            "unbound": true,
+            "label": I18n.tr("Underline", "shortcut description")
+        },
+        {
+            "id": "formatLink",
+            "group": "format",
+            "keys": ["Ctrl+K"],
+            "unbound": true,
+            "label": I18n.tr("Insert a link", "shortcut description")
         },
         {
             "id": "find",

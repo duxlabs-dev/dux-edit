@@ -7,7 +7,9 @@ import qs.DCommon.Common
 Singleton {
     readonly property real padding: Style.spacingM
     readonly property real gutterPadding: Style.spacingS
-    readonly property real dividerWidth: Style.dividerWidth
+    readonly property real splitMinWidth: Style.spacingXL * 8
+    readonly property real splitMinHeight: Style.spacingXL * 4
+    readonly property real splitKeyStep: Style.spacingXL * 2
     readonly property int spellSuggestions: 6
 
     // Debounces, each armed by typing or an edit and single-shot.
@@ -21,7 +23,11 @@ Singleton {
     readonly property int windowMinHeight: 320
     readonly property real settingsPageWidth: Style.dialogMaxWidth * 1.4
     readonly property real settingsSidebarWidth: Style.sidebarWidth
-    readonly property real settingsSplitMinWidth: settingsSidebarWidth * 3
+
+    readonly property real cardRadius: Style.cornerRadiusL
+    function cardInset(width) {
+        return width <= Style.smallBreakpoint ? Style.spacingXS : Style.windowInset;
+    }
 
     readonly property real densityStepS: Style.densityLevel * Style.spacingXS
     readonly property real densityStepM: Style.densityLevel * Style.spacingS

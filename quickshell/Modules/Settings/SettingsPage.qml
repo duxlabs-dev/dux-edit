@@ -10,15 +10,16 @@ DFlickable {
     default property alias content: column.data
 
     clip: true
+    fadeSideInset: EditorMetrics.cardRadius
     contentWidth: width
-    contentHeight: column.height + Style.spacingXL
+    contentHeight: column.height + Style.spacingL
 
     Column {
         id: column
 
         anchors.horizontalCenter: parent.horizontalCenter
         width: Math.min(root.width - Style.spacingL * 2, EditorMetrics.settingsPageWidth)
-        topPadding: Math.max(0, Style.spacingXS + EditorMetrics.densityStepS)
+        topPadding: Style.spacingL
         spacing: Style.spacingL + EditorMetrics.densityStepS
     }
 }

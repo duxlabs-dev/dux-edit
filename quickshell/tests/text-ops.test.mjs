@@ -121,3 +121,97 @@ test("select line takes whole lines and grows on whole lines", () => {
     assert.deepEqual([...ops.lineSelection(index, 4, 8)], [4, 13]);
     assert.deepEqual([...ops.lineSelection(index, 8, 13)], [8, 13]);
 });
+
+const wrap = (open, close = open) => (index, read, anchor, cursor) => ops.wrapPlan(index, read, anchor, cursor, open, close, "text");
+
+test("inline markers wrap the selection and come off again from inside or around it", () => {
+    assert.equal(run(wrap("**"), "say [hello| now"), "say **[hello|** now");
+    assert.equal(run(wrap("**"), "say **[hello|** now"), "say [hello| now");
+    assert.equal(run(wrap("**"), "say [**hello**| now"), "say [hello| now");
+    assert.equal(run(wrap("<u>", "</u>"), "<u>[x|</u>"), "[x|");
+    assert.equal(run(wrap("~~"), "|gone [x"), "~~|gone[~~ x");
+});
+
+test("italic and bold tell their stars apart", () => {
+    assert.equal(run(wrap("*"), "**[x|**"), "***[x|***");
+    assert.equal(run(wrap("**"), "*[x|*"), "***[x|***");
+    assert.equal(run(wrap("*"), "***[x|***"), "**[x|**");
+    assert.equal(run(wrap("**"), "***[x|***"), "*[x|*");
+});
+
+test("a selection over two spans wraps instead of coming apart", () => {
+    assert.equal(run(wrap("**"), "[**foo** and **bar**|"), "**[**foo** and **bar**|**");
+    assert.equal(run(wrap("*"), "[*a* b *c*|"), "*[*a* b *c*|*");
+    assert.equal(run(wrap("*"), "[*a **b** \\* c*|"), "[a **b** \\* c|");
+});
+
+test("without a selection markers go around the word or a selected placeholder", () => {
+    assert.equal(run(wrap("**"), "a wo|rd b"), "a **wo|rd** b");
+    assert.equal(run(wrap("**"), "a **wo|rd** b"), "a wo|rd b");
+    assert.equal(run(wrap("`"), "a | b"), "a `[text|` b");
+    assert.equal(run(wrap("**"), "**|**"), "|");
+});
+
+test("code wraps one line inline and several in a fence that toggles off", () => {
+    const code = (index, read, anchor, cursor) => ops.codePlan(index, read, anchor, cursor, "code");
+    assert.equal(run(code, "x [y| z"), "x `[y|` z");
+    assert.equal(run(code, "[a\nb|"), "```\n[a\nb|\n```");
+    assert.equal(run(code, "```\n[a\nb|\n```"), "[a\nb|");
+    assert.equal(run(code, "[```js\na\n```|"), "[a|");
+});
+
+test("code fences only come off their own block", () => {
+    const code = (index, read, anchor, cursor) => ops.codePlan(index, read, anchor, cursor, "code");
+    assert.equal(run(code, "```js\na\n```\n[p\nq|\n```\nb\n```"), "```js\na\n```\n```\n[p\nq|\n```\n```\nb\n```");
+    assert.equal(run(code, "```\na\n[```\np\n```|\nb\n```"), "```\na\n```\n[```\np\n```|\n```\nb\n```");
+    assert.equal(run(code, "x\n```\n[a\nb|\n```"), "x\n[a\nb|");
+});
+
+test("list and quote prefixes toggle on every non-blank selected line", () => {
+    const prefix = kind => (index, read, anchor, cursor) => ops.linePrefixPlan(index, read, anchor, cursor, kind);
+    assert.equal(run(prefix("bullet"), "[one\n\n  two|"), "[- one\n\n  - two|");
+    assert.equal(run(prefix("bullet"), "[- one\n\n  - two|"), "[one\n\n  two|");
+    assert.equal(run(prefix("number"), "[- one\n* two|"), "[1. one\n2. two|");
+    assert.equal(run(prefix("number"), "3. a\nb|"), "3. a\n4. b|");
+    assert.equal(run(prefix("quote"), "|"), "> |");
+    assert.equal(run(prefix("quote"), "> [a\n> b|\nc"), "[a\nb|\nc");
+    assert.equal(run(prefix("bullet"), "a [wo|rd"), "- a [wo|rd");
+});
+
+test("heading cycles one to three hashes, then off", () => {
+    const heading = (index, read, anchor, cursor) => ops.linePrefixPlan(index, read, anchor, cursor, "heading");
+    assert.equal(run(heading, "Ti|tle"), "# Ti|tle");
+    assert.equal(run(heading, "# Ti|tle"), "## Ti|tle");
+    assert.equal(run(heading, "### Ti|tle"), "Ti|tle");
+    assert.equal(run(heading, "|"), "# |");
+});
+
+test("links take the selection as text or url, and a selected link comes apart", () => {
+    const link = (index, read, anchor, cursor) => ops.linkPlan(index, read, anchor, cursor, "text", "https://");
+    assert.equal(run(link, "see [docs|"), "see [docs]([https://|)");
+    assert.equal(run(link, "[https://x.org|"), "[[text|](https://x.org)");
+    assert.equal(run(link, "[[docs](https://x.org)|"), "[docs|");
+});
+
+test("a link around the cursor or selection comes apart", () => {
+    const link = (text, anchor, cursor) => {
+        const plan = ops.linkPlan(create(text), (start, end) => text.slice(start, end), anchor, cursor, "text", "https://");
+        return [text.slice(0, plan.start) + plan.text + text.slice(plan.end), plan.anchor, plan.cursor];
+    };
+    assert.deepEqual(link("a [some text](https://x) b", 10, 10), ["a some text b", 9, 9]);
+    assert.deepEqual(link("a [some text](https://x) b", 12, 8), ["a some text b", 11, 7]);
+    assert.deepEqual(link("[a](u) [b](https://x)", 18, 18), ["[a](u) b", 8, 8]);
+});
+
+test("images insert a destination with the alt text selected", () => {
+    const image = destination => (index, read, anchor, cursor) => ops.imagePlan(index, read, anchor, cursor, "alt", destination, "https://");
+    assert.equal(run(image("pics/a b.png"), "|"), "![[alt|](<pics/a b.png>)");
+    assert.equal(run(image(""), "|"), "![alt]([https://|)");
+});
+
+test("image paths are relative to the document's directory", () => {
+    assert.equal(ops.relativePath("/home/u/notes", "/home/u/notes/img/a.png"), "img/a.png");
+    assert.equal(ops.relativePath("/home/u/notes", "/home/u/pics/a.png"), "../pics/a.png");
+    assert.equal(ops.relativePath("/home/u", "/tmp/a.png"), "/tmp/a.png");
+    assert.equal(ops.relativePath("", "/tmp/a.png"), "/tmp/a.png");
+});

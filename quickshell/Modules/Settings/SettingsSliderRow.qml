@@ -18,13 +18,14 @@ SettingsRow {
     signal sliderValueChanged(int newValue)
 
     title: text
+    stackable: true
     subtitle: description
     onValueChanged: slider.value = value
 
     DSlider {
         id: slider
 
-        width: Style.sidebarWidth
+        width: root.stacked ? root.width - root.paddingH * 2 : Style.sidebarWidth
         enabled: root.enabled
         wheelEnabled: false
         Accessible.name: root.text

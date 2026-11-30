@@ -227,7 +227,8 @@ Rectangle {
     }
 
     implicitHeight: content.implicitHeight + Style.spacingS * 2
-    color: Style.floatingWindowNestedSurface
+    radius: Style.cornerRadiusM
+    color: Style.foregroundColor(Style.chipSurface, true)
     visible: opened
 
     onOptionsChanged: {
@@ -273,6 +274,7 @@ Rectangle {
                 id: findField
 
                 Layout.fillWidth: true
+                backgroundColor: Style.chipSurfaceNested
                 placeholderText: I18n.tr("Find", "find bar placeholder")
                 isError: root.error !== ""
                 onTextEdited: {
@@ -359,6 +361,7 @@ Rectangle {
                 id: replaceField
 
                 Layout.fillWidth: true
+                backgroundColor: Style.chipSurfaceNested
                 placeholderText: I18n.tr("Replace with", "find bar replacement placeholder")
             }
 

@@ -1,19 +1,18 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell
 import qs.Common
 import qs.DCommon.Common
-import qs.DCommon.FileBrowser
 import qs.DCommon.Widgets
 import qs.Services
 
-// Advanced shows the full status; Simple only the counts, the save state and the position.
 Rectangle {
     id: root
 
     property EditorDocument doc: null
     property bool simple: false
+    // Where the Properties sheet goes, so its scrim covers the whole window rather than the card.
+    property Item sheetHost: parent
 
     readonly property bool hasDoc: doc !== null
     readonly property bool fileBacked: hasDoc && !doc.isDraft
@@ -34,6 +33,8 @@ Rectangle {
         }
         return "";
     }
+    readonly property bool compact: width < Style.smallBreakpoint
+    readonly property bool narrow: width < Style.mediumBreakpoint
     readonly property bool readOnly: fileBacked && doc.loaded && (doc.readOnly || (!doc.writable && !doc.elevated))
 
     // Names as core/internal/textcodec.Canonical reports them.
@@ -124,9 +125,19 @@ Rectangle {
         return doc.autoSaved ? I18n.tr("Auto saved", "status bar save state") : I18n.tr("Saved", "status bar save state");
     }
 
+    readonly property color saveColor: {
+        if (!hasDoc || doc.saving)
+            return Style.onSurfaceVariant;
+        if (doc.dirty)
+            return accentText("orange");
+        return accentText(doc.autoSaved ? "blue" : "green");
+    }
+
     readonly property string position: {
         if (!hasDoc)
             return "";
+        if (compact)
+            return I18n.tr("%1:%2", "short status bar cursor position; %1 is the line, %2 the column").arg(doc.cursorLine).arg(doc.cursorColumn);
         return I18n.tr("Ln %1, Col %2", "status bar cursor position").arg(doc.cursorLine).arg(doc.cursorColumn);
     }
 
@@ -134,11 +145,50 @@ Rectangle {
         if (!hasDoc)
             return "";
         const total = formatCount(doc.charCount);
+        if (doc.selectionLength > 0 && compact)
+            return I18n.tr("%1/%2 chars", "short status bar selected and total characters").arg(formatCount(doc.selectionLength)).arg(total);
         if (doc.selectionLength > 0)
             return I18n.tr("%1 of %2 characters", "status bar selected and total characters").arg(formatCount(doc.selectionLength)).arg(total);
-        if (simple)
+        if (compact)
+            return I18n.tr("%1 chars", "short status bar character count").arg(total);
+        if (simple || narrow)
             return I18n.tr("%1 characters", "status bar character count").arg(total);
         return I18n.tr("%1 characters, %2 lines", "status bar document counts").arg(total).arg(formatCount(doc.lineCount));
+    }
+
+    readonly property string eolLabel: {
+        if (!hasDoc)
+            return "";
+        if (doc.mixedEol && doc.pendingEol === "")
+            return I18n.tr("Mixed", "status bar line endings when a file mixes them");
+        return (doc.pendingEol || doc.eol).toUpperCase();
+    }
+
+    readonly property string summary: {
+        if (!hasDoc)
+            return "";
+        const spell = Spell.available && SettingsData.spellcheckEnabled ? Spell.language : "";
+        return [encodingLabel, eolLabel, doc.lexer, spell].filter(part => part !== "").join(" · ");
+    }
+
+    property bool propertiesOpen: false
+    property real swapOpacity: 1
+
+    function fadeSwap() {
+        if (Style.reduceMotion || Style.motionOff)
+            return;
+        swapFade.restart();
+    }
+
+    function openProperties() {
+        if (hasDoc)
+            propertiesOpen = true;
+    }
+
+    // Accent fills are light in both modes; on a light surface the readable tone is the glyph.
+    function accentText(name) {
+        const accent = Style.accent(name);
+        return Style.isLightMode ? accent.onContainer : accent.container;
     }
 
     function formatCount(value) {
@@ -147,24 +197,48 @@ Rectangle {
 
     implicitHeight: Style.buttonHeightXS + Style.spacingXS * 2
     color: "transparent"
+    onHasDocChanged: {
+        if (!hasDoc)
+            propertiesOpen = false;
+    }
+    onCompactChanged: fadeSwap()
+    onNarrowChanged: fadeSwap()
+    onSimpleChanged: fadeSwap()
+
+    NumberAnimation {
+        id: swapFade
+
+        target: root
+        property: "swapOpacity"
+        from: 0
+        to: 1
+        duration: Style.motionMs(Style.expressiveDurations.expressiveEffects)
+        easing.type: Easing.BezierSpline
+        easing.bezierCurve: Style.expressiveCurves.expressiveEffects
+    }
 
     component Chip: StyledButton {
         id: chip
 
         property alias label: chipText.text
         property alias tooltipText: layer.tooltipText
+        property string iconName: ""
         property color contentColor: Style.onSurfaceVariant
+        property bool dot: false
+        readonly property real leadWidth: iconName !== "" ? Style.iconSizeSmall : (dot ? Style.spacingS : 0)
+        readonly property real iconExtent: leadWidth > 0 ? leadWidth + (label !== "" ? Style.spacingXS : 0) : 0
 
         function showTooltip() {
             layer.showTooltip();
         }
 
         anchors.verticalCenter: parent?.verticalCenter
-        implicitWidth: chipText.implicitWidth + Style.spacingS * 2
+        implicitWidth: iconExtent + (label !== "" ? chipText.implicitWidth : 0) + Style.spacingS * 2
         implicitHeight: Style.buttonHeightXXS
         radius: Style.cornerRadiusS
         color: "transparent"
         focusPolicy: Qt.TabFocus
+        Accessible.name: label !== "" ? label : (tooltipText ?? "")
 
         StateLayer {
             id: layer
@@ -178,16 +252,42 @@ Rectangle {
             visible: chip.visualFocus
         }
 
-        StyledText {
-            id: chipText
-
+        Row {
             anchors.centerIn: parent
-            width: Math.min(implicitWidth, Math.max(0, chip.width - Style.spacingS * 2))
-            elide: Text.ElideMiddle
-            wrapMode: Text.NoWrap
-            color: chip.contentColor
-            font.pixelSize: Style.fontSizeSmall
+            spacing: Style.spacingXS
+
+            StatusDot {
+                visible: chip.dot
+                color: chip.contentColor
+            }
+
+            DIcon {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: chip.iconName !== ""
+                name: chip.iconName
+                size: Style.iconSizeSmall
+                color: chip.contentColor
+            }
+
+            StyledText {
+                id: chipText
+
+                anchors.verticalCenter: parent.verticalCenter
+                visible: text !== ""
+                width: Math.min(implicitWidth, Math.max(0, chip.width - chip.iconExtent - Style.spacingS * 2))
+                elide: Text.ElideMiddle
+                wrapMode: Text.NoWrap
+                color: chip.contentColor
+                font.pixelSize: Style.fontSizeSmall
+            }
         }
+    }
+
+    component StatusDot: Rectangle {
+        anchors.verticalCenter: parent?.verticalCenter
+        width: Style.spacingS
+        height: Style.spacingS
+        radius: height / 2
     }
 
     component Info: StyledText {
@@ -215,12 +315,14 @@ Rectangle {
         anchors.bottom: parent.bottom
         spacing: Style.spacingXXS
         visible: root.hasDoc
+        opacity: root.swapOpacity
 
         Chip {
-            id: countsInfo
+            id: countsChip
 
             readonly property string defaultTooltip: I18n.tr("Count Words", "tooltip on the status bar counts")
 
+            width: Math.min(implicitWidth, Math.max(0, root.width - Style.spacingS * 2 - left.spacing - notices.width - right.width - propertiesButton.iconOnlyWidth - Style.spacingXXS * 2))
             label: root.counts
             tooltipText: defaultTooltip
             onHoveredChanged: {
@@ -237,16 +339,67 @@ Rectangle {
             }
         }
 
-        Chip {
-            id: pathChip
+        Row {
+            id: notices
 
-            width: Math.min(implicitWidth, Math.max(0, right.x - left.x - countsInfo.width - left.spacing - Style.spacingS))
-            visible: !root.simple && root.fileBacked
-            label: root.fileBacked ? AppPaths.shortenHome(root.doc.path) : ""
-            tooltipText: I18n.tr("Copy Path", "tooltip on the status bar path")
-            onClicked: {
-                Quickshell.clipboardText = root.doc.path;
-                ToastService.showInfo(I18n.tr("Path copied", "notice after copying a file path"));
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            spacing: Style.spacingXXS
+
+            Row {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: root.saveState !== "" && !root.compact
+                leftPadding: Style.spacingS
+                spacing: Style.spacingXS
+
+                StatusDot {
+                    color: root.saveColor
+                }
+
+                Info {
+                    text: root.saveState
+                    color: root.saveColor
+                    leftPadding: 0
+                }
+            }
+
+            Chip {
+                visible: root.saveState !== "" && root.compact
+                dot: true
+                contentColor: root.saveColor
+                tooltipText: root.saveState
+            }
+
+            Info {
+                visible: root.vimMode !== ""
+                text: [root.vimLabel, root.pane?.vimPending ?? ""].join(" ").trim()
+                color: root.vimMode === "insert" ? Style.onSurfaceVariant : Style.primary
+            }
+
+            Info {
+                visible: root.overwrite
+                text: I18n.tr("OVR", "status bar marker for overwrite mode; keep it short")
+            }
+
+            Chip {
+                visible: root.readOnly
+                label: root.doc?.readOnly ? I18n.tr("Read-Only", "status bar state of a document that cannot be edited as it is") : I18n.tr("Not Writable", "status bar state of a file the user may not write")
+                contentColor: Style.primary
+                tooltipText: I18n.tr("Show Why", "tooltip on the status bar read-only state")
+                onClicked: root.doc.readOnlyNoticeDismissed = false
+            }
+
+            Info {
+                visible: root.largeTier && !root.simple && !root.narrow
+                text: I18n.tr("Highlighting off for large files", "status bar notice")
+            }
+
+            Chip {
+                visible: root.largeTier && !root.simple
+                label: I18n.tr("Highlight Anyway", "status bar button that highlights a large file")
+                contentColor: Style.primary
+                tooltipText: root.narrow ? I18n.tr("Highlighting off for large files", "status bar notice") : null
+                onClicked: Highlight.setLexer(root.doc, root.doc.lexerOverride, true)
             }
         }
     }
@@ -254,12 +407,12 @@ Rectangle {
     Row {
         id: right
 
-        anchors.right: parent.right
-        anchors.rightMargin: Style.spacingS
+        anchors.right: propertiesButton.left
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         spacing: Style.spacingXXS
         visible: root.hasDoc
+        opacity: root.swapOpacity
 
         Repeater {
             model: root.simple ? [] : PluginService.statusItems
@@ -273,179 +426,46 @@ Rectangle {
         }
 
         Info {
-            visible: root.largeTier && !root.simple
-            text: I18n.tr("Highlighting off for large files", "status bar notice")
-        }
-
-        Chip {
-            visible: root.largeTier && !root.simple
-            label: I18n.tr("Highlight Anyway", "status bar button that highlights a large file")
-            contentColor: Style.primary
-            onClicked: Highlight.setLexer(root.doc, root.doc.lexerOverride, true)
-        }
-
-        Chip {
-            visible: root.readOnly
-            label: root.doc?.readOnly ? I18n.tr("Read-Only", "status bar state of a document that cannot be edited as it is") : I18n.tr("Not Writable", "status bar state of a file the user may not write")
-            contentColor: Style.primary
-            tooltipText: I18n.tr("Show Why", "tooltip on the status bar read-only state")
-            onClicked: root.doc.readOnlyNoticeDismissed = false
-        }
-
-        Info {
-            text: root.saveState
-            visible: text !== ""
-        }
-
-        Info {
-            visible: root.overwrite
-            text: I18n.tr("OVR", "status bar marker for overwrite mode; keep it short")
-        }
-
-        Info {
-            visible: root.vimMode !== ""
-            text: [root.vimLabel, root.pane?.vimPending ?? ""].join(" ").trim()
-            color: root.vimMode === "insert" ? Style.onSurfaceVariant : Style.primary
-        }
-
-        Info {
             text: root.position
         }
-
-        Chip {
-            id: encodingChip
-
-            visible: !root.simple
-            label: root.encodingLabel
-            tooltipText: I18n.tr("Encoding", "tooltip on the status bar encoding")
-            onClicked: encodingMenu.openAt(x + right.x, -encodingMenu.implicitHeight)
-        }
-
-        Chip {
-            id: eolChip
-
-            visible: !root.simple
-            label: root.hasDoc ? (root.doc.mixedEol && root.doc.pendingEol === "" ? I18n.tr("Mixed", "status bar line endings when a file mixes them") : (root.doc.pendingEol || root.doc.eol).toUpperCase()) : ""
-            tooltipText: I18n.tr("Line Endings", "tooltip on the status bar line endings")
-            onClicked: {
-                eolPicker.currentValue = root.doc.pendingEol || root.doc.eol;
-                eolPicker.openDropdownMenu();
-            }
-        }
-
-        Chip {
-            id: languageChip
-
-            visible: !root.simple
-            label: root.doc?.lexer ?? ""
-            tooltipText: I18n.tr("Language", "tooltip on the status bar language")
-            onClicked: {
-                Highlight.loadLexers();
-                languagePicker.currentValue = root.doc.lexerOverride || "auto";
-                languagePicker.openDropdownMenu();
-            }
-        }
-
-        Chip {
-            id: spellChip
-
-            visible: !root.simple && Spell.available && SettingsData.spellcheckEnabled
-            label: Spell.language
-            tooltipText: I18n.tr("Spellcheck Language", "tooltip on the status bar spellcheck language")
-            onClicked: {
-                Spell.loadLanguages();
-                spellPicker.currentValue = SettingsData.spellcheckLanguage;
-                spellPicker.openDropdownMenu();
-            }
-        }
     }
 
-    DDropdown {
-        id: eolPicker
+    Chip {
+        id: propertiesButton
 
-        showTrigger: false
-        popupAnchorItem: eolChip
-        openUpwards: true
-        options: ["LF", "CRLF", "CR"]
-        optionValues: ["lf", "crlf", "cr"]
-        onValueChanged: value => Documents.setLineEnding(root.doc, value)
+        readonly property real iconOnlyWidth: Style.iconSizeSmall + Style.spacingS * 2
+
+        anchors.right: parent.right
+        anchors.rightMargin: Style.spacingS
+        width: Math.min(implicitWidth, Math.max(iconOnlyWidth, root.width - left.width - right.width - Style.spacingS * 2 - Style.spacingXXS * 2))
+        visible: root.hasDoc
+        opacity: root.swapOpacity
+        iconName: "info"
+        label: root.simple || root.compact ? "" : root.summary
+        tooltipText: I18n.tr("Properties", "tooltip on the status bar button that opens the document properties")
+        onClicked: root.openProperties()
     }
 
-    DDropdown {
-        id: languagePicker
+    Loader {
+        id: sheetLoader
 
-        showTrigger: false
-        popupAnchorItem: languageChip
-        openUpwards: true
-        enableFuzzySearch: true
-        options: [I18n.tr("Auto", "language picker entry that detects the language")].concat(Highlight.lexers.map(lexer => lexer.name))
-        optionValues: ["auto"].concat(Highlight.lexers.map(lexer => lexer.name))
-        onValueChanged: value => {
-            const name = value === "auto" ? "" : value;
-            root.doc.lexerOverride = name;
-            Highlight.setLexer(root.doc, name, false);
-            Documents.storeSession();
-        }
-    }
+        readonly property PropertiesSheet sheet: item as PropertiesSheet
 
-    DDropdown {
-        id: spellPicker
+        active: root.propertiesOpen || (sheet?.active ?? false)
+        // Opened after creation so the sheet slides in instead of starting open.
+        onLoaded: sheet.opened = Qt.binding(() => root.propertiesOpen)
 
-        showTrigger: false
-        popupAnchorItem: spellChip
-        openUpwards: true
-        enableFuzzySearch: true
-        options: [I18n.tr("Auto", "spellcheck language entry that follows the system locale")].concat(Spell.languages.map(language => language.code))
-        optionValues: ["auto"].concat(Spell.languages.map(language => language.code))
-        onValueChanged: value => SettingsData.spellcheckLanguage = value
-    }
-
-    FileMenu {
-        id: encodingMenu
-
-        FileMenuItem {
-            enabled: root.fileBacked
-            iconName: "refresh"
-            text: I18n.tr("Reopen with Encoding", "status bar encoding menu section")
-            onClicked: {
-                encodingMenu.close();
-                encodingPicker.reopen = true;
-                encodingPicker.openDropdownMenu();
+        sourceComponent: PropertiesSheet {
+            parent: root.sheetHost
+            z: 1000
+            doc: root.doc
+            encodings: root.encodings
+            encodingLabel: root.encodingLabel
+            onDismissRequested: root.propertiesOpen = false
+            onPathCopied: {
+                root.propertiesOpen = false;
+                ToastService.showInfo(I18n.tr("Path copied", "notice after copying a file path"));
             }
-        }
-
-        FileMenuItem {
-            iconName: "save"
-            text: I18n.tr("Save with Encoding", "status bar encoding menu section")
-            onClicked: {
-                encodingMenu.close();
-                encodingPicker.reopen = false;
-                encodingPicker.openDropdownMenu();
-            }
-        }
-    }
-
-    DDropdown {
-        id: encodingPicker
-
-        property bool reopen: false
-
-        showTrigger: false
-        popupAnchorItem: encodingChip
-        openUpwards: true
-        options: root.encodings.map(entry => entry.label)
-        onValueChanged: value => {
-            const entry = root.encodings.find(candidate => candidate.label === value);
-            if (!entry)
-                return;
-            if (reopen) {
-                Documents.reopenWithEncoding(root.doc, entry.encoding);
-                return;
-            }
-            Documents.saveConverted(root.doc, {
-                "encoding": entry.encoding,
-                "bom": entry.bom
-            });
         }
     }
 }
