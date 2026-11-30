@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -13,13 +14,17 @@ import (
 	"github.com/duxlabs-dev/dux-edit/core/internal/backend"
 )
 
-const ephemeralEnv = envPrefix + "_EPHEMERAL"
+const (
+	ephemeralEnv     = envPrefix + "_EPHEMERAL"
+	ignoreSessionEnv = envPrefix + "_IGNORE_SESSION"
+)
 
 var openFlags struct {
-	line        int
-	column      int
-	simple      bool
-	newInstance bool
+	line          int
+	column        int
+	simple        bool
+	newInstance   bool
+	ignoreSession bool
 }
 
 var (
@@ -126,13 +131,40 @@ func openFiles(args []string) error {
 	if err != nil {
 		return err
 	}
-	if len(params["paths"].([]string)) == 0 && !openFlags.simple && !openFlags.newInstance {
-		return shellApp.CallOrLaunch("ui.show", nil)
+	if openFlags.newInstance {
+		return launchNewInstance(params)
 	}
-	if !openFlags.newInstance {
-		return shellApp.CallOrLaunch("ui.open", params)
+	method := "ui.open"
+	if len(params["paths"].([]string)) == 0 && !openFlags.simple {
+		method, params = "ui.show", nil
 	}
-	return launchNewInstance(params)
+	if openFlags.ignoreSession {
+		if shellApp.CallUI(method, params) == nil {
+			fmt.Fprintln(os.Stderr, appID+" is already running; --ignore-session only applies when it starts")
+			return nil
+		}
+	}
+	return shellApp.CallOrLaunch(method, params)
+}
+
+// --ignore-session reaches the UI through the environment.
+func preRun(cmd *cobra.Command, args []string) error {
+	if err := refuseRoot(cmd, args); err != nil {
+		return err
+	}
+	if !openFlags.ignoreSession {
+		return nil
+	}
+	return os.Setenv(ignoreSessionEnv, "1")
+}
+
+// Only the first UI gets the flag, so a later restart restores the session.
+func takeIgnoreSession() []string {
+	if os.Getenv(ignoreSessionEnv) != "1" {
+		return nil
+	}
+	_ = os.Unsetenv(ignoreSessionEnv)
+	return []string{ignoreSessionEnv + "=1"}
 }
 
 // The daemon child and its UI inherit our environment; an ephemeral UI neither restores nor writes the session.

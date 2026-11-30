@@ -79,10 +79,7 @@ FloatingWindow {
     }
 
     function cycleTab(step) {
-        const count = Documents.tabs.length;
-        if (count < 2)
-            return;
-        Documents.activate((Documents.currentIndex + step + count) % count);
+        Documents.cycle(step);
     }
 
     function openFind(withReplace) {
@@ -669,6 +666,17 @@ FloatingWindow {
                 text: I18n.tr("Word Wrap", "window menu item")
                 shortcutText: Shortcuts.hint("toggleWrap")
                 onClicked: window.editAction(windowMenu, "toggleWrap")
+            }
+
+            FileMenuItem {
+                iconName: "map"
+                visible: EditorMetrics.minimapSupported
+                checked: SettingsData.showMinimap
+                text: I18n.tr("Minimap", "window menu item")
+                onClicked: {
+                    windowMenu.close();
+                    SettingsData.showMinimap = !SettingsData.showMinimap;
+                }
             }
 
             FileMenuItem {

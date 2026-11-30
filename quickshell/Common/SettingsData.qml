@@ -20,12 +20,14 @@ Singleton {
     property alias fontSize: adapter.fontSize
     property alias showLineNumbers: adapter.showLineNumbers
     property alias highlightCurrentLine: adapter.highlightCurrentLine
+    property alias showMinimap: adapter.showMinimap
     property alias wrapMode: adapter.wrapMode
     property alias tabWidth: adapter.tabWidth
     property alias insertSpaces: adapter.insertSpaces
     property alias autoSave: adapter.autoSave
     property alias restoreSession: adapter.restoreSession
     property alias closeBehavior: adapter.closeBehavior
+    property alias vimKeys: adapter.vimKeys
 
     property alias highlightEnabled: adapter.highlightEnabled
     property alias syntaxColors: adapter.syntaxColors
@@ -151,6 +153,7 @@ Singleton {
             property int fontSize: 14
             property bool showLineNumbers: true
             property bool highlightCurrentLine: true
+            property bool showMinimap: false
             // "auto" wraps prose and Markdown and leaves code unwrapped; "on" | "off"
             property string wrapMode: "auto"
             property int tabWidth: 4
@@ -159,6 +162,7 @@ Singleton {
             property bool restoreSession: true
             // "quit" | "background"
             property string closeBehavior: "quit"
+            property bool vimKeys: false
 
             property bool highlightEnabled: true
             // Role name to "#rrggbb", applied over the theme-derived palette.

@@ -102,6 +102,13 @@ Singleton {
         trimEditors();
     }
 
+    function cycle(step) {
+        const count = tabs.length;
+        if (count < 2)
+            return;
+        activate(((currentIndex + step) % count + count) % count);
+    }
+
     property int useCount: 0
     // Text kept in the editors of background tabs, in characters. An editor costs about 80 MB per MB of text.
     readonly property int editorBudget: 4 << 20
@@ -912,7 +919,8 @@ Singleton {
     }
 
     function restoreSession() {
-        const saved = SettingsData.restoreSession && Array.isArray(SessionData.tabs) ? SessionData.tabs : [];
+        // Skipped tabs' swaps are not discarded: offerRecovery lists them as unowned.
+        const saved = SettingsData.restoreSession && !SessionData.ignoreTabs && Array.isArray(SessionData.tabs) ? SessionData.tabs : [];
         for (const entry of saved) {
             if (!entry || typeof entry !== "object")
                 continue;

@@ -7,10 +7,12 @@ import qs.DCommon.Common as DC
 
 // session.json in the state dir: tab metadata only, never document text.
 // A second instance (DUX_EDIT_EPHEMERAL=1) neither restores nor writes it.
+// --ignore-session (DUX_EDIT_IGNORE_SESSION=1) still reads and writes it, but does not reopen its tabs.
 Singleton {
     id: root
 
     readonly property bool ephemeral: Quickshell.env("DUX_EDIT_EPHEMERAL") === "1"
+    readonly property bool ignoreTabs: Quickshell.env("DUX_EDIT_IGNORE_SESSION") === "1"
     readonly property int maxRecentFiles: 20
 
     // [{tabId, path, swapId, title, cursor, scrollY, previewMode, lexer, wrap, existed}]

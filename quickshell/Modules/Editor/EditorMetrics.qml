@@ -15,6 +15,7 @@ Singleton {
     readonly property int previewDelay: Timing.settle
     readonly property int autosaveDelay: Timing.hold
     readonly property int pluginWriteDelay: Timing.debounceSlow
+    readonly property int vimPrefixDelay: Timing.settleSlow
 
     readonly property int windowMinWidth: 360
     readonly property int windowMinHeight: 320
@@ -26,6 +27,12 @@ Singleton {
     readonly property real densityStepM: Style.densityLevel * Style.spacingS
     readonly property real settingsRowMinHeight: Style.listItemHeight + densityStepM
     readonly property real settingsRowMinHeightTwoLine: Style.listItemTwoLineHeight + densityStepM
+
+    readonly property real minimapLineHeight: 2
+    readonly property real minimapCharWidth: 1
+    readonly property real minimapWidth: Style.spacingXL * 4
+    // An older dux-qt-base has no TextMinimap, so Minimap.qml does not compile.
+    readonly property bool minimapSupported: Qt.createComponent("Minimap.qml").status === Component.Ready
 
     // Lexers that read as prose: "auto" wraps them and leaves code unwrapped.
     readonly property var proseLexers: ["plaintext", "text", "markdown", "restructuredtext", "rst", "asciidoc", "org", "tex", "latex"]

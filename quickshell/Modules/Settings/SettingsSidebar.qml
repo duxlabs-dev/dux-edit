@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import qs.Common
 import qs.DCommon.Common
 import qs.DCommon.Widgets
 import qs.Modules.Editor
@@ -32,6 +33,17 @@ DListView {
     Accessible.role: Accessible.List
     Keys.onUpPressed: step(-1)
     Keys.onDownPressed: step(1)
+    Keys.onPressed: event => {
+        if (!SettingsData.vimKeys || (event.modifiers & ~Qt.KeypadModifier) !== 0)
+            return;
+        if (event.key === Qt.Key_J)
+            step(1);
+        else if (event.key === Qt.Key_K)
+            step(-1);
+        else
+            return;
+        event.accepted = true;
+    }
 
     delegate: DListItem {
         id: item

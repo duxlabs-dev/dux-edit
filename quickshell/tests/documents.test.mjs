@@ -25,6 +25,19 @@ function documents(overrides = {}) {
     return context;
 }
 
+test("cycling wraps around both ends and needs two tabs", () => {
+    const context = documents({ tabs: [{}, {}, {}], currentIndex: 2 });
+    context.cycle(1);
+    assert.equal(context.currentIndex, 0);
+    context.cycle(-1);
+    assert.equal(context.currentIndex, 2);
+    context.cycle(-5);
+    assert.equal(context.currentIndex, 0);
+    const single = documents({ tabs: [{}], currentIndex: 0 });
+    single.cycle(1);
+    assert.equal(single.currentIndex, 0);
+});
+
 test("each requested file keeps its line and column until activation", () => {
     const context = documents();
     context.openPaths(["/a", "/b"], 3, 0, false, [{ line: 3 }, { line: 9, column: 2 }]);

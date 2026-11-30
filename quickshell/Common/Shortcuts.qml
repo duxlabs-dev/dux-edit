@@ -32,11 +32,16 @@ Singleton {
         {
             "id": "view",
             "label": I18n.tr("View", "shortcut group")
+        },
+        {
+            "id": "vim",
+            "label": I18n.tr("Vim Normal Mode", "shortcut group")
         }
     ]
 
     // `keys` are bound and shown, `aliases` are bound only. `unbound` entries are shown only: mostly keys the
     // editor handles itself, which a window Shortcut would take from it. `hidden` entries are bound only.
+    // `vim` keys apply in Vim normal mode; `vimOnly` and `plainOnly` entries show only with Vim keys on or off.
     readonly property var entries: [
         {
             "id": "new",
@@ -85,14 +90,16 @@ Singleton {
             "id": "nextTab",
             "group": "tabs",
             "keys": ["Ctrl+Tab", "Ctrl+PgDown"],
-            "label": I18n.tr("Next tab", "shortcut description")
+            "label": I18n.tr("Next tab", "shortcut description"),
+            "vim": ["gt"]
         },
         {
             "id": "previousTab",
             "group": "tabs",
             "keys": ["Ctrl+Shift+Tab", "Ctrl+PgUp"],
             "aliases": ["Ctrl+Shift+Backtab"],
-            "label": I18n.tr("Previous tab", "shortcut description")
+            "label": I18n.tr("Previous tab", "shortcut description"),
+            "vim": ["gT"]
         },
         {
             "id": "moveTabLeft",
@@ -164,14 +171,16 @@ Singleton {
             "group": "edit",
             "keys": ["Ctrl+Z"],
             "unbound": true,
-            "label": I18n.tr("Undo", "shortcut description")
+            "label": I18n.tr("Undo", "shortcut description"),
+            "vim": ["u"]
         },
         {
             "id": "redo",
             "group": "edit",
             "keys": ["Ctrl+Shift+Z", "Ctrl+Y"],
             "unbound": true,
-            "label": I18n.tr("Redo", "shortcut description")
+            "label": I18n.tr("Redo", "shortcut description"),
+            "vim": ["Ctrl+R"]
         },
         {
             "id": "copyAll",
@@ -198,7 +207,8 @@ Singleton {
             "group": "lines",
             "keys": ["Ctrl+D"],
             "unbound": true,
-            "label": I18n.tr("Delete line", "shortcut description")
+            "label": I18n.tr("Delete line", "shortcut description"),
+            "vim": ["dd"]
         },
         {
             "id": "duplicateLine",
@@ -226,20 +236,23 @@ Singleton {
             "group": "lines",
             "keys": ["Ctrl+L"],
             "unbound": true,
-            "label": I18n.tr("Select line", "shortcut description")
+            "label": I18n.tr("Select line", "shortcut description"),
+            "vim": ["V"]
         },
         {
             "id": "joinLines",
             "group": "lines",
             "keys": ["Ctrl+J"],
             "unbound": true,
-            "label": I18n.tr("Join lines", "shortcut description")
+            "label": I18n.tr("Join lines", "shortcut description"),
+            "vim": ["J"]
         },
         {
             "id": "find",
             "group": "find",
             "keys": ["Ctrl+F"],
-            "label": I18n.tr("Find", "shortcut description")
+            "label": I18n.tr("Find", "shortcut description"),
+            "vim": ["/"]
         },
         {
             "id": "replace",
@@ -251,13 +264,15 @@ Singleton {
             "id": "findNext",
             "group": "find",
             "keys": ["F3"],
-            "label": I18n.tr("Find next", "shortcut description")
+            "label": I18n.tr("Find next", "shortcut description"),
+            "vim": ["n"]
         },
         {
             "id": "findPrevious",
             "group": "find",
             "keys": ["Shift+F3"],
-            "label": I18n.tr("Find previous", "shortcut description")
+            "label": I18n.tr("Find previous", "shortcut description"),
+            "vim": ["N"]
         },
         {
             "id": "goToLine",
@@ -307,13 +322,143 @@ Singleton {
             "group": "view",
             "keys": ["Ctrl+,"],
             "label": I18n.tr("Settings", "shortcut description")
+        },
+        {
+            "id": "vimNormal",
+            "group": "vim",
+            "keys": [],
+            "vim": ["Esc"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Stop typing and switch to normal mode", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimInsert",
+            "group": "vim",
+            "keys": [],
+            "vim": ["i", "a", "I", "A"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Type at or after the cursor, or at the line's start or end", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimOpenLine",
+            "group": "vim",
+            "keys": [],
+            "vim": ["o", "O"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Start a new line below or above and type", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimMove",
+            "group": "vim",
+            "keys": [],
+            "vim": ["h", "j", "k", "l"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Move left, down, up or right", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimWords",
+            "group": "vim",
+            "keys": [],
+            "vim": ["w", "b", "e"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Next word, previous word or end of the word", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimLineEdges",
+            "group": "vim",
+            "keys": [],
+            "vim": ["0", "^", "$"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Start, first character or end of the line", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimDocumentEdges",
+            "group": "vim",
+            "keys": [],
+            "vim": ["gg", "G"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("First or last line, or the line numbered before it", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimCount",
+            "group": "vim",
+            "keys": [],
+            "vim": ["1-9"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Repeat the next motion or command", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimDeleteCharacter",
+            "group": "vim",
+            "keys": [],
+            "vim": ["x"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Delete the character", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimCopyLine",
+            "group": "vim",
+            "keys": [],
+            "vim": ["yy"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Copy the line", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimPaste",
+            "group": "vim",
+            "keys": [],
+            "vim": ["p", "P"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Paste after or before the cursor", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimIndent",
+            "group": "vim",
+            "keys": [],
+            "vim": [">>", "<<"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Indent or unindent the line", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimSelect",
+            "group": "vim",
+            "keys": [],
+            "vim": ["v"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Select from the cursor; motions extend the selection", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimSelection",
+            "group": "vim",
+            "keys": [],
+            "vim": ["y", "d", "c", ">", "<"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Copy, delete, change or indent the selection", "shortcut description, Vim keys")
         }
     ]
 
     readonly property var bound: entries.filter(entry => !entry.unbound)
 
-    function inGroup(group: string): var {
-        return entries.filter(entry => entry.group === group && !entry.hidden);
+    function inGroup(group: string, vimKeys: bool): var {
+        return entries.filter(entry => entry.group === group && !entry.hidden && !(vimKeys ? entry.plainOnly === true : entry.vimOnly === true));
+    }
+
+    function keysFor(entry: var, vimKeys: bool): var {
+        return vimKeys && entry.vim ? entry.keys.concat(entry.vim) : entry.keys;
     }
 
     function sequences(entry: var): var {

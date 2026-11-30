@@ -11,13 +11,14 @@ SettingsPage {
     id: root
 
     readonly property string query: search.text.trim().toLowerCase()
+    readonly property bool vimKeys: SettingsData.vimKeys
     readonly property var pluginEntries: PluginService.commands.filter(command => !!command.shortcut).map(command => ({
                 "label": command.title,
                 "keys": [command.shortcut]
             }))
     readonly property var sections: Shortcuts.groups.map(group => ({
                 "label": group.label,
-                "entries": Shortcuts.inGroup(group.id)
+                "entries": Shortcuts.inGroup(group.id, root.vimKeys)
             })).concat([
         {
             "label": I18n.tr("Plugins", "shortcut group"),
@@ -31,7 +32,11 @@ SettingsPage {
     function matches(entry) {
         if (query === "")
             return true;
-        return entry.label.toLowerCase().includes(query) || entry.keys.some(key => key.toLowerCase().includes(query));
+        return entry.label.toLowerCase().includes(query) || Shortcuts.keysFor(entry, vimKeys).some(key => key.toLowerCase().includes(query));
+    }
+
+    SettingsCard {
+        VimKeysToggle {}
     }
 
     DSearchField {
@@ -73,7 +78,7 @@ SettingsPage {
                     minHeight: Style.buttonHeightS + Style.spacingS
 
                     Repeater {
-                        model: row.modelData.keys
+                        model: Shortcuts.keysFor(row.modelData, root.vimKeys)
 
                         Row {
                             id: sequence

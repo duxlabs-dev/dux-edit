@@ -25,6 +25,9 @@ Item {
     readonly property int selectionStart: textEdit.selectionStart
     readonly property int selectionEnd: textEdit.selectionEnd
     readonly property bool overwrite: textEdit.overwriteMode
+    // "" with Vim keys off, else "insert" | "normal" | "visual" | "visualLine".
+    readonly property string vimMode: vim.active ? vim.mode : ""
+    readonly property string vimPending: vim.pending
     property bool redoing: false
 
     readonly property bool shown: visible
@@ -53,6 +56,9 @@ Item {
 
     readonly property bool previewOpen: markdown && (root.doc.previewMode === "split" || root.doc.previewMode === "full")
     readonly property bool previewOnly: previewOpen && root.doc.previewMode === "full"
+    readonly property bool minimapOn: SettingsData.showMinimap && EditorMetrics.minimapSupported
+    readonly property bool minimapReserved: minimapOn && !simple && !previewOnly
+    readonly property bool minimapShown: minimapReserved && shown
 
     readonly property bool highlightRequested: SettingsData.highlightEnabled
     readonly property bool highlightOn: highlightRequested && root.doc.tier === "exact"
@@ -303,6 +309,8 @@ Item {
     }
 
     function handleKey(event) {
+        if (vim.handleKey(event))
+            return;
         const mods = event.modifiers & (Qt.ControlModifier | Qt.ShiftModifier | Qt.AltModifier | Qt.MetaModifier);
         const plain = (mods & ~Qt.ShiftModifier) === 0;
         switch (event.key) {
@@ -448,8 +456,12 @@ Item {
         textEdit.selectAll();
     }
 
+    // Vim puts the normal-mode cursor at the start.
     function selectRange(start, end) {
-        textEdit.select(start, end);
+        if (vim.blockCursor)
+            textEdit.select(end, start);
+        else
+            textEdit.select(start, end);
         revealRect(textEdit.positionToRectangle(start));
     }
 
@@ -795,10 +807,10 @@ Item {
             layoutSlots();
     }
 
-    // Lines outside the built range keep their formats until they are built again.
+    // Lines outside the built range keep their formats until rebuilt; the minimap shows them, so clear all.
     function restyle() {
         mirror.decorated.clear();
-        if (!decorated) {
+        if (!decorated || minimapOn) {
             decorations.clear();
             mirror.bracketLines.clear();
         }
@@ -982,6 +994,14 @@ Item {
         font.pixelSize: root.fontSize
     }
 
+    VimMode {
+        id: vim
+
+        editor: root
+        field: textEdit
+        spaceWidth: fontMetrics.advanceWidth(" ")
+    }
+
     TextDecorations {
         id: decorations
 
@@ -1043,11 +1063,12 @@ Item {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.left: gutter.right
-            anchors.right: parent.right
+            anchors.right: minimapLoader.left
             clip: true
             fadeEdges: false
             flickableDirection: root.wrapping ? Flickable.VerticalFlick : Flickable.AutoFlickIfNeeded
             horizontalScrollBar.allowed: !root.wrapping
+            verticalScrollBar.allowed: !root.minimapShown
             contentWidth: root.wrapping ? width : Math.max(width, textEdit.contentWidth + textEdit.leftPadding + textEdit.rightPadding)
             contentHeight: textEdit.height
 
@@ -1102,13 +1123,18 @@ Item {
                 cursorDelegate: DTextCursor {
                     readonly property int editCursorPosition: textEdit.cursorPosition
 
-                    color: Style.primary
+                    color: vim.blockCursor ? Style.primarySelected : Style.primary
                     x: textEdit.cursorRectangle.x
                     y: textEdit.cursorRectangle.y
                     height: textEdit.cursorRectangle.height
                     shown: textEdit.cursorVisible
 
                     onEditCursorPositionChanged: resetBlink()
+
+                    Binding on width {
+                        when: vim.blockCursor
+                        value: vim.cellWidth
+                    }
                 }
 
                 // Qt emits all three on most keystrokes; one update reads them after the edit is mirrored.
@@ -1155,6 +1181,22 @@ Item {
                     color: Style.onSurfaceVariant
                     verticalAlignment: Text.AlignTop
                 }
+            }
+        }
+
+        Loader {
+            id: minimapLoader
+
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.right: parent.right
+            width: root.minimapReserved ? EditorMetrics.minimapWidth : 0
+            active: root.minimapShown
+            source: "Minimap.qml"
+            onLoaded: {
+                item.textEdit = textEdit;
+                item.flickable = flickable;
+                item.tabWidth = Qt.binding(() => root.indentWidth);
             }
         }
     }

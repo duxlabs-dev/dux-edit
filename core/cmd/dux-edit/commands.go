@@ -20,7 +20,7 @@ A file named like a command (run, kill, ipc, qs, version, import-dms-notes, ...)
 	SilenceErrors: true,
 	SilenceUsage:  true,
 	// Persistent so it also guards run and restart, whose PreRunE belongs to dux-go.
-	PersistentPreRunE: refuseRoot,
+	PersistentPreRunE: preRun,
 	PreRunE:           shellApp.ResolveConfig,
 	RunE: func(_ *cobra.Command, args []string) error {
 		return openFiles(args)
@@ -35,15 +35,26 @@ var versionCmd = &cobra.Command{
 	},
 }
 
+const (
+	ignoreSessionFlag  = "ignore-session"
+	ignoreSessionUsage = "Start without restoring the last session's tabs; their unsaved changes stay recoverable"
+)
+
 func init() {
 	rootCmd.PersistentFlags().StringVarP(shellApp.CustomConfigVar(), "config", "c", "", "Path to a UI config dir (containing shell.qml) to use instead of the embedded UI (env: "+envPrefix+"_SHELL_DIR)")
 	rootCmd.Flags().IntVarP(&openFlags.line, "line", "l", 0, "Line to jump to in the first file")
 	rootCmd.Flags().IntVar(&openFlags.column, "column", 0, "Column to jump to in the first file")
 	rootCmd.Flags().BoolVarP(&openFlags.simple, "simple", "s", false, "Open in Simple mode")
 	rootCmd.Flags().BoolVarP(&openFlags.newInstance, "new-instance", "n", false, "Start a separate app instead of opening tabs in the running one")
+	rootCmd.Flags().BoolVar(&openFlags.ignoreSession, ignoreSessionFlag, false, ignoreSessionUsage)
 
 	rootCmd.AddCommand(versionCmd)
 	rootCmd.AddCommand(ipcCmd)
 	rootCmd.AddCommand(importDMSCmd)
-	rootCmd.AddCommand(shellApp.Commands()...)
+	for _, cmd := range shellApp.Commands() {
+		if cmd.Name() == "run" {
+			cmd.Flags().BoolVar(&openFlags.ignoreSession, ignoreSessionFlag, false, ignoreSessionUsage)
+		}
+		rootCmd.AddCommand(cmd)
+	}
 }

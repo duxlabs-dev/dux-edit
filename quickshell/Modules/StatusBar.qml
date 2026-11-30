@@ -20,6 +20,20 @@ Rectangle {
     readonly property bool largeTier: hasDoc && doc.tier === "off" && ["size", "lines", "longLine"].includes(doc.tierReason)
     readonly property var pane: doc?.editor ?? null
     readonly property bool overwrite: pane?.overwrite === true
+    readonly property string vimMode: pane?.vimMode ?? ""
+    readonly property string vimLabel: {
+        switch (vimMode) {
+        case "normal":
+            return I18n.tr("NORMAL", "status bar marker for the Vim normal mode; keep it short");
+        case "visual":
+            return I18n.tr("VISUAL", "status bar marker for the Vim visual mode; keep it short");
+        case "visualLine":
+            return I18n.tr("VISUAL LINE", "status bar marker for the Vim line visual mode; keep it short");
+        case "insert":
+            return I18n.tr("INSERT", "status bar marker for the Vim insert mode; keep it short");
+        }
+        return "";
+    }
     readonly property bool readOnly: fileBacked && doc.loaded && (doc.readOnly || (!doc.writable && !doc.elevated))
 
     // Names as core/internal/textcodec.Canonical reports them.
@@ -286,6 +300,12 @@ Rectangle {
         Info {
             visible: root.overwrite
             text: I18n.tr("OVR", "status bar marker for overwrite mode; keep it short")
+        }
+
+        Info {
+            visible: root.vimMode !== ""
+            text: [root.vimLabel, root.pane?.vimPending ?? ""].join(" ").trim()
+            color: root.vimMode === "insert" ? Style.onSurfaceVariant : Style.primary
         }
 
         Info {

@@ -601,6 +601,14 @@ Rectangle {
                     onToggled: checked => SettingsData.highlightCurrentLine = checked
                 }
 
+                SettingsToggleRow {
+                    visible: EditorMetrics.minimapSupported
+                    text: I18n.tr("Minimap", "setting name")
+                    description: I18n.tr("A scaled overview of the text beside the editor.", "setting description")
+                    checked: SettingsData.showMinimap
+                    onToggled: checked => SettingsData.showMinimap = checked
+                }
+
                 SettingsDropdownRow {
                     text: I18n.tr("Wrap Lines", "setting name")
                     description: I18n.tr("Automatic wraps prose and Markdown and leaves code unwrapped.", "setting description")
@@ -624,6 +632,12 @@ Rectangle {
                     checked: SettingsData.insertSpaces
                     onToggled: checked => SettingsData.insertSpaces = checked
                 }
+            }
+
+            SettingsCard {
+                title: I18n.tr("Keyboard", "settings section")
+
+                VimKeysToggle {}
             }
 
             SettingsCard {

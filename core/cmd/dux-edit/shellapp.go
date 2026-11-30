@@ -26,7 +26,7 @@ var shellApp = shellapp.New(shellapp.Config{
 	Embedded:   shellembed.UI,
 	QtBase:     qtbaseembed.Locator,
 	Boot:       bootBackend,
-	ExtraEnv:   func(string) []string { return paths.UIEnv(envPrefix) },
+	ExtraEnv:   func(string) []string { return append(paths.UIEnv(envPrefix), takeIgnoreSession()...) },
 	ShowMethod: "ui.show",
 	OnUIExit:   flushSwaps,
 })

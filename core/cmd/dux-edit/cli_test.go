@@ -109,3 +109,28 @@ func TestPlusArgThatExistsIsAFile(t *testing.T) {
 	assert.Equal(t, []string{abs}, params["paths"])
 	assert.Equal(t, 0, params["line"])
 }
+
+func TestIgnoreSessionReachesOnlyTheFirstUI(t *testing.T) {
+	t.Setenv(ignoreSessionEnv, "")
+	t.Cleanup(func() { openFlags.ignoreSession = false })
+
+	require.NoError(t, preRun(rootCmd, nil))
+	assert.Nil(t, takeIgnoreSession(), "without the flag the UI restores as usual")
+
+	t.Setenv(ignoreSessionEnv, "0")
+	assert.Nil(t, takeIgnoreSession(), "values other than 1 must not enable ignore-session")
+
+	openFlags.ignoreSession = true
+	require.NoError(t, preRun(rootCmd, nil))
+	assert.Equal(t, []string{ignoreSessionEnv + "=1"}, takeIgnoreSession())
+	_, set := os.LookupEnv(ignoreSessionEnv)
+	assert.False(t, set, "a restarted UI inherits the daemon's environment and must restore")
+	assert.Nil(t, takeIgnoreSession())
+}
+
+func TestIgnoreSessionFlagOnRootAndRun(t *testing.T) {
+	assert.NotNil(t, rootCmd.Flags().Lookup(ignoreSessionFlag))
+	run, _, err := rootCmd.Find([]string{"run"})
+	require.NoError(t, err)
+	assert.NotNil(t, run.Flags().Lookup(ignoreSessionFlag))
+}

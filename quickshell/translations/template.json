@@ -84,6 +84,13 @@
     "comment": ""
   },
   {
+    "term": "%1 keys",
+    "translation": "",
+    "context": "toggle label for vim style navigation, %1 is Vim",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "%1 no longer exists.",
     "translation": "",
     "context": "error opening a recent file; %1 is a file name",
@@ -136,6 +143,20 @@
     "term": "1 word",
     "translation": "",
     "context": "status bar word count",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "50 is the %1 default.",
+    "translation": "",
+    "context": "corner rounding description, %1 is Material",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "A scaled overview of the text beside the editor.",
+    "translation": "",
+    "context": "setting description",
     "reference": "",
     "comment": ""
   },
@@ -247,7 +268,14 @@
   {
     "term": "Automatic",
     "translation": "",
-    "context": "wrap mode",
+    "context": "interface font source | wrap mode",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Automatic follows the Dux Shell fonts when it publishes them.",
+    "translation": "",
+    "context": "setting description",
     "reference": "",
     "comment": ""
   },
@@ -287,9 +315,37 @@
     "comment": ""
   },
   {
+    "term": "Background Blur",
+    "translation": "",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Balanced",
+    "translation": "",
+    "context": "spring bounce",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Blue",
     "translation": "",
     "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Blurs what shows through the window. Needs an opacity below 100%.",
+    "translation": "",
+    "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Built-in",
+    "translation": "",
+    "context": "interface font source",
     "reference": "",
     "comment": ""
   },
@@ -385,6 +441,13 @@
     "comment": ""
   },
   {
+    "term": "Close Settings",
+    "translation": "",
+    "context": "tooltip on the button leaving settings",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Close Tab",
     "translation": "",
     "context": "tooltip on the button closing a tab",
@@ -420,6 +483,13 @@
     "comment": ""
   },
   {
+    "term": "Color",
+    "translation": "",
+    "context": "focus ring color setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Color for %1",
     "translation": "",
     "context": "dialog title; %1 is a syntax role such as keyword",
@@ -441,9 +511,23 @@
     "comment": ""
   },
   {
+    "term": "Comfortable",
+    "translation": "",
+    "context": "interface density",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Comment",
     "translation": "",
     "context": "syntax role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Compact",
+    "translation": "",
+    "context": "interface density",
     "reference": "",
     "comment": ""
   },
@@ -490,6 +574,13 @@
     "comment": ""
   },
   {
+    "term": "Copy the line",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Copy the tabs and settings of the DMS notepad.",
     "translation": "",
     "context": "setting description",
@@ -504,9 +595,23 @@
     "comment": ""
   },
   {
+    "term": "Copy, delete, change or indent the selection",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Coral",
     "translation": "",
     "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Corner Rounding",
+    "translation": "",
+    "context": "setting name",
     "reference": "",
     "comment": ""
   },
@@ -535,6 +640,13 @@
     "term": "Count Words",
     "translation": "",
     "context": "tooltip on the status bar counts",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Curves",
+    "translation": "",
+    "context": "text rendering method",
     "reference": "",
     "comment": ""
   },
@@ -583,7 +695,7 @@
   {
     "term": "Default",
     "translation": "",
-    "context": "font family entry that follows the theme",
+    "context": "font family entry that follows the theme | text rendering quality",
     "reference": "",
     "comment": ""
   },
@@ -609,9 +721,30 @@
     "comment": ""
   },
   {
+    "term": "Delete the character",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Deleted Line",
     "translation": "",
     "context": "syntax role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Dense",
+    "translation": "",
+    "context": "interface density",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Density",
+    "translation": "",
+    "context": "settings section",
     "reference": "",
     "comment": ""
   },
@@ -651,6 +784,13 @@
     "comment": ""
   },
   {
+    "term": "Distance Field",
+    "translation": "",
+    "context": "text rendering method",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Don't Save",
     "translation": "",
     "context": "button that closes a tab and drops its changes",
@@ -675,6 +815,13 @@
     "term": "Duplicate line",
     "translation": "",
     "context": "shortcut description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Duration",
+    "translation": "",
+    "context": "animation duration setting name",
     "reference": "",
     "comment": ""
   },
@@ -791,6 +938,13 @@
     "comment": ""
   },
   {
+    "term": "Fades the edges of lists that scroll.",
+    "translation": "",
+    "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Files",
     "translation": "",
     "context": "settings category | shortcut group",
@@ -826,6 +980,20 @@
     "comment": ""
   },
   {
+    "term": "First or last line, or the line numbered before it",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Focus Ring",
+    "translation": "",
+    "context": "setting name | settings section",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Follow System",
     "translation": "",
     "context": "spellcheck language | theme mode",
@@ -847,7 +1015,21 @@
     "comment": ""
   },
   {
+    "term": "Font Scale",
+    "translation": "",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Font Size",
+    "translation": "",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Font Weight",
     "translation": "",
     "context": "setting name",
     "reference": "",
@@ -857,6 +1039,13 @@
     "term": "Font, line numbers, wrapping and indentation",
     "translation": "",
     "context": "settings category description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Foreground Layers",
+    "translation": "",
+    "context": "setting name",
     "reference": "",
     "comment": ""
   },
@@ -952,6 +1141,13 @@
     "comment": ""
   },
   {
+    "term": "High",
+    "translation": "",
+    "context": "text rendering quality",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Highlight Anyway",
     "translation": "",
     "context": "status bar button that highlights a large file",
@@ -983,6 +1179,20 @@
     "term": "How a Markdown document opens.",
     "translation": "",
     "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "How interface text is drawn. Document text is not affected.",
+    "translation": "",
+    "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "INSERT",
+    "translation": "",
+    "context": "status bar marker for the Vim insert mode; keep it short",
     "reference": "",
     "comment": ""
   },
@@ -1022,6 +1232,13 @@
     "comment": ""
   },
   {
+    "term": "Indent or unindent the line",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Inline Code",
     "translation": "",
     "context": "syntax role",
@@ -1053,6 +1270,20 @@
     "term": "Installed plugins and their settings",
     "translation": "",
     "context": "settings category description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Interface Density",
+    "translation": "",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Interface Font",
+    "translation": "",
+    "context": "setting name",
     "reference": "",
     "comment": ""
   },
@@ -1092,6 +1323,20 @@
     "comment": ""
   },
   {
+    "term": "Keeps the document and panels solid when the window is see-through.",
+    "translation": "",
+    "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Keyboard",
+    "translation": "",
+    "context": "settings section",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Keyboard Shortcuts",
     "translation": "",
     "context": "settings category",
@@ -1116,6 +1361,20 @@
     "term": "Language and what gets checked",
     "translation": "",
     "context": "settings category description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Layer Opacity",
+    "translation": "",
+    "context": "foreground layer opacity setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Lets the desktop show through the window.",
+    "translation": "",
+    "context": "setting description",
     "reference": "",
     "comment": ""
   },
@@ -1176,9 +1435,30 @@
     "comment": ""
   },
   {
+    "term": "Long",
+    "translation": "",
+    "context": "animation duration option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Longer",
+    "translation": "",
+    "context": "animation duration option",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Looking up suggestions…",
     "translation": "",
     "context": "spelling menu, while suggestions load",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Low",
+    "translation": "",
+    "context": "text rendering quality",
     "reference": "",
     "comment": ""
   },
@@ -1211,9 +1491,30 @@
     "comment": ""
   },
   {
+    "term": "Medium",
+    "translation": "",
+    "context": "animation duration option",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Menu",
     "translation": "",
     "context": "tooltip on the window menu button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Method",
+    "translation": "",
+    "context": "text rendering setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Minimap",
+    "translation": "",
+    "context": "setting name | window menu item",
     "reference": "",
     "comment": ""
   },
@@ -1246,6 +1547,13 @@
     "comment": ""
   },
   {
+    "term": "Motion",
+    "translation": "",
+    "context": "settings section",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Move Down",
     "translation": "",
     "context": "editor context menu, move lines down",
@@ -1274,6 +1582,13 @@
     "comment": ""
   },
   {
+    "term": "Move left, down, up or right",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Move lines down",
     "translation": "",
     "context": "shortcut description",
@@ -1298,6 +1613,20 @@
     "term": "Move tab right",
     "translation": "",
     "context": "shortcut description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "NORMAL",
+    "translation": "",
+    "context": "status bar marker for the Vim normal mode; keep it short",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Native",
+    "translation": "",
+    "context": "text rendering method",
     "reference": "",
     "comment": ""
   },
@@ -1340,6 +1669,13 @@
     "term": "Next tab",
     "translation": "",
     "context": "shortcut description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next word, previous word or end of the word",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
     "reference": "",
     "comment": ""
   },
@@ -1393,6 +1729,13 @@
     "comment": ""
   },
   {
+    "term": "Normal",
+    "translation": "",
+    "context": "text rendering quality",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Not Now",
     "translation": "",
     "context": "button that declines an offer",
@@ -1430,7 +1773,21 @@
   {
     "term": "Off",
     "translation": "",
-    "context": "markdown preview mode",
+    "context": "animation duration option | markdown preview mode",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Opacity",
+    "translation": "",
+    "context": "window opacity setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Opacity, blur, animations and focus ring",
+    "translation": "",
+    "context": "settings category description",
     "reference": "",
     "comment": ""
   },
@@ -1491,9 +1848,30 @@
     "comment": ""
   },
   {
+    "term": "Outline",
+    "translation": "",
+    "context": "focus ring color",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Outlines the control that has keyboard focus.",
+    "translation": "",
+    "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Paste",
     "translation": "",
     "context": "edit menu action",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Paste after or before the cursor",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
     "reference": "",
     "comment": ""
   },
@@ -1515,6 +1893,13 @@
     "term": "Pink",
     "translation": "",
     "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Playful",
+    "translation": "",
+    "context": "spring bounce",
     "reference": "",
     "comment": ""
   },
@@ -1575,6 +1960,13 @@
     "comment": ""
   },
   {
+    "term": "Primary",
+    "translation": "",
+    "context": "focus ring color",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Punctuation",
     "translation": "",
     "context": "syntax role",
@@ -1585,6 +1977,13 @@
     "term": "Purple",
     "translation": "",
     "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Quality",
+    "translation": "",
+    "context": "text rendering setting name",
     "reference": "",
     "comment": ""
   },
@@ -1627,6 +2026,13 @@
     "term": "Redo",
     "translation": "",
     "context": "edit menu action | shortcut description | window menu item",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Reduce Motion",
+    "translation": "",
+    "context": "setting name",
     "reference": "",
     "comment": ""
   },
@@ -1715,6 +2121,13 @@
     "comment": ""
   },
   {
+    "term": "Repeat the next motion or command",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Replace",
     "translation": "",
     "context": "button that overwrites an existing file | find bar button | shortcut description | window menu item",
@@ -1764,6 +2177,13 @@
     "comment": ""
   },
   {
+    "term": "Reset to Default",
+    "translation": "",
+    "context": "settings row button restoring the default value",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Reset zoom",
     "translation": "",
     "context": "shortcut description",
@@ -1781,6 +2201,20 @@
     "term": "Restore Session",
     "translation": "",
     "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Ripple Effects",
+    "translation": "",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Room around controls and rows.",
+    "translation": "",
+    "context": "setting description",
     "reference": "",
     "comment": ""
   },
@@ -1869,9 +2303,37 @@
     "comment": ""
   },
   {
+    "term": "Scroll Shadows",
+    "translation": "",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Scrollbars",
+    "translation": "",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Scrolling",
+    "translation": "",
+    "context": "settings section",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Search shortcuts",
     "translation": "",
     "context": "placeholder of the shortcut search field",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Secondary",
+    "translation": "",
+    "context": "focus ring color",
     "reference": "",
     "comment": ""
   },
@@ -1890,6 +2352,13 @@
     "comment": ""
   },
   {
+    "term": "Select from the cursor; motions extend the selection",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Select line",
     "translation": "",
     "context": "shortcut description",
@@ -1900,6 +2369,27 @@
     "term": "Settings",
     "translation": "",
     "context": "settings page title | shortcut description | window menu item",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Shape",
+    "translation": "",
+    "context": "settings section",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Short",
+    "translation": "",
+    "context": "animation duration option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Shorter",
+    "translation": "",
+    "context": "animation duration option",
     "reference": "",
     "comment": ""
   },
@@ -1932,9 +2422,16 @@
     "comment": ""
   },
   {
-    "term": "Simple hides the status details, line numbers and a lone tab, and centers wrapped text.",
+    "term": "Simple hides the status details, line numbers and a lone tab.",
     "translation": "",
     "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Smooth",
+    "translation": "",
+    "context": "spring bounce",
     "reference": "",
     "comment": ""
   },
@@ -1942,6 +2439,13 @@
     "term": "Sort Lines",
     "translation": "",
     "context": "editor context menu action | window menu item",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Spacious",
+    "translation": "",
+    "context": "interface density",
     "reference": "",
     "comment": ""
   },
@@ -1960,9 +2464,37 @@
     "comment": ""
   },
   {
+    "term": "Spring",
+    "translation": "",
+    "context": "spring bounce setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Start a new line below or above and type",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Start typing…",
     "translation": "",
     "context": "placeholder in an empty document",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Start, first character or end of the line",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Stop typing and switch to normal mode",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
     "reference": "",
     "comment": ""
   },
@@ -1995,6 +2527,13 @@
     "comment": ""
   },
   {
+    "term": "System",
+    "translation": "",
+    "context": "interface font source",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Tab Width",
     "translation": "",
     "context": "setting name",
@@ -2018,7 +2557,14 @@
   {
     "term": "Text",
     "translation": "",
-    "context": "settings section | syntax role",
+    "context": "focus ring color | settings section | syntax role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Text Rendering",
+    "translation": "",
+    "context": "settings section",
     "reference": "",
     "comment": ""
   },
@@ -2086,6 +2632,13 @@
     "comment": ""
   },
   {
+    "term": "Thickness",
+    "translation": "",
+    "context": "focus ring thickness setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "This document is too large to preview",
     "translation": "",
     "context": "markdown preview",
@@ -2138,6 +2691,20 @@
     "term": "Type",
     "translation": "",
     "context": "syntax role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Type at or after the cursor, or at the line's start or end",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Typography",
+    "translation": "",
+    "context": "settings section",
     "reference": "",
     "comment": ""
   },
@@ -2205,9 +2772,30 @@
     "comment": ""
   },
   {
+    "term": "VISUAL",
+    "translation": "",
+    "context": "status bar marker for the Vim visual mode; keep it short",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "VISUAL LINE",
+    "translation": "",
+    "context": "status bar marker for the Vim line visual mode; keep it short",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Variable",
     "translation": "",
     "context": "syntax role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Very High",
+    "translation": "",
+    "context": "text rendering quality",
     "reference": "",
     "comment": ""
   },
@@ -2219,9 +2807,16 @@
     "comment": ""
   },
   {
-    "term": "View mode, theme and colors",
+    "term": "View mode, colors, fonts and density",
     "translation": "",
     "context": "settings category description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Vim Normal Mode",
+    "translation": "",
+    "context": "shortcut group",
     "reference": "",
     "comment": ""
   },
@@ -2229,6 +2824,20 @@
     "term": "Whole word",
     "translation": "",
     "context": "find bar toggle",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Window",
+    "translation": "",
+    "context": "settings section",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Window and Motion",
+    "translation": "",
+    "context": "settings category",
     "reference": "",
     "comment": ""
   },
@@ -2271,6 +2880,13 @@
     "term": "Your changes will be lost if you don't save them.",
     "translation": "",
     "context": "dialog message when closing a tab with unsaved changes",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Your compositor does not support background blur.",
+    "translation": "",
+    "context": "hint shown instead of the background blur toggle",
     "reference": "",
     "comment": ""
   },
