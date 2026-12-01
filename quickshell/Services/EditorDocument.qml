@@ -75,7 +75,7 @@ QtObject {
     // A line ending picked for the next save, "" for what the file has.
     property string pendingEol: ""
 
-    // "off" | "split" | "full"
+    // "off" | "split" | "stack" | "full"
     property string previewMode: "off"
     // Set once the session or the user decided the preview mode; until then a Markdown tab takes the default.
     property bool previewChosen: false

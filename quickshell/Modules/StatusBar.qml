@@ -303,7 +303,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.top: parent.top
         height: Style.dividerWidth
-        color: Style.outlineVariant
+        color: Style.outlineHeavy
     }
 
     Row {

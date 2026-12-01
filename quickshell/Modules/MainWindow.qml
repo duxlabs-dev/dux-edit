@@ -27,9 +27,13 @@ FloatingWindow {
     readonly property bool dialogOpen: prompt.opened || inputDialog.opened
     readonly property int recentLimit: 10
     readonly property real menuWidth: Style.spacingXL * 12
-    readonly property var previewModes: ["off", "split", "full"]
-    readonly property var previewIcons: ["edit_note", "vertical_split", "visibility"]
-    readonly property var previewLabels: [I18n.tr("Edit", "Markdown view showing only the editor"), I18n.tr("Split", "Markdown view showing the editor and the preview side by side"), I18n.tr("Preview", "Markdown view showing only the preview")]
+    readonly property var previewModes: ["off", "split", "stack", "full"]
+    readonly property var previewIcons: ["edit_note", "vertical_split", "horizontal_split", "visibility"]
+    readonly property var previewLabels: [I18n.tr("Edit", "Markdown view showing only the editor"), I18n.tr("Side by Side", "Markdown view showing the editor and the preview side by side"), I18n.tr("Top and Bottom", "Markdown view showing the editor above the preview"), I18n.tr("Preview", "Markdown view showing only the preview")]
+    readonly property string previewMode: doc?.previewMode ?? "off"
+    readonly property int previewIndex: Math.max(0, previewModes.indexOf(previewMode))
+    // The header has one split button for both orientations: off, split or stack, full.
+    readonly property var previewSegments: [0, previewMode === "stack" ? 2 : 1, 3]
     readonly property bool markdownDoc: doc?.isMarkdown ?? false
     // The restored size until the window is mapped, so the header does not animate in from a zero width.
     readonly property real headerWidth: width > 0 ? width : implicitWidth
@@ -94,6 +98,19 @@ FloatingWindow {
         Documents.storeSession();
     }
 
+    // A second click on the split button turns the split the other way.
+    function chooseSegment(index) {
+        switch (index) {
+        case 0:
+            choosePreviewMode("off");
+            return;
+        case 1:
+            choosePreviewMode(previewMode === "split" ? "stack" : "split");
+            return;
+        }
+        choosePreviewMode("full");
+    }
+
     function choosePreviewMode(mode) {
         setPreviewMode(mode);
         // A full preview hides the editor, which must not take the keys.
@@ -104,6 +121,11 @@ FloatingWindow {
     function saveFromHeader() {
         runAction("save");
         doc?.editor?.focusEditor();
+    }
+
+    function openHandleMenu(at) {
+        const point = handle.mapToItem(root, at.x, at.y);
+        windowMenu.openAt(Math.max(0, Math.min(root.width - windowMenu.width, point.x - windowMenu.width / 2)), point.y);
     }
 
     function openMenuBelow(menu, button) {
@@ -399,12 +421,26 @@ FloatingWindow {
 
         anchors.fill: parent
 
-        DWindowHeader {
-            id: header
+        WindowHandle {
+            id: handle
 
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
+            visible: !SettingsData.titleBar
+            height: visible ? implicitHeight : 0
+            controls: windowControls
+            onMenuRequested: at => window.openHandleMenu(at)
+        }
+
+        DWindowHeader {
+            id: header
+
+            anchors.top: handle.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+            visible: SettingsData.titleBar
+            height: visible ? implicitHeight : 0
             verticalPadding: Style.spacingS
             controls: windowControls
             // Drawn by titleRow instead, next to its save button.
@@ -428,14 +464,14 @@ FloatingWindow {
                         minButtonWidth: Style.buttonHeightXS
                         buttonPadding: Style.spacingS
                         optionIconSize: Style.iconSizeMedium
-                        currentIndex: window.previewModes.indexOf(window.doc?.previewMode ?? "off")
-                        model: window.previewModes.map((mode, index) => ({
+                        currentIndex: window.previewSegments.indexOf(window.previewIndex)
+                        model: window.previewSegments.map(index => ({
                                     "icon": window.previewIcons[index],
                                     "text": window.previewLabels[index]
                                 }))
                         onSelectionChanged: (index, selected) => {
                             if (selected)
-                                window.choosePreviewMode(window.previewModes[index]);
+                                window.chooseSegment(index);
                         }
                     }
                 }
@@ -446,7 +482,7 @@ FloatingWindow {
                     DActionButton {
                         id: previewButton
 
-                        iconName: window.previewIcons[Math.max(0, window.previewModes.indexOf(window.doc?.previewMode ?? "off"))]
+                        iconName: window.previewIcons[window.previewIndex]
                         tooltipText: I18n.tr("Markdown View", "tooltip on the button choosing between the editor and the Markdown preview")
                         onClicked: window.openMenuBelow(previewMenu, previewButton)
                     }
@@ -472,7 +508,7 @@ FloatingWindow {
             anchors.verticalCenter: header.verticalCenter
             width: Math.max(0, header.width - header.edgeInset - header.buttonsReserve)
             spacing: Style.spacingXS
-            visible: !window.settingsOpen
+            visible: !window.settingsOpen && header.visible
             LayoutMirroring.enabled: I18n.isRtl
             LayoutMirroring.childrenInherit: true
 
@@ -795,8 +831,8 @@ FloatingWindow {
             FileMenuDivider {}
 
             FileMenuItem {
-                iconName: window.previewIcons[Math.max(0, window.previewModes.indexOf(window.doc?.previewMode ?? "off"))]
-                visible: window.narrowHeader && window.markdownDoc
+                iconName: window.previewIcons[window.previewIndex]
+                visible: (window.narrowHeader || !header.visible) && window.markdownDoc
                 submenu: true
                 text: I18n.tr("Markdown View", "window menu item choosing between the editor and the Markdown preview")
                 onClicked: windowMenu.openSubmenu(previewMenu)
@@ -850,6 +886,40 @@ FloatingWindow {
                 }
             }
 
+            FileMenuDivider {
+                visible: !header.visible
+            }
+
+            FileMenuItem {
+                iconName: "minimize"
+                visible: !header.visible && windowControls.canMinimize
+                text: I18n.tr("Minimize", "window menu item")
+                onClicked: {
+                    windowMenu.close();
+                    windowControls.tryMinimize();
+                }
+            }
+
+            FileMenuItem {
+                iconName: window.maximized ? "close_fullscreen" : "open_in_full"
+                visible: !header.visible && windowControls.canMaximize
+                text: window.maximized ? I18n.tr("Restore", "window menu item that unmaximizes the window") : I18n.tr("Maximize", "window menu item")
+                onClicked: {
+                    windowMenu.close();
+                    windowControls.tryToggleMaximize();
+                }
+            }
+
+            FileMenuItem {
+                iconName: "close"
+                visible: !header.visible
+                text: I18n.tr("Close Window", "window menu item")
+                onClicked: {
+                    windowMenu.close();
+                    window.closeRequested(false);
+                }
+            }
+
             FileMenuItem {
                 iconName: "power_settings_new"
                 text: I18n.tr("Quit", "window menu item")
@@ -891,7 +961,7 @@ FloatingWindow {
                     required property int index
 
                     iconName: window.previewIcons[index]
-                    checked: window.doc?.previewMode === modelData
+                    checked: window.previewMode === modelData
                     text: window.previewLabels[index]
                     onClicked: {
                         previewMenu.close();

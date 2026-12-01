@@ -9,7 +9,7 @@ import qs.Services
 
 // Find and replace for one pane. Matching runs in the core on the mirror; this keeps the flat
 // [start, length, ...] ranges of the last answer, shifted through edits until the next one arrives.
-Rectangle {
+Item {
     id: root
 
     required property var doc
@@ -226,9 +226,9 @@ Rectangle {
         });
     }
 
-    implicitHeight: content.implicitHeight + Style.spacingS * 2
-    radius: Style.cornerRadiusM
-    color: Style.foregroundColor(Style.chipSurface, true)
+    readonly property real pillHeight: Style.buttonHeightS + Style.spacingXS * 2
+
+    implicitHeight: pills.implicitHeight
     visible: opened
 
     onOptionsChanged: {
@@ -259,22 +259,54 @@ Rectangle {
         onTriggered: root.query()
     }
 
-    ColumnLayout {
-        id: content
+    component FloatingPill: Rectangle {
+        id: pill
 
-        anchors.fill: parent
-        anchors.margins: Style.spacingS
-        spacing: Style.spacingS
+        default property alias content: row.data
+
+        width: root.width
+        height: root.pillHeight
+        radius: Style.fullRadius(width, height)
+        color: Style.foregroundColor(Style.chipSurface, true)
+
+        Loader {
+            anchors.fill: parent
+            z: -1
+            active: Style.elevationEnabled
+            sourceComponent: ElevationShadow {
+                level: Style.elevationLevel2
+                targetColor: pill.color
+                targetRadius: pill.radius
+            }
+        }
 
         RowLayout {
-            Layout.fillWidth: true
-            spacing: Style.spacingXS
+            id: row
 
-            DTextField {
+            anchors.fill: parent
+            anchors.margins: Style.spacingXS
+            spacing: 0
+        }
+    }
+
+    component PillField: DTextField {
+        Layout.fillWidth: true
+        fieldHeight: Style.buttonHeightS
+        cornerRadius: Style.fullRadius(width, height)
+        backgroundColor: Style.chipSurfaceNested
+    }
+
+    Column {
+        id: pills
+
+        width: root.width
+        spacing: Style.spacingS
+
+        FloatingPill {
+            PillField {
                 id: findField
 
-                Layout.fillWidth: true
-                backgroundColor: Style.chipSurfaceNested
+                leftIconName: "search"
                 placeholderText: I18n.tr("Find", "find bar placeholder")
                 isError: root.error !== ""
                 onTextEdited: {
@@ -284,9 +316,14 @@ Rectangle {
             }
 
             StyledText {
-                text: root.counterText
-                color: Style.onSurfaceVariant
+                Layout.leftMargin: Style.spacingS
+                Layout.rightMargin: Style.spacingXS
+                Layout.maximumWidth: root.width / 4
+                visible: text !== ""
+                text: root.error || root.counterText
+                color: root.error !== "" ? Style.error : Style.onSurfaceVariant
                 font.pixelSize: Style.fontSizeSmall
+                elide: Text.ElideRight
                 wrapMode: Text.NoWrap
             }
 
@@ -344,28 +381,18 @@ Rectangle {
             }
         }
 
-        StyledText {
-            Layout.fillWidth: true
-            visible: root.error !== ""
-            text: root.error
-            color: Style.error
-            font.pixelSize: Style.fontSizeSmall
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
+        FloatingPill {
             visible: root.replaceVisible && !root.doc.readOnly
-            spacing: Style.spacingS
 
-            DTextField {
+            PillField {
                 id: replaceField
 
-                Layout.fillWidth: true
-                backgroundColor: Style.chipSurfaceNested
+                leftIconName: "find_replace"
                 placeholderText: I18n.tr("Replace with", "find bar replacement placeholder")
             }
 
             DButton {
+                Layout.leftMargin: Style.spacingXS
                 text: I18n.tr("Replace", "find bar button")
                 variant: "tonal"
                 enabled: root.matchCount > 0
@@ -373,6 +400,7 @@ Rectangle {
             }
 
             DButton {
+                Layout.leftMargin: Style.spacingXS
                 text: I18n.tr("Replace All", "find bar button")
                 variant: "tonal"
                 enabled: root.matchCount > 0

@@ -10,6 +10,7 @@ Singleton {
     readonly property real splitMinWidth: Style.spacingXL * 8
     readonly property real splitMinHeight: Style.spacingXL * 4
     readonly property real splitKeyStep: Style.spacingXL * 2
+    readonly property real findBarWidth: Style.spacingXL * 28
     readonly property int spellSuggestions: 6
 
     // Debounces, each armed by typing or an edit and single-shot.

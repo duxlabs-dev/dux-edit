@@ -41,6 +41,7 @@ Singleton {
     property alias markdownStackRatio: adapter.markdownStackRatio
     property alias formatToolbar: adapter.formatToolbar
     property alias formatToolbarCollapsed: adapter.formatToolbarCollapsed
+    property alias formatToolbarSearch: adapter.formatToolbarSearch
 
     property alias enabledPlugins: adapter.enabledPlugins
 
@@ -55,6 +56,7 @@ Singleton {
     property alias fontSource: adapter.fontSource
     property alias fontWeight: adapter.fontWeight
     property alias fontScale: adapter.fontScale
+    property alias titleBar: adapter.titleBar
     property alias floatingWindowTransparency: adapter.floatingWindowTransparency
     property alias floatingWindowForegroundLayers: adapter.floatingWindowForegroundLayers
     property alias floatingWindowForegroundTransparency: adapter.floatingWindowForegroundTransparency
@@ -186,13 +188,14 @@ Singleton {
             property string spellcheckLanguage: "auto"
             property bool spellcheckStrings: false
 
-            // "off" | "split" | "full": what a Markdown tab opens with.
+            // "off" | "split" | "stack" | "full": what a Markdown tab opens with.
             property string markdownPreviewMode: "off"
             property real markdownSplitRatio: 0.5
             property real markdownStackRatio: 0.5
             // "bottom" | "top" | "left" | "right" | "off"
             property string formatToolbar: "bottom"
             property bool formatToolbarCollapsed: false
+            property bool formatToolbarSearch: true
 
             // Plugin id to true.
             property var enabledPlugins: ({})
@@ -214,6 +217,8 @@ Singleton {
             property string fontSource: "auto"
             property int fontWeight: 400
             property real fontScale: 1.0
+            // Off swaps the title bar for a grab handle.
+            property bool titleBar: true
             property real floatingWindowTransparency: 1.0
             property bool floatingWindowForegroundLayers: true
             property real floatingWindowForegroundTransparency: 1.0

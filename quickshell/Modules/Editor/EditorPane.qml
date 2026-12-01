@@ -54,7 +54,7 @@ Item {
     readonly property bool gutterShown: SettingsData.showLineNumbers
     readonly property real screenWidth: Math.max(1, Screen.width)
 
-    readonly property bool previewOpen: markdown && (root.doc.previewMode === "split" || root.doc.previewMode === "full")
+    readonly property bool previewOpen: markdown && root.doc.previewMode !== "off"
     readonly property bool previewOnly: previewOpen && root.doc.previewMode === "full"
     readonly property bool minimapOn: SettingsData.showMinimap && EditorMetrics.minimapSupported
     readonly property bool minimapReserved: minimapOn && !simple && !previewOnly
@@ -143,6 +143,9 @@ Item {
     readonly property real toolbarLeftInset: toolbarEdge === "left" ? toolbarRoom : 0
     readonly property real toolbarRightInset: toolbarEdge === "right" ? toolbarRoom + (minimapReserved ? 0 : scrollbarRoom) : 0
     readonly property real toolbarTopInset: toolbarEdge === "top" ? toolbarRoom : 0
+    // The find bar floats over the text; this keeps the first lines clear of it.
+    readonly property real findInset: findOpen && !previewOnly ? findLoader.height + toolbarMargin : 0
+    readonly property real coveredTop: findInset + toolbarTopInset
     readonly property real toolbarBottomInset: toolbarEdge === "bottom" ? toolbarRoom + (wrapping ? 0 : scrollbarRoom) : 0
 
     readonly property bool highlightRequested: SettingsData.highlightEnabled
@@ -655,10 +658,10 @@ Item {
     function revealRect(rect) {
         const top = rect.y + textEdit.y;
         const bottom = top + rect.height;
-        if (top < flickable.contentY)
-            flickable.contentY = Math.max(0, top - root.padding);
-        else if (bottom > flickable.contentY + flickable.height)
-            flickable.contentY = Math.min(flickable.contentHeight - flickable.height, bottom - flickable.height + root.padding);
+        if (top < flickable.contentY + root.coveredTop)
+            flickable.contentY = Math.max(0, top - root.coveredTop - root.padding);
+        else if (bottom > flickable.contentY + flickable.height - root.toolbarBottomInset)
+            flickable.contentY = Math.min(flickable.contentHeight - flickable.height, bottom - flickable.height + root.toolbarBottomInset + root.padding);
         if (root.wrapping)
             return;
         const left = rect.x + textEdit.x;
@@ -1189,10 +1192,14 @@ Item {
     Loader {
         id: findLoader
 
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.margins: Style.spacingS
+        readonly property real room: root.previewOnly ? root.width : flickable.width
+        readonly property real across: root.previewOnly ? 0 : editorArea.x + flickable.x
+
+        // Above the editor and the toolbar, centered over the text.
+        z: 2
+        x: across + (room - width) / 2
+        y: root.toolbarMargin
+        width: Math.min(EditorMetrics.findBarWidth, room - root.toolbarMargin * 2)
         active: false
         visible: root.findOpen
 
@@ -1210,8 +1217,6 @@ Item {
 
         color: "transparent"
 
-        // A position, not a switched anchor: anchors swapped at runtime keep stale geometry.
-        y: root.findOpen ? findLoader.y + findLoader.height : 0
         width: splitter.split ? splitter.editorWidth : root.previewOnly ? 0 : parent.width
         height: splitter.split ? splitter.editorHeight : splitter.regionHeight
         visible: !root.previewOnly
@@ -1284,7 +1289,7 @@ Item {
                 padding: root.padding
                 leftPadding: root.padding + root.toolbarLeftInset
                 rightPadding: root.padding + root.toolbarRightInset
-                topPadding: root.padding + root.toolbarTopInset
+                topPadding: root.padding + root.coveredTop
                 bottomPadding: root.padding + root.toolbarBottomInset
                 textFormat: TextEdit.PlainText
                 wrapMode: root.wrapping ? TextEdit.Wrap : TextEdit.NoWrap
@@ -1397,7 +1402,7 @@ Item {
             y: {
                 switch (root.toolbarEdge) {
                 case "top":
-                    return root.toolbarMargin;
+                    return root.findInset + root.toolbarMargin;
                 case "bottom":
                     return parent.height - root.toolbarMargin - (root.wrapping ? 0 : root.scrollbarRoom) - height;
                 }
@@ -1416,10 +1421,12 @@ Item {
     DSplitter {
         id: splitter
 
-        readonly property real regionTop: editorArea.y
-        readonly property real regionHeight: Math.max(0, root.height - regionTop)
-        readonly property bool stacked: root.width < Math.max(Style.smallBreakpoint, EditorMetrics.splitMinWidth * 2 + thickness)
-        readonly property bool fits: !stacked || regionHeight >= EditorMetrics.splitMinHeight * 2 + thickness
+        readonly property real regionHeight: root.height
+        readonly property bool narrow: root.width < Math.max(Style.smallBreakpoint, EditorMetrics.splitMinWidth * 2 + thickness)
+        readonly property bool tall: regionHeight >= EditorMetrics.splitMinHeight * 2 + thickness
+        // A chosen top and bottom split that is too short falls back to side by side.
+        readonly property bool stacked: narrow || (root.doc.previewMode === "stack" && tall)
+        readonly property bool fits: !stacked || tall
         readonly property bool split: root.previewOpen && !root.previewOnly && fits
         property bool placed: false
         property real stackMix: stacked ? 1 : 0
@@ -1436,7 +1443,7 @@ Item {
         readonly property real editorWidth: mix(sideEditor, root.width)
         readonly property real editorHeight: mix(regionHeight, stackEditor)
         readonly property real previewX: mix(sideEditor + thickness, 0)
-        readonly property real previewY: regionTop + mix(0, stackEditor + thickness)
+        readonly property real previewY: mix(0, stackEditor + thickness)
 
         function mix(side, stack) {
             return side + (stack - side) * mixed;
@@ -1461,7 +1468,7 @@ Item {
         }
 
         x: mix(sideEditor, 0)
-        y: regionTop + mix(0, stackEditor)
+        y: mix(0, stackEditor)
         width: mix(thickness, root.width)
         height: mix(regionHeight, thickness)
         visible: split
@@ -1495,7 +1502,7 @@ Item {
         id: previewLoader
 
         x: root.previewOnly ? 0 : splitter.previewX
-        y: root.previewOnly ? splitter.regionTop : splitter.previewY
+        y: root.previewOnly ? 0 : splitter.previewY
         width: root.width - x
         height: root.height - y
         visible: root.previewOnly || splitter.split

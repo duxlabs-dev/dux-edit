@@ -23,7 +23,10 @@ Item {
     readonly property real dividerLength: Style.spacingM
     readonly property real gap: Style.spacingS
     readonly property real inset: Style.spacingS
-    readonly property real room: Math.max(0, maxLength - gap - thickness - inset * 2)
+    readonly property bool searchShown: SettingsData.formatToolbarSearch
+    readonly property real fab: Style.buttonHeightS + Style.spacingS
+    readonly property real fabRoom: searchShown ? gap + fab : 0
+    readonly property real room: Math.max(0, maxLength - fabRoom - inset * 2)
     readonly property var actions: editor.formatActions
     readonly property var history: [
         {
@@ -81,9 +84,14 @@ Item {
         return collapsed === mirrored ? "keyboard_arrow_left" : "keyboard_arrow_right";
     }
     readonly property var overflow: fitsAll ? [] : history.concat(actions.slice(shownCount))
-    readonly property real pillLength: (vertical ? buttons.implicitHeight : buttons.implicitWidth) + inset * 2
-    // Collapsed or not, the toolbar keeps its expanded length with the pill at its start, so the collapse button never moves.
+    readonly property real collapsedLength: button + inset * 2
     readonly property real expandedLength: (fitsAll ? history.length + actions.length + fixedCount : shownCount + fixedCount) * button + (fitsAll ? dividerLength : 0) + inset * 2
+    // The pane keeps the toolbar centered; the pill grows and shrinks around that center. The buttons stay until it has closed.
+    property real reveal: collapsed ? 0 : 1
+    readonly property bool open: !collapsed || reveal > 0
+    // Clamped: the spatial curve overshoots both ways.
+    readonly property real pillLength: Math.max(collapsedLength, Math.min(maxLength - fabRoom, collapsedLength + (expandedLength - collapsedLength) * reveal))
+    readonly property real span: pillLength + fabRoom
 
     function tooltip(label: string, shortcut: string): string {
         const keys = shortcut ? Shortcuts.hint(shortcut) : "";
@@ -101,6 +109,8 @@ Item {
     }
 
     function run(id: string) {
+        if (collapsed)
+            return;
         switch (id) {
         case "undo":
             editor.undo();
@@ -117,8 +127,8 @@ Item {
 
     // Bound, not set at open: the menu only learns its height once shown.
     readonly property point menuAt: {
-        const atX = pill.x + buttons.x + menuButton.x;
-        const atY = pill.y + buttons.y + menuButton.y;
+        const atX = pill.x + clipper.x + buttons.x + menuButton.x;
+        const atY = pill.y + clipper.y + buttons.y + menuButton.y;
         const alongX = mirrored ? atX : atX + menuButton.width - menu.width;
         switch (edge) {
         case "right":
@@ -138,8 +148,8 @@ Item {
         SettingsData.formatToolbar = placement;
     }
 
-    implicitWidth: vertical ? thickness : expandedLength + gap + thickness
-    implicitHeight: vertical ? expandedLength + gap + thickness : thickness
+    implicitWidth: vertical ? thickness : span
+    implicitHeight: vertical ? span : thickness
 
     onEdgeChanged: {
         if (Style.reduceMotion)
@@ -149,6 +159,15 @@ Item {
 
     transform: Translate {
         id: shift
+    }
+
+    Behavior on reveal {
+        enabled: !Style.reduceMotion && !Style.motionOff
+
+        DAnim {
+            duration: Style.expressiveDurations.expressiveFastSpatial
+            easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
+        }
     }
 
     ParallelAnimation {
@@ -215,81 +234,95 @@ Item {
             }
         }
 
-        Grid {
-            id: buttons
+        // Clips the buttons as the pill closes. Not the pill itself, which would clip its shadow.
+        Item {
+            id: clipper
 
-            anchors.centerIn: parent
-            columns: root.vertical ? 1 : root.history.length + root.actions.length + root.fixedCount + 1
-            layoutDirection: root.mirrored ? Qt.RightToLeft : Qt.LeftToRight
-            horizontalItemAlignment: Grid.AlignHCenter
-            verticalItemAlignment: Grid.AlignVCenter
+            anchors.fill: parent
+            anchors.margins: root.inset
+            clip: true
 
-            ToolbarButton {
-                iconName: root.collapseIcon
-                label: root.collapsed ? I18n.tr("Expand toolbar", "formatting toolbar button") : I18n.tr("Collapse toolbar", "formatting toolbar button")
-                onClicked: SettingsData.formatToolbarCollapsed = !root.collapsed
-            }
+            Grid {
+                id: buttons
 
-            Repeater {
-                model: root.history
-
-                ToolbarButton {
-                    required property var modelData
-
-                    visible: root.fitsAll && !root.collapsed
-                    iconName: modelData.icon
-                    label: modelData.label
-                    shortcut: modelData.shortcut
-                    enabled: root.allowed(modelData.id)
-                    onClicked: root.run(modelData.id)
-                }
-            }
-
-            Item {
-                visible: root.fitsAll && !root.collapsed
-                width: root.vertical ? root.button : root.dividerLength
-                height: root.vertical ? root.dividerLength : root.button
-
-                Rectangle {
-                    anchors.centerIn: parent
-                    width: root.vertical ? parent.width - root.inset * 2 : Style.dividerWidth
-                    height: root.vertical ? Style.dividerWidth : parent.height - root.inset * 2
-                    color: Style.outlineVariant
-                }
-            }
-
-            Repeater {
-                model: root.actions
+                x: root.vertical ? (parent.width - width) / 2 : root.mirrored ? parent.width - width : 0
+                y: root.vertical ? 0 : (parent.height - height) / 2
+                columns: root.vertical ? 1 : root.history.length + root.actions.length + root.fixedCount + 1
+                layoutDirection: root.mirrored ? Qt.RightToLeft : Qt.LeftToRight
+                horizontalItemAlignment: Grid.AlignHCenter
+                verticalItemAlignment: Grid.AlignVCenter
 
                 ToolbarButton {
-                    required property var modelData
-                    required property int index
-
-                    visible: index < root.shownCount && !root.collapsed
-                    iconName: modelData.icon
-                    label: modelData.label
-                    shortcut: modelData.shortcut ?? ""
-                    enabled: root.allowed(modelData.id)
-                    onClicked: root.run(modelData.id)
+                    iconName: root.collapseIcon
+                    label: root.collapsed ? I18n.tr("Expand toolbar", "formatting toolbar button") : I18n.tr("Collapse toolbar", "formatting toolbar button")
+                    onClicked: SettingsData.formatToolbarCollapsed = !root.collapsed
                 }
-            }
 
-            ToolbarButton {
-                id: menuButton
+                Repeater {
+                    model: root.history
 
-                visible: !root.collapsed
-                iconName: root.vertical ? "more_horiz" : "more_vert"
-                label: I18n.tr("More options", "formatting toolbar button, opens hidden buttons and the toolbar placement")
-                onClicked: menu.open()
+                    ToolbarButton {
+                        required property var modelData
+
+                        visible: root.fitsAll && root.open
+                        iconName: modelData.icon
+                        label: modelData.label
+                        shortcut: modelData.shortcut
+                        enabled: root.allowed(modelData.id)
+                        onClicked: root.run(modelData.id)
+                    }
+                }
+
+                Item {
+                    visible: root.fitsAll && root.open
+                    width: root.vertical ? root.button : root.dividerLength
+                    height: root.vertical ? root.dividerLength : root.button
+
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: root.vertical ? parent.width - root.inset * 2 : Style.dividerWidth
+                        height: root.vertical ? Style.dividerWidth : parent.height - root.inset * 2
+                        color: Style.outlineVariant
+                    }
+                }
+
+                Repeater {
+                    model: root.actions
+
+                    ToolbarButton {
+                        required property var modelData
+                        required property int index
+
+                        visible: index < root.shownCount && root.open
+                        iconName: modelData.icon
+                        label: modelData.label
+                        shortcut: modelData.shortcut ?? ""
+                        enabled: root.allowed(modelData.id)
+                        onClicked: root.run(modelData.id)
+                    }
+                }
+
+                ToolbarButton {
+                    id: menuButton
+
+                    visible: root.open
+                    iconName: root.vertical ? "more_horiz" : "more_vert"
+                    label: I18n.tr("More options", "formatting toolbar button, opens hidden buttons and the toolbar placement")
+                    onClicked: {
+                        if (!root.collapsed)
+                            menu.open();
+                    }
+                }
             }
         }
     }
 
     DFab {
-        x: root.vertical ? 0 : root.mirrored ? pill.x - root.gap - width : pill.width + root.gap
-        y: root.vertical ? pill.height + root.gap : 0
-        width: root.thickness
-        height: root.thickness
+        visible: root.searchShown
+        x: root.vertical ? (root.thickness - width) / 2 : root.mirrored ? pill.x - root.gap - width : pill.width + root.gap
+        y: root.vertical ? pill.height + root.gap : (root.thickness - height) / 2
+        width: root.fab
+        height: root.fab
         iconName: "search"
         colorRole: "secondaryContainer"
         focusPolicy: Qt.TabFocus
@@ -339,6 +372,16 @@ Item {
         }
 
         FileMenuDivider {}
+
+        FileMenuItem {
+            iconName: "search"
+            checked: root.searchShown
+            text: I18n.tr("Search Button", "formatting toolbar menu item that shows or hides the find button")
+            onClicked: {
+                menu.close();
+                SettingsData.formatToolbarSearch = !root.searchShown;
+            }
+        }
 
         FileMenuItem {
             iconName: "visibility_off"
