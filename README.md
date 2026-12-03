@@ -13,7 +13,7 @@ Built with [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base) and [Go](ht
 [![Discord](https://img.shields.io/badge/discord-join?style=for-the-badge&logo=discord&logoColor=ffffff&label=discord&labelColor=101418&color=5865f2)](https://discord.gg/ppWTpKmPgT)
 [![Ko-Fi donate](https://img.shields.io/badge/donate-kofi?style=for-the-badge&logo=ko-fi&logoColor=ffffff&label=ko-fi&labelColor=101418&color=f16061&link=https%3A%2F%2Fko-fi.com%2Fduxlabs)](https://ko-fi.com/duxlabs)
 
-<img src="assets/screenshot.png" alt="Dux Edit editing a Go file" width="720">
+<img src="assets/screenshot.png" alt="Dux Edit editing a Markdown file" width="720">
 
 </div>
 
@@ -21,9 +21,9 @@ Dux Edit opens any text file without a project around it: notes, config files, s
 
 - Tabs, drafts that survive a restart, and crash recovery
 - Syntax highlighting with [Chroma](https://github.com/alecthomas/chroma), colored from the desktop theme
-- Markdown preview, spellcheck, find and replace with regular expressions
+- Markdown preview and a formatting toolbar, spellcheck, find and replace with regular expressions
 - Keeps encodings and line endings as they are, and saves root-owned files through polkit
-- Simple and Advanced modes
+- Simple and Advanced modes, a minimap and Vim keys
 
 Dux Edit is a Go binary that carries its own QML UI and runs it on [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base).
 
