@@ -384,6 +384,9 @@ func TestDetectionOrder(t *testing.T) {
 	h.open("mime", "", "<?xml version=\"1.0\"?>\n<a/>\n")
 	h.open("content", "", "package main\n\nimport \"fmt\"\n\nfunc main() { fmt.Println() }\n")
 	h.open("plain", "", "Remember the package for mom\n")
+	h.open("prose", "", "Download the tools, then reload the page\n")
+	h.open("commands", "", "Release steps\n# tag first\ngit tag v1\n$ git push --tags\n")
+	h.open("errands", "", "Errands\ncd player for mom\nmilk\n")
 
 	want := map[string][2]string{
 		"override": {"rust", SourceOverride},
@@ -392,6 +395,9 @@ func TestDetectionOrder(t *testing.T) {
 		"mime":     {"xml", SourceMIME},
 		"content":  {"go", SourceContent},
 		"plain":    {"plaintext", SourceNone},
+		"prose":    {"plaintext", SourceNone},
+		"commands": {"bash", SourceContent},
+		"errands":  {"plaintext", SourceNone},
 	}
 	for id, w := range want {
 		st := h.s.State(id)

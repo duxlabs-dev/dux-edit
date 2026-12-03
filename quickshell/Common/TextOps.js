@@ -412,6 +412,23 @@ function prefixEdit(line, kind, number, headingLevel) {
     };
 }
 
+const CONTINUED_ITEM = /^([ \t]*)(?:([-*+])|(\d+)([.)]))([ \t]+)(\[[ xX]\][ \t]+)?/;
+const CONTINUED_QUOTE = /^>[ \t]?/;
+
+// The marker Enter starts the next line with after a list item or quote, or null for a plain newline.
+// Empty items continue too, so a row of blank bullets can be filled in later.
+function listContinuation(line, column) {
+    const item = CONTINUED_ITEM.exec(line);
+    const quote = item ? null : CONTINUED_QUOTE.exec(line);
+    const marker = item ? item[0] : (quote ? quote[0] : "");
+    if (marker === "" || column < marker.length)
+        return null;
+    if (quote)
+        return "> ";
+    const bullet = item[2] ?? (parseInt(item[3], 10) + 1) + item[4];
+    return item[1] + bullet + item[5] + (item[6] ? "[ ] " : "");
+}
+
 function removalEdit(line, has) {
     const found = has.exec(line);
     return {

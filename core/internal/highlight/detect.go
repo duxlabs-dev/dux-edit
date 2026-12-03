@@ -24,6 +24,19 @@ const headBytes = 1024
 // minAnalyseScore keeps weak hints such as "package " in a note from turning prose into Go.
 const minAnalyseScore = 0.1
 
+// GDScript3's analyser matches plain words such as "download" and "tool"; .gd files still match by name.
+var proseProneAnalysers = map[string]bool{"GDScript3": true}
+
+// shellCommands start lines in a note of commands. Words that open English sentences (make, go, cat) are left out.
+var shellCommands = map[string]bool{
+	"git": true, "cd": true, "sudo": true, "ls": true, "mkdir": true, "rm": true, "cp": true, "mv": true,
+	"chmod": true, "chown": true, "ln": true, "curl": true, "wget": true, "ssh": true, "scp": true, "rsync": true,
+	"tar": true, "grep": true, "sed": true, "awk": true, "echo": true, "export": true,
+	"docker": true, "podman": true, "kubectl": true, "npm": true, "npx": true, "pnpm": true, "yarn": true,
+	"cargo": true, "pip": true, "pip3": true, "python3": true, "systemctl": true, "journalctl": true,
+	"dnf": true, "apt": true, "apt-get": true, "pacman": true, "yay": true, "paru": true, "flatpak": true, "brew": true,
+}
+
 var interpreters = map[string]string{
 	"node": "javascript", "nodejs": "javascript", "deno": "javascript", "bun": "javascript",
 	"ts-node": "typescript", "tsx": "typescript",
@@ -47,6 +60,9 @@ func detect(filePath, head string) (chroma.Lexer, string) {
 		if l := lexers.MatchMimeType(mime); l != nil {
 			return l, SourceMIME
 		}
+	}
+	if looksLikeCommands(head) {
+		return lexers.Get("bash"), SourceContent
 	}
 	if l := analyse(head); l != nil {
 		return l, SourceContent
@@ -110,6 +126,26 @@ func sniffMIME(head string) string {
 	return ""
 }
 
+// looksLikeCommands wants at least two command lines and no more prose lines than command lines.
+// Comments and a leading "$ " prompt are allowed.
+func looksLikeCommands(head string) bool {
+	commands, other := 0, 0
+	for line := range strings.Lines(head) {
+		line = strings.TrimSpace(line)
+		line = strings.TrimPrefix(line, "$ ")
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		word, _, _ := strings.Cut(line, " ")
+		if shellCommands[word] || strings.HasPrefix(word, "./") {
+			commands++
+			continue
+		}
+		other++
+	}
+	return commands >= 2 && commands >= other
+}
+
 func looksLikeJSON(t string) bool {
 	if t == "" || (t[0] != '{' && t[0] != '[') {
 		return false
@@ -129,7 +165,7 @@ func analyse(head string) chroma.Lexer {
 	score := float32(minAnalyseScore)
 	for _, l := range lexers.GlobalLexerRegistry.Lexers {
 		a, ok := l.(chroma.Analyser)
-		if !ok {
+		if !ok || proseProneAnalysers[l.Config().Name] {
 			continue
 		}
 		if w := a.AnalyseText(head); w > score {

@@ -6,7 +6,7 @@ import qs.DCommon.Common
 import qs.DCommon.Widgets
 import qs.Services
 
-Rectangle {
+CardSegment {
     id: root
 
     property EditorDocument doc: null
@@ -195,8 +195,8 @@ Rectangle {
         return Number(value).toLocaleString(Qt.locale(), "f", 0);
     }
 
+    last: true
     implicitHeight: Style.buttonHeightXS + Style.spacingXS * 2
-    color: "transparent"
     onHasDocChanged: {
         if (!hasDoc)
             propertiesOpen = false;
@@ -296,14 +296,6 @@ Rectangle {
         font.pixelSize: Style.fontSizeSmall
         leftPadding: Style.spacingS
         rightPadding: Style.spacingS
-    }
-
-    Rectangle {
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: parent.top
-        height: Style.dividerWidth
-        color: Style.outlineHeavy
     }
 
     Row {

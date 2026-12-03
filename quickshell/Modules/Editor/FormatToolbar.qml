@@ -13,35 +13,18 @@ Item {
     required property EditorPane editor
     property string edge: "bottom"
     readonly property bool vertical: edge === "left" || edge === "right"
-    readonly property bool collapsed: SettingsData.formatToolbarCollapsed
     readonly property bool mirrored: I18n.isRtl && !vertical
     property real maxLength: 0
 
     readonly property bool canEdit: !editor.doc.readOnly
     readonly property real thickness: Style.buttonHeightM
     readonly property real button: Style.buttonHeightS
-    readonly property real dividerLength: Style.spacingM
     readonly property real gap: Style.spacingS
     readonly property real inset: Style.spacingS
     readonly property bool searchShown: SettingsData.formatToolbarSearch
     readonly property real fab: Style.buttonHeightS + Style.spacingS
     readonly property real fabRoom: searchShown ? gap + fab : 0
-    readonly property real room: Math.max(0, maxLength - fabRoom - inset * 2)
     readonly property var actions: editor.formatActions
-    readonly property var history: [
-        {
-            "id": "undo",
-            "icon": "undo",
-            "label": I18n.tr("Undo", "formatting toolbar button"),
-            "shortcut": "undo"
-        },
-        {
-            "id": "redo",
-            "icon": "redo",
-            "label": I18n.tr("Redo", "formatting toolbar button"),
-            "shortcut": "redo"
-        }
-    ]
     readonly property var placements: [
         {
             "id": "top",
@@ -64,9 +47,6 @@ Item {
             "label": I18n.tr("Right", "formatting toolbar placement menu item")
         }
     ]
-    readonly property int fixedCount: 2
-    readonly property bool fitsAll: (history.length + actions.length + fixedCount) * button + dividerLength <= room
-    readonly property int shownCount: fitsAll ? actions.length : Math.max(0, Math.min(actions.length, Math.floor(room / button) - fixedCount))
     readonly property string tooltipSide: {
         switch (edge) {
         case "right":
@@ -78,57 +58,38 @@ Item {
         }
         return "top";
     }
-    readonly property string collapseIcon: {
-        if (vertical)
-            return collapsed ? "keyboard_arrow_down" : "keyboard_arrow_up";
-        return collapsed === mirrored ? "keyboard_arrow_left" : "keyboard_arrow_right";
-    }
-    readonly property var overflow: fitsAll ? [] : history.concat(actions.slice(shownCount))
-    readonly property real collapsedLength: button + inset * 2
-    readonly property real expandedLength: (fitsAll ? history.length + actions.length + fixedCount : shownCount + fixedCount) * button + (fitsAll ? dividerLength : 0) + inset * 2
-    // The pane keeps the toolbar centered; the pill grows and shrinks around that center. The buttons stay until it has closed.
-    property real reveal: collapsed ? 0 : 1
-    readonly property bool open: !collapsed || reveal > 0
-    // Clamped: the spatial curve overshoots both ways.
-    readonly property real pillLength: Math.max(collapsedLength, Math.min(maxLength - fabRoom, collapsedLength + (expandedLength - collapsedLength) * reveal))
+    // The buttons scroll when the pill is shorter than this; the menu button stays pinned at the end.
+    readonly property real fullLength: (vertical ? buttons.height : buttons.width) + button + inset * 2
+    readonly property real pillLength: Math.max(button * 2 + inset * 2, Math.min(maxLength - fabRoom, fullLength))
     readonly property real span: pillLength + fabRoom
+
+    // Dim over the text at rest, lit while pointed at, scrolled, focused or showing its menu.
+    readonly property real restOpacity: 0.4
+    readonly property bool holdsFocus: {
+        for (let item = root.Window.activeFocusItem; item; item = item.parent) {
+            if (item === root)
+                return true;
+        }
+        return false;
+    }
+    readonly property bool engaged: hover.hovered || menu.visible || strip.moving || holdsFocus
+    property real lit: engaged ? 1 : 0
+    readonly property real litOpacity: restOpacity + (1 - restOpacity) * lit
+    readonly property color iconColor: mix(Style.onSurfaceVariant, Style.onSurface, lit)
+
+    function mix(from: color, to: color, amount: real): color {
+        return Qt.rgba(from.r + (to.r - from.r) * amount, from.g + (to.g - from.g) * amount, from.b + (to.b - from.b) * amount, from.a + (to.a - from.a) * amount);
+    }
 
     function tooltip(label: string, shortcut: string): string {
         const keys = shortcut ? Shortcuts.hint(shortcut) : "";
         return keys ? I18n.tr("%1 (%2)", "tooltip, an action and its shortcut").arg(label).arg(keys) : label;
     }
 
-    function allowed(id: string): bool {
-        switch (id) {
-        case "undo":
-            return editor.canUndo;
-        case "redo":
-            return editor.canRedo;
-        }
-        return canEdit;
-    }
-
-    function run(id: string) {
-        if (collapsed)
-            return;
-        switch (id) {
-        case "undo":
-            editor.undo();
-            break;
-        case "redo":
-            editor.redo();
-            break;
-        default:
-            editor.format(id);
-            return;
-        }
-        editor.focusEditor();
-    }
-
     // Bound, not set at open: the menu only learns its height once shown.
     readonly property point menuAt: {
-        const atX = pill.x + clipper.x + buttons.x + menuButton.x;
-        const atY = pill.y + clipper.y + buttons.y + menuButton.y;
+        const atX = pill.x + menuButton.x;
+        const atY = pill.y + menuButton.y;
         const alongX = mirrored ? atX : atX + menuButton.width - menu.width;
         switch (edge) {
         case "right":
@@ -141,11 +102,17 @@ Item {
         return Qt.point(alongX, pill.y - menu.height - gap);
     }
 
-    // The setting goes last: "off" unloads this toolbar.
     function place(placement: string) {
         menu.close();
         editor.focusEditor();
         SettingsData.formatToolbar = placement;
+    }
+
+    // The setting goes last: hiding unloads this toolbar.
+    function hide() {
+        menu.close();
+        editor.focusEditor();
+        SettingsData.setFormatToolbarShown(editor.simple, false);
     }
 
     implicitWidth: vertical ? thickness : span
@@ -161,13 +128,17 @@ Item {
         id: shift
     }
 
-    Behavior on reveal {
+    Behavior on lit {
         enabled: !Style.reduceMotion && !Style.motionOff
 
         DAnim {
-            duration: Style.expressiveDurations.expressiveFastSpatial
-            easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
+            duration: Style.expressiveDurations.expressiveEffects
+            easing.bezierCurve: Style.expressiveCurves.expressiveEffects
         }
+    }
+
+    HoverHandler {
+        id: hover
     }
 
     ParallelAnimation {
@@ -210,6 +181,7 @@ Item {
 
         // A click keeps the focus, and with it the selection, in the editor.
         focusPolicy: Qt.TabFocus
+        iconColor: root.iconColor
         tooltipText: root.tooltip(label, shortcut)
         tooltipSide: root.tooltipSide
     }
@@ -221,7 +193,8 @@ Item {
         width: root.vertical ? root.thickness : root.pillLength
         height: root.vertical ? root.pillLength : root.thickness
         radius: Style.fullRadius(width, height)
-        color: Style.foregroundColor(Style.chipSurface, true)
+        color: root.mix(Style.foregroundColor(Style.cardSurface, true), Style.foregroundColor(Style.chipSurface, true), root.lit)
+        opacity: root.litOpacity
 
         Loader {
             anchors.fill: parent
@@ -234,86 +207,112 @@ Item {
             }
         }
 
-        // Clips the buttons as the pill closes. Not the pill itself, which would clip its shadow.
-        Item {
-            id: clipper
+        DFlickable {
+            id: strip
 
-            anchors.fill: parent
-            anchors.margins: root.inset
+            // Off while everything fits, so the wheel scrolls the text under the bar.
+            readonly property bool overflows: root.vertical ? contentHeight > height : contentWidth > width
+
+            x: root.inset + (root.mirrored ? menuButton.width : 0)
+            y: root.inset
+            width: pill.width - root.inset * 2 - (root.vertical ? 0 : menuButton.width)
+            height: pill.height - root.inset * 2 - (root.vertical ? menuButton.height : 0)
             clip: true
+            horizontal: !root.vertical
+            // A sideways bar takes every wheel axis in the handlers below.
+            wheelEnabled: root.vertical && overflows
+            showScrollBar: false
+            fadeEdges: false
+            contentWidth: root.vertical ? width : buttons.width
+            contentHeight: root.vertical ? buttons.height : height
+            onWidthChanged: toStart()
+            onContentWidthChanged: toStart()
+
+            function toStart() {
+                if (!root.mirrored)
+                    return;
+                contentX = Math.max(0, contentWidth - width);
+            }
+
+            function scrollBy(delta: real) {
+                contentX = Math.max(0, Math.min(Math.max(0, contentWidth - width), contentX - delta));
+            }
+
+            function wheel(event: WheelEvent) {
+                const point = event.pixelDelta.x || event.pixelDelta.y ? event.pixelDelta : event.angleDelta;
+                if (Math.abs(point.x) > Math.abs(point.y)) {
+                    scrollBy(point.x);
+                    return;
+                }
+                // The vertical wheel walks the bar from its start, which is the right end when mirrored.
+                scrollBy(root.mirrored ? -point.y : point.y);
+            }
+
+            function reveal(item: Item) {
+                if (root.vertical) {
+                    contentY = Math.max(item.y + item.height - height, Math.min(item.y, contentY));
+                    return;
+                }
+                contentX = Math.max(item.x + item.width - width, Math.min(item.x, contentX));
+            }
+
+            WheelHandler {
+                enabled: !root.vertical && strip.overflows
+                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                onWheel: event => strip.wheel(event)
+            }
+
+            // A vertical WheelHandler never sees pure sideways input: thumb and tilt wheels, touchpad swipes.
+            WheelHandler {
+                enabled: !root.vertical && strip.overflows
+                orientation: Qt.Horizontal
+                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                onWheel: event => {
+                    if (event.angleDelta.y === 0)
+                        strip.wheel(event);
+                }
+            }
 
             Grid {
                 id: buttons
 
-                x: root.vertical ? (parent.width - width) / 2 : root.mirrored ? parent.width - width : 0
-                y: root.vertical ? 0 : (parent.height - height) / 2
-                columns: root.vertical ? 1 : root.history.length + root.actions.length + root.fixedCount + 1
+                x: root.vertical ? (strip.width - width) / 2 : 0
+                y: root.vertical ? 0 : (strip.height - height) / 2
+                columns: root.vertical ? 1 : Math.max(1, root.actions.length)
                 layoutDirection: root.mirrored ? Qt.RightToLeft : Qt.LeftToRight
                 horizontalItemAlignment: Grid.AlignHCenter
                 verticalItemAlignment: Grid.AlignVCenter
-
-                ToolbarButton {
-                    iconName: root.collapseIcon
-                    label: root.collapsed ? I18n.tr("Expand toolbar", "formatting toolbar button") : I18n.tr("Collapse toolbar", "formatting toolbar button")
-                    onClicked: SettingsData.formatToolbarCollapsed = !root.collapsed
-                }
-
-                Repeater {
-                    model: root.history
-
-                    ToolbarButton {
-                        required property var modelData
-
-                        visible: root.fitsAll && root.open
-                        iconName: modelData.icon
-                        label: modelData.label
-                        shortcut: modelData.shortcut
-                        enabled: root.allowed(modelData.id)
-                        onClicked: root.run(modelData.id)
-                    }
-                }
-
-                Item {
-                    visible: root.fitsAll && root.open
-                    width: root.vertical ? root.button : root.dividerLength
-                    height: root.vertical ? root.dividerLength : root.button
-
-                    Rectangle {
-                        anchors.centerIn: parent
-                        width: root.vertical ? parent.width - root.inset * 2 : Style.dividerWidth
-                        height: root.vertical ? Style.dividerWidth : parent.height - root.inset * 2
-                        color: Style.outlineVariant
-                    }
-                }
 
                 Repeater {
                     model: root.actions
 
                     ToolbarButton {
-                        required property var modelData
-                        required property int index
+                        id: action
 
-                        visible: index < root.shownCount && root.open
+                        required property var modelData
+
                         iconName: modelData.icon
                         label: modelData.label
                         shortcut: modelData.shortcut ?? ""
-                        enabled: root.allowed(modelData.id)
-                        onClicked: root.run(modelData.id)
-                    }
-                }
-
-                ToolbarButton {
-                    id: menuButton
-
-                    visible: root.open
-                    iconName: root.vertical ? "more_horiz" : "more_vert"
-                    label: I18n.tr("More options", "formatting toolbar button, opens hidden buttons and the toolbar placement")
-                    onClicked: {
-                        if (!root.collapsed)
-                            menu.open();
+                        enabled: root.canEdit
+                        onActiveFocusChanged: {
+                            if (activeFocus)
+                                strip.reveal(action);
+                        }
+                        onClicked: root.editor.format(modelData.id)
                     }
                 }
             }
+        }
+
+        ToolbarButton {
+            id: menuButton
+
+            x: root.vertical ? (pill.width - width) / 2 : root.mirrored ? root.inset : pill.width - root.inset - width
+            y: root.vertical ? pill.height - root.inset - height : (pill.height - height) / 2
+            iconName: root.vertical ? "more_horiz" : "more_vert"
+            label: I18n.tr("More options", "formatting toolbar button, opens the toolbar placement menu")
+            onClicked: menu.open()
         }
     }
 
@@ -323,6 +322,7 @@ Item {
         y: root.vertical ? pill.height + root.gap : (root.thickness - height) / 2
         width: root.fab
         height: root.fab
+        opacity: root.litOpacity
         iconName: "search"
         colorRole: "secondaryContainer"
         focusPolicy: Qt.TabFocus
@@ -336,27 +336,6 @@ Item {
 
         x: root.menuAt.x
         y: root.menuAt.y
-
-        Repeater {
-            model: root.overflow
-
-            FileMenuItem {
-                required property var modelData
-
-                iconName: modelData.icon
-                text: modelData.label
-                shortcutText: modelData.shortcut ? Shortcuts.hint(modelData.shortcut) : ""
-                enabled: root.allowed(modelData.id)
-                onClicked: {
-                    menu.close();
-                    root.run(modelData.id);
-                }
-            }
-        }
-
-        FileMenuDivider {
-            visible: root.overflow.length > 0
-        }
 
         Repeater {
             model: root.placements
@@ -386,7 +365,7 @@ Item {
         FileMenuItem {
             iconName: "visibility_off"
             text: I18n.tr("Hide", "formatting toolbar placement menu item, turns the toolbar off")
-            onClicked: root.place("off")
+            onClicked: root.hide()
         }
     }
 }

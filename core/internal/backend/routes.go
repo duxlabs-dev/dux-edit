@@ -75,6 +75,8 @@ func (b *Backend) routes() *ipc.Mux {
 	mux.Handle("system.colorScheme.get", handle(b.systemColorScheme))
 	mux.Handle("system.elevation", handle(b.systemElevation))
 	mux.Handle("system.blur", handle(b.systemBlur))
+	mux.Handle("window.scratchpadSupported", handle(b.windowScratchpadSupported))
+	mux.Handle("window.scratchpad", handle(b.windowScratchpad))
 	mux.Handle("import.dms", handle(b.importDMS))
 	return mux
 }

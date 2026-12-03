@@ -113,11 +113,11 @@ Rectangle {
         },
         {
             "page": "window",
-            "rows": [[I18n.tr("Title Bar", "setting name"), I18n.tr("Off shows a slim handle instead. Drag it to move the window; hold or right-click it for the menu.", "setting description")], [I18n.tr("Opacity", "window opacity setting name"), I18n.tr("Lets the desktop show through the window.", "setting description")], [I18n.tr("Foreground Layers", "setting name"), I18n.tr("Keeps the document and panels solid when the window is see-through.", "setting description")], [I18n.tr("Layer Opacity", "foreground layer opacity setting name")], [I18n.tr("Background Blur", "setting name"), I18n.tr("Blurs what shows through the window. Needs an opacity below 100%.", "setting description")], [I18n.tr("Duration", "animation duration setting name")], [I18n.tr("Spring", "spring bounce setting name")], [I18n.tr("Ripple Effects", "setting name")], [I18n.tr("Reduce Motion", "setting name")], [I18n.tr("Focus Ring", "setting name"), I18n.tr("Outlines the control that has keyboard focus.", "setting description")], [I18n.tr("Thickness", "focus ring thickness setting name")], [I18n.tr("Color", "focus ring color setting name")], [I18n.tr("Scrollbars", "setting name")], [I18n.tr("Scroll Shadows", "setting name"), I18n.tr("Fades the edges of lists that scroll.", "setting description")]]
+            "rows": [[I18n.tr("Title Bar", "setting name"), I18n.tr("Off shows a slim handle instead. Drag it to move the window; hold or right-click it for the menu.", "setting description")], [I18n.tr("Toolbar", "setting name"), I18n.tr("Undo, files, word wrap and the window menu under the tabs.", "setting description")], [I18n.tr("Toolbar in Simple Mode", "setting name")], [I18n.tr("Opacity", "window opacity setting name"), I18n.tr("Lets the desktop show through the window.", "setting description")], [I18n.tr("Foreground Layers", "setting name"), I18n.tr("Keeps the document and panels solid when the window is see-through.", "setting description")], [I18n.tr("Layer Opacity", "foreground layer opacity setting name")], [I18n.tr("Background Blur", "setting name"), I18n.tr("Blurs what shows through the window. Needs an opacity below 100%.", "setting description")], [I18n.tr("Duration", "animation duration setting name")], [I18n.tr("Spring", "spring bounce setting name")], [I18n.tr("Ripple Effects", "setting name")], [I18n.tr("Reduce Motion", "setting name")], [I18n.tr("Focus Ring", "setting name"), I18n.tr("Outlines the control that has keyboard focus.", "setting description")], [I18n.tr("Thickness", "focus ring thickness setting name")], [I18n.tr("Color", "focus ring color setting name")], [I18n.tr("Scrollbars", "setting name")], [I18n.tr("Scroll Shadows", "setting name"), I18n.tr("Fades the edges of lists that scroll.", "setting description")]]
         },
         {
             "page": "editor",
-            "rows": [[I18n.tr("Monospace Font", "setting name")], [I18n.tr("Font Family", "setting name")], [I18n.tr("Font Size", "setting name")], [I18n.tr("Line Numbers", "setting name")], [I18n.tr("Highlight Current Line", "setting name")], [I18n.tr("Minimap", "setting name"), I18n.tr("A scaled overview of the text beside the editor.", "setting description")], [I18n.tr("Wrap Lines", "setting name"), I18n.tr("Automatic wraps prose and Markdown and leaves code unwrapped.", "setting description")], [I18n.tr("Tab Width", "setting name")], [I18n.tr("Insert Spaces", "setting name"), I18n.tr("The Tab key inserts spaces instead of a tab.", "setting description")], [I18n.tr("%1 keys", "toggle label for vim style navigation, %1 is Vim").arg("Vim")], [I18n.tr("Markdown Preview", "setting name"), I18n.tr("How a Markdown document opens.", "setting description")], [I18n.tr("Formatting Toolbar", "setting name"), I18n.tr("Buttons for bold, lists, links and more in Markdown and new documents.", "setting description")], [I18n.tr("Search Button", "setting name"), I18n.tr("Shows a find button beside the formatting toolbar.", "setting description")]]
+            "rows": [[I18n.tr("Monospace Font", "setting name")], [I18n.tr("Font Family", "setting name")], [I18n.tr("Font Size", "setting name")], [I18n.tr("Line Numbers", "setting name")], [I18n.tr("Highlight Current Line", "setting name")], [I18n.tr("Minimap", "setting name"), I18n.tr("A scaled overview of the text beside the editor.", "setting description")], [I18n.tr("Wrap Lines", "setting name"), I18n.tr("Automatic wraps prose and Markdown and leaves code unwrapped.", "setting description")], [I18n.tr("Tab Width", "setting name")], [I18n.tr("Insert Spaces", "setting name"), I18n.tr("The Tab key inserts spaces instead of a tab.", "setting description")], [I18n.tr("%1 keys", "toggle label for vim style navigation, %1 is Vim").arg("Vim")], [I18n.tr("Markdown Preview", "setting name"), I18n.tr("How a Markdown document opens.", "setting description")], [I18n.tr("Formatting Toolbar", "setting name"), I18n.tr("Buttons for bold, lists, links and more in Markdown and new documents.", "setting description")], [I18n.tr("Formatting Toolbar in Simple Mode", "setting name")], [I18n.tr("Toolbar Position", "setting name"), [I18n.tr("Top", "formatting toolbar position"), I18n.tr("Bottom", "formatting toolbar position"), I18n.tr("Left", "formatting toolbar position"), I18n.tr("Right", "formatting toolbar position")].join("\n")], [I18n.tr("Search Button", "setting name"), I18n.tr("Shows a find button beside the formatting toolbar.", "setting description")]]
         },
         {
             "page": "files",
@@ -598,6 +598,19 @@ Rectangle {
                     onToggled: checked => SettingsData.titleBar = checked
                 }
 
+                SettingsToggleRow {
+                    text: I18n.tr("Toolbar", "setting name")
+                    description: I18n.tr("Undo, files, word wrap and the window menu under the tabs.", "setting description")
+                    checked: SettingsData.actionBarAdvanced
+                    onToggled: checked => SettingsData.actionBarAdvanced = checked
+                }
+
+                SettingsToggleRow {
+                    text: I18n.tr("Toolbar in Simple Mode", "setting name")
+                    checked: SettingsData.actionBarSimple
+                    onToggled: checked => SettingsData.actionBarSimple = checked
+                }
+
                 SettingsSliderRow {
                     text: I18n.tr("Opacity", "window opacity setting name")
                     description: I18n.tr("Lets the desktop show through the window.", "setting description")
@@ -833,11 +846,24 @@ Rectangle {
                     onValueChanged: value => SettingsData.markdownPreviewMode = value
                 }
 
-                SettingsDropdownRow {
+                SettingsToggleRow {
                     text: I18n.tr("Formatting Toolbar", "setting name")
                     description: I18n.tr("Buttons for bold, lists, links and more in Markdown and new documents.", "setting description")
-                    options: [I18n.tr("Top", "formatting toolbar position"), I18n.tr("Bottom", "formatting toolbar position"), I18n.tr("Left", "formatting toolbar position"), I18n.tr("Right", "formatting toolbar position"), I18n.tr("Off", "formatting toolbar position")]
-                    optionValues: ["top", "bottom", "left", "right", "off"]
+                    checked: SettingsData.formatToolbarAdvanced
+                    onToggled: checked => SettingsData.formatToolbarAdvanced = checked
+                }
+
+                SettingsToggleRow {
+                    text: I18n.tr("Formatting Toolbar in Simple Mode", "setting name")
+                    checked: SettingsData.formatToolbarSimple
+                    onToggled: checked => SettingsData.formatToolbarSimple = checked
+                }
+
+                SettingsDropdownRow {
+                    text: I18n.tr("Toolbar Position", "setting name")
+                    enabled: SettingsData.formatToolbarAdvanced || SettingsData.formatToolbarSimple
+                    options: [I18n.tr("Top", "formatting toolbar position"), I18n.tr("Bottom", "formatting toolbar position"), I18n.tr("Left", "formatting toolbar position"), I18n.tr("Right", "formatting toolbar position")]
+                    optionValues: ["top", "bottom", "left", "right"]
                     currentValue: SettingsData.formatToolbar
                     onValueChanged: value => SettingsData.formatToolbar = value
                 }
@@ -845,7 +871,7 @@ Rectangle {
                 SettingsToggleRow {
                     text: I18n.tr("Search Button", "setting name")
                     description: I18n.tr("Shows a find button beside the formatting toolbar.", "setting description")
-                    enabled: SettingsData.formatToolbar !== "off"
+                    enabled: SettingsData.formatToolbarAdvanced || SettingsData.formatToolbarSimple
                     checked: SettingsData.formatToolbarSearch
                     onToggled: checked => SettingsData.formatToolbarSearch = checked
                 }

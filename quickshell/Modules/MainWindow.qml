@@ -10,7 +10,7 @@ import qs.Modules.Dialogs
 import qs.Modules.Editor
 import qs.Services
 
-// Header, tab strip, conflict banner, one editor pane per loaded tab, status bar, settings page and dialogs.
+// Title bar or grab handle, tab strip, action row, conflict banner, one editor pane per loaded tab, status bar, settings page and dialogs.
 FloatingWindow {
     id: window
 
@@ -32,17 +32,21 @@ FloatingWindow {
     readonly property var previewLabels: [I18n.tr("Edit", "Markdown view showing only the editor"), I18n.tr("Side by Side", "Markdown view showing the editor and the preview side by side"), I18n.tr("Top and Bottom", "Markdown view showing the editor above the preview"), I18n.tr("Preview", "Markdown view showing only the preview")]
     readonly property string previewMode: doc?.previewMode ?? "off"
     readonly property int previewIndex: Math.max(0, previewModes.indexOf(previewMode))
-    // The header has one split button for both orientations: off, split or stack, full.
+    // One split button for both orientations: off, split or stack, full.
     readonly property var previewSegments: [0, previewMode === "stack" ? 2 : 1, 3]
     readonly property bool markdownDoc: doc?.isMarkdown ?? false
-    // The restored size until the window is mapped, so the header does not animate in from a zero width.
-    readonly property real headerWidth: width > 0 ? width : implicitWidth
-    readonly property bool compactHeader: headerWidth < Style.mediumBreakpoint
-    readonly property bool narrowHeader: headerWidth < Style.smallBreakpoint
-    readonly property bool headerMotion: !Style.reduceMotion && !Style.motionOff
-    readonly property real cardInset: EditorMetrics.cardInset(headerWidth)
+    // The restored size until the window is mapped, so the first layout is not picked for a zero width.
+    readonly property real shownWidth: width > 0 ? width : implicitWidth
+    readonly property real cardInset: EditorMetrics.cardInset(shownWidth)
     readonly property bool showTabs: !(Documents.simple && Documents.tabs.length === 1)
+    readonly property bool actionBarOn: SettingsData.actionBarShown(Documents.simple)
+    readonly property bool formatToolbarOn: SettingsData.formatToolbarShown(Documents.simple)
+    // Without the action row the menu button moves up to the tab row, which then stays even with no tabs shown.
+    readonly property bool tabRowShown: showTabs || !actionBarOn
     readonly property bool canSave: doc !== null && doc.loaded && (doc.dirty || (doc.isDraft && doc.charCount > 0))
+    readonly property real handleMenuWidth: Style.spacingXL * 9
+    property bool scratchpadAsking: false
+    property bool scratchpadSupported: false
 
     function canCall(name) {
         return typeof doc?.editor?.[name] === "function";
@@ -118,14 +122,36 @@ FloatingWindow {
             doc?.editor?.focusEditor();
     }
 
-    function saveFromHeader() {
-        runAction("save");
+    function barAction(id) {
+        runAction(id);
         doc?.editor?.focusEditor();
     }
 
     function openHandleMenu(at) {
+        askScratchpad();
         const point = handle.mapToItem(root, at.x, at.y);
-        windowMenu.openAt(Math.max(0, Math.min(root.width - windowMenu.width, point.x - windowMenu.width / 2)), point.y);
+        handleMenu.openAt(Math.max(0, Math.min(root.width - handleMenu.width, point.x - handleMenu.width / 2)), point.y);
+    }
+
+    // Asked on each open, since the shell can start or stop. A core without the call reads as unsupported.
+    function askScratchpad() {
+        if (scratchpadAsking)
+            return;
+        scratchpadAsking = true;
+        Backend.call("window.scratchpadSupported", null, result => {
+            window.scratchpadAsking = false;
+            if (result.error === "DISCONNECTED")
+                return;
+            window.scratchpadSupported = result.ok === true && result.supported === true;
+        });
+    }
+
+    function sendToScratchpad() {
+        Backend.call("window.scratchpad", null, result => {
+            if (result.ok)
+                return;
+            ToastService.showError(I18n.tr("Could not move the window to the scratchpad.", "error"));
+        });
     }
 
     function openMenuBelow(menu, button) {
@@ -252,6 +278,12 @@ FloatingWindow {
         case "fullscreen":
             window.fullscreen = !window.fullscreen;
             return;
+        case "toggleActionBar":
+            SettingsData.setActionBarShown(Documents.simple, !actionBarOn);
+            return;
+        case "toggleFormatToolbar":
+            SettingsData.setFormatToolbarShown(Documents.simple, !formatToolbarOn);
+            return;
         case "discardChanges":
             Documents.discardChanges(doc);
             return;
@@ -311,7 +343,9 @@ FloatingWindow {
             SessionData.windowHeight = Math.round(height);
     }
     onClosed: window.closeRequested(true)
-    Component.onCompleted: Documents.resume()
+    Component.onCompleted: {
+        Documents.resume();
+    }
 
     Instantiator {
         model: Shortcuts.bound
@@ -377,30 +411,6 @@ FloatingWindow {
         }
     }
 
-    component HeaderSlot: Item {
-        id: slot
-
-        required property bool shown
-        property real reveal: shown ? 1 : 0
-        readonly property Item control: children.length > 0 ? children[0] : null
-
-        anchors.verticalCenter: parent?.verticalCenter
-        width: (control?.width ?? 0) * reveal
-        height: control?.height ?? 0
-        visible: reveal > 0
-        opacity: reveal
-        clip: reveal < 1
-
-        Behavior on reveal {
-            enabled: window.headerMotion
-
-            DAnim {
-                duration: Style.expressiveDurations.expressiveEffects
-                easing.bezierCurve: Style.expressiveCurves.expressiveEffects
-            }
-        }
-    }
-
     FloatingWindowControls {
         id: windowControls
         targetWindow: window
@@ -447,56 +457,6 @@ FloatingWindow {
             title: ""
             titleAlignment: Text.AlignLeft
             onCloseRequested: window.closeRequested(false)
-
-            // Faded and disabled under settings rather than hidden: a header with no actions collapses under compositor decorations.
-            Row {
-                anchors.verticalCenter: parent.verticalCenter
-                opacity: window.settingsOpen ? 0 : 1
-                enabled: !window.settingsOpen
-                spacing: Style.spacingXS
-
-                HeaderSlot {
-                    shown: window.markdownDoc && !window.compactHeader
-
-                    DButtonGroup {
-                        size: "small"
-                        iconOnly: true
-                        minButtonWidth: Style.buttonHeightXS
-                        buttonPadding: Style.spacingS
-                        optionIconSize: Style.iconSizeMedium
-                        currentIndex: window.previewSegments.indexOf(window.previewIndex)
-                        model: window.previewSegments.map(index => ({
-                                    "icon": window.previewIcons[index],
-                                    "text": window.previewLabels[index]
-                                }))
-                        onSelectionChanged: (index, selected) => {
-                            if (selected)
-                                window.chooseSegment(index);
-                        }
-                    }
-                }
-
-                HeaderSlot {
-                    shown: window.markdownDoc && window.compactHeader && !window.narrowHeader
-
-                    DActionButton {
-                        id: previewButton
-
-                        iconName: window.previewIcons[window.previewIndex]
-                        tooltipText: I18n.tr("Markdown View", "tooltip on the button choosing between the editor and the Markdown preview")
-                        onClicked: window.openMenuBelow(previewMenu, previewButton)
-                    }
-                }
-
-                DActionButton {
-                    id: menuButton
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    iconName: "more_vert"
-                    tooltipText: I18n.tr("Menu", "tooltip on the window menu button")
-                    onClicked: window.openMenuBelow(windowMenu, menuButton)
-                }
-            }
         }
 
         // Stays the window drag area; only the save button takes presses.
@@ -508,7 +468,7 @@ FloatingWindow {
             anchors.verticalCenter: header.verticalCenter
             width: Math.max(0, header.width - header.edgeInset - header.buttonsReserve)
             spacing: Style.spacingXS
-            visible: !window.settingsOpen && header.visible
+            visible: !window.settingsOpen && header.visible && !header.collapsed
             LayoutMirroring.enabled: I18n.isRtl
             LayoutMirroring.childrenInherit: true
 
@@ -521,7 +481,7 @@ FloatingWindow {
                 iconName: "save"
                 iconColor: Style.primary
                 tooltipText: Shortcuts.hint("save") ? I18n.tr("Save (%1)", "tooltip on the save button by the title; %1 is its shortcut").arg(Shortcuts.hint("save")) : I18n.tr("Save", "tooltip on the save button by the title")
-                onClicked: window.saveFromHeader()
+                onClicked: window.barAction("save")
             }
 
             StyledText {
@@ -537,36 +497,83 @@ FloatingWindow {
             }
         }
 
-        TabStrip {
-            id: tabStrip
+        // Hidden under settings, or they show through a see-through page.
+        Item {
+            id: tabRow
 
-            // Hidden under settings, or they show through a see-through page.
             opacity: window.settingsOpen ? 0 : 1
+            enabled: !window.settingsOpen
             anchors.top: header.bottom
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.leftMargin: window.cardInset
             anchors.rightMargin: window.cardInset
-            visible: window.showTabs
-            height: visible ? implicitHeight : 0
-            onRenameRequested: target => window.renameDraft(target)
+            visible: window.tabRowShown
+            height: visible ? tabStrip.implicitHeight : 0
+
+            TabStrip {
+                id: tabStrip
+
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: tabMenuButton.visible ? tabMenuButton.left : parent.right
+                anchors.rightMargin: tabMenuButton.visible ? Style.spacingXS : 0
+                visible: window.showTabs
+                onRenameRequested: target => window.renameDraft(target)
+            }
+
+            DActionButton {
+                id: tabMenuButton
+
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                visible: !window.actionBarOn
+                focusPolicy: Qt.TabFocus
+                iconName: "more_vert"
+                tooltipText: I18n.tr("Menu", "tooltip on the window menu button")
+                onClicked: window.openMenuBelow(windowMenu, tabMenuButton)
+            }
         }
 
-        Rectangle {
+        ActionBar {
+            id: actionBar
+
+            opacity: window.settingsOpen ? 0 : 1
+            enabled: !window.settingsOpen
+            anchors.top: tabRow.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.topMargin: window.tabRowShown ? Style.spacingXS : 0
+            anchors.leftMargin: window.cardInset
+            anchors.rightMargin: window.cardInset
+            visible: window.actionBarOn
+            height: visible ? implicitHeight : 0
+            doc: window.doc
+            canSave: window.canSave
+            previewSegments: window.previewSegments
+            previewIndex: window.previewIndex
+            previewIcons: window.previewIcons
+            previewLabels: window.previewLabels
+            onActionRequested: id => window.barAction(id)
+            onSegmentChosen: index => window.chooseSegment(index)
+            onPreviewMenuRequested: button => window.openMenuBelow(previewMenu, button)
+            onRecentMenuRequested: button => window.openMenuBelow(recentMenu, button)
+            onWindowMenuRequested: button => window.openMenuBelow(windowMenu, button)
+        }
+
+        CardSegment {
             id: card
 
             opacity: window.settingsOpen ? 0 : 1
-            anchors.top: tabStrip.bottom
+            first: !window.actionBarOn
+            anchors.top: actionBar.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            anchors.topMargin: window.showTabs ? Style.spacingXS : 0
+            anchors.bottom: status.top
+            anchors.topMargin: window.actionBarOn ? Style.groupedListGap : (window.tabRowShown ? Style.spacingXS : 0)
             anchors.leftMargin: window.cardInset
             anchors.rightMargin: window.cardInset
-            anchors.bottomMargin: window.cardInset
-            radius: EditorMetrics.cardRadius
-            // Solid while the window is see-through, so text never sits on the desktop.
-            color: Style.foregroundColor(Style.cardSurface, true)
+            anchors.bottomMargin: Style.groupedListGap
             clip: true
 
             ConflictBanner {
@@ -614,7 +621,7 @@ FloatingWindow {
                 anchors.top: lostBanner.bottom
                 anchors.left: parent.left
                 anchors.right: parent.right
-                anchors.bottom: status.top
+                anchors.bottom: parent.bottom
 
                 Repeater {
                     model: Documents.tabModel
@@ -645,17 +652,22 @@ FloatingWindow {
                     }
                 }
             }
+        }
 
-            StatusBar {
-                id: status
+        StatusBar {
+            id: status
 
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                sheetHost: root
-                doc: window.doc
-                simple: Documents.simple
-            }
+            opacity: window.settingsOpen ? 0 : 1
+            enabled: !window.settingsOpen
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.leftMargin: window.cardInset
+            anchors.rightMargin: window.cardInset
+            anchors.bottomMargin: window.cardInset
+            sheetHost: root
+            doc: window.doc
+            simple: Documents.simple
         }
 
         Loader {
@@ -714,6 +726,7 @@ FloatingWindow {
             }
         }
 
+        // Open, recent, save, undo, redo and wrap show here only while the action row that holds them is hidden.
         FileMenu {
             id: windowMenu
 
@@ -721,6 +734,7 @@ FloatingWindow {
 
             FileMenuItem {
                 iconName: "folder_open"
+                visible: !window.actionBarOn
                 text: I18n.tr("Open…", "window menu item that opens files")
                 shortcutText: Shortcuts.hint("open")
                 onClicked: window.menuAction(windowMenu, "open")
@@ -728,6 +742,7 @@ FloatingWindow {
 
             FileMenuItem {
                 iconName: "history"
+                visible: !window.actionBarOn
                 enabled: SessionData.recentFiles.length > 0
                 submenu: true
                 text: I18n.tr("Open Recent", "window menu item")
@@ -736,6 +751,7 @@ FloatingWindow {
 
             FileMenuItem {
                 iconName: "save"
+                visible: !window.actionBarOn
                 enabled: window.canSave
                 text: I18n.tr("Save", "window menu item")
                 shortcutText: Shortcuts.hint("save")
@@ -744,24 +760,20 @@ FloatingWindow {
 
             FileMenuItem {
                 iconName: "save_as"
+                visible: !window.actionBarOn
                 enabled: window.doc?.loaded ?? false
                 text: I18n.tr("Save As…", "window menu item")
                 shortcutText: Shortcuts.hint("saveAs")
                 onClicked: window.menuAction(windowMenu, "saveAs")
             }
 
-            FileMenuItem {
-                iconName: "restore_page"
-                enabled: window.doc !== null && window.doc.loaded && !window.doc.isDraft && window.doc.dirty
-                danger: true
-                text: I18n.tr("Discard Changes…", "window menu item that reloads the file and drops unsaved edits")
-                onClicked: window.menuAction(windowMenu, "discardChanges")
+            FileMenuDivider {
+                visible: !window.actionBarOn
             }
-
-            FileMenuDivider {}
 
             FileMenuItem {
                 iconName: "undo"
+                visible: !window.actionBarOn
                 enabled: window.hasEditor && window.doc.editor.canUndo
                 text: I18n.tr("Undo", "window menu item")
                 shortcutText: Shortcuts.hint("undo")
@@ -770,6 +782,7 @@ FloatingWindow {
 
             FileMenuItem {
                 iconName: "redo"
+                visible: !window.actionBarOn
                 enabled: window.hasEditor && window.doc.editor.canRedo
                 text: I18n.tr("Redo", "window menu item")
                 shortcutText: Shortcuts.hint("redo")
@@ -802,6 +815,14 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "reopenTab")
             }
 
+            FileMenuItem {
+                iconName: "restore_page"
+                enabled: window.doc !== null && window.doc.loaded && !window.doc.isDraft && window.doc.dirty
+                danger: true
+                text: I18n.tr("Discard Changes…", "window menu item that reloads the file and drops unsaved edits")
+                onClicked: window.menuAction(windowMenu, "discardChanges")
+            }
+
             FileMenuDivider {}
 
             FileMenuItem {
@@ -832,7 +853,7 @@ FloatingWindow {
 
             FileMenuItem {
                 iconName: window.previewIcons[window.previewIndex]
-                visible: (window.narrowHeader || !header.visible) && window.markdownDoc
+                visible: window.markdownDoc && !(window.actionBarOn && actionBar.previewShown)
                 submenu: true
                 text: I18n.tr("Markdown View", "window menu item choosing between the editor and the Markdown preview")
                 onClicked: windowMenu.openSubmenu(previewMenu)
@@ -840,6 +861,7 @@ FloatingWindow {
 
             FileMenuItem {
                 iconName: "wrap_text"
+                visible: !window.actionBarOn
                 enabled: window.hasEditor && window.canCall("toggleWrap")
                 checked: window.doc?.editor?.wrapping ?? false
                 text: I18n.tr("Word Wrap", "window menu item")
@@ -859,12 +881,22 @@ FloatingWindow {
             }
 
             FileMenuItem {
-                iconName: "fullscreen"
-                checked: window.fullscreen
-                text: I18n.tr("Full Screen", "window menu item")
-                shortcutText: Shortcuts.hint("fullscreen")
-                onClicked: window.menuAction(windowMenu, "fullscreen")
+                iconName: "toolbar"
+                checked: window.actionBarOn
+                text: I18n.tr("Toolbar", "window menu item that shows or hides the toolbar under the tabs")
+                shortcutText: Shortcuts.hint("toggleActionBar")
+                onClicked: window.menuAction(windowMenu, "toggleActionBar")
             }
+
+            FileMenuItem {
+                iconName: "text_format"
+                checked: window.formatToolbarOn
+                text: I18n.tr("Formatting Toolbar", "window menu item that shows or hides the formatting toolbar")
+                shortcutText: Shortcuts.hint("toggleFormatToolbar")
+                onClicked: window.menuAction(windowMenu, "toggleFormatToolbar")
+            }
+
+            FileMenuDivider {}
 
             FileMenuItem {
                 iconName: "view_agenda"
@@ -877,22 +909,16 @@ FloatingWindow {
             }
 
             FileMenuItem {
-                iconName: "settings"
-                text: I18n.tr("Settings", "window menu item")
-                shortcutText: Shortcuts.hint("settings")
-                onClicked: {
-                    windowMenu.close();
-                    window.settingsOpen = true;
-                }
-            }
-
-            FileMenuDivider {
-                visible: !header.visible
+                iconName: "fullscreen"
+                checked: window.fullscreen
+                text: I18n.tr("Full Screen", "window menu item")
+                shortcutText: Shortcuts.hint("fullscreen")
+                onClicked: window.menuAction(windowMenu, "fullscreen")
             }
 
             FileMenuItem {
                 iconName: "minimize"
-                visible: !header.visible && windowControls.canMinimize
+                visible: windowControls.canMinimize
                 text: I18n.tr("Minimize", "window menu item")
                 onClicked: {
                     windowMenu.close();
@@ -901,22 +927,12 @@ FloatingWindow {
             }
 
             FileMenuItem {
-                iconName: window.maximized ? "close_fullscreen" : "open_in_full"
-                visible: !header.visible && windowControls.canMaximize
-                text: window.maximized ? I18n.tr("Restore", "window menu item that unmaximizes the window") : I18n.tr("Maximize", "window menu item")
+                iconName: "settings"
+                text: I18n.tr("Settings", "window menu item")
+                shortcutText: Shortcuts.hint("settings")
                 onClicked: {
                     windowMenu.close();
-                    windowControls.tryToggleMaximize();
-                }
-            }
-
-            FileMenuItem {
-                iconName: "close"
-                visible: !header.visible
-                text: I18n.tr("Close Window", "window menu item")
-                onClicked: {
-                    windowMenu.close();
-                    window.closeRequested(false);
+                    window.settingsOpen = true;
                 }
             }
 
@@ -943,6 +959,64 @@ FloatingWindow {
                     onClicked: {
                         windowMenu.close();
                         modelData.run?.();
+                    }
+                }
+            }
+        }
+
+        FileMenu {
+            id: handleMenu
+
+            width: window.handleMenuWidth
+            padding: 0
+            background: Item {
+                MenuGroupCard {
+                    group: windowGroup
+                }
+
+                MenuGroupCard {
+                    group: scratchpadGroup
+                }
+            }
+
+            MenuGroup {
+                id: windowGroup
+
+                first: true
+                last: !window.scratchpadSupported
+
+                FileMenuItem {
+                    iconName: "fullscreen"
+                    radius: windowGroup.rowRadius
+                    checked: window.fullscreen
+                    text: I18n.tr("Full Screen", "window menu item")
+                    onClicked: window.menuAction(handleMenu, "fullscreen")
+                }
+
+                FileMenuItem {
+                    iconName: "close"
+                    radius: windowGroup.rowRadius
+                    text: I18n.tr("Close", "grab handle menu item that closes the window")
+                    onClicked: {
+                        handleMenu.close();
+                        window.closeRequested(false);
+                    }
+                }
+            }
+
+            MenuGroup {
+                id: scratchpadGroup
+
+                last: true
+                visible: window.scratchpadSupported
+
+                FileMenuItem {
+                    iconName: "apps"
+                    radius: scratchpadGroup.rowRadius
+                    text: I18n.tr("Scratchpad", "grab handle menu item that moves the window to the compositor scratchpad")
+                    onClicked: {
+                        handleMenu.close();
+                        window.sendToScratchpad();
                     }
                 }
             }
@@ -1092,7 +1166,6 @@ FloatingWindow {
             anchors.left: card.left
             anchors.right: card.right
             anchors.bottom: card.bottom
-            anchors.bottomMargin: status.height
             height: Style.fieldHeightLarge + Style.spacingL * 2
             z: 1500
         }

@@ -68,5 +68,7 @@ var Methods = spec.Methods{
 	{Name: "system.colorScheme.get", Group: "system", Desc: "Portal color scheme (0 no preference, 1 dark, 2 light) and whether the portal answered"},
 	{Name: "system.elevation", Group: "system", Desc: "Whether saving as administrator can be offered"},
 	{Name: "system.blur", Group: "system", Desc: "Whether the compositor offers background blur"},
+	{Name: "window.scratchpadSupported", Group: "window", Desc: "Whether the compositor serving our display has a scratchpad (DMS on niri, sway, Hyprland, mango)"},
+	{Name: "window.scratchpad", Group: "window", Desc: "Move our window to the scratchpad; UNSUPPORTED or FAILED otherwise"},
 	{Name: "import.dms", Group: "system", Desc: "Copy DMS notepad tabs and settings", Params: []spec.Param{opt("dryRun", "report without copying"), opt("apply", "also send the result to the UI as a ui import action")}},
 }

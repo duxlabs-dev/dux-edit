@@ -40,7 +40,8 @@ Singleton {
     property alias markdownSplitRatio: adapter.markdownSplitRatio
     property alias markdownStackRatio: adapter.markdownStackRatio
     property alias formatToolbar: adapter.formatToolbar
-    property alias formatToolbarCollapsed: adapter.formatToolbarCollapsed
+    property alias formatToolbarAdvanced: adapter.formatToolbarAdvanced
+    property alias formatToolbarSimple: adapter.formatToolbarSimple
     property alias formatToolbarSearch: adapter.formatToolbarSearch
 
     property alias enabledPlugins: adapter.enabledPlugins
@@ -57,6 +58,8 @@ Singleton {
     property alias fontWeight: adapter.fontWeight
     property alias fontScale: adapter.fontScale
     property alias titleBar: adapter.titleBar
+    property alias actionBarAdvanced: adapter.actionBarAdvanced
+    property alias actionBarSimple: adapter.actionBarSimple
     property alias floatingWindowTransparency: adapter.floatingWindowTransparency
     property alias floatingWindowForegroundLayers: adapter.floatingWindowForegroundLayers
     property alias floatingWindowForegroundTransparency: adapter.floatingWindowForegroundTransparency
@@ -135,9 +138,41 @@ Singleton {
         motionDuration = Defaults.motionStep(saved.animationDuration);
     }
 
+    function actionBarShown(simple: bool): bool {
+        return simple ? actionBarSimple : actionBarAdvanced;
+    }
+
+    function setActionBarShown(simple: bool, shown: bool): void {
+        if (simple) {
+            actionBarSimple = shown;
+            return;
+        }
+        actionBarAdvanced = shown;
+    }
+
+    function formatToolbarShown(simple: bool): bool {
+        return simple ? formatToolbarSimple : formatToolbarAdvanced;
+    }
+
+    function setFormatToolbarShown(simple: bool, shown: bool): void {
+        if (simple) {
+            formatToolbarSimple = shown;
+            return;
+        }
+        formatToolbarAdvanced = shown;
+    }
+
+    // "off" was a placement before the toolbar could be hidden in each mode.
     function adoptLegacyToolbar(): void {
-        if (formatToolbar === "side")
+        switch (formatToolbar) {
+        case "side":
             formatToolbar = "right";
+            return;
+        case "off":
+            formatToolbarAdvanced = false;
+            formatToolbar = "bottom";
+            return;
+        }
     }
 
     function flush(): void {
@@ -192,9 +227,10 @@ Singleton {
             property string markdownPreviewMode: "off"
             property real markdownSplitRatio: 0.5
             property real markdownStackRatio: 0.5
-            // "bottom" | "top" | "left" | "right" | "off"
+            // Where the formatting toolbar sits: "bottom" | "top" | "left" | "right"
             property string formatToolbar: "bottom"
-            property bool formatToolbarCollapsed: false
+            property bool formatToolbarAdvanced: true
+            property bool formatToolbarSimple: false
             property bool formatToolbarSearch: true
 
             // Plugin id to true.
@@ -219,6 +255,8 @@ Singleton {
             property real fontScale: 1.0
             // Off swaps the title bar for a grab handle.
             property bool titleBar: true
+            property bool actionBarAdvanced: true
+            property bool actionBarSimple: false
             property real floatingWindowTransparency: 1.0
             property bool floatingWindowForegroundLayers: true
             property real floatingWindowForegroundTransparency: 1.0

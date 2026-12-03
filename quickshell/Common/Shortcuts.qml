@@ -325,6 +325,18 @@ Singleton {
             "label": I18n.tr("Cycle the Markdown preview", "shortcut description")
         },
         {
+            "id": "toggleActionBar",
+            "group": "view",
+            "keys": ["Ctrl+Shift+B"],
+            "label": I18n.tr("Show or hide the toolbar", "shortcut description")
+        },
+        {
+            "id": "toggleFormatToolbar",
+            "group": "view",
+            "keys": ["Ctrl+Alt+B"],
+            "label": I18n.tr("Show or hide the formatting toolbar", "shortcut description")
+        },
+        {
             "id": "fullscreen",
             "group": "view",
             "keys": ["F11"],

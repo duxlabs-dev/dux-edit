@@ -60,8 +60,8 @@ Item {
     readonly property bool minimapReserved: minimapOn && !simple && !previewOnly
     readonly property bool minimapShown: minimapReserved && shown
 
-    readonly property bool formatTarget: markdown || (root.doc.isDraft && lexer === "plaintext")
-    readonly property bool toolbarOn: formatTarget && !simple && SettingsData.formatToolbar !== "off"
+    readonly property bool formatTarget: markdown || root.doc.isDraft || lexer === "plaintext"
+    readonly property bool toolbarOn: formatTarget && SettingsData.formatToolbarShown(simple)
     readonly property var formatActions: [
         {
             "id": "bold",
@@ -140,13 +140,16 @@ Item {
         return SettingsData.formatToolbar === "top" ? "top" : "bottom";
     }
     readonly property real toolbarRoom: toolbarThickness + toolbarMargin
+    // The scrollbar runs inside the toolbar's outer margin.
+    readonly property real toolbarRightGap: minimapReserved ? toolbarMargin : Math.max(toolbarMargin, scrollbarRoom)
+    readonly property real toolbarBottomGap: wrapping ? toolbarMargin : Math.max(toolbarMargin, scrollbarRoom)
     readonly property real toolbarLeftInset: toolbarEdge === "left" ? toolbarRoom : 0
-    readonly property real toolbarRightInset: toolbarEdge === "right" ? toolbarRoom + (minimapReserved ? 0 : scrollbarRoom) : 0
+    readonly property real toolbarRightInset: toolbarEdge === "right" ? toolbarThickness + toolbarRightGap : 0
     readonly property real toolbarTopInset: toolbarEdge === "top" ? toolbarRoom : 0
     // The find bar floats over the text; this keeps the first lines clear of it.
     readonly property real findInset: findOpen && !previewOnly ? findLoader.height + toolbarMargin : 0
     readonly property real coveredTop: findInset + toolbarTopInset
-    readonly property real toolbarBottomInset: toolbarEdge === "bottom" ? toolbarRoom + (wrapping ? 0 : scrollbarRoom) : 0
+    readonly property real toolbarBottomInset: toolbarEdge === "bottom" ? toolbarThickness + toolbarBottomGap : 0
 
     readonly property bool highlightRequested: SettingsData.highlightEnabled
     readonly property bool highlightOn: highlightRequested && root.doc.tier === "exact"
@@ -263,8 +266,10 @@ Item {
         const start = textEdit.selectionStart;
         const line = index.lineAt(start);
         const lineStart = index.startOf(line);
-        const lead = Math.min(TextOps.leadingWhitespace(index.lineText(line)).length, start - lineStart);
-        const text = "\n" + decorations.text(lineStart, lineStart + lead);
+        const lineText = index.lineText(line);
+        const list = formatTarget && start === textEdit.selectionEnd ? TextOps.listContinuation(lineText, start - lineStart) : null;
+        const lead = Math.min(TextOps.leadingWhitespace(lineText).length, start - lineStart);
+        const text = "\n" + (list ?? decorations.text(lineStart, lineStart + lead));
         replaceRange(start, textEdit.selectionEnd, text);
         textEdit.cursorPosition = start + text.length;
     }
@@ -1393,7 +1398,7 @@ Item {
             x: {
                 switch (root.toolbarEdge) {
                 case "right":
-                    return minimapLoader.x - root.toolbarMargin - (root.minimapReserved ? 0 : root.scrollbarRoom) - width;
+                    return minimapLoader.x - root.toolbarRightGap - width;
                 case "left":
                     return flickable.x + root.toolbarMargin;
                 }
@@ -1404,7 +1409,7 @@ Item {
                 case "top":
                     return root.findInset + root.toolbarMargin;
                 case "bottom":
-                    return parent.height - root.toolbarMargin - (root.wrapping ? 0 : root.scrollbarRoom) - height;
+                    return parent.height - root.toolbarBottomGap - height;
                 }
                 return (parent.height - height) / 2;
             }

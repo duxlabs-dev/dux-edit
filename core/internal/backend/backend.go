@@ -25,6 +25,7 @@ const maxLineSize = 96 << 20
 const OpenEnv = "DUX_EDIT_OPEN"
 
 type Backend struct {
+	appID   string
 	version string
 	bus     *ipc.EventBus
 	server  *ipc.Server
@@ -39,6 +40,7 @@ type Backend struct {
 
 func Start(ctx context.Context, appID, version string) (*Backend, error) {
 	b := &Backend{
+		appID:   appID,
 		version: version,
 		bus:     ipc.NewEventBus(),
 		done:    make(chan error, 1),

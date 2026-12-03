@@ -254,7 +254,7 @@ Item {
                     StateLayer {
                         control: tab
                         stateColor: tab.contentColor
-                        tooltipText: tab.doc?.path ? AppPaths.shortenHome(tab.doc.path) : null
+                        tooltipText: tab.doc?.path ? AppPaths.shortenHome(tab.doc.path) : (title.truncated ? tab.doc?.title ?? null : null)
                     }
 
                     FocusRing {
@@ -296,6 +296,8 @@ Item {
                         color: tab.contentColor
                         font.pixelSize: Style.fontSizeSmall
                         font.weight: tab.current ? Style.fontWeightMedium : Style.fontWeight
+                        wrapMode: Text.NoWrap
+                        maximumLineCount: 1
                         elide: Text.ElideMiddle
                     }
 
@@ -303,7 +305,7 @@ Item {
                         id: closeButton
 
                         anchors.right: parent.right
-                        anchors.rightMargin: Style.spacingXXS
+                        anchors.rightMargin: (tab.height - height) / 2
                         anchors.verticalCenter: parent.verticalCenter
                         buttonSize: Style.buttonHeightXXS
                         iconName: "close"
