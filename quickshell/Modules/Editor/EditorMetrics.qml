@@ -22,18 +22,12 @@ Singleton {
 
     readonly property int windowMinWidth: 360
     readonly property int windowMinHeight: 320
-    readonly property real settingsPageWidth: Style.dialogMaxWidth * 1.4
     readonly property real settingsSidebarWidth: Style.sidebarWidth
 
     readonly property real cardRadius: Style.cornerRadiusL
     function cardInset(width) {
         return width <= Style.smallBreakpoint ? Style.spacingXS : Style.windowInset;
     }
-
-    readonly property real densityStepS: Style.densityLevel * Style.spacingXS
-    readonly property real densityStepM: Style.densityLevel * Style.spacingS
-    readonly property real settingsRowMinHeight: Style.listItemHeight + densityStepM
-    readonly property real settingsRowMinHeightTwoLine: Style.listItemTwoLineHeight + densityStepM
 
     readonly property real minimapLineHeight: 2
     readonly property real minimapCharWidth: 1

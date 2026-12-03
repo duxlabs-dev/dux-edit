@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Common
 import qs.DCommon.Common
+import qs.DCommon.Settings
 import qs.DCommon.Widgets
-import qs.Modules.Editor
 
 DListView {
     id: root
@@ -81,7 +81,7 @@ DListView {
             required property var modelData
 
             width: root.width
-            height: Math.max(EditorMetrics.settingsRowMinHeight, implicitHeight)
+            height: Math.max(SettingsMetrics.rowMinHeight, implicitHeight)
             isSelected: root.currentIndex === index
             firstInGroup: index === 0
             lastInGroup: index === root.count - 1
@@ -105,7 +105,7 @@ DListView {
             required property var modelData
 
             width: root.width
-            height: EditorMetrics.settingsRowMinHeight
+            height: SettingsMetrics.rowMinHeight
             isSelected: root.currentIndex === index
             firstInGroup: index === 0
             lastInGroup: index === root.count - 1

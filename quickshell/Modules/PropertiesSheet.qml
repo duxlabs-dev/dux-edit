@@ -5,7 +5,7 @@ import Quickshell
 import qs.Common
 import qs.DCommon.Common
 import qs.DCommon.Widgets
-import qs.Modules.Settings
+import qs.DCommon.Settings
 import qs.Services
 
 // The current document's encoding, line endings, language and file, opened from the status bar.
@@ -45,11 +45,11 @@ DBottomSheet {
 
     SettingsCard {
         width: parent.width
+        slotColor: root.rowColor
 
         SettingsRow {
             title: I18n.tr("Encoding", "properties sheet row")
             subtitle: root.encodingLabel
-            rowColor: root.rowColor
 
             body: Flow {
                 width: parent?.width ?? 0
@@ -93,7 +93,6 @@ DBottomSheet {
                     return I18n.tr("This file mixes line endings", "properties sheet note under line endings");
                 return "";
             }
-            rowColor: root.rowColor
             currentValue: root.hasDoc ? (root.doc.pendingEol || root.doc.eol) : ""
             options: ["LF", "CRLF", "CR"]
             optionValues: ["lf", "crlf", "cr"]
@@ -103,7 +102,6 @@ DBottomSheet {
         SettingsDropdownRow {
             text: I18n.tr("Language Mode", "properties sheet row")
             description: root.hasDoc && root.doc.lexerOverride === "" ? I18n.tr("Detected: %1", "properties sheet note under an automatic language mode; %1 is a language").arg(root.doc.lexer) : ""
-            rowColor: root.rowColor
             enableFuzzySearch: true
             currentValue: root.doc?.lexerOverride || "auto"
             options: [I18n.tr("Auto", "language picker entry that detects the language")].concat(Highlight.lexers.map(lexer => lexer.name))
@@ -120,7 +118,6 @@ DBottomSheet {
             visible: root.spellShown
             text: I18n.tr("Spellcheck Language", "tooltip on the status bar spellcheck language")
             description: SettingsData.spellcheckLanguage === "auto" ? Spell.language : ""
-            rowColor: root.rowColor
             enableFuzzySearch: true
             currentValue: SettingsData.spellcheckLanguage
             options: [I18n.tr("Auto", "spellcheck language entry that follows the system locale")].concat(Spell.languages.map(language => language.code))
@@ -131,7 +128,6 @@ DBottomSheet {
         SettingsRow {
             visible: root.fileBacked
             title: I18n.tr("Location", "properties sheet row showing the file path")
-            rowColor: root.rowColor
 
             DActionButton {
                 iconName: "content_copy"
@@ -157,7 +153,6 @@ DBottomSheet {
             iconName: "lock"
             title: root.unwritable ? I18n.tr("Not Writable", "status bar state of a file the user may not write") : I18n.tr("Read-Only", "status bar state of a document that cannot be edited as it is")
             subtitle: root.unwritable ? I18n.tr("You do not have permission to change this file.", "banner message for a file the user cannot write") : I18n.tr("Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.", "banner message for a file opened read-only because of its encoding")
-            rowColor: root.rowColor
         }
     }
 

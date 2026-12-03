@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Common
 import qs.DCommon.Common
+import qs.DCommon.Settings
 import qs.DCommon.Widgets
 import qs.Services
 import "../../Common/SyntaxPalette.js" as SyntaxPalette
@@ -138,7 +139,7 @@ SettingsPage {
                         width: (grid.width - grid.spacing * (grid.columns - 1)) / grid.columns
                         height: Style.listItemHeight
                         radius: Style.cornerRadiusM
-                        color: Style.foregroundColor(Style.chipSurface, true)
+                        color: SettingsMetrics.controlColor
 
                         DColorButton {
                             id: swatch

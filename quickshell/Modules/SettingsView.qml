@@ -7,6 +7,7 @@ import qs.DCommon.Widgets
 import qs.Modules.Editor
 import qs.Modules.Plugins
 import qs.Modules.Settings
+import qs.DCommon.Settings
 import qs.Services
 import "../DCommon/Common/StockTheme.js" as StockTheme
 
@@ -267,7 +268,7 @@ Rectangle {
         }
 
         StyledText {
-            readonly property real pageInset: host.x + (host.width - Math.min(host.width - Style.spacingL * 2, EditorMetrics.settingsPageWidth)) / 2
+            readonly property real pageInset: host.x + pageArea.x + (pageArea.width - Math.min(pageArea.width, SettingsMetrics.contentMaxWidth)) / 2
 
             anchors.left: searchField.visible ? parent.left : backButton.right
             anchors.leftMargin: searchField.visible ? pageInset : Style.spacingS
@@ -335,11 +336,22 @@ Rectangle {
         color: Style.foregroundColor(Style.cardSurface, true)
         clip: true
 
+        // Pages bleed a focus gutter past their bounds, so the padding lives here.
+        Item {
+            id: pageArea
+
+            anchors.fill: parent
+            anchors.leftMargin: Style.spacingL
+            anchors.rightMargin: Style.spacingL
+            anchors.topMargin: Style.spacingL - Style.spacingXS
+        }
+
         Loader {
             id: pageLoader
 
-            width: host.width
-            height: host.height
+            parent: pageArea
+            width: pageArea.width
+            height: pageArea.height
             sourceComponent: root.pageComponent(root.shownPage)
             onLoaded: {
                 root.focusPage();
@@ -377,9 +389,7 @@ Rectangle {
         Item {
             SettingsSidebar {
                 anchors.fill: parent
-                anchors.leftMargin: Style.spacingL
-                anchors.rightMargin: Style.spacingL
-                anchors.topMargin: Style.spacingL
+                anchors.topMargin: Style.spacingXS
                 rowColor: Style.foregroundColor(Style.chipSurface, true)
                 expressive: true
                 showSearch: true
@@ -426,19 +436,19 @@ Rectangle {
                 SettingsButtonGroupRow {
                     text: I18n.tr("Style", "interface style setting name")
                     description: I18n.tr("Classic keeps one corner radius on controls, drops the change of shape on press and uses plain settings categories.", "interface style setting description")
-                    options: [I18n.tr("Expressive", "interface style option"), I18n.tr("Classic", "interface style option")]
-                    optionValues: ["expressive", "classic"]
-                    currentValue: SettingsData.interfaceStyle
-                    onValueChanged: value => SettingsData.interfaceStyle = value
+                    model: [I18n.tr("Expressive", "interface style option"), I18n.tr("Classic", "interface style option")]
+                    values: ["expressive", "classic"]
+                    value: SettingsData.interfaceStyle
+                    onValueSelected: value => SettingsData.interfaceStyle = value
                 }
 
                 SettingsButtonGroupRow {
                     text: I18n.tr("Mode", "setting name")
                     description: I18n.tr("Simple hides the status details and a lone tab.", "setting description")
-                    options: [I18n.tr("Advanced", "view mode"), I18n.tr("Simple", "view mode")]
-                    optionValues: ["advanced", "simple"]
-                    currentValue: SettingsData.viewMode
-                    onValueChanged: value => SettingsData.viewMode = value
+                    model: [I18n.tr("Advanced", "view mode"), I18n.tr("Simple", "view mode")]
+                    values: ["advanced", "simple"]
+                    value: SettingsData.viewMode
+                    onValueSelected: value => SettingsData.viewMode = value
                 }
             }
 
@@ -458,19 +468,19 @@ Rectangle {
                             return I18n.tr("System preference unavailable, using dark.", "theme mode setting description");
                         return I18n.tr("Following the system color scheme (currently %1).", "theme mode setting description, %1 is light or dark").arg(Style.isLightMode ? I18n.tr("light", "current color scheme in the theme mode description") : I18n.tr("dark", "current color scheme in the theme mode description"));
                     }
-                    options: [I18n.tr("Auto", "theme mode"), I18n.tr("Light", "theme mode"), I18n.tr("Dark", "theme mode")]
-                    optionValues: ["auto", "light", "dark"]
-                    currentValue: SettingsData.themeMode
-                    onValueChanged: value => SettingsData.themeMode = value
+                    model: [I18n.tr("Auto", "theme mode"), I18n.tr("Light", "theme mode"), I18n.tr("Dark", "theme mode")]
+                    values: ["auto", "light", "dark"]
+                    value: SettingsData.themeMode
+                    onValueSelected: value => SettingsData.themeMode = value
                 }
 
                 SettingsButtonGroupRow {
                     text: I18n.tr("Color Source", "setting name")
                     description: SettingsData.colorSource === "preset" ? I18n.tr("Use a bundled color palette.", "color source description") : I18n.tr("Follow %1 colors, falling back to a preset.", "color source description, %1 is Dux Shell").arg("Dux Shell")
-                    options: [I18n.tr("Auto", "color source"), I18n.tr("Preset", "color source")]
-                    optionValues: ["auto", "preset"]
-                    currentValue: SettingsData.colorSource
-                    onValueChanged: value => SettingsData.colorSource = value
+                    model: [I18n.tr("Auto", "color source"), I18n.tr("Preset", "color source")]
+                    values: ["auto", "preset"]
+                    value: SettingsData.colorSource
+                    onValueSelected: value => SettingsData.colorSource = value
                 }
 
                 SettingsRow {
@@ -499,10 +509,10 @@ Rectangle {
                 SettingsButtonGroupRow {
                     text: I18n.tr("Interface Font", "setting name")
                     description: I18n.tr("Automatic follows the Dux Shell fonts when it publishes them.", "setting description")
-                    options: [I18n.tr("Automatic", "interface font source"), I18n.tr("System", "interface font source"), I18n.tr("Built-in", "interface font source")]
-                    optionValues: ["auto", "system", "custom"]
-                    currentValue: SettingsData.fontSource
-                    onValueChanged: value => SettingsData.fontSource = value
+                    model: [I18n.tr("Automatic", "interface font source"), I18n.tr("System", "interface font source"), I18n.tr("Built-in", "interface font source")]
+                    values: ["auto", "system", "custom"]
+                    value: SettingsData.fontSource
+                    onValueSelected: value => SettingsData.fontSource = value
                 }
 
                 SettingsSliderRow {
@@ -512,8 +522,7 @@ Rectangle {
                     maximum: Font.Black
                     step: 100
                     value: SettingsData.fontWeight
-                    resettable: !SettingsData.isDefault("fontWeight")
-                    onResetRequested: SettingsData.resetToDefault("fontWeight")
+                    settingKey: "fontWeight"
                     onSliderValueChanged: newValue => SettingsData.fontWeight = newValue
                 }
 
@@ -524,8 +533,7 @@ Rectangle {
                     maximum: 150
                     unit: "%"
                     value: Math.round(SettingsData.fontScale * 100)
-                    resettable: !SettingsData.isDefault("fontScale")
-                    onResetRequested: SettingsData.resetToDefault("fontScale")
+                    settingKey: "fontScale"
                     onSliderValueChanged: newValue => SettingsData.fontScale = newValue / 100
                 }
             }
@@ -539,8 +547,7 @@ Rectangle {
                     minimum: 0
                     maximum: 100
                     value: SettingsData.radiusStrength
-                    resettable: !SettingsData.isDefault("radiusStrength")
-                    onResetRequested: SettingsData.resetToDefault("radiusStrength")
+                    settingKey: "radiusStrength"
                     onSliderValueChanged: newValue => SettingsData.radiusStrength = newValue
                 }
             }
@@ -618,8 +625,7 @@ Rectangle {
                     maximum: 100
                     unit: "%"
                     value: Math.round(SettingsData.floatingWindowTransparency * 100)
-                    resettable: !SettingsData.isDefault("floatingWindowTransparency")
-                    onResetRequested: SettingsData.resetToDefault("floatingWindowTransparency")
+                    settingKey: "floatingWindowTransparency"
                     onSliderValueChanged: newValue => SettingsData.floatingWindowTransparency = newValue / 100
                 }
 
@@ -637,8 +643,7 @@ Rectangle {
                     maximum: 100
                     unit: "%"
                     value: Math.round(SettingsData.floatingWindowForegroundTransparency * 100)
-                    resettable: !SettingsData.isDefault("floatingWindowForegroundTransparency")
-                    onResetRequested: SettingsData.resetToDefault("floatingWindowForegroundTransparency")
+                    settingKey: "floatingWindowForegroundTransparency"
                     onSliderValueChanged: newValue => SettingsData.floatingWindowForegroundTransparency = newValue / 100
                 }
 
@@ -711,8 +716,7 @@ Rectangle {
                     decimals: 1
                     unit: "px"
                     value: Math.round(SettingsData.focusRingWidth * 10)
-                    resettable: !SettingsData.isDefault("focusRingWidth")
-                    onResetRequested: SettingsData.resetToDefault("focusRingWidth")
+                    settingKey: "focusRingWidth"
                     onSliderValueChanged: newValue => SettingsData.focusRingWidth = newValue / 10
                 }
 

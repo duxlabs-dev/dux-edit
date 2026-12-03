@@ -94,7 +94,7 @@ Singleton {
         }
     }
 
-    function hasDefault(key: string): bool {
+    function hasSetting(key: string): bool {
         return Defaults.has(key);
     }
 
@@ -102,14 +102,16 @@ Singleton {
         return Defaults.value(key, density);
     }
 
-    function isDefault(key: string): bool {
-        return root[key] === defaultFor(key);
+    // Settings rows pass a list of keys.
+    function isDefault(keys: var): bool {
+        return [].concat(keys).every(key => root[key] === defaultFor(key));
     }
 
-    function resetToDefault(key: string): void {
-        if (!hasDefault(key))
-            return;
-        root[key] = defaultFor(key);
+    function resetToDefault(keys: var): void {
+        for (const key of [].concat(keys)) {
+            if (hasSetting(key))
+                root[key] = defaultFor(key);
+        }
     }
 
     function setDensity(next: string): void {
