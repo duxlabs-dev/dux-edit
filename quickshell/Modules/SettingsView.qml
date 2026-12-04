@@ -10,6 +10,7 @@ import qs.Modules.Settings
 import qs.DCommon.Settings
 import qs.Services
 import "../DCommon/Common/StockTheme.js" as StockTheme
+import "../Common/SettingsDefaults.js" as Defaults
 
 // In-window settings: a sidebar, or a drill-down list when narrow. Loaded only while open.
 Rectangle {
@@ -17,6 +18,14 @@ Rectangle {
 
     signal closeRequested
     signal colorEditRequested(string role, string label, string current)
+    signal surfaceColorEditRequested(string role, string label, string current)
+
+    // Set while the window buttons sit on the header row, which then also moves the window
+    property real windowButtonsReserve: 0
+    property FloatingWindowControls windowControls: null
+    readonly property real headerHeight: header.height
+    // Under the window buttons the search drops to even room above and below it
+    readonly property real searchDrop: searchField.visible && windowButtonsReserve > 0 ? Style.spacingXS : 0
 
     // "" is the category list when narrow; wide shows the first category instead.
     property string page: ""
@@ -110,11 +119,11 @@ Rectangle {
     readonly property var searchIndex: [].concat(...[
         {
             "page": "appearance",
-            "rows": [[I18n.tr("Style", "interface style setting name"), [I18n.tr("Classic keeps one corner radius on controls, drops the change of shape on press and uses plain settings categories.", "interface style setting description"), I18n.tr("Expressive", "interface style option"), I18n.tr("Classic", "interface style option")].join("\n")], [I18n.tr("Mode", "setting name"), [I18n.tr("Simple hides the status details and a lone tab.", "setting description"), I18n.tr("Advanced", "view mode"), I18n.tr("Simple", "view mode")].join("\n")], [I18n.tr("Theme", "setting name"), [I18n.tr("Auto", "theme mode"), I18n.tr("Light", "theme mode"), I18n.tr("Dark", "theme mode")].join("\n")], [I18n.tr("Color Source", "setting name"), [I18n.tr("Follow %1 colors, falling back to a preset.", "color source description, %1 is Dux Shell").arg("Dux Shell"), I18n.tr("Use a bundled color palette.", "color source description"), I18n.tr("Auto", "color source"), I18n.tr("Preset", "color source")].join("\n")], [I18n.tr("Preset", "setting name"), I18n.tr("Also used when Dux Shell colors are not available.", "setting description")], [I18n.tr("Interface Font", "setting name"), [I18n.tr("Automatic follows the Dux Shell fonts when it publishes them.", "setting description"), I18n.tr("Automatic", "interface font source"), I18n.tr("System", "interface font source"), I18n.tr("Built-in", "interface font source")].join("\n")], [I18n.tr("Font Weight", "setting name")], [I18n.tr("Font Scale", "setting name")], [I18n.tr("Corner Rounding", "setting name"), I18n.tr("50 is the %1 default.", "corner rounding description, %1 is Material").arg("Material")], [I18n.tr("Interface Density", "setting name"), I18n.tr("Room around controls and rows.", "setting description")], [I18n.tr("Method", "text rendering setting name"), I18n.tr("How interface text is drawn. Document text is not affected.", "setting description")], [I18n.tr("Quality", "text rendering setting name")]]
+            "rows": [[I18n.tr("Style", "interface style setting name"), [I18n.tr("Classic keeps one corner radius on controls, drops the change of shape on press and uses plain settings categories.", "interface style setting description"), I18n.tr("Expressive", "interface style option"), I18n.tr("Classic", "interface style option")].join("\n")], [I18n.tr("Mode", "setting name"), [I18n.tr("Simple hides the status details and a lone tab.", "setting description"), I18n.tr("Advanced", "view mode"), I18n.tr("Simple", "view mode")].join("\n")], [I18n.tr("Theme", "setting name"), [I18n.tr("Auto", "theme mode"), I18n.tr("Light", "theme mode"), I18n.tr("Dark", "theme mode")].join("\n")], [I18n.tr("Color Source", "setting name"), [I18n.tr("Follow %1 colors, falling back to a preset.", "color source description, %1 is Dux Shell").arg("Dux Shell"), I18n.tr("Use a bundled color palette.", "color source description"), I18n.tr("Auto", "color source"), I18n.tr("Preset", "color source")].join("\n")], [I18n.tr("Preset", "setting name"), I18n.tr("Also used when Dux Shell colors are not available.", "setting description")], [I18n.tr("Surfaces", "settings section"), [I18n.tr("Host", "surface role"), I18n.tr("Cards", "surface role"), I18n.tr("Chip", "surface role"), I18n.tr("Nested chip", "surface role"), I18n.tr("Tooltip", "surface role")].join("\n")], [I18n.tr("Interface Font", "setting name"), [I18n.tr("Automatic follows the Dux Shell fonts when it publishes them.", "setting description"), I18n.tr("Automatic", "interface font source"), I18n.tr("System", "interface font source"), I18n.tr("Built-in", "interface font source")].join("\n")], [I18n.tr("Font Weight", "setting name")], [I18n.tr("Font Scale", "setting name")], [I18n.tr("Corner Rounding", "setting name"), I18n.tr("50 is the %1 default.", "corner rounding description, %1 is Material").arg("Material")], [I18n.tr("Interface Density", "setting name"), I18n.tr("Room around controls and rows.", "setting description")], [I18n.tr("Method", "text rendering setting name"), I18n.tr("How interface text is drawn. Document text is not affected.", "setting description")], [I18n.tr("Quality", "text rendering setting name")]]
         },
         {
             "page": "window",
-            "rows": [[I18n.tr("Title Bar", "setting name"), I18n.tr("Off shows a slim handle instead. Drag it to move the window; hold or right-click it for the menu.", "setting description")], [I18n.tr("Toolbar", "setting name"), I18n.tr("Undo, files, word wrap and the window menu under the tabs.", "setting description")], [I18n.tr("Toolbar in Simple Mode", "setting name")], [I18n.tr("Opacity", "window opacity setting name"), I18n.tr("Lets the desktop show through the window.", "setting description")], [I18n.tr("Foreground Layers", "setting name"), I18n.tr("Keeps the document and panels solid when the window is see-through.", "setting description")], [I18n.tr("Layer Opacity", "foreground layer opacity setting name")], [I18n.tr("Background Blur", "setting name"), I18n.tr("Blurs what shows through the window. Needs an opacity below 100%.", "setting description")], [I18n.tr("Duration", "animation duration setting name")], [I18n.tr("Spring", "spring bounce setting name")], [I18n.tr("Ripple Effects", "setting name")], [I18n.tr("Reduce Motion", "setting name")], [I18n.tr("Focus Ring", "setting name"), I18n.tr("Outlines the control that has keyboard focus.", "setting description")], [I18n.tr("Thickness", "focus ring thickness setting name")], [I18n.tr("Color", "focus ring color setting name")], [I18n.tr("Scrollbars", "setting name")], [I18n.tr("Scroll Shadows", "setting name"), I18n.tr("Fades the edges of lists that scroll.", "setting description")]]
+            "rows": [[I18n.tr("Title Bar", "setting name"), I18n.tr("Off shows a slim handle instead. Drag it to move the window; hold or right-click it for the menu.", "setting description")], [I18n.tr("Title", "title bar text setting name"), [I18n.tr("What the title bar shows beside its buttons.", "setting description"), I18n.tr("Document", "title bar text option"), I18n.tr("App Name", "title bar text option"), I18n.tr("Off", "title bar text option")].join("\n")], [I18n.tr("Toolbar", "setting name"), I18n.tr("Undo, files, word wrap and the window menu under the tabs.", "setting description")], [I18n.tr("Toolbar in Simple Mode", "setting name")], [I18n.tr("Opacity", "window opacity setting name"), I18n.tr("Lets the desktop show through the window.", "setting description")], [I18n.tr("Foreground Layers", "setting name"), I18n.tr("Keeps the document and panels solid when the window is see-through.", "setting description")], [I18n.tr("Layer Opacity", "foreground layer opacity setting name")], [I18n.tr("Background Blur", "setting name"), I18n.tr("Blurs what shows through the window. Needs an opacity below 100%.", "setting description")], [I18n.tr("Duration", "animation duration setting name")], [I18n.tr("Spring", "spring bounce setting name")], [I18n.tr("Ripple Effects", "setting name")], [I18n.tr("Reduce Motion", "setting name")], [I18n.tr("Focus Ring", "setting name"), I18n.tr("Outlines the control that has keyboard focus.", "setting description")], [I18n.tr("Thickness", "focus ring thickness setting name")], [I18n.tr("Color", "focus ring color setting name")], [I18n.tr("Scrollbars", "setting name")], [I18n.tr("Scroll Shadows", "setting name"), I18n.tr("Fades the edges of lists that scroll.", "setting description")]]
         },
         {
             "page": "editor",
@@ -231,6 +240,29 @@ Rectangle {
         return StockTheme.presetLabel(name);
     }
 
+    readonly property var surfaceRoles: [
+        {
+            "role": "hostSurface",
+            "label": I18n.tr("Host", "surface role")
+        },
+        {
+            "role": "cardSurface",
+            "label": I18n.tr("Cards", "surface role")
+        },
+        {
+            "role": "chipSurface",
+            "label": I18n.tr("Chip", "surface role")
+        },
+        {
+            "role": "chipSurfaceNested",
+            "label": I18n.tr("Nested chip", "surface role")
+        },
+        {
+            "role": "tooltipSurface",
+            "label": I18n.tr("Tooltip", "surface role")
+        }
+    ]
+
     color: "transparent"
     Keys.onEscapePressed: back()
 
@@ -242,11 +274,35 @@ Rectangle {
         anchors.top: parent.top
         height: (root.expressive ? Style.fieldHeightLarge : Style.buttonHeightS) + Style.spacingS * 2
 
+        MouseArea {
+            anchors.fill: parent
+            enabled: root.windowControls !== null
+            onPressed: root.windowControls.tryStartMove()
+            onDoubleClicked: root.windowControls.tryToggleMaximize()
+        }
+
+        SettingsSearchField {
+            id: searchField
+
+            anchors.left: parent.left
+            anchors.leftMargin: sidebar.anchors.leftMargin
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: root.searchDrop
+            width: sidebar.width
+            visible: root.expressive && root.wide
+            query: root.query
+            onQueryEdited: text => root.query = text
+            onAccepted: root.openFirstMatch()
+        }
+
         DActionButton {
             id: backButton
 
+            readonly property real pageInset: host.x + pageArea.x + (pageArea.width - Math.min(pageArea.width, SettingsMetrics.contentMaxWidth)) / 2
+
             anchors.left: parent.left
-            anchors.leftMargin: Style.spacingS
+            // Beside the search field its glyph lines up with the page edge
+            anchors.leftMargin: searchField.visible ? pageInset - (buttonSize - iconSize) / 2 : Style.spacingS
             anchors.verticalCenter: parent.verticalCenter
             buttonSize: Style.buttonHeightS
             iconName: "arrow_back"
@@ -254,26 +310,11 @@ Rectangle {
             onClicked: root.back()
         }
 
-        SettingsSearchField {
-            id: searchField
-
+        StyledText {
             anchors.left: backButton.right
             anchors.leftMargin: Style.spacingS
-            anchors.verticalCenter: parent.verticalCenter
-            width: sidebar.anchors.leftMargin + sidebar.width - backButton.anchors.leftMargin - backButton.width - anchors.leftMargin
-            visible: root.expressive && root.wide
-            query: root.query
-            onQueryEdited: text => root.query = text
-            onAccepted: root.openFirstMatch()
-        }
-
-        StyledText {
-            readonly property real pageInset: host.x + pageArea.x + (pageArea.width - Math.min(pageArea.width, SettingsMetrics.contentMaxWidth)) / 2
-
-            anchors.left: searchField.visible ? parent.left : backButton.right
-            anchors.leftMargin: searchField.visible ? pageInset : Style.spacingS
             anchors.right: parent.right
-            anchors.rightMargin: Style.spacingL
+            anchors.rightMargin: Math.max(Style.spacingL, root.windowButtonsReserve)
             anchors.verticalCenter: parent.verticalCenter
             text: root.pages.find(entry => entry.id === root.shownPage)?.title ?? I18n.tr("Settings", "settings page title")
             color: Style.surfaceText
@@ -329,11 +370,12 @@ Rectangle {
         id: host
 
         x: root.wide ? sidebar.x + sidebar.width + root.inset : root.inset
-        y: header.height + Style.spacingXS
+        y: header.height + Style.spacingXS + root.searchDrop
         width: Math.max(0, root.width - x - root.inset)
         height: Math.max(0, root.height - y - root.inset)
         radius: EditorMetrics.cardRadius
-        color: Style.foregroundColor(Style.cardSurface, true)
+        // Light rows are the brightest tier, so the pane keeps the host tone under them
+        color: Style.lightSurfaces ? "transparent" : Style.foregroundColor(Style.cardSurface, true)
         clip: true
 
         // Pages bleed a focus gutter past their bounds, so the padding lives here.
@@ -343,7 +385,6 @@ Rectangle {
             anchors.fill: parent
             anchors.leftMargin: Style.spacingL
             anchors.rightMargin: Style.spacingL
-            anchors.topMargin: Style.spacingL - Style.spacingXS
         }
 
         Loader {
@@ -390,7 +431,6 @@ Rectangle {
             SettingsSidebar {
                 anchors.fill: parent
                 anchors.topMargin: Style.spacingXS
-                rowColor: Style.foregroundColor(Style.chipSurface, true)
                 expressive: true
                 showSearch: true
                 query: root.query
@@ -504,6 +544,32 @@ Rectangle {
             }
 
             SettingsCard {
+                title: I18n.tr("Surfaces", "settings section")
+
+                SettingsRow {
+                    body: SettingsSurfacePreview {
+                        width: parent.width
+                    }
+                }
+
+                Repeater {
+                    model: root.surfaceRoles
+
+                    SettingsSurfaceColorRow {
+                        required property var modelData
+
+                        text: modelData.label
+                        resetKeys: [`${modelData.role}Color`, `${modelData.role}CustomColor`]
+                        defaultColor: Defaults.surfaceFallback(modelData.role, Style, Style.lightSurfaces)
+                        currentMode: SettingsData[`${modelData.role}Color`]
+                        customColor: SettingsData[`${modelData.role}CustomColor`]
+                        onModeSelected: mode => SettingsData[`${modelData.role}Color`] = mode
+                        onCustomColorRequested: root.surfaceColorEditRequested(modelData.role, modelData.label, customColor || defaultColor.toString())
+                    }
+                }
+            }
+
+            SettingsCard {
                 title: I18n.tr("Typography", "settings section")
 
                 SettingsButtonGroupRow {
@@ -603,6 +669,16 @@ Rectangle {
                     description: I18n.tr("Off shows a slim handle instead. Drag it to move the window; hold or right-click it for the menu.", "setting description")
                     checked: SettingsData.titleBar
                     onToggled: checked => SettingsData.titleBar = checked
+                }
+
+                SettingsButtonGroupRow {
+                    text: I18n.tr("Title", "title bar text setting name")
+                    description: I18n.tr("What the title bar shows beside its buttons.", "setting description")
+                    visible: SettingsData.titleBar
+                    model: [I18n.tr("Document", "title bar text option"), I18n.tr("App Name", "title bar text option"), I18n.tr("Off", "title bar text option")]
+                    values: ["document", "app", "off"]
+                    value: SettingsData.titleBarText
+                    onValueSelected: value => SettingsData.titleBarText = value
                 }
 
                 SettingsToggleRow {

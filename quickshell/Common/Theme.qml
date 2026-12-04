@@ -11,6 +11,7 @@ import "../DCommon/Common/Surface.js" as Surface
 import "../DCommon/Common/Contrast.js" as Contrast
 import "../DCommon/Common/Accents.js" as Accents
 import "../DCommon/Common/Tonal.js" as Tonal
+import "SettingsDefaults.js" as Defaults
 
 // Ported from Dux Files. Only feeds DC.Style; app code reads Style.
 Singleton {
@@ -21,6 +22,8 @@ Singleton {
 
     // The shell clears this while no window exists so the DMS cache files are not watched at idle.
     property bool watching: true
+    // Set by the shell while settings shows: the surface role settings style only the settings view.
+    property bool settingsShown: false
 
     readonly property bool isLightMode: {
         switch (SettingsData.themeMode) {
@@ -137,11 +140,11 @@ Singleton {
     property color surfaceContainerHigh: currentThemeData.surfaceContainerHigh
     property color surfaceContainerHighest: currentThemeData.surfaceContainerHighest || surfaceContainerHigh
     readonly property var surfaceLadder: Tonal.surfaceLadder(surface, surfaceContainerLow, surfaceContainer, surfaceContainerHigh, surfaceContainerHighest)
-    readonly property color hostSurface: surfaceLadder.host
-    readonly property color cardSurface: surfaceLadder.card
-    readonly property color chipSurface: surfaceLadder.chip
-    readonly property color chipSurfaceNested: surfaceLadder.nested
-    readonly property color tooltipSurface: inverseSurface
+    readonly property color hostSurface: settingsSurface("hostSurface", surfaceLadder.host)
+    readonly property color cardSurface: settingsSurface("cardSurface", surfaceLadder.card)
+    readonly property color chipSurface: settingsSurface("chipSurface", surfaceLadder.chip)
+    readonly property color chipSurfaceNested: settingsSurface("chipSurfaceNested", surfaceLadder.nested)
+    readonly property color tooltipSurface: settingsSurface("tooltipSurface", inverseSurface)
     readonly property color tooltipText: Contrast.readableOn(tooltipSurface, [inverseOnSurface].concat(onContainerCandidates))
     property color inverseSurface: currentThemeData.inverseSurface || surfaceText
     property color inverseOnSurface: currentThemeData.inverseOnSurface || surface
@@ -295,6 +298,12 @@ Singleton {
         if (typeof value !== "number" || !isFinite(value))
             return 1;
         return Math.max(0, Math.min(1, value));
+    }
+
+    function settingsSurface(role, tone) {
+        if (!settingsShown)
+            return tone;
+        return Surface.roleColor(root, SettingsData[`${role}Color`], SettingsData[`${role}CustomColor`], Defaults.surfaceFallback(role, root, Tonal.isLight(surface)));
     }
 
     function foregroundColor(baseColor, floatingWindow = false) {

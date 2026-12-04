@@ -1344,9 +1344,13 @@ Item {
                 // Under the text: a negative z draws below the parent's own content.
                 Rectangle {
                     z: -1
-                    x: -textEdit.x
+                    readonly property real leftGap: root.toolbarLeftInset > 0 ? root.toolbarLeftInset + root.toolbarMargin : 0
+                    readonly property real rightGap: root.toolbarRightInset > 0 ? root.toolbarRightInset + root.toolbarMargin : 0
+
+                    // Spans the view and stops a toolbar margin short of the rail
+                    x: flickable.contentX - textEdit.x + leftGap
                     y: root.lineHighlightY
-                    width: Math.max(textEdit.width, flickable.width)
+                    width: flickable.width - leftGap - rightGap
                     height: root.lineHighlightHeight
                     visible: root.lineHighlightOn && root.doc.loaded
                     color: Style.surfaceTextHover

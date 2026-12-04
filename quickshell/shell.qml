@@ -94,6 +94,7 @@ ShellRoot {
         DC.Host.session = SessionService;
         DC.Host.cache = CacheData;
         Theme.watching = Qt.binding(() => windowLoader.active);
+        Theme.settingsShown = Qt.binding(() => (windowLoader.item as MainWindow)?.settingsOpen ?? false);
     }
 
     Connections {

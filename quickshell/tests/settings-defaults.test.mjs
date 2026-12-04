@@ -26,7 +26,7 @@ test("the comfortable defaults match the settings file defaults", () => {
     for (const key in Defaults.DEFAULTS) {
         const match = source.match(new RegExp(`^\\s+property (?!alias )\\w+ ${key}: (.+)$`, "m"));
         assert.ok(match, `${key} is not in the settings adapter`);
-        assert.equal(Number(match[1]), Defaults.value(key, "comfortable"), key);
+        assert.equal(JSON.parse(match[1]), Defaults.value(key, "comfortable"), key);
     }
 });
 

@@ -194,16 +194,27 @@ FloatingWindow {
         });
     }
 
-    function editSyntaxColor(role, label, current) {
+    function editColor(label, current, apply) {
         inputDialog.acceptLabel = I18n.tr("Apply", "button that applies a color");
         inputDialog.placeholderText = "#rrggbb";
-        inputDialog.show(I18n.tr("Color for %1", "dialog title; %1 is a syntax role such as keyword").arg(label), current, text => {
+        inputDialog.show(I18n.tr("Color for %1", "dialog title; %1 is a syntax or surface role").arg(label), current, text => {
             const color = text.trim();
             if (!/^#[0-9a-fA-F]{6}$/.test(color)) {
                 ToastService.showError(I18n.tr("Use a color like #3366cc.", "error for a malformed color"));
                 return;
             }
-            SettingsData.setSyntaxColor(role, color.toLowerCase());
+            apply(color.toLowerCase());
+        });
+    }
+
+    function editSyntaxColor(role, label, current) {
+        editColor(label, current, color => SettingsData.setSyntaxColor(role, color));
+    }
+
+    function editSurfaceColor(role, label, current) {
+        editColor(label, current, color => {
+            SettingsData[`${role}CustomColor`] = color;
+            SettingsData[`${role}Color`] = "custom";
         });
     }
 
@@ -446,12 +457,20 @@ FloatingWindow {
         DWindowHeader {
             id: header
 
+            // Settings shares this row, so the bar narrows to its buttons; its height stays so the editors do not relayout
+            readonly property bool integrated: window.settingsOpen && visible && !compositorDecorated
+
             anchors.top: handle.bottom
-            anchors.left: parent.left
             anchors.right: parent.right
+            width: integrated ? buttonsReserve : parent.width
+            z: integrated ? 1 : 0
+            transform: Translate {
+                y: header.integrated ? ((settingsLoader.item?.headerHeight ?? header.height) - header.height) / 2 : 0
+            }
             visible: SettingsData.titleBar
             height: visible ? implicitHeight : 0
-            verticalPadding: Style.spacingS
+            // Kept slim so the tabs sit closer to where they are under the grab handle
+            verticalPadding: collapsed ? Style.spacingS : Style.spacingXS
             controls: windowControls
             // Drawn by titleRow instead, next to its save button.
             title: ""
@@ -463,10 +482,13 @@ FloatingWindow {
         Row {
             id: titleRow
 
+            // Without the save button the text sits as far in as the close glyph on the other side
+            readonly property real inset: header.edgeInset + (titleSaveButton.visible ? 0 : (Style.buttonHeightXS - Style.iconSizeSmall) / 2)
+
             anchors.left: header.left
-            anchors.leftMargin: header.edgeInset
+            anchors.leftMargin: inset
             anchors.verticalCenter: header.verticalCenter
-            width: Math.max(0, header.width - header.edgeInset - header.buttonsReserve)
+            width: Math.max(0, header.width - inset - header.buttonsReserve)
             spacing: Style.spacingXS
             visible: !window.settingsOpen && header.visible && !header.collapsed
             LayoutMirroring.enabled: I18n.isRtl
@@ -476,7 +498,7 @@ FloatingWindow {
                 id: titleSaveButton
 
                 anchors.verticalCenter: parent.verticalCenter
-                visible: window.doc?.dirty ?? false
+                visible: (window.doc?.dirty ?? false) && SettingsData.titleBarText !== "app"
                 enabled: window.canSave
                 iconName: "save"
                 iconColor: Style.primary
@@ -487,8 +509,8 @@ FloatingWindow {
             StyledText {
                 anchors.verticalCenter: parent.verticalCenter
                 width: Math.max(0, titleRow.width - (titleSaveButton.visible ? titleSaveButton.width + titleRow.spacing : 0))
-                visible: !header.compositorDecorated
-                text: window.title
+                visible: !header.compositorDecorated && SettingsData.titleBarText !== "off"
+                text: SettingsData.titleBarText === "app" ? I18n.tr("Editor", "application name in the title bar") : window.title
                 font.pixelSize: Style.fontSizeLarge
                 font.weight: Style.fontWeightMedium
                 color: Style.surfaceText
@@ -504,6 +526,8 @@ FloatingWindow {
             opacity: window.settingsOpen ? 0 : 1
             enabled: !window.settingsOpen
             anchors.top: header.bottom
+            // The tabs sit centered in a taller strip; overlapping that slack centers the title bar between the window edge and the tabs
+            anchors.topMargin: visible && header.visible && !header.collapsed ? (tabStrip.tabHeight - tabStrip.implicitHeight) / 2 : 0
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.leftMargin: window.cardInset
@@ -673,7 +697,9 @@ FloatingWindow {
         Loader {
             id: settingsLoader
 
-            anchors.top: header.bottom
+            anchors.top: header.integrated ? handle.bottom : header.bottom
+            // Under the grab handle settings rides up so the pill sits as far above the search as the sidebar sits below it
+            anchors.topMargin: handle.visible ? Style.spacingXS + Style.bottomSheetHandleHeight / 2 - handle.height / 2 : 0
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
@@ -691,7 +717,10 @@ FloatingWindow {
                 page: window.settingsPage
                 onPageChanged: window.settingsPage = page
                 onCloseRequested: window.settingsOpen = false
+                windowButtonsReserve: header.integrated ? header.buttonsReserve : 0
+                windowControls: header.integrated ? windowControls : null
                 onColorEditRequested: (role, label, current) => window.editSyntaxColor(role, label, current)
+                onSurfaceColorEditRequested: (role, label, current) => window.editSurfaceColor(role, label, current)
             }
         }
 

@@ -50,6 +50,16 @@ Singleton {
     property alias colorSource: adapter.colorSource
     property alias presetTheme: adapter.presetTheme
     property alias language: adapter.language
+    property alias hostSurfaceColor: adapter.hostSurfaceColor
+    property alias hostSurfaceCustomColor: adapter.hostSurfaceCustomColor
+    property alias cardSurfaceColor: adapter.cardSurfaceColor
+    property alias cardSurfaceCustomColor: adapter.cardSurfaceCustomColor
+    property alias chipSurfaceColor: adapter.chipSurfaceColor
+    property alias chipSurfaceCustomColor: adapter.chipSurfaceCustomColor
+    property alias chipSurfaceNestedColor: adapter.chipSurfaceNestedColor
+    property alias chipSurfaceNestedCustomColor: adapter.chipSurfaceNestedCustomColor
+    property alias tooltipSurfaceColor: adapter.tooltipSurfaceColor
+    property alias tooltipSurfaceCustomColor: adapter.tooltipSurfaceCustomColor
 
     property alias interfaceStyle: adapter.interfaceStyle
     property alias density: adapter.density
@@ -58,6 +68,7 @@ Singleton {
     property alias fontWeight: adapter.fontWeight
     property alias fontScale: adapter.fontScale
     property alias titleBar: adapter.titleBar
+    property alias titleBarText: adapter.titleBarText
     property alias actionBarAdvanced: adapter.actionBarAdvanced
     property alias actionBarSimple: adapter.actionBarSimple
     property alias floatingWindowTransparency: adapter.floatingWindowTransparency
@@ -245,6 +256,17 @@ Singleton {
             property string presetTheme: "purple"
             // Empty follows the system locale.
             property string language: ""
+            // Settings view surface roles, stored as in DMS
+            property string hostSurfaceColor: "default"
+            property string hostSurfaceCustomColor: ""
+            property string cardSurfaceColor: "default"
+            property string cardSurfaceCustomColor: ""
+            property string chipSurfaceColor: "default"
+            property string chipSurfaceCustomColor: ""
+            property string chipSurfaceNestedColor: "default"
+            property string chipSurfaceNestedCustomColor: ""
+            property string tooltipSurfaceColor: "default"
+            property string tooltipSurfaceCustomColor: ""
 
             // "expressive" | "classic"
             property string interfaceStyle: "expressive"
@@ -257,6 +279,8 @@ Singleton {
             property real fontScale: 1.0
             // Off swaps the title bar for a grab handle.
             property bool titleBar: true
+            // "document" | "app" | "off"
+            property string titleBarText: "app"
             property bool actionBarAdvanced: true
             property bool actionBarSimple: false
             property real floatingWindowTransparency: 1.0

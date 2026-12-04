@@ -24,7 +24,7 @@ Item {
 
     readonly property bool shown: visible
     readonly property var paletteNames: Highlight.paletteNames
-    readonly property string codeBackground: SyntaxPalette.toHex(Style.chipSurface)
+    readonly property string codeBackground: SyntaxPalette.toHex(Style.surfaceLadder.chip)
     readonly property string linkColor: SyntaxPalette.toHex(Style.primary)
     readonly property string directory: root.doc.path.substring(0, root.doc.path.lastIndexOf("/"))
     // Each render lays the whole preview out on the UI thread, so larger documents wait longer.

@@ -10,7 +10,17 @@ var DEFAULTS = {
     floatingWindowTransparency: [1.0, 1.0, 1.0, 1.0],
     floatingWindowForegroundTransparency: [1.0, 1.0, 1.0, 1.0],
     motionDuration: [2, 2, 2, 2],
-    focusRingWidth: [1.5, 1.5, 1.5, 1.5]
+    focusRingWidth: [1.5, 1.5, 1.5, 1.5],
+    hostSurfaceColor: ["default", "default", "default", "default"],
+    hostSurfaceCustomColor: ["", "", "", ""],
+    cardSurfaceColor: ["default", "default", "default", "default"],
+    cardSurfaceCustomColor: ["", "", "", ""],
+    chipSurfaceColor: ["default", "default", "default", "default"],
+    chipSurfaceCustomColor: ["", "", "", ""],
+    chipSurfaceNestedColor: ["default", "default", "default", "default"],
+    chipSurfaceNestedCustomColor: ["", "", "", ""],
+    tooltipSurfaceColor: ["default", "default", "default", "default"],
+    tooltipSurfaceCustomColor: ["", "", "", ""]
 };
 
 // The DMS motion ladder in ms, to map the old animationDuration setting onto a step.
@@ -20,6 +30,22 @@ function motionStep(durationMs) {
     if (durationMs <= 0)
         return -1;
     return MOTION_STEP_MS.reduce((nearest, ms, step) => Math.abs(ms - durationMs) < Math.abs(MOTION_STEP_MS[nearest] - durationMs) ? step : nearest, 0);
+}
+
+// A settings surface role left on "default"; dark settings sit on Surface Container.
+function surfaceFallback(role, palette, light) {
+    switch (role) {
+    case "hostSurface":
+        return light ? palette.surfaceLadder.host : palette.surfaceContainer;
+    case "cardSurface":
+        return palette.surfaceLadder.card;
+    case "chipSurface":
+        return palette.surfaceLadder.chip;
+    case "chipSurfaceNested":
+        return palette.surfaceLadder.nested;
+    default:
+        return palette.inverseSurface;
+    }
 }
 
 function has(key) {
