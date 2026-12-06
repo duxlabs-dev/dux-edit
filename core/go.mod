@@ -5,7 +5,7 @@ go 1.27.3
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0
 	github.com/clipperhouse/uax29/v2 v2.7.0
-	github.com/duxlabs-dev/dux-go v1.6.3-0.20261120082559-3c9e1e8b53f6
+	github.com/duxlabs-dev/dux-go v1.6.3-0.20261202211837-7e490b384678
 	github.com/editorconfig/editorconfig-core-go/v2 v2.6.5
 	github.com/fsnotify/fsnotify v1.10.1
 	github.com/godbus/dbus/v5 v5.2.4

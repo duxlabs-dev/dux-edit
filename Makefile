@@ -55,6 +55,14 @@ update-common:
 update-qtbase:
 	git submodule update --remote --merge dux-qt-base
 
+DUX_GO_MODULES ?= dux-go
+
+# GOWORK=off so a local go.work never leaks checkout paths into go.mod/go.sum.
+.PHONY: update-go
+update-go:
+	cd core && GOWORK=off GOPROXY=direct go get $(addprefix github.com/duxlabs-dev/,$(addsuffix @master,$(DUX_GO_MODULES)))
+	cd core && GOWORK=off go mod tidy
+
 install-metainfo:
 	@install -D -m 644 $(ASSETS_DIR)/$(DESKTOP_ID).metainfo.xml $(DESTDIR)$(METAINFO_DIR)/$(DESKTOP_ID).metainfo.xml
 
@@ -93,5 +101,6 @@ help:
 	@echo "test fmt vet lint clean"
 	@echo "update-common  - Bump the dux-qml-common submodule"
 	@echo "update-qtbase  - Bump the dux-qt-base submodule"
+	@echo "update-go      - Bump dux-go to master (DUX_GO_MODULES=... to pick)"
 	@echo "install        - Binary, icon, desktop entry and metainfo under PREFIX=$(PREFIX), polkit policy in $(POLKIT_ACTIONS_DIR)"
 	@echo "uninstall      - Remove them"
