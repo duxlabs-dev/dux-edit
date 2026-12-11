@@ -18,33 +18,52 @@ Item {
     property int draggingIndex: -1
     property var order: []
     property var positions: []
+    property var widths: []
     property real dragX: 0
     property real pressOffset: 0
+    property bool populated: false
+    property bool snapScroll: false
+    property real entrySum: 0
+    property real closingCount: 0
     readonly property real tabSpacing: connected ? Style.spacingS : Style.spacingXS
     readonly property real tabHeight: connected ? Style.buttonHeightS : Style.buttonHeightXS
     readonly property real tabRadius: Style.cornerRadiusM
     readonly property real filletSize: connected ? Math.min(tabRadius, tabHeight / 2) : 0
     readonly property real tabMinWidth: Style.tabMinWidth * 2
     readonly property real tabMaxWidth: Style.fieldDefaultWidth
-    readonly property real addGap: Style.spacingS - Math.min(Style.spacingXS, filletSize)
-    readonly property real stripRoom: Math.max(0, width - addButton.width - addGap)
+    readonly property real focusHeadroom: Style.spacingXS
+    readonly property real tabAddGap: Style.spacingXS + Style.spacingXXS
+    readonly property real addGap: tabAddGap - filletSize
+    // Whole pixels so a fractional row width cannot sawtooth the strapline against stripRoom.
+    readonly property real stripRoom: Math.max(0, Math.floor(width - addButton.width - addGap))
     readonly property bool motion: !Style.reduceMotion && !Style.motionOff
-    // Eased on its own, so tabs resize when one opens or closes but follow a window resize at once.
-    property real shownCount: Math.max(1, tabRepeater.count)
-    readonly property real tabWidth: Math.round(Math.max(tabMinWidth, Math.min(tabMaxWidth, (stripRoom - filletSize * 2 - (shownCount - 1) * tabSpacing) / shownCount)))
+    // Where an eased contentX write is heading; layout() redirects if that overshoots nextMax.
+    property real scrollTarget: 0
+    // Exact fractional width keeps the right edge steady during resizes; layout() snaps each tab to integer pixels.
+    readonly property real effectiveCount: Math.max(1, entrySum, closingCount)
+    readonly property real tabWidth: Math.max(tabMinWidth, Math.min(tabMaxWidth, (stripRoom - filletSize * 2 - (effectiveCount - 1) * tabSpacing) / effectiveCount))
 
-    Behavior on shownCount {
-        enabled: row.motion
+    NumberAnimation {
+        id: closeAnim
 
-        DAnim {
-            duration: Style.expressiveDurations.expressiveFastSpatial
-            easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
-        }
+        target: row
+        property: "closingCount"
+        duration: Style.expressiveDurations.expressiveEffects
+        easing.type: Easing.BezierSpline
+        easing.bezierCurve: Style.expressiveCurves.expressiveEffects
+        onFinished: row.closingCount = 0
+    }
+
+    Timer {
+        id: populateTimer
+
+        interval: 0
+        onTriggered: row.populated = true
     }
 
     signal renameRequested(var doc)
 
-    implicitHeight: Style.buttonHeightS + Style.spacingXS
+    implicitHeight: Style.buttonHeightS
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
 
@@ -54,19 +73,63 @@ Item {
         }, (_, index) => index);
     }
 
+    function syncEntrySum() {
+        let sum = 0;
+        for (let i = 0; i < tabRepeater.count; i++) {
+            const item = tabRepeater.itemAt(i);
+            sum += item ? (item.entry ?? 1) : 1;
+        }
+        entrySum = sum;
+    }
+
+    // Behavior off: cancels a reveal that aimed past max while strip.width was still 0.
+    function snapContentX(value) {
+        scrollTarget = value;
+        snapScroll = true;
+        strip.contentX = value;
+        snapScroll = false;
+    }
+
     function layout() {
         let cursor = filletSize;
-        const next = [];
+        let placed = false;
+        const nextPos = [];
+        const nextWidth = [];
         for (const index of draggingIndex >= 0 ? order : identityOrder()) {
             const item = tabRepeater.itemAt(index);
             if (!item)
                 continue;
-            next[index] = cursor;
-            cursor += item.width + tabSpacing;
+            const entry = item.entry ?? 1;
+            if (placed)
+                cursor += tabSpacing * entry;
+            const left = Math.round(cursor);
+            cursor += tabWidth * entry;
+            const right = Math.round(cursor);
+            nextPos[index] = left;
+            nextWidth[index] = Math.max(0, right - left);
+            placed = true;
         }
-        positions = next;
-        strapline.width = tabRepeater.count > 0 ? Math.max(0, cursor - tabSpacing + filletSize) : 0;
-        strip.contentX = Math.min(strip.contentX, Math.max(0, strapline.width - strip.width));
+        positions = nextPos;
+        widths = nextWidth;
+        const prevMax = Math.max(0, strapline.width - strip.width);
+        // A strip that still fits is already at the scroll limit.
+        const pinnedRight = !LayoutMirroring.enabled && strip.contentX >= prevMax - 1;
+        strapline.width = placed ? Math.max(0, Math.round(cursor + filletSize)) : 0;
+        const nextMax = Math.max(0, strapline.width - strip.width);
+        if (pinnedRight && nextMax > prevMax && currentIndex === tabRepeater.count - 1) {
+            snapContentX(nextMax);
+            return;
+        }
+        // Content fits: snap so a mid-flight Behavior (contentX still 0) cannot keep going.
+        if (nextMax === 0) {
+            snapContentX(0);
+            return;
+        }
+        // Still overflowing: retarget the ease when it is heading past the new end.
+        if (Math.max(strip.contentX, scrollTarget) > nextMax) {
+            scrollTarget = nextMax;
+            strip.contentX = nextMax;
+        }
     }
 
     function reset() {
@@ -131,25 +194,32 @@ Item {
     }
 
     function reveal(index) {
+        if (strip.width <= 0)
+            return;
         const item = tabRepeater.itemAt(index);
         if (!item)
             return;
         const leftEdge = Math.max(0, item.x - filletSize);
         const rightEdge = Math.min(strapline.width, item.x + item.width + filletSize);
         if (leftEdge < strip.contentX) {
+            scrollTarget = leftEdge;
             strip.contentX = leftEdge;
             return;
         }
-        if (rightEdge > strip.contentX + strip.width)
-            strip.contentX = rightEdge - strip.width;
+        if (rightEdge > strip.contentX + strip.width) {
+            scrollTarget = rightEdge - strip.width;
+            strip.contentX = scrollTarget;
+        }
     }
 
     readonly property int currentIndex: Documents.currentIndex
     onCurrentIndexChanged: reveal(currentIndex)
     onConnectedChanged: layout()
     onFilletSizeChanged: layout()
+    onStripRoomChanged: layout()
     // Opened or shrinking tabs can push the current one out of view; look again once the positions are in.
     onTabWidthChanged: {
+        layout();
         if (draggingIndex < 0)
             Qt.callLater(row.revealCurrent);
     }
@@ -179,6 +249,7 @@ Item {
 
         anchors.left: parent.left
         anchors.top: parent.top
+        anchors.topMargin: -row.focusHeadroom
         anchors.bottom: parent.bottom
         width: Math.min(row.stripRoom, strapline.width)
         wheelEnabled: false
@@ -187,10 +258,15 @@ Item {
         flickableDirection: Flickable.HorizontalFlick
         contentWidth: strapline.width
         contentHeight: height
-        onWidthChanged: row.revealCurrent()
+        onWidthChanged: {
+            const max = Math.max(0, contentWidth - width);
+            if (max === 0 || contentX > max)
+                row.snapContentX(max);
+            row.revealCurrent();
+        }
 
         Behavior on contentX {
-            enabled: row.motion && row.draggingIndex < 0
+            enabled: row.motion && row.draggingIndex < 0 && !row.snapScroll
 
             DAnim {
                 duration: Style.expressiveDurations.expressiveEffects
@@ -199,7 +275,8 @@ Item {
         }
 
         function scrollBy(delta) {
-            contentX = Math.max(0, Math.min(Math.max(0, contentWidth - width), contentX - delta));
+            row.scrollTarget = Math.max(0, Math.min(Math.max(0, contentWidth - width), contentX - delta));
+            contentX = row.scrollTarget;
         }
 
         WheelHandler {
@@ -229,7 +306,33 @@ Item {
                 id: tabRepeater
 
                 model: Documents.tabModel
-                onItemRemoved: row.reset()
+                onCountChanged: {
+                    if (count === 0) {
+                        populateTimer.stop();
+                        closeAnim.stop();
+                        row.populated = false;
+                        row.entrySum = 0;
+                        row.closingCount = 0;
+                        return;
+                    }
+                    if (!row.populated)
+                        populateTimer.restart();
+                }
+                onItemRemoved: {
+                    const prev = row.effectiveCount;
+                    row.syncEntrySum();
+                    if (row.motion && row.populated && prev > row.entrySum) {
+                        closeAnim.stop();
+                        closeAnim.from = prev;
+                        closeAnim.to = row.entrySum;
+                        row.closingCount = prev;
+                        closeAnim.start();
+                    } else {
+                        closeAnim.stop();
+                        row.closingCount = 0;
+                    }
+                    row.reset();
+                }
 
                 StyledButton {
                     id: tab
@@ -240,6 +343,8 @@ Item {
                     readonly property bool current: index === Documents.currentIndex
                     readonly property bool dragging: row.draggingIndex === index
                     readonly property bool closable: tabRepeater.count > 1
+                    property real entry: 1
+                    property bool ready: false
                     readonly property real pillRadius: Style.pillControls ? Style.fullRadius(width, height) : Style.cornerRadiusL
                     readonly property color contentColor: {
                         if (row.connected)
@@ -250,8 +355,8 @@ Item {
                     x: row.physicalX(dragging ? row.dragX : (row.positions[index] ?? row.filletSize), width)
                     z: dragging ? 2 : current ? 1 : 0
                     focusPolicy: Qt.TabFocus
-                    implicitWidth: row.tabWidth
-                    y: row.connected ? row.height - height : (row.height - height) / 2
+                    implicitWidth: row.widths[index] ?? Math.round(row.tabWidth * entry)
+                    y: row.connected ? strapline.height - height : row.focusHeadroom + (row.height - height) / 2
                     implicitHeight: row.tabHeight
                     topLeftRadius: row.connected ? row.tabRadius : pillRadius
                     topRightRadius: row.connected ? row.tabRadius : pillRadius
@@ -265,12 +370,41 @@ Item {
                     Accessible.role: Accessible.PageTab
                     Accessible.name: tab.doc?.title ?? ""
                     Accessible.selected: current
-                    onWidthChanged: row.layout()
-                    Component.onCompleted: row.reset()
+                    onEntryChanged: {
+                        if (!ready)
+                            return;
+                        row.syncEntrySum();
+                        row.layout();
+                    }
+                    Component.onCompleted: {
+                        if (row.motion && row.populated) {
+                            entry = 0;
+                            entryAnim.start();
+                        }
+                        ready = true;
+                        row.syncEntrySum();
+                        row.reset();
+                    }
                     onClicked: Documents.activate(index)
                     onDoubleClicked: {
                         if (tab.doc?.isDraft)
                             row.renameRequested(tab.doc);
+                    }
+
+                    NumberAnimation {
+                        id: entryAnim
+
+                        target: tab
+                        property: "entry"
+                        from: 0
+                        to: 1
+                        duration: Style.expressiveDurations.expressiveEffects
+                        easing.type: Easing.BezierSpline
+                        easing.bezierCurve: Style.expressiveCurves.expressiveEffects
+                        onFinished: {
+                            if (tab.current)
+                                row.revealCurrent();
+                        }
                     }
 
                     // Concave flares that join the active tab into the toolbar row below.
@@ -280,6 +414,7 @@ Item {
                         y: tab.height - row.filletSize
                         width: row.filletSize
                         height: row.filletSize
+                        opacity: Math.min(1, tab.entry * 2)
                         visible: row.connected && tab.current && !tab.dragging && row.filletSize > 0
                         preferredRendererType: Shape.CurveRenderer
 
@@ -313,6 +448,7 @@ Item {
                         y: tab.height - row.filletSize
                         width: row.filletSize
                         height: row.filletSize
+                        opacity: Math.min(1, tab.entry * 2)
                         visible: row.connected && tab.current && !tab.dragging && row.filletSize > 0
                         preferredRendererType: Shape.CurveRenderer
 
@@ -354,6 +490,10 @@ Item {
 
                     StateLayer {
                         control: tab
+                        anchors.bottomMargin: row.connected ? Style.spacingXS : 0
+                        bottomLeftRadius: row.connected ? row.tabRadius : tab.bottomLeftRadius
+                        bottomRightRadius: row.connected ? row.tabRadius : tab.bottomRightRadius
+                        hovered: !(row.connected && tab.current) && tab.hovered
                         stateColor: tab.contentColor
                         tooltipText: tab.doc?.path ? AppPaths.shortenHome(tab.doc.path) : (title.truncated ? tab.doc?.title ?? null : null)
                     }
@@ -372,58 +512,64 @@ Item {
                         onTapped: eventPoint => row.openTabMenu(tab.doc, tab, eventPoint.position)
                     }
 
-                    Rectangle {
-                        id: dirtyDot
+                    Item {
+                        anchors.fill: parent
+                        clip: true
+                        opacity: Math.min(1, tab.entry * 2)
 
-                        anchors.left: parent.left
-                        anchors.leftMargin: visible ? Style.spacingM : 0
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: visible ? Style.spacingXS + Style.spacingXXS : 0
-                        height: width
-                        radius: height / 2
-                        color: row.connected && tab.current ? Style.primary : tab.contentColor
-                        visible: tab.doc?.dirty ?? false
-                    }
+                        Rectangle {
+                            id: dirtyDot
 
-                    StyledText {
-                        id: title
+                            anchors.left: parent.left
+                            anchors.leftMargin: visible ? Style.spacingM : 0
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: visible ? Style.spacingXS + Style.spacingXXS : 0
+                            height: width
+                            radius: height / 2
+                            color: row.connected && tab.current ? Style.primary : tab.contentColor
+                            visible: tab.doc?.dirty ?? false
+                        }
 
-                        anchors.left: dirtyDot.visible ? dirtyDot.right : parent.left
-                        anchors.leftMargin: dirtyDot.visible ? Style.spacingS : Style.spacingM
-                        anchors.right: tab.closable ? closeButton.left : parent.right
-                        anchors.rightMargin: tab.closable ? Style.spacingXXS : Style.spacingM
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: tab.doc?.title ?? ""
-                        color: tab.contentColor
-                        font.pixelSize: Style.fontSizeMedium
-                        font.weight: tab.current ? Style.fontWeightMedium : Style.fontWeight
-                        horizontalAlignment: Text.AlignLeft
-                        wrapMode: Text.NoWrap
-                        maximumLineCount: 1
-                        elide: Text.ElideRight
-                    }
+                        StyledText {
+                            id: title
 
-                    DActionButton {
-                        id: closeButton
+                            anchors.left: dirtyDot.visible ? dirtyDot.right : parent.left
+                            anchors.leftMargin: dirtyDot.visible ? Style.spacingS : Style.spacingM
+                            anchors.right: tab.closable ? closeButton.left : parent.right
+                            anchors.rightMargin: tab.closable ? Style.spacingXXS : Style.spacingM
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: tab.doc?.title ?? ""
+                            color: tab.contentColor
+                            font.pixelSize: Style.fontSizeMedium
+                            font.weight: tab.current ? Style.fontWeightMedium : Style.fontWeight
+                            horizontalAlignment: Text.AlignLeft
+                            wrapMode: Text.NoWrap
+                            maximumLineCount: 1
+                            elide: Text.ElideRight
+                        }
 
-                        anchors.right: parent.right
-                        anchors.rightMargin: Style.spacingXS
-                        anchors.verticalCenter: parent.verticalCenter
-                        visible: tab.closable
-                        buttonSize: Style.buttonHeightXXS
-                        iconName: "close"
-                        iconSize: Style.iconSizeSmall
-                        iconColor: tab.contentColor
-                        tooltipText: I18n.tr("Close Tab", "tooltip on the button closing a tab")
-                        onClicked: Documents.closeTab(tab.index, false)
+                        DActionButton {
+                            id: closeButton
+
+                            anchors.right: parent.right
+                            anchors.rightMargin: Style.spacingXS
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: tab.closable
+                            buttonSize: Style.buttonHeightXXS
+                            iconName: "close"
+                            iconSize: Style.iconSizeSmall
+                            iconColor: tab.contentColor
+                            tooltipText: I18n.tr("Close Tab", "tooltip on the button closing a tab")
+                            onClicked: Documents.closeTab(tab.index, false)
+                        }
                     }
 
                     Behavior on x {
                         enabled: row.draggingIndex >= 0 && !tab.dragging && row.motion
 
                         DAnim {
-                            duration: Style.expressiveDurations.expressiveFastSpatial
-                            easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
+                            duration: Style.expressiveDurations.expressiveEffects
+                            easing.bezierCurve: Style.expressiveCurves.expressiveEffects
                         }
                     }
 
@@ -460,7 +606,7 @@ Item {
         id: addButton
 
         anchors.left: strip.right
-        anchors.leftMargin: row.addGap
+        anchors.leftMargin: strapline.width > 0 ? row.addGap : 0
         anchors.verticalCenter: parent.verticalCenter
         focusPolicy: Qt.TabFocus
         buttonSize: Style.buttonHeightXS

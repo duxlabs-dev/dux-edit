@@ -508,7 +508,7 @@ FloatingWindow {
             opacity: window.inlineSettingsOpen ? 0 : 1
             enabled: !window.inlineSettingsOpen
             anchors.top: handle.bottom
-            anchors.topMargin: visible ? (handle.visible ? -Style.spacingXS : Style.spacingS) : 0
+            anchors.topMargin: visible ? (handle.visible ? 0 : Style.spacingM) : 0
             anchors.left: parent.left
             anchors.right: parent.right
             visible: window.tabRowShown
@@ -516,6 +516,7 @@ FloatingWindow {
 
             MouseArea {
                 anchors.fill: parent
+                anchors.topMargin: handle.visible ? 0 : -tabRow.anchors.topMargin
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 onPressed: mouse => {
                     if (mouse.button === Qt.LeftButton)
