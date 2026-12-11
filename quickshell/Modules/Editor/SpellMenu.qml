@@ -4,10 +4,11 @@ import QtQuick
 import qs.Common
 import qs.DCommon.Common
 import qs.DCommon.FileBrowser
+import qs.Modules
 import qs.Services
 
 // The editor's context menu: spelling suggestions for a misspelled word, then the clipboard actions.
-FileMenu {
+AppMenu {
     id: root
 
     required property EditorPane editor
@@ -23,8 +24,8 @@ FileMenu {
     readonly property bool hasSelection: editor.selectionEnd > editor.selectionStart
 
     // A Popup is not an Item, so it is held by a property and given the menu's parent to show in.
-    property FileMenu subMenu: FileMenu {
-        parent: root.parent
+    property FileMenu subMenu: AppMenu {
+        parent: root.homeParent ?? root.parent
 
         FileMenuItem {
             visible: root.subMenuKind === "lines"

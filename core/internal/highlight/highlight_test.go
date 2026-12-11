@@ -687,3 +687,43 @@ func TestMarkdownEditsReparseBlocks(t *testing.T) {
 	defer h.s.mu.Unlock()
 	assert.Greater(t, h.s.docs["d"].md.partial, 10)
 }
+
+func TestUntitledPasteRedetectsContent(t *testing.T) {
+	h := newHarness(t)
+	d := h.open("draft", "", "")
+	h.lines("draft", 0, 1)
+	assert.Equal(t, "plaintext", h.s.State("draft").Lexer)
+
+	pasted := "cd ~/dms\ngit add a.go\ngit commit -m \"hello\"\n"
+	h.edit("draft", d, 0, 0, pasted)
+	lines, _ := h.lines("draft", 0, 3)
+
+	st := h.s.State("draft")
+	assert.Equal(t, "bash", st.Lexer)
+	assert.Equal(t, SourceContent, st.LexerSource)
+	assert.Equal(t, TierExact, st.Tier)
+	assert.NotEmpty(t, lines[2].Spans)
+}
+
+func TestRedetectSkipsEditsPastHeadAndFilenameMatches(t *testing.T) {
+	h := newHarness(t)
+	body := strings.Repeat("plain note line with enough words to fill the head buffer.\n", 24)
+	draft := h.open("draft", "", body)
+	h.lines("draft", 0, 1)
+	assert.Equal(t, "plaintext", h.s.State("draft").Lexer)
+
+	tail := buffer.Len16(body)
+	h.edit("draft", draft, tail, 0, "cd ~/dms\ngit status\n")
+	h.lines("draft", 0, 1)
+	assert.Equal(t, "plaintext", h.s.State("draft").Lexer)
+
+	named := h.open("named", "notes.go", "")
+	h.lines("named", 0, 1)
+	assert.Equal(t, "go", h.s.State("named").Lexer)
+	assert.Equal(t, SourceFilename, h.s.State("named").LexerSource)
+
+	h.edit("named", named, 0, 0, "#!/bin/sh\necho hi\n")
+	h.lines("named", 0, 2)
+	assert.Equal(t, "go", h.s.State("named").Lexer)
+	assert.Equal(t, SourceFilename, h.s.State("named").LexerSource)
+}

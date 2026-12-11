@@ -68,7 +68,7 @@ Singleton {
     property alias fontWeight: adapter.fontWeight
     property alias fontScale: adapter.fontScale
     property alias titleBar: adapter.titleBar
-    property alias titleBarText: adapter.titleBarText
+    property alias settingsWindow: adapter.settingsWindow
     property alias actionBarAdvanced: adapter.actionBarAdvanced
     property alias actionBarSimple: adapter.actionBarSimple
     property alias floatingWindowTransparency: adapter.floatingWindowTransparency
@@ -79,6 +79,7 @@ Singleton {
     property alias reduceMotion: adapter.reduceMotion
     property alias springBounce: adapter.springBounce
     property alias enableRippleEffects: adapter.enableRippleEffects
+    property alias switchStateIcons: adapter.switchStateIcons
     property alias focusRingEnabled: adapter.focusRingEnabled
     property alias focusRingWidth: adapter.focusRingWidth
     property alias focusRingColor: adapter.focusRingColor
@@ -121,8 +122,20 @@ Singleton {
     function resetToDefault(keys: var): void {
         for (const key of [].concat(keys)) {
             if (hasSetting(key))
-                root[key] = defaultFor(key);
+                root.set(key, defaultFor(key));
         }
+    }
+
+    function resetAllToDefaults(): void {
+        density = Defaults.value("density", "comfortable");
+        for (const key of Defaults.allKeys()) {
+            if (key === "density")
+                continue;
+            root[key] = Defaults.value(key, density);
+        }
+        syntaxColors = ({});
+        markdownSplitRatio = 0.5;
+        markdownStackRatio = 0.5;
     }
 
     function setDensity(next: string): void {
@@ -183,7 +196,7 @@ Singleton {
             return;
         case "off":
             formatToolbarAdvanced = false;
-            formatToolbar = "bottom";
+            formatToolbar = "toolbar";
             return;
         }
     }
@@ -240,8 +253,8 @@ Singleton {
             property string markdownPreviewMode: "off"
             property real markdownSplitRatio: 0.5
             property real markdownStackRatio: 0.5
-            // Where the formatting toolbar sits: "bottom" | "top" | "left" | "right"
-            property string formatToolbar: "bottom"
+            // Where the formatting toolbar sits: "toolbar" | "top" | "bottom" | "left" | "right"
+            property string formatToolbar: "toolbar"
             property bool formatToolbarAdvanced: true
             property bool formatToolbarSimple: false
             property bool formatToolbarSearch: true
@@ -277,10 +290,10 @@ Singleton {
             property string fontSource: "auto"
             property int fontWeight: 400
             property real fontScale: 1.0
-            // Off swaps the title bar for a grab handle.
+            // Off swaps the window buttons for a grab handle.
             property bool titleBar: true
-            // "document" | "app" | "off"
-            property string titleBarText: "app"
+            // "inline" | "window"
+            property string settingsWindow: "inline"
             property bool actionBarAdvanced: true
             property bool actionBarSimple: false
             property real floatingWindowTransparency: 1.0
@@ -293,6 +306,7 @@ Singleton {
             // 0 smooth, 1 balanced, 2 playful
             property int springBounce: 1
             property bool enableRippleEffects: true
+            property bool switchStateIcons: false
             property bool focusRingEnabled: true
             property real focusRingWidth: 1.5
             // "primary" | "secondary" | "outline" | "surfaceText"

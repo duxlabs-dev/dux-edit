@@ -23,6 +23,9 @@ FloatingWindow {
     readonly property bool canEdit: hasEditor && !doc.readOnly
     property bool settingsOpen: false
     property string settingsPage: ""
+    readonly property bool settingsPopout: SettingsData.settingsWindow === "window"
+    readonly property bool inlineSettingsOpen: settingsOpen && !settingsPopout
+    readonly property bool popoutSettingsOpen: settingsOpen && settingsPopout
     // An open dialog owns the keyboard; Ctrl+W or Ctrl+Q behind it would act on what it asks about.
     readonly property bool dialogOpen: prompt.opened || inputDialog.opened
     readonly property int recentLimit: 10
@@ -41,8 +44,9 @@ FloatingWindow {
     readonly property bool showTabs: !(Documents.simple && Documents.tabs.length === 1)
     readonly property bool actionBarOn: SettingsData.actionBarShown(Documents.simple)
     readonly property bool formatToolbarOn: SettingsData.formatToolbarShown(Documents.simple)
-    // Without the action row the menu button moves up to the tab row, which then stays even with no tabs shown.
-    readonly property bool tabRowShown: showTabs || !actionBarOn
+    readonly property bool inlineFormatOn: actionBarOn && formatToolbarOn && SettingsData.formatToolbar === "toolbar" && (doc?.editor?.formatTarget ?? false)
+    // Stays visible when tabs, window buttons, or the fallback menu button live on this row.
+    readonly property bool tabRowShown: showTabs || !actionBarOn || header.ownButtons
     readonly property bool canSave: doc !== null && doc.loaded && (doc.dirty || (doc.isDraft && doc.charCount > 0))
     readonly property real handleMenuWidth: Style.spacingXL * 9
     property bool scratchpadAsking: false
@@ -55,7 +59,8 @@ FloatingWindow {
     function callPane(name) {
         if (!canCall(name))
             return;
-        settingsOpen = false;
+        if (inlineSettingsOpen)
+            settingsOpen = false;
         doc.editor[name]();
     }
 
@@ -127,9 +132,9 @@ FloatingWindow {
         doc?.editor?.focusEditor();
     }
 
-    function openHandleMenu(at) {
+    function openHandleMenu(source, at) {
         askScratchpad();
-        const point = handle.mapToItem(root, at.x, at.y);
+        const point = source.mapToItem(root, at.x, at.y);
         handleMenu.openAt(Math.max(0, Math.min(root.width - handleMenu.width, point.x - handleMenu.width / 2)), point.y);
     }
 
@@ -154,9 +159,10 @@ FloatingWindow {
         });
     }
 
-    function openMenuBelow(menu, button) {
-        const point = button.mapToItem(root, button.width, button.height);
-        menu.openAt(point.x - menu.width, point.y);
+    function openMenuBelow(menu, button, alignLeft) {
+        const point = button.mapToItem(root, alignLeft ? 0 : button.width, button.height);
+        const rawX = alignLeft ? point.x : point.x - menu.width;
+        menu.openAt(Math.max(Style.spacingS, Math.min(root.width - menu.width - Style.spacingS, rawX)), point.y);
     }
 
     function cycleTab(step) {
@@ -166,14 +172,16 @@ FloatingWindow {
     function openFind(withReplace) {
         if (!hasEditor)
             return;
-        settingsOpen = false;
+        if (inlineSettingsOpen)
+            settingsOpen = false;
         doc.editor.openFind(withReplace);
     }
 
     function goToLine() {
         if (!hasEditor)
             return;
-        settingsOpen = false;
+        if (inlineSettingsOpen)
+            settingsOpen = false;
         const target = doc;
         inputDialog.acceptLabel = I18n.tr("Go", "button that moves the cursor to a line");
         inputDialog.placeholderText = I18n.tr("Line or line:column", "placeholder of the go to line field");
@@ -215,6 +223,20 @@ FloatingWindow {
         editColor(label, current, color => {
             SettingsData[`${role}CustomColor`] = color;
             SettingsData[`${role}Color`] = "custom";
+        });
+    }
+
+    function confirmResetSettings() {
+        prompt.ask({
+            "title": I18n.tr("Reset All Settings?", "dialog title confirming resetting every setting to defaults"),
+            "message": I18n.tr("All preferences and custom colors will be restored to their default values.", "dialog message confirming resetting every setting"),
+            "actions": [
+                {
+                    "label": I18n.tr("Reset All", "destructive button that resets every setting to defaults"),
+                    "danger": true,
+                    "run": () => SettingsData.resetAllToDefaults()
+                }
+            ]
         });
     }
 
@@ -440,6 +462,8 @@ FloatingWindow {
     Item {
         id: root
 
+        readonly property bool isFloatingWindowSurface: true
+
         anchors.fill: parent
 
         WindowHandle {
@@ -451,97 +475,85 @@ FloatingWindow {
             visible: !SettingsData.titleBar
             height: visible ? implicitHeight : 0
             controls: windowControls
-            onMenuRequested: at => window.openHandleMenu(at)
+            onMenuRequested: at => window.openHandleMenu(handle, at)
         }
 
         DWindowHeader {
             id: header
 
-            // Settings shares this row, so the bar narrows to its buttons; its height stays so the editors do not relayout
-            readonly property bool integrated: window.settingsOpen && visible && !compositorDecorated
+            // Shares the top row with either the tab bar or inline settings.
+            readonly property bool ownButtons: visible && !compositorDecorated
 
             anchors.top: handle.bottom
             anchors.right: parent.right
-            width: integrated ? buttonsReserve : parent.width
-            z: integrated ? 1 : 0
+            width: ownButtons ? buttonsReserve : 0
+            z: ownButtons ? 1 : 0
             transform: Translate {
-                y: header.integrated ? ((settingsLoader.item?.headerHeight ?? header.height) - header.height) / 2 : 0
+                y: window.inlineSettingsOpen ? ((settingsLoader.item?.headerHeight ?? header.height) - header.height) / 2 : (tabRow.visible ? tabRow.anchors.topMargin + (tabRow.height - header.height) / 2 : 0)
             }
-            visible: SettingsData.titleBar
+            visible: SettingsData.titleBar && !compositorDecorated
             height: visible ? implicitHeight : 0
-            // Kept slim so the tabs sit closer to where they are under the grab handle
-            verticalPadding: collapsed ? Style.spacingS : Style.spacingXS
+            verticalPadding: Style.spacingXS
             controls: windowControls
-            // Drawn by titleRow instead, next to its save button.
             title: ""
-            titleAlignment: Text.AlignLeft
             onCloseRequested: window.closeRequested(false)
         }
 
-        // Stays the window drag area; only the save button takes presses.
-        Row {
-            id: titleRow
-
-            // Without the save button the text sits as far in as the close glyph on the other side
-            readonly property real inset: header.edgeInset + (titleSaveButton.visible ? 0 : (Style.buttonHeightXS - Style.iconSizeSmall) / 2)
-
-            anchors.left: header.left
-            anchors.leftMargin: inset
-            anchors.verticalCenter: header.verticalCenter
-            width: Math.max(0, header.width - inset - header.buttonsReserve)
-            spacing: Style.spacingXS
-            visible: !window.settingsOpen && header.visible && !header.collapsed
-            LayoutMirroring.enabled: I18n.isRtl
-            LayoutMirroring.childrenInherit: true
-
-            DActionButton {
-                id: titleSaveButton
-
-                anchors.verticalCenter: parent.verticalCenter
-                visible: (window.doc?.dirty ?? false) && SettingsData.titleBarText !== "app"
-                enabled: window.canSave
-                iconName: "save"
-                iconColor: Style.primary
-                tooltipText: Shortcuts.hint("save") ? I18n.tr("Save (%1)", "tooltip on the save button by the title; %1 is its shortcut").arg(Shortcuts.hint("save")) : I18n.tr("Save", "tooltip on the save button by the title")
-                onClicked: window.barAction("save")
-            }
-
-            StyledText {
-                anchors.verticalCenter: parent.verticalCenter
-                width: Math.max(0, titleRow.width - (titleSaveButton.visible ? titleSaveButton.width + titleRow.spacing : 0))
-                visible: !header.compositorDecorated && SettingsData.titleBarText !== "off"
-                text: SettingsData.titleBarText === "app" ? I18n.tr("Editor", "application name in the title bar") : window.title
-                font.pixelSize: Style.fontSizeLarge
-                font.weight: Style.fontWeightMedium
-                color: Style.surfaceText
-                elide: Text.ElideRight
-                wrapMode: Text.NoWrap
-            }
-        }
-
-        // Hidden under settings, or they show through a see-through page.
+        // Hidden under inline settings, or they show through a see-through page.
         Item {
             id: tabRow
 
-            opacity: window.settingsOpen ? 0 : 1
-            enabled: !window.settingsOpen
-            anchors.top: header.bottom
-            // The tabs sit centered in a taller strip; overlapping that slack centers the title bar between the window edge and the tabs
-            anchors.topMargin: visible && header.visible && !header.collapsed ? (tabStrip.tabHeight - tabStrip.implicitHeight) / 2 : 0
+            readonly property real rightReserve: (header.ownButtons ? header.buttonsReserve + windowDivider.width + Style.spacingXS : Style.spacingS) + (tabMenuButton.visible ? tabMenuButton.width + Style.spacingXS : 0)
+
+            opacity: window.inlineSettingsOpen ? 0 : 1
+            enabled: !window.inlineSettingsOpen
+            anchors.top: handle.bottom
+            anchors.topMargin: visible ? (handle.visible ? -Style.spacingXS : Style.spacingS) : 0
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.leftMargin: window.cardInset
-            anchors.rightMargin: window.cardInset
             visible: window.tabRowShown
             height: visible ? tabStrip.implicitHeight : 0
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                onPressed: mouse => {
+                    if (mouse.button === Qt.LeftButton)
+                        windowControls.tryStartMove();
+                }
+                onClicked: mouse => {
+                    if (mouse.button === Qt.RightButton)
+                        window.openHandleMenu(tabRow, Qt.point(mouse.x, mouse.y));
+                }
+                onDoubleClicked: mouse => {
+                    if (mouse.button === Qt.LeftButton)
+                        windowControls.tryToggleMaximize();
+                }
+            }
+
+            DActionButton {
+                id: recentButton
+
+                anchors.left: parent.left
+                anchors.leftMargin: Style.spacingS
+                anchors.verticalCenter: parent.verticalCenter
+                buttonSize: Style.buttonHeightS
+                focusPolicy: Qt.TabFocus
+                enabled: SessionData.recentFiles.length > 0
+                iconName: "history"
+                tooltipText: I18n.tr("Recent Files", "tooltip on the recent files button")
+                onClicked: window.openMenuBelow(recentMenu, recentButton, !I18n.isRtl)
+            }
 
             TabStrip {
                 id: tabStrip
 
                 anchors.top: parent.top
-                anchors.left: parent.left
-                anchors.right: tabMenuButton.visible ? tabMenuButton.left : parent.right
-                anchors.rightMargin: tabMenuButton.visible ? Style.spacingXS : 0
+                anchors.left: recentButton.right
+                anchors.leftMargin: Style.spacingXS
+                anchors.right: parent.right
+                anchors.rightMargin: tabRow.rightReserve
+                connected: window.actionBarOn
                 visible: window.showTabs
                 onRenameRequested: target => window.renameDraft(target)
             }
@@ -549,52 +561,65 @@ FloatingWindow {
             DActionButton {
                 id: tabMenuButton
 
-                anchors.right: parent.right
+                anchors.right: windowDivider.visible ? windowDivider.left : parent.right
+                anchors.rightMargin: windowDivider.visible ? Style.spacingXS : Style.spacingS
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !window.actionBarOn
+                buttonSize: Style.buttonHeightS
                 focusPolicy: Qt.TabFocus
                 iconName: "more_vert"
                 tooltipText: I18n.tr("Menu", "tooltip on the window menu button")
-                onClicked: window.openMenuBelow(windowMenu, tabMenuButton)
+                onClicked: window.openMenuBelow(windowMenu, tabMenuButton, false)
+            }
+
+            Rectangle {
+                id: windowDivider
+
+                anchors.right: parent.right
+                anchors.rightMargin: header.buttonsReserve
+                anchors.verticalCenter: parent.verticalCenter
+                visible: header.ownButtons
+                width: Style.outlineWidth
+                height: Style.iconSizeSmall
+                color: Style.outlineVariant
             }
         }
 
         ActionBar {
             id: actionBar
 
-            opacity: window.settingsOpen ? 0 : 1
-            enabled: !window.settingsOpen
+            opacity: window.inlineSettingsOpen ? 0 : 1
+            enabled: !window.inlineSettingsOpen
             anchors.top: tabRow.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.topMargin: window.tabRowShown ? Style.spacingXS : 0
-            anchors.leftMargin: window.cardInset
-            anchors.rightMargin: window.cardInset
             visible: window.actionBarOn
             height: visible ? implicitHeight : 0
             doc: window.doc
             canSave: window.canSave
+            formatShown: window.inlineFormatOn
+            windowControls: windowControls
             previewSegments: window.previewSegments
             previewIndex: window.previewIndex
             previewIcons: window.previewIcons
             previewLabels: window.previewLabels
             onActionRequested: id => window.barAction(id)
+            onFormatRequested: kind => window.doc?.editor?.format(kind)
             onSegmentChosen: index => window.chooseSegment(index)
-            onPreviewMenuRequested: button => window.openMenuBelow(previewMenu, button)
-            onRecentMenuRequested: button => window.openMenuBelow(recentMenu, button)
-            onWindowMenuRequested: button => window.openMenuBelow(windowMenu, button)
+            onPreviewMenuRequested: button => window.openMenuBelow(previewMenu, button, false)
+            onWindowMenuRequested: button => window.openMenuBelow(windowMenu, button, false)
         }
 
         CardSegment {
             id: card
 
-            opacity: window.settingsOpen ? 0 : 1
-            first: !window.actionBarOn
+            opacity: window.inlineSettingsOpen ? 0 : 1
+            first: true
             anchors.top: actionBar.bottom
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: status.top
-            anchors.topMargin: window.actionBarOn ? Style.groupedListGap : (window.tabRowShown ? Style.spacingXS : 0)
+            anchors.topMargin: window.actionBarOn ? Style.spacingS : (window.tabRowShown ? Style.spacingXS : 0)
             anchors.leftMargin: window.cardInset
             anchors.rightMargin: window.cardInset
             anchors.bottomMargin: Style.groupedListGap
@@ -665,7 +690,7 @@ FloatingWindow {
                         onVisibleChanged: paneLoader.focusIfShown()
 
                         function focusIfShown() {
-                            if (!paneLoader.visible || window.settingsOpen)
+                            if (!paneLoader.visible || window.inlineSettingsOpen)
                                 return;
                             paneLoader.item?.focusEditor();
                         }
@@ -681,8 +706,8 @@ FloatingWindow {
         StatusBar {
             id: status
 
-            opacity: window.settingsOpen ? 0 : 1
-            enabled: !window.settingsOpen
+            opacity: window.inlineSettingsOpen ? 0 : 1
+            enabled: !window.inlineSettingsOpen
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
@@ -697,16 +722,16 @@ FloatingWindow {
         Loader {
             id: settingsLoader
 
-            anchors.top: header.integrated ? handle.bottom : header.bottom
+            anchors.top: handle.bottom
             // Under the grab handle settings rides up so the pill sits as far above the search as the sidebar sits below it
             anchors.topMargin: handle.visible ? Style.spacingXS + Style.bottomSheetHandleHeight / 2 - handle.height / 2 : 0
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            active: window.settingsOpen
+            active: window.inlineSettingsOpen
             onLoaded: item.focusPage()
             onActiveChanged: {
-                if (!active)
+                if (!active && !window.popoutSettingsOpen)
                     window.doc?.editor?.focusEditor();
             }
 
@@ -717,10 +742,28 @@ FloatingWindow {
                 page: window.settingsPage
                 onPageChanged: window.settingsPage = page
                 onCloseRequested: window.settingsOpen = false
-                windowButtonsReserve: header.integrated ? header.buttonsReserve : 0
-                windowControls: header.integrated ? windowControls : null
+                windowButtonsReserve: header.ownButtons ? header.buttonsReserve : 0
+                windowControls: header.ownButtons ? windowControls : null
                 onColorEditRequested: (role, label, current) => window.editSyntaxColor(role, label, current)
                 onSurfaceColorEditRequested: (role, label, current) => window.editSurfaceColor(role, label, current)
+                onResetAllRequested: window.confirmResetSettings()
+            }
+        }
+
+        Loader {
+            id: settingsWindowLoader
+
+            active: window.popoutSettingsOpen
+            onLoaded: item.focusPage()
+
+            sourceComponent: SettingsWindow {
+                parentWindow: window
+                page: window.settingsPage
+                onPageChanged: window.settingsPage = page
+                onCloseRequested: {
+                    if (window.popoutSettingsOpen)
+                        window.settingsOpen = false;
+                }
             }
         }
 
@@ -728,7 +771,7 @@ FloatingWindow {
         DropArea {
             id: fileDrop
 
-            anchors.top: header.bottom
+            anchors.top: handle.bottom
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
@@ -742,7 +785,8 @@ FloatingWindow {
                 if (paths.length === 0)
                     return;
                 drop.acceptProposedAction();
-                window.settingsOpen = false;
+                if (window.inlineSettingsOpen)
+                    window.settingsOpen = false;
                 Documents.openPaths(paths, 0, 0);
             }
 
@@ -755,8 +799,8 @@ FloatingWindow {
             }
         }
 
-        // Open, recent, save, undo, redo and wrap show here only while the action row that holds them is hidden.
-        FileMenu {
+        // Open, save, undo, redo and wrap show here only while the action row that holds them is hidden.
+        AppMenu {
             id: windowMenu
 
             width: window.menuWidth
@@ -771,7 +815,7 @@ FloatingWindow {
 
             FileMenuItem {
                 iconName: "history"
-                visible: !window.actionBarOn
+                visible: !window.tabRowShown
                 enabled: SessionData.recentFiles.length > 0
                 submenu: true
                 text: I18n.tr("Open Recent", "window menu item")
@@ -925,6 +969,18 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "toggleFormatToolbar")
             }
 
+            FileMenuItem {
+                iconName: "dock_to_bottom"
+                visible: SettingsData.formatToolbar === "toolbar"
+                text: I18n.tr("Float Formatting Toolbar", "window menu item that separates the formatting toolbar into a floating bar")
+                onClicked: {
+                    windowMenu.close();
+                    SettingsData.formatToolbar = "bottom";
+                    if (!window.formatToolbarOn)
+                        SettingsData.setFormatToolbarShown(Documents.simple, true);
+                }
+            }
+
             FileMenuDivider {}
 
             FileMenuItem {
@@ -993,17 +1049,22 @@ FloatingWindow {
             }
         }
 
-        FileMenu {
+        AppMenu {
             id: handleMenu
 
             width: window.handleMenuWidth
             padding: 0
+            blurTargets: [windowCard, scratchpadCard]
             background: Item {
                 MenuGroupCard {
+                    id: windowCard
+
                     group: windowGroup
                 }
 
                 MenuGroupCard {
+                    id: scratchpadCard
+
                     group: scratchpadGroup
                 }
             }
@@ -1051,7 +1112,7 @@ FloatingWindow {
             }
         }
 
-        FileMenu {
+        AppMenu {
             id: previewMenu
 
             width: window.menuWidth
@@ -1074,7 +1135,7 @@ FloatingWindow {
             }
         }
 
-        FileMenu {
+        AppMenu {
             id: recentMenu
 
             width: window.menuWidth
@@ -1089,7 +1150,8 @@ FloatingWindow {
                     text: AppPaths.baseName(modelData) + "  ·  " + AppPaths.shortenHome(AppPaths.dirName(modelData))
                     onClicked: {
                         recentMenu.close();
-                        window.settingsOpen = false;
+                        if (window.inlineSettingsOpen)
+                            window.settingsOpen = false;
                         Documents.openPaths([modelData], 0, 0, true);
                     }
                 }
@@ -1107,7 +1169,7 @@ FloatingWindow {
             }
         }
 
-        FileMenu {
+        AppMenu {
             id: linesMenu
 
             width: window.menuWidth

@@ -36,15 +36,15 @@ SettingsPage {
         return entry.label.toLowerCase().includes(query) || Shortcuts.keysFor(entry, vimKeys).some(key => key.toLowerCase().includes(query));
     }
 
-    SettingsCard {
-        VimKeysToggle {}
-    }
-
     DSearchField {
         id: search
 
         width: parent.width
         placeholderText: I18n.tr("Search shortcuts", "placeholder of the shortcut search field")
+    }
+
+    SettingsCard {
+        VimKeysToggle {}
     }
 
     StyledText {

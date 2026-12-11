@@ -88,6 +88,7 @@ SettingsPage {
     SettingsCard {
         SettingsToggleRow {
             text: I18n.tr("Syntax Highlighting", "setting name")
+            settingKey: "highlightEnabled"
             checked: SettingsData.highlightEnabled
             onToggled: checked => SettingsData.highlightEnabled = checked
         }

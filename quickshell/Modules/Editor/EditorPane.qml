@@ -61,7 +61,7 @@ Item {
     readonly property bool minimapShown: minimapReserved && shown
 
     readonly property bool formatTarget: markdown || root.doc.isDraft || lexer === "plaintext"
-    readonly property bool toolbarOn: formatTarget && SettingsData.formatToolbarShown(simple)
+    readonly property bool toolbarOn: formatTarget && SettingsData.formatToolbarShown(simple) && SettingsData.formatToolbar !== "toolbar"
     readonly property var formatActions: [
         {
             "id": "bold",
@@ -184,6 +184,8 @@ Item {
     readonly property var mirror: ({
             "index": LineIndex.create(""),
             "loading": false,
+            "revealCursor": false,
+            "staleView": false,
             "docId": "",
             "builtFirst": 0,
             "builtLast": -1,
@@ -528,6 +530,7 @@ Item {
     function focusEditor() {
         if (previewOnly)
             return;
+        mirror.revealCursor = false;
         textEdit.forceActiveFocus();
     }
 
@@ -678,10 +681,15 @@ Item {
 
     function applyLoadedText(text) {
         mirror.loading = true;
+        mirror.revealCursor = false;
         hasSeparators = /[\u2028\u2029\ufdd0\ufdd1]/.test(text);
         mirror.index = LineIndex.create(text);
         // Before the text goes in: a gutter that widens afterwards would lay the whole document out again.
         root.doc.lineCount = mirror.index.count;
+        if (flickable.width > 0) {
+            resizeTimer.stop();
+            wrapWidth = flickable.width;
+        }
         large = text.length > wrapLimit;
         textEdit.text = text;
         // TextEdit reports NBSP as a space and line separators as "\n"; the lines must match what it reports.
@@ -728,6 +736,8 @@ Item {
     function contentsEdited(position, removed, added) {
         if (mirror.loading)
             return;
+        if (textEdit.activeFocus)
+            mirror.revealCursor = true;
         const lines = applyChange({
             "start": position,
             "removed": removed,
@@ -806,6 +816,10 @@ Item {
             doc.selectionLength = selected - surrogatePairs(mirror.index.text(textEdit.selectionStart, textEdit.selectionEnd));
         currentLine = line;
         mirror.cursorLine = line;
+        if (mirror.revealCursor && textEdit.activeFocus) {
+            mirror.revealCursor = false;
+            revealRect(textEdit.cursorRectangle);
+        }
         // On every move, not only a new line: the core skips the word being typed by its column.
         sendSpellView();
         placeLineHighlight();
@@ -917,8 +931,14 @@ Item {
     }
 
     function refreshView(force) {
-        if (mirror.loading || !shown || flickable.height <= 0)
+        if (mirror.loading)
             return;
+        if (!shown || flickable.height <= 0) {
+            if (force)
+                mirror.staleView = true;
+            return;
+        }
+        mirror.staleView = false;
         const top = flickable.contentY;
         const bottom = top + flickable.height;
         const index = mirror.index;
@@ -1106,15 +1126,16 @@ Item {
     }
 
     onShownChanged: {
-        if (shown) {
-            refreshView(true);
+        mirror.revealCursor = false;
+        if (!shown)
             return;
+        if (wrapping && flickable.width > 0 && wrapWidth !== flickable.width) {
+            resizeTimer.stop();
+            wrapWidth = flickable.width;
+            mirror.staleView = true;
         }
-        // A hidden tab keeps its text and formats but no gutter items.
-        slots = [];
-        mirror.builtLast = -1;
-        mirror.decorated.clear();
-        bracketMatcher.update(null);
+        if (mirror.builtLast < 0 || mirror.staleView)
+            refreshView(true);
     }
     onLexerChanged: updateBrackets()
     onTierChanged: updateBrackets()
@@ -1263,10 +1284,11 @@ Item {
             }
             onHeightChanged: root.refreshView(true)
             onWidthChanged: {
-                if (root.wrapping && root.wrapWidth > 0) {
+                if (root.wrapping && root.wrapWidth > 0 && root.shown && !root.mirror.loading && root.doc.loaded) {
                     resizeTimer.restart();
                     return;
                 }
+                resizeTimer.stop();
                 root.wrapWidth = width;
                 if (root.wrapping)
                     root.refreshView(true);
@@ -1326,12 +1348,18 @@ Item {
                 }
 
                 // Qt emits all three on most keystrokes; one update reads them after the edit is mirrored.
-                onCursorPositionChanged: Qt.callLater(root.updateCursor)
+                onCursorPositionChanged: {
+                    if (!root.mirror.loading && activeFocus)
+                        root.mirror.revealCursor = true;
+                    Qt.callLater(root.updateCursor);
+                }
                 onSelectionStartChanged: Qt.callLater(root.updateCursor)
                 onSelectionEndChanged: Qt.callLater(root.updateCursor)
                 onCursorRectangleChanged: {
-                    if (!root.mirror.loading && activeFocus)
-                        root.revealRect(cursorRectangle);
+                    if (root.mirror.loading || !root.mirror.revealCursor || !activeFocus)
+                        return;
+                    root.mirror.revealCursor = false;
+                    root.revealRect(cursorRectangle);
                 }
                 onTabStopDistanceChanged: root.refreshView(true)
                 onLeftPaddingChanged: root.refreshView(true)
@@ -1344,14 +1372,15 @@ Item {
                 // Under the text: a negative z draws below the parent's own content.
                 Rectangle {
                     z: -1
-                    readonly property real leftGap: root.toolbarLeftInset > 0 ? root.toolbarLeftInset + root.toolbarMargin : 0
-                    readonly property real rightGap: root.toolbarRightInset > 0 ? root.toolbarRightInset + root.toolbarMargin : 0
+                    readonly property real leftGap: root.toolbarLeftInset > 0 ? root.toolbarLeftInset + root.toolbarMargin : Style.spacingXS
+                    readonly property real rightGap: root.toolbarRightInset > 0 ? root.toolbarRightInset + root.toolbarMargin : Style.spacingXS
 
-                    // Spans the view and stops a toolbar margin short of the rail
+                    // Spans the view with a small edge inset, stopping a toolbar margin short of a rail.
                     x: flickable.contentX - textEdit.x + leftGap
                     y: root.lineHighlightY
-                    width: flickable.width - leftGap - rightGap
+                    width: Math.max(0, flickable.width - leftGap - rightGap)
                     height: root.lineHighlightHeight
+                    radius: Style.cornerRadiusS
                     visible: root.lineHighlightOn && root.doc.loaded
                     color: Style.surfaceTextHover
                 }

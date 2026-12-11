@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Shapes
 import Quickshell
 import qs.Common
 import qs.DCommon.Common
@@ -13,19 +14,24 @@ import qs.Services
 Item {
     id: row
 
+    property bool connected: true
     property int draggingIndex: -1
     property var order: []
     property var positions: []
     property real dragX: 0
     property real pressOffset: 0
-    readonly property real tabSpacing: Style.spacingXS
-    readonly property real tabHeight: Style.buttonHeightXS
+    readonly property real tabSpacing: connected ? Style.spacingS : Style.spacingXS
+    readonly property real tabHeight: connected ? Style.buttonHeightS : Style.buttonHeightXS
+    readonly property real tabRadius: Style.cornerRadiusM
+    readonly property real filletSize: connected ? Math.min(tabRadius, tabHeight / 2) : 0
     readonly property real tabMinWidth: Style.tabMinWidth * 2
-    readonly property real tabMaxWidth: Style.sidebarWidth * 1.25
+    readonly property real tabMaxWidth: Style.fieldDefaultWidth
+    readonly property real addGap: Style.spacingS - Math.min(Style.spacingXS, filletSize)
+    readonly property real stripRoom: Math.max(0, width - addButton.width - addGap)
     readonly property bool motion: !Style.reduceMotion && !Style.motionOff
     // Eased on its own, so tabs resize when one opens or closes but follow a window resize at once.
     property real shownCount: Math.max(1, tabRepeater.count)
-    readonly property real tabWidth: Math.round(Math.max(tabMinWidth, Math.min(tabMaxWidth, (strip.width - (shownCount - 1) * tabSpacing) / shownCount)))
+    readonly property real tabWidth: Math.round(Math.max(tabMinWidth, Math.min(tabMaxWidth, (stripRoom - filletSize * 2 - (shownCount - 1) * tabSpacing) / shownCount)))
 
     Behavior on shownCount {
         enabled: row.motion
@@ -38,7 +44,7 @@ Item {
 
     signal renameRequested(var doc)
 
-    implicitHeight: Style.buttonHeightS
+    implicitHeight: Style.buttonHeightS + Style.spacingXS
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
 
@@ -49,7 +55,7 @@ Item {
     }
 
     function layout() {
-        let cursor = 0;
+        let cursor = filletSize;
         const next = [];
         for (const index of draggingIndex >= 0 ? order : identityOrder()) {
             const item = tabRepeater.itemAt(index);
@@ -59,7 +65,7 @@ Item {
             cursor += item.width + tabSpacing;
         }
         positions = next;
-        strapline.width = Math.max(0, cursor - tabSpacing);
+        strapline.width = tabRepeater.count > 0 ? Math.max(0, cursor - tabSpacing + filletSize) : 0;
         strip.contentX = Math.min(strip.contentX, Math.max(0, strapline.width - strip.width));
     }
 
@@ -83,15 +89,15 @@ Item {
             return;
         order = identityOrder();
         draggingIndex = index;
-        pressOffset = pointerX - (positions[index] ?? 0);
-        dragX = positions[index] ?? 0;
+        pressOffset = pointerX - (positions[index] ?? filletSize);
+        dragX = positions[index] ?? filletSize;
     }
 
     function dragTo(pointerX) {
         const item = tabRepeater.itemAt(draggingIndex);
         if (!item)
             return;
-        dragX = Math.max(0, Math.min(strapline.width - item.width, pointerX - pressOffset));
+        dragX = Math.max(filletSize, Math.min(strapline.width - filletSize - item.width, pointerX - pressOffset));
         const from = order.indexOf(draggingIndex);
         let target = from;
         for (let slot = 0; slot < order.length; slot++) {
@@ -128,16 +134,20 @@ Item {
         const item = tabRepeater.itemAt(index);
         if (!item)
             return;
-        if (item.x < strip.contentX) {
-            strip.contentX = item.x;
+        const leftEdge = Math.max(0, item.x - filletSize);
+        const rightEdge = Math.min(strapline.width, item.x + item.width + filletSize);
+        if (leftEdge < strip.contentX) {
+            strip.contentX = leftEdge;
             return;
         }
-        if (item.x + item.width > strip.contentX + strip.width)
-            strip.contentX = item.x + item.width - strip.width;
+        if (rightEdge > strip.contentX + strip.width)
+            strip.contentX = rightEdge - strip.width;
     }
 
     readonly property int currentIndex: Documents.currentIndex
     onCurrentIndexChanged: reveal(currentIndex)
+    onConnectedChanged: layout()
+    onFilletSizeChanged: layout()
     // Opened or shrinking tabs can push the current one out of view; look again once the positions are in.
     onTabWidthChanged: {
         if (draggingIndex < 0)
@@ -168,10 +178,9 @@ Item {
         id: strip
 
         anchors.left: parent.left
-        anchors.right: addButton.left
-        anchors.rightMargin: row.tabSpacing
         anchors.top: parent.top
         anchors.bottom: parent.bottom
+        width: Math.min(row.stripRoom, strapline.width)
         wheelEnabled: false
         interactive: false
         clip: true
@@ -230,16 +239,29 @@ Item {
                     readonly property EditorDocument doc: Documents.byTabId(tabId)
                     readonly property bool current: index === Documents.currentIndex
                     readonly property bool dragging: row.draggingIndex === index
-                    readonly property color contentColor: current ? Style.onSelectedContainer : Style.onSurfaceVariant
+                    readonly property bool closable: tabRepeater.count > 1
+                    readonly property real pillRadius: Style.pillControls ? Style.fullRadius(width, height) : Style.cornerRadiusL
+                    readonly property color contentColor: {
+                        if (row.connected)
+                            return current ? Style.onSurface : Style.onSurfaceVariant;
+                        return current ? Style.onSelectedContainer : Style.onSurfaceVariant;
+                    }
 
-                    x: row.physicalX(dragging ? row.dragX : (row.positions[index] ?? 0), width)
-                    z: dragging ? 1 : 0
+                    x: row.physicalX(dragging ? row.dragX : (row.positions[index] ?? row.filletSize), width)
+                    z: dragging ? 2 : current ? 1 : 0
                     focusPolicy: Qt.TabFocus
                     implicitWidth: row.tabWidth
-                    y: (row.height - height) / 2
+                    y: row.connected ? row.height - height : (row.height - height) / 2
                     implicitHeight: row.tabHeight
-                    radius: Style.pillControls ? Style.fullRadius(width, height) : Style.cornerRadiusL
-                    color: current ? Style.selectedColor(true) : Style.foregroundColor(Style.hostChipSurface, true)
+                    topLeftRadius: row.connected ? row.tabRadius : pillRadius
+                    topRightRadius: row.connected ? row.tabRadius : pillRadius
+                    bottomLeftRadius: row.connected ? 0 : pillRadius
+                    bottomRightRadius: row.connected ? 0 : pillRadius
+                    color: {
+                        if (row.connected)
+                            return current || dragging ? Style.foregroundColor(Style.cardSurface, true) : "transparent";
+                        return current ? Style.selectedColor(true) : Style.foregroundColor(Style.hostChipSurface, true);
+                    }
                     Accessible.role: Accessible.PageTab
                     Accessible.name: tab.doc?.title ?? ""
                     Accessible.selected: current
@@ -249,6 +271,85 @@ Item {
                     onDoubleClicked: {
                         if (tab.doc?.isDraft)
                             row.renameRequested(tab.doc);
+                    }
+
+                    // Concave flares that join the active tab into the toolbar row below.
+                    Shape {
+                        LayoutMirroring.enabled: false
+                        x: -row.filletSize
+                        y: tab.height - row.filletSize
+                        width: row.filletSize
+                        height: row.filletSize
+                        visible: row.connected && tab.current && !tab.dragging && row.filletSize > 0
+                        preferredRendererType: Shape.CurveRenderer
+
+                        ShapePath {
+                            strokeWidth: 0
+                            fillColor: tab.color
+                            startX: row.filletSize
+                            startY: 0
+
+                            PathArc {
+                                x: 0
+                                y: row.filletSize
+                                radiusX: row.filletSize
+                                radiusY: row.filletSize
+                                direction: PathArc.Clockwise
+                            }
+                            PathLine {
+                                x: row.filletSize
+                                y: row.filletSize
+                            }
+                            PathLine {
+                                x: row.filletSize
+                                y: 0
+                            }
+                        }
+                    }
+
+                    Shape {
+                        LayoutMirroring.enabled: false
+                        x: tab.width
+                        y: tab.height - row.filletSize
+                        width: row.filletSize
+                        height: row.filletSize
+                        visible: row.connected && tab.current && !tab.dragging && row.filletSize > 0
+                        preferredRendererType: Shape.CurveRenderer
+
+                        ShapePath {
+                            strokeWidth: 0
+                            fillColor: tab.color
+                            startX: 0
+                            startY: 0
+
+                            PathArc {
+                                x: row.filletSize
+                                y: row.filletSize
+                                radiusX: row.filletSize
+                                radiusY: row.filletSize
+                                direction: PathArc.Counterclockwise
+                            }
+                            PathLine {
+                                x: 0
+                                y: row.filletSize
+                            }
+                            PathLine {
+                                x: 0
+                                y: 0
+                            }
+                        }
+                    }
+
+                    // Thin separator between adjacent inactive tabs.
+                    Rectangle {
+                        LayoutMirroring.enabled: false
+                        x: row.LayoutMirroring.enabled ? -(row.tabSpacing + width) / 2 : tab.width + (row.tabSpacing - width) / 2
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Style.dividerWidth
+                        height: Style.iconSizeSmall
+                        color: Style.outlineVariant
+                        opacity: 0.6
+                        visible: row.connected && !tab.current && tab.index < tabRepeater.count - 1 && (tab.index + 1) !== Documents.currentIndex && row.draggingIndex < 0
                     }
 
                     StateLayer {
@@ -275,38 +376,40 @@ Item {
                         id: dirtyDot
 
                         anchors.left: parent.left
-                        anchors.leftMargin: Style.spacingM
+                        anchors.leftMargin: visible ? Style.spacingM : 0
                         anchors.verticalCenter: parent.verticalCenter
-                        width: visible ? Style.spacingS : 0
-                        height: Style.spacingS
+                        width: visible ? Style.spacingXS + Style.spacingXXS : 0
+                        height: width
                         radius: height / 2
-                        color: tab.contentColor
+                        color: row.connected && tab.current ? Style.primary : tab.contentColor
                         visible: tab.doc?.dirty ?? false
                     }
 
                     StyledText {
                         id: title
 
-                        anchors.left: dirtyDot.right
-                        anchors.leftMargin: dirtyDot.visible ? Style.spacingXS : 0
-                        anchors.right: closeButton.left
-                        anchors.rightMargin: Style.spacingXXS
+                        anchors.left: dirtyDot.visible ? dirtyDot.right : parent.left
+                        anchors.leftMargin: dirtyDot.visible ? Style.spacingS : Style.spacingM
+                        anchors.right: tab.closable ? closeButton.left : parent.right
+                        anchors.rightMargin: tab.closable ? Style.spacingXXS : Style.spacingM
                         anchors.verticalCenter: parent.verticalCenter
                         text: tab.doc?.title ?? ""
                         color: tab.contentColor
-                        font.pixelSize: Style.fontSizeSmall
+                        font.pixelSize: Style.fontSizeMedium
                         font.weight: tab.current ? Style.fontWeightMedium : Style.fontWeight
+                        horizontalAlignment: Text.AlignLeft
                         wrapMode: Text.NoWrap
                         maximumLineCount: 1
-                        elide: Text.ElideMiddle
+                        elide: Text.ElideRight
                     }
 
                     DActionButton {
                         id: closeButton
 
                         anchors.right: parent.right
-                        anchors.rightMargin: (tab.height - height) / 2
+                        anchors.rightMargin: Style.spacingXS
                         anchors.verticalCenter: parent.verticalCenter
+                        visible: tab.closable
                         buttonSize: Style.buttonHeightXXS
                         iconName: "close"
                         iconSize: Style.iconSizeSmall
@@ -356,7 +459,8 @@ Item {
     DActionButton {
         id: addButton
 
-        anchors.right: parent.right
+        anchors.left: strip.right
+        anchors.leftMargin: row.addGap
         anchors.verticalCenter: parent.verticalCenter
         focusPolicy: Qt.TabFocus
         buttonSize: Style.buttonHeightXS
@@ -367,7 +471,7 @@ Item {
         onClicked: Documents.newDraft()
     }
 
-    FileMenu {
+    AppMenu {
         id: tabMenu
 
         property EditorDocument doc: null

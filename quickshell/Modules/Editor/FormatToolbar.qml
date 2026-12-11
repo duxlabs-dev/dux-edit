@@ -5,6 +5,7 @@ import qs.Common
 import qs.DCommon.Common
 import qs.DCommon.FileBrowser
 import qs.DCommon.Widgets
+import qs.Modules
 
 // Markdown formatting buttons and search, as a bar above or under the text or a rail beside it.
 Item {
@@ -26,6 +27,11 @@ Item {
     readonly property real fabRoom: searchShown ? gap + fab : 0
     readonly property var actions: editor.formatActions
     readonly property var placements: [
+        {
+            "id": "toolbar",
+            "icon": "toolbar",
+            "label": I18n.tr("In Toolbar", "formatting toolbar placement menu item")
+        },
         {
             "id": "top",
             "icon": "align_vertical_top",
@@ -312,7 +318,7 @@ Item {
             y: root.vertical ? pill.height - root.inset - height : (pill.height - height) / 2
             iconName: root.vertical ? "more_horiz" : "more_vert"
             label: I18n.tr("More options", "formatting toolbar button, opens the toolbar placement menu")
-            onClicked: menu.open()
+            onClicked: menu.openPopup()
         }
     }
 
@@ -331,7 +337,7 @@ Item {
         onClicked: root.editor.openFind(false)
     }
 
-    FileMenu {
+    AppMenu {
         id: menu
 
         x: root.menuAt.x

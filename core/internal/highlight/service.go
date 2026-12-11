@@ -258,6 +258,9 @@ func (s *Service) changed(id string, ch buffer.Change) {
 	// A save backstop is moot once the text moves on, and retrying it per keystroke would keep a core busy.
 	ds.full, ds.fullFrom = false, 0
 	ds.spec = specLines{}
+	if ds.override == "" && ds.source != SourceFilename && ds.touchesHead(ch.StartLine) {
+		ds.redetect = true
+	}
 	ds.applyChange(ch)
 	s.mu.Unlock()
 	s.signal()
@@ -667,6 +670,23 @@ func (ds *docState) currentState() State {
 
 func unknownState(docID string) State {
 	return State{DocID: docID, Lexer: "plaintext", LexerSource: SourceNone, Tier: TierOff}
+}
+
+func (ds *docState) touchesHead(startLine int) bool {
+	if startLine <= 0 || ds.fresh {
+		return true
+	}
+	offset := 0
+	for i := 0; i < startLine && i < len(ds.meta); i++ {
+		if ds.meta[i].bytes < 0 {
+			return true
+		}
+		offset += int(ds.meta[i].bytes) + 1
+		if offset >= headBytes {
+			return false
+		}
+	}
+	return true
 }
 
 // applyChange shifts per-line state the way buffer.Replace moved the lines.

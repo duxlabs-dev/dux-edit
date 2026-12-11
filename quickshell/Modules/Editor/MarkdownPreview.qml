@@ -6,6 +6,7 @@ import qs.Common
 import qs.DCommon.Common
 import qs.DCommon.FileBrowser
 import qs.DCommon.Widgets
+import qs.Modules
 import qs.Services
 import "../../Common/SyntaxPalette.js" as SyntaxPalette
 
@@ -145,7 +146,6 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         clip: true
-        fadeSideInset: EditorMetrics.cardRadius
         visible: root.message === ""
         contentWidth: width
         contentHeight: previewText.height
@@ -188,7 +188,7 @@ Item {
         }
     }
 
-    FileMenu {
+    AppMenu {
         id: menu
 
         readonly property bool hasSelection: previewText.selectionEnd > previewText.selectionStart

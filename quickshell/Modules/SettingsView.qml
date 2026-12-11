@@ -12,14 +12,16 @@ import qs.Services
 import "../DCommon/Common/StockTheme.js" as StockTheme
 import "../Common/SettingsDefaults.js" as Defaults
 
-// In-window settings: a sidebar, or a drill-down list when narrow. Loaded only while open.
+// Settings view: a sidebar, or a drill-down list when narrow. Hosted inline in MainWindow or inside SettingsWindow.
 Rectangle {
     id: root
 
     signal closeRequested
     signal colorEditRequested(string role, string label, string current)
     signal surfaceColorEditRequested(string role, string label, string current)
+    signal resetAllRequested
 
+    property bool poppedOut: false
     // Set while the window buttons sit on the header row, which then also moves the window
     property real windowButtonsReserve: 0
     property FloatingWindowControls windowControls: null
@@ -31,7 +33,8 @@ Rectangle {
     property string page: ""
     property bool forward: true
     readonly property bool wide: width >= Style.mediumBreakpoint
-    readonly property string shownPage: page !== "" || !wide ? page : pages[0].id
+    readonly property bool validPage: pages.some(entry => entry.id === page)
+    readonly property string shownPage: validPage ? page : (wide ? pages[0].id : "")
     readonly property bool motion: !Style.reduceMotion
     readonly property bool expressive: SettingsData.interfaceStyle !== "classic"
     readonly property real sidebarWidth: EditorMetrics.settingsSidebarWidth + (expressive ? Style.avatarSize + Style.spacingM : 0)
@@ -61,28 +64,42 @@ Rectangle {
             "icon": "palette",
             "accent": "purple",
             "title": I18n.tr("Appearance", "settings category"),
-            "hint": I18n.tr("Style, theme, fonts and density", "settings category description")
+            "hint": I18n.tr("Theme, surfaces and fonts", "settings category description")
         },
         {
-            "id": "window",
+            "id": "interface",
+            "icon": "layers",
+            "accent": "blue",
+            "title": I18n.tr("Interface Style", "settings category"),
+            "hint": I18n.tr("Style, corners, window and blur", "settings category description")
+        },
+        {
+            "id": "motion",
             "icon": "animation",
             "accent": "pink",
-            "title": I18n.tr("Window and Motion", "settings category"),
-            "hint": I18n.tr("Opacity, blur, animations and focus ring", "settings category description")
+            "title": I18n.tr("Motion", "settings category"),
+            "hint": I18n.tr("Animations, springs and ripples", "settings category description")
+        },
+        {
+            "id": "accessibility",
+            "icon": "accessibility_new",
+            "accent": "teal",
+            "title": I18n.tr("Accessibility", "settings category"),
+            "hint": I18n.tr("Motion, density and focus", "settings category description")
         },
         {
             "id": "editor",
             "icon": "edit_note",
             "accent": "blue",
             "title": I18n.tr("Editor", "settings category"),
-            "hint": I18n.tr("Font, line numbers, wrapping and indentation", "settings category description")
+            "hint": I18n.tr("Font, wrapping and Markdown", "settings category description")
         },
         {
             "id": "files",
             "icon": "folder",
             "accent": "teal",
             "title": I18n.tr("Files", "settings category"),
-            "hint": I18n.tr("Autosave, session and closing the window", "settings category description")
+            "hint": I18n.tr("Autosave, session and closing", "settings category description")
         },
         {
             "id": "highlight",
@@ -103,7 +120,7 @@ Rectangle {
             "icon": "extension",
             "accent": "yellow",
             "title": I18n.tr("Plugins", "settings category"),
-            "hint": I18n.tr("Installed plugins and their settings", "settings category description")
+            "hint": I18n.tr("Installed plugins and settings", "settings category description")
         },
         {
             "id": "shortcuts",
@@ -119,19 +136,27 @@ Rectangle {
     readonly property var searchIndex: [].concat(...[
         {
             "page": "appearance",
-            "rows": [[I18n.tr("Style", "interface style setting name"), [I18n.tr("Classic keeps one corner radius on controls, drops the change of shape on press and uses plain settings categories.", "interface style setting description"), I18n.tr("Expressive", "interface style option"), I18n.tr("Classic", "interface style option")].join("\n")], [I18n.tr("Mode", "setting name"), [I18n.tr("Simple hides the status details and a lone tab.", "setting description"), I18n.tr("Advanced", "view mode"), I18n.tr("Simple", "view mode")].join("\n")], [I18n.tr("Theme", "setting name"), [I18n.tr("Auto", "theme mode"), I18n.tr("Light", "theme mode"), I18n.tr("Dark", "theme mode")].join("\n")], [I18n.tr("Color Source", "setting name"), [I18n.tr("Follow %1 colors, falling back to a preset.", "color source description, %1 is Dux Shell").arg("Dux Shell"), I18n.tr("Use a bundled color palette.", "color source description"), I18n.tr("Auto", "color source"), I18n.tr("Preset", "color source")].join("\n")], [I18n.tr("Preset", "setting name"), I18n.tr("Also used when Dux Shell colors are not available.", "setting description")], [I18n.tr("Surfaces", "settings section"), [I18n.tr("Host", "surface role"), I18n.tr("Cards", "surface role"), I18n.tr("Chip", "surface role"), I18n.tr("Nested chip", "surface role"), I18n.tr("Tooltip", "surface role")].join("\n")], [I18n.tr("Interface Font", "setting name"), [I18n.tr("Automatic follows the Dux Shell fonts when it publishes them.", "setting description"), I18n.tr("Automatic", "interface font source"), I18n.tr("System", "interface font source"), I18n.tr("Built-in", "interface font source")].join("\n")], [I18n.tr("Font Weight", "setting name")], [I18n.tr("Font Scale", "setting name")], [I18n.tr("Corner Rounding", "setting name"), I18n.tr("50 is the %1 default.", "corner rounding description, %1 is Material").arg("Material")], [I18n.tr("Interface Density", "setting name"), I18n.tr("Room around controls and rows.", "setting description")], [I18n.tr("Method", "text rendering setting name"), I18n.tr("How interface text is drawn. Document text is not affected.", "setting description")], [I18n.tr("Quality", "text rendering setting name")]]
+            "rows": [[I18n.tr("Theme", "setting name"), [I18n.tr("Auto", "theme mode"), I18n.tr("Light", "theme mode"), I18n.tr("Dark", "theme mode")].join("\n")], [I18n.tr("Color Source", "setting name"), [I18n.tr("Follow %1 colors, falling back to a preset.", "color source description, %1 is Dux Shell").arg("Dux Shell"), I18n.tr("Use a bundled color palette.", "color source description"), I18n.tr("Auto", "color source"), I18n.tr("Preset", "color source")].join("\n")], [I18n.tr("Preset", "setting name"), I18n.tr("Also used when Dux Shell colors are not available.", "setting description")], [I18n.tr("Surfaces", "settings section"), [I18n.tr("Host", "surface role"), I18n.tr("Cards", "surface role"), I18n.tr("Chip", "surface role"), I18n.tr("Nested chip", "surface role"), I18n.tr("Tooltip", "surface role")].join("\n")], [I18n.tr("Interface Font", "setting name"), [I18n.tr("Automatic follows the Dux Shell fonts when it publishes them.", "setting description"), I18n.tr("Automatic", "interface font source"), I18n.tr("System", "interface font source"), I18n.tr("Built-in", "interface font source")].join("\n")], [I18n.tr("Font Weight", "setting name")], [I18n.tr("Font Scale", "setting name")], [I18n.tr("Method", "text rendering setting name"), I18n.tr("How interface text is drawn. Document text is not affected.", "setting description")], [I18n.tr("Quality", "text rendering setting name")]]
         },
         {
-            "page": "window",
-            "rows": [[I18n.tr("Title Bar", "setting name"), I18n.tr("Off shows a slim handle instead. Drag it to move the window; hold or right-click it for the menu.", "setting description")], [I18n.tr("Title", "title bar text setting name"), [I18n.tr("What the title bar shows beside its buttons.", "setting description"), I18n.tr("Document", "title bar text option"), I18n.tr("App Name", "title bar text option"), I18n.tr("Off", "title bar text option")].join("\n")], [I18n.tr("Toolbar", "setting name"), I18n.tr("Undo, files, word wrap and the window menu under the tabs.", "setting description")], [I18n.tr("Toolbar in Simple Mode", "setting name")], [I18n.tr("Opacity", "window opacity setting name"), I18n.tr("Lets the desktop show through the window.", "setting description")], [I18n.tr("Foreground Layers", "setting name"), I18n.tr("Keeps the document and panels solid when the window is see-through.", "setting description")], [I18n.tr("Layer Opacity", "foreground layer opacity setting name")], [I18n.tr("Background Blur", "setting name"), I18n.tr("Blurs what shows through the window. Needs an opacity below 100%.", "setting description")], [I18n.tr("Duration", "animation duration setting name")], [I18n.tr("Spring", "spring bounce setting name")], [I18n.tr("Ripple Effects", "setting name")], [I18n.tr("Reduce Motion", "setting name")], [I18n.tr("Focus Ring", "setting name"), I18n.tr("Outlines the control that has keyboard focus.", "setting description")], [I18n.tr("Thickness", "focus ring thickness setting name")], [I18n.tr("Color", "focus ring color setting name")], [I18n.tr("Scrollbars", "setting name")], [I18n.tr("Scroll Shadows", "setting name"), I18n.tr("Fades the edges of lists that scroll.", "setting description")]]
+            "page": "interface",
+            "rows": [[I18n.tr("Style", "interface style setting name"), [I18n.tr("Classic keeps one corner radius on controls, drops the change of shape on press and uses plain settings categories.", "interface style setting description"), I18n.tr("Expressive", "interface style option"), I18n.tr("Classic", "interface style option")].join("\n")], [I18n.tr("Mode", "setting name"), [I18n.tr("Simple hides the status details and a lone tab.", "setting description"), I18n.tr("Advanced", "view mode"), I18n.tr("Simple", "view mode")].join("\n")], [I18n.tr("Corner Rounding", "setting name"), I18n.tr("50 is the %1 default.", "corner rounding description, %1 is Material").arg("Material")], [I18n.tr("Settings Window", "setting name"), [I18n.tr("Open settings inside the main window or in a separate window.", "setting description"), I18n.tr("Inline", "settings window option"), I18n.tr("Separate Window", "settings window option")].join("\n")], [I18n.tr("Title Bar", "setting name"), I18n.tr("Off hides the window buttons and shows a slim handle instead. Drag it to move the window; hold or right-click it for the menu.", "setting description")], [I18n.tr("Toolbar", "setting name"), I18n.tr("Files, undo, word wrap, formatting and the window menu under the tabs.", "setting description")], [I18n.tr("Toolbar in Simple Mode", "setting name")], [I18n.tr("Opacity", "window opacity setting name"), I18n.tr("Lets the desktop show through the window.", "setting description")], [I18n.tr("Foreground Layers", "setting name"), I18n.tr("Keeps the document and panels solid when the window is see-through.", "setting description")], [I18n.tr("Layer Opacity", "foreground layer opacity setting name")], [I18n.tr("Background Blur", "setting name"), I18n.tr("Blurs what shows through the window. Needs an opacity below 100%.", "setting description")]]
+        },
+        {
+            "page": "motion",
+            "rows": [[I18n.tr("Duration", "animation duration setting name")], [I18n.tr("Spring", "spring bounce setting name"), [I18n.tr("Smooth", "spring bounce"), I18n.tr("Balanced", "spring bounce"), I18n.tr("Playful", "spring bounce")].join("\n")], [I18n.tr("Ripple Effects", "setting name")]]
+        },
+        {
+            "page": "accessibility",
+            "rows": [[I18n.tr("Reduce Motion", "setting name")], [I18n.tr("Interface Density", "setting name"), I18n.tr("Room around controls and rows.", "setting description")], [I18n.tr("Show On/Off Indicators", "accessibility setting name"), I18n.tr("Off switches show an X, on switches keep their check.", "accessibility setting description")], [I18n.tr("Focus Ring", "setting name"), I18n.tr("Outlines the control that has keyboard focus.", "setting description")], [I18n.tr("Thickness", "focus ring thickness setting name")], [I18n.tr("Color", "focus ring color setting name")], [I18n.tr("Scrollbars", "setting name")], [I18n.tr("Scroll Shadows", "setting name"), I18n.tr("Fades the edges of lists that scroll.", "setting description")]]
         },
         {
             "page": "editor",
-            "rows": [[I18n.tr("Monospace Font", "setting name")], [I18n.tr("Font Family", "setting name")], [I18n.tr("Font Size", "setting name")], [I18n.tr("Line Numbers", "setting name")], [I18n.tr("Highlight Current Line", "setting name")], [I18n.tr("Minimap", "setting name"), I18n.tr("A scaled overview of the text beside the editor.", "setting description")], [I18n.tr("Wrap Lines", "setting name"), I18n.tr("Automatic wraps prose and Markdown and leaves code unwrapped.", "setting description")], [I18n.tr("Tab Width", "setting name")], [I18n.tr("Insert Spaces", "setting name"), I18n.tr("The Tab key inserts spaces instead of a tab.", "setting description")], [I18n.tr("%1 keys", "toggle label for vim style navigation, %1 is Vim").arg("Vim")], [I18n.tr("Markdown Preview", "setting name"), I18n.tr("How a Markdown document opens.", "setting description")], [I18n.tr("Formatting Toolbar", "setting name"), I18n.tr("Buttons for bold, lists, links and more in Markdown and new documents.", "setting description")], [I18n.tr("Formatting Toolbar in Simple Mode", "setting name")], [I18n.tr("Toolbar Position", "setting name"), [I18n.tr("Top", "formatting toolbar position"), I18n.tr("Bottom", "formatting toolbar position"), I18n.tr("Left", "formatting toolbar position"), I18n.tr("Right", "formatting toolbar position")].join("\n")], [I18n.tr("Search Button", "setting name"), I18n.tr("Shows a find button beside the formatting toolbar.", "setting description")]]
+            "rows": [[I18n.tr("Monospace Font", "setting name")], [I18n.tr("Font Family", "setting name")], [I18n.tr("Font Size", "setting name")], [I18n.tr("Line Numbers", "setting name")], [I18n.tr("Highlight Current Line", "setting name")], [I18n.tr("Minimap", "setting name"), I18n.tr("A scaled overview of the text beside the editor.", "setting description")], [I18n.tr("Wrap Lines", "setting name"), I18n.tr("Automatic wraps prose and Markdown and leaves code unwrapped.", "setting description")], [I18n.tr("Tab Width", "setting name")], [I18n.tr("Insert Spaces", "setting name"), I18n.tr("The Tab key inserts spaces instead of a tab.", "setting description")], [I18n.tr("%1 keys", "toggle label for vim style navigation, %1 is Vim").arg("Vim")], [I18n.tr("Markdown Preview", "setting name"), I18n.tr("How a Markdown document opens.", "setting description")], [I18n.tr("Formatting Toolbar", "setting name"), I18n.tr("Buttons for bold, lists, links and more in Markdown and new documents.", "setting description")], [I18n.tr("Formatting Toolbar in Simple Mode", "setting name")], [I18n.tr("Toolbar Position", "setting name"), [I18n.tr("In Toolbar", "formatting toolbar position"), I18n.tr("Top", "formatting toolbar position"), I18n.tr("Bottom", "formatting toolbar position"), I18n.tr("Left", "formatting toolbar position"), I18n.tr("Right", "formatting toolbar position")].join("\n")], [I18n.tr("Search Button", "setting name"), I18n.tr("Shows a find button beside the floating formatting toolbar.", "setting description")]]
         },
         {
             "page": "files",
-            "rows": [[I18n.tr("Autosave", "setting name"), I18n.tr("Save files two seconds after the last edit.", "setting description")], [I18n.tr("Restore Session", "setting name"), I18n.tr("Reopen the last tabs on start. Unsaved work is always kept.", "setting description")], [I18n.tr("Closing the Window", "setting name")], [I18n.tr("DMS Notes", "setting name"), I18n.tr("Copy the tabs and settings of the DMS notepad.", "setting description")]]
+            "rows": [[I18n.tr("Autosave", "setting name"), I18n.tr("Save files two seconds after the last edit.", "setting description")], [I18n.tr("Restore Session", "setting name"), I18n.tr("Reopen the last tabs on start. Unsaved work is always kept.", "setting description")], [I18n.tr("Closing the Window", "setting name")], [I18n.tr("DMS Notes", "setting name"), I18n.tr("Copy the tabs and settings of the DMS notepad.", "setting description")], [I18n.tr("Reset All Settings", "setting name"), I18n.tr("Restore all preferences and custom colors to their defaults.", "setting description")]]
         },
         {
             "page": "highlight",
@@ -146,10 +171,10 @@ Rectangle {
             "rows": [[I18n.tr("%1 keys", "toggle label for vim style navigation, %1 is Vim").arg("Vim")]].concat([].concat(...Array.from(Shortcuts.groups).map(group => Shortcuts.inGroup(group.id, SettingsData.vimKeys))).map(entry => [entry.label]), Array.from(PluginService.commands).filter(command => !!command.shortcut).map(command => [command.title]))
         }
     ].map(group => group.rows.map(row => ({
-                "page": group.page,
-                "label": row[0],
-                "keywords": row[1] ?? ""
-            }))))
+                    "page": group.page,
+                    "label": row[0],
+                    "keywords": row[1] ?? ""
+                }))))
 
     function pageIndex(id) {
         return pages.findIndex(entry => entry.id === id);
@@ -182,8 +207,12 @@ Rectangle {
         switch (id) {
         case "appearance":
             return appearancePage;
-        case "window":
-            return windowPage;
+        case "interface":
+            return interfacePage;
+        case "motion":
+            return motionPage;
+        case "accessibility":
+            return accessibilityPage;
         case "editor":
             return editorPage;
         case "files":
@@ -269,6 +298,8 @@ Rectangle {
     Item {
         id: header
 
+        readonly property real pageInset: host.x + pageArea.x + (pageArea.width - Math.min(pageArea.width, SettingsMetrics.contentMaxWidth)) / 2
+
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
@@ -298,12 +329,11 @@ Rectangle {
         DActionButton {
             id: backButton
 
-            readonly property real pageInset: host.x + pageArea.x + (pageArea.width - Math.min(pageArea.width, SettingsMetrics.contentMaxWidth)) / 2
-
             anchors.left: parent.left
             // Beside the search field its glyph lines up with the page edge
-            anchors.leftMargin: searchField.visible ? pageInset - (buttonSize - iconSize) / 2 : Style.spacingS
+            anchors.leftMargin: searchField.visible ? header.pageInset - (buttonSize - iconSize) / 2 : Style.spacingS
             anchors.verticalCenter: parent.verticalCenter
+            visible: !root.poppedOut || (!root.wide && root.page !== "")
             buttonSize: Style.buttonHeightS
             iconName: "arrow_back"
             tooltipText: root.wide || root.page === "" ? I18n.tr("Close Settings", "tooltip on the button leaving settings") : I18n.tr("Back", "tooltip on the button leaving a settings page")
@@ -311,8 +341,8 @@ Rectangle {
         }
 
         StyledText {
-            anchors.left: backButton.right
-            anchors.leftMargin: Style.spacingS
+            anchors.left: backButton.visible ? backButton.right : parent.left
+            anchors.leftMargin: backButton.visible ? Style.spacingS : (root.wide ? header.pageInset : Style.spacingL)
             anchors.right: parent.right
             anchors.rightMargin: Math.max(Style.spacingL, root.windowButtonsReserve)
             anchors.verticalCenter: parent.verticalCenter
@@ -471,32 +501,11 @@ Rectangle {
 
         SettingsPage {
             SettingsCard {
-                title: I18n.tr("Interface", "settings section")
-
-                SettingsButtonGroupRow {
-                    text: I18n.tr("Style", "interface style setting name")
-                    description: I18n.tr("Classic keeps one corner radius on controls, drops the change of shape on press and uses plain settings categories.", "interface style setting description")
-                    model: [I18n.tr("Expressive", "interface style option"), I18n.tr("Classic", "interface style option")]
-                    values: ["expressive", "classic"]
-                    value: SettingsData.interfaceStyle
-                    onValueSelected: value => SettingsData.interfaceStyle = value
-                }
-
-                SettingsButtonGroupRow {
-                    text: I18n.tr("Mode", "setting name")
-                    description: I18n.tr("Simple hides the status details and a lone tab.", "setting description")
-                    model: [I18n.tr("Advanced", "view mode"), I18n.tr("Simple", "view mode")]
-                    values: ["advanced", "simple"]
-                    value: SettingsData.viewMode
-                    onValueSelected: value => SettingsData.viewMode = value
-                }
-            }
-
-            SettingsCard {
                 title: I18n.tr("Theme", "settings section")
 
                 SettingsButtonGroupRow {
                     text: I18n.tr("Theme", "setting name")
+                    settingKey: "themeMode"
                     description: {
                         switch (SettingsData.themeMode) {
                         case "light":
@@ -516,6 +525,7 @@ Rectangle {
 
                 SettingsButtonGroupRow {
                     text: I18n.tr("Color Source", "setting name")
+                    settingKey: "colorSource"
                     description: SettingsData.colorSource === "preset" ? I18n.tr("Use a bundled color palette.", "color source description") : I18n.tr("Follow %1 colors, falling back to a preset.", "color source description, %1 is Dux Shell").arg("Dux Shell")
                     model: [I18n.tr("Auto", "color source"), I18n.tr("Preset", "color source")]
                     values: ["auto", "preset"]
@@ -535,6 +545,7 @@ Rectangle {
 
                 SettingsDropdownRow {
                     text: I18n.tr("Preset", "setting name")
+                    settingKey: "presetTheme"
                     description: SettingsData.colorSource === "auto" ? I18n.tr("Also used when Dux Shell colors are not available.", "setting description") : ""
                     options: StockTheme.presetNames().map(name => root.presetLabel(name))
                     optionValues: StockTheme.presetNames()
@@ -574,6 +585,7 @@ Rectangle {
 
                 SettingsButtonGroupRow {
                     text: I18n.tr("Interface Font", "setting name")
+                    settingKey: "fontSource"
                     description: I18n.tr("Automatic follows the Dux Shell fonts when it publishes them.", "setting description")
                     model: [I18n.tr("Automatic", "interface font source"), I18n.tr("System", "interface font source"), I18n.tr("Built-in", "interface font source")]
                     values: ["auto", "system", "custom"]
@@ -605,7 +617,59 @@ Rectangle {
             }
 
             SettingsCard {
-                title: I18n.tr("Shape", "settings section")
+                title: I18n.tr("Text Rendering", "settings section")
+
+                SettingsDropdownRow {
+                    text: I18n.tr("Method", "text rendering setting name")
+                    settingKey: "textRenderType"
+                    description: I18n.tr("How interface text is drawn. Document text is not affected.", "setting description")
+                    options: [I18n.tr("Distance Field", "text rendering method"), I18n.tr("Native", "text rendering method"), I18n.tr("Curves", "text rendering method")]
+                    optionValues: [String(Style.TextRenderType.Qt), String(Style.TextRenderType.Native), String(Style.TextRenderType.Curve)]
+                    currentValue: String(SettingsData.textRenderType)
+                    onValueChanged: value => SettingsData.textRenderType = Number(value)
+                }
+
+                SettingsDropdownRow {
+                    text: I18n.tr("Quality", "text rendering setting name")
+                    settingKey: "textRenderQuality"
+                    enabled: SettingsData.textRenderType === Style.TextRenderType.Qt
+                    options: [I18n.tr("Default", "text rendering quality"), I18n.tr("Low", "text rendering quality"), I18n.tr("Normal", "text rendering quality"), I18n.tr("High", "text rendering quality"), I18n.tr("Very High", "text rendering quality")]
+                    optionValues: [String(Style.TextRenderQuality.Default), String(Style.TextRenderQuality.Low), String(Style.TextRenderQuality.Normal), String(Style.TextRenderQuality.High), String(Style.TextRenderQuality.VeryHigh)]
+                    currentValue: String(SettingsData.textRenderQuality)
+                    onValueChanged: value => SettingsData.textRenderQuality = Number(value)
+                }
+            }
+        }
+    }
+
+    Component {
+        id: interfacePage
+
+        SettingsPage {
+            Component.onCompleted: BlurService.probe()
+
+            SettingsCard {
+                title: I18n.tr("Interface", "settings section")
+
+                SettingsButtonGroupRow {
+                    text: I18n.tr("Style", "interface style setting name")
+                    settingKey: "interfaceStyle"
+                    description: I18n.tr("Classic keeps one corner radius on controls, drops the change of shape on press and uses plain settings categories.", "interface style setting description")
+                    model: [I18n.tr("Expressive", "interface style option"), I18n.tr("Classic", "interface style option")]
+                    values: ["expressive", "classic"]
+                    value: SettingsData.interfaceStyle
+                    onValueSelected: value => SettingsData.interfaceStyle = value
+                }
+
+                SettingsButtonGroupRow {
+                    text: I18n.tr("Mode", "setting name")
+                    settingKey: "viewMode"
+                    description: I18n.tr("Simple hides the status details and a lone tab.", "setting description")
+                    model: [I18n.tr("Advanced", "view mode"), I18n.tr("Simple", "view mode")]
+                    values: ["advanced", "simple"]
+                    value: SettingsData.viewMode
+                    onValueSelected: value => SettingsData.viewMode = value
+                }
 
                 SettingsSliderRow {
                     text: I18n.tr("Corner Rounding", "setting name")
@@ -619,80 +683,44 @@ Rectangle {
             }
 
             SettingsCard {
-                title: I18n.tr("Density", "settings section")
-
-                SettingsDropdownRow {
-                    text: I18n.tr("Interface Density", "setting name")
-                    description: I18n.tr("Room around controls and rows.", "setting description")
-                    options: [I18n.tr("Spacious", "interface density"), I18n.tr("Comfortable", "interface density"), I18n.tr("Compact", "interface density"), I18n.tr("Dense", "interface density")]
-                    optionValues: ["spacious", "comfortable", "compact", "dense"]
-                    currentValue: SettingsData.density
-                    onValueChanged: value => SettingsData.setDensity(value)
-                }
-            }
-
-            SettingsCard {
-                title: I18n.tr("Text Rendering", "settings section")
-
-                SettingsDropdownRow {
-                    text: I18n.tr("Method", "text rendering setting name")
-                    description: I18n.tr("How interface text is drawn. Document text is not affected.", "setting description")
-                    options: [I18n.tr("Distance Field", "text rendering method"), I18n.tr("Native", "text rendering method"), I18n.tr("Curves", "text rendering method")]
-                    optionValues: [String(Style.TextRenderType.Qt), String(Style.TextRenderType.Native), String(Style.TextRenderType.Curve)]
-                    currentValue: String(SettingsData.textRenderType)
-                    onValueChanged: value => SettingsData.textRenderType = Number(value)
-                }
-
-                SettingsDropdownRow {
-                    text: I18n.tr("Quality", "text rendering setting name")
-                    enabled: SettingsData.textRenderType === Style.TextRenderType.Qt
-                    options: [I18n.tr("Default", "text rendering quality"), I18n.tr("Low", "text rendering quality"), I18n.tr("Normal", "text rendering quality"), I18n.tr("High", "text rendering quality"), I18n.tr("Very High", "text rendering quality")]
-                    optionValues: [String(Style.TextRenderQuality.Default), String(Style.TextRenderQuality.Low), String(Style.TextRenderQuality.Normal), String(Style.TextRenderQuality.High), String(Style.TextRenderQuality.VeryHigh)]
-                    currentValue: String(SettingsData.textRenderQuality)
-                    onValueChanged: value => SettingsData.textRenderQuality = Number(value)
-                }
-            }
-        }
-    }
-
-    Component {
-        id: windowPage
-
-        SettingsPage {
-            Component.onCompleted: BlurService.probe()
-
-            SettingsCard {
                 title: I18n.tr("Window", "settings section")
+
+                SettingsButtonGroupRow {
+                    text: I18n.tr("Settings Window", "setting name")
+                    settingKey: "settingsWindow"
+                    description: I18n.tr("Open settings inside the main window or in a separate window.", "setting description")
+                    model: [I18n.tr("Inline", "settings window option"), I18n.tr("Separate Window", "settings window option")]
+                    values: ["inline", "window"]
+                    value: SettingsData.settingsWindow
+                    onValueSelected: value => SettingsData.settingsWindow = value
+                }
 
                 SettingsToggleRow {
                     text: I18n.tr("Title Bar", "setting name")
-                    description: I18n.tr("Off shows a slim handle instead. Drag it to move the window; hold or right-click it for the menu.", "setting description")
+                    settingKey: "titleBar"
+                    description: I18n.tr("Off hides the window buttons and shows a slim handle instead. Drag it to move the window; hold or right-click it for the menu.", "setting description")
                     checked: SettingsData.titleBar
                     onToggled: checked => SettingsData.titleBar = checked
                 }
 
-                SettingsButtonGroupRow {
-                    text: I18n.tr("Title", "title bar text setting name")
-                    description: I18n.tr("What the title bar shows beside its buttons.", "setting description")
-                    visible: SettingsData.titleBar
-                    model: [I18n.tr("Document", "title bar text option"), I18n.tr("App Name", "title bar text option"), I18n.tr("Off", "title bar text option")]
-                    values: ["document", "app", "off"]
-                    value: SettingsData.titleBarText
-                    onValueSelected: value => SettingsData.titleBarText = value
-                }
-
                 SettingsToggleRow {
                     text: I18n.tr("Toolbar", "setting name")
-                    description: I18n.tr("Undo, files, word wrap and the window menu under the tabs.", "setting description")
+                    settingKey: "actionBarAdvanced"
+                    description: I18n.tr("Files, undo, word wrap, formatting and the window menu under the tabs.", "setting description")
                     checked: SettingsData.actionBarAdvanced
                     onToggled: checked => SettingsData.actionBarAdvanced = checked
                 }
 
                 SettingsToggleRow {
                     text: I18n.tr("Toolbar in Simple Mode", "setting name")
+                    settingKey: "actionBarSimple"
                     checked: SettingsData.actionBarSimple
                     onToggled: checked => SettingsData.actionBarSimple = checked
                 }
+            }
+
+            SettingsCard {
+                title: I18n.tr("Translucency and Blur", "settings section")
 
                 SettingsSliderRow {
                     text: I18n.tr("Opacity", "window opacity setting name")
@@ -707,6 +735,7 @@ Rectangle {
 
                 SettingsToggleRow {
                     text: I18n.tr("Foreground Layers", "setting name")
+                    settingKey: "floatingWindowForegroundLayers"
                     description: I18n.tr("Keeps the document and panels solid when the window is see-through.", "setting description")
                     checked: SettingsData.floatingWindowForegroundLayers
                     onToggled: checked => SettingsData.floatingWindowForegroundLayers = checked
@@ -726,6 +755,7 @@ Rectangle {
                 SettingsToggleRow {
                     visible: BlurService.available
                     text: I18n.tr("Background Blur", "setting name")
+                    settingKey: "blurEnabled"
                     description: I18n.tr("Blurs what shows through the window. Needs an opacity below 100%.", "setting description")
                     checked: SettingsData.blurEnabled
                     onToggled: checked => SettingsData.blurEnabled = checked
@@ -737,39 +767,157 @@ Rectangle {
                     subtitle: I18n.tr("Your compositor does not support background blur.", "hint shown instead of the background blur toggle")
                 }
             }
+        }
+    }
 
+    Component {
+        id: motionPage
+
+        SettingsPage {
             SettingsCard {
-                title: I18n.tr("Motion", "settings section")
+                title: I18n.tr("Animations", "settings section")
+
+                SettingsRow {
+                    visible: SettingsData.reduceMotion
+                    title: I18n.tr("Spring and ripple effects are disabled while Reduce Motion is enabled.", "motion settings note when reduce motion is active")
+                    titleColor: Style.surfaceVariantText
+                }
+
+                SettingsRow {
+                    visible: !Style.reduceMotion
+                    body: Item {
+                        id: motionPreview
+
+                        readonly property real trackPadding: Style.spacingS
+                        readonly property real pillWidth: Style.iconButtonSize * 2
+                        readonly property real travel: Math.max(0, width - pillWidth - trackPadding * 2)
+                        readonly property var springParams: Style.springPreset("defaultSpatial")
+                        property bool atEnd: false
+
+                        function play() {
+                            atEnd = !atEnd;
+                            pillSpring.retarget(atEnd ? travel : 0);
+                        }
+
+                        width: parent.width
+                        height: Style.iconButtonSize + Style.spacingM * 2
+
+                        SpringMotion {
+                            id: pillSpring
+
+                            enabled: !Style.reduceMotion
+                            stiffness: motionPreview.springParams.stiffness
+                            damping: motionPreview.springParams.damping
+                            value: 0
+                            target: 0
+                        }
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: Style.cornerRadiusM
+                            color: SettingsMetrics.controlColor
+
+                            StyledText {
+                                x: parent.width - width - Style.spacingL
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: I18n.tr("Tap to play", "motion spring preview prompt")
+                                font.pixelSize: Style.fontSizeSmall
+                                color: Style.surfaceVariantText
+                                opacity: motionPreview.atEnd ? 0 : 1
+
+                                Behavior on opacity {
+                                    DAnim {
+                                        duration: Style.expressiveDurations.expressiveFastEffects
+                                        easing.bezierCurve: Style.expressiveCurves.expressiveFastEffects
+                                    }
+                                }
+                            }
+
+                            Rectangle {
+                                x: motionPreview.trackPadding + pillSpring.value
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: motionPreview.pillWidth
+                                height: Style.iconButtonSize
+                                radius: Style.fullRadius(width, height)
+                                color: Style.primary
+
+                                DIcon {
+                                    anchors.centerIn: parent
+                                    name: motionPreview.atEnd ? "arrow_back" : "arrow_forward"
+                                    size: Style.iconSizeMedium
+                                    color: Style.onPrimary
+                                }
+                            }
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: motionPreview.play()
+                        }
+                    }
+                }
 
                 SettingsDropdownRow {
                     text: I18n.tr("Duration", "animation duration setting name")
+                    settingKey: "motionDuration"
                     options: [I18n.tr("Off", "animation duration option"), I18n.tr("Shorter", "animation duration option"), I18n.tr("Short", "animation duration option"), I18n.tr("Medium", "animation duration option"), I18n.tr("Long", "animation duration option"), I18n.tr("Longer", "animation duration option")]
                     optionValues: ["-1", "0", "1", "2", "3", "4"]
                     currentValue: String(SettingsData.motionDuration)
                     onValueChanged: value => SettingsData.motionDuration = Number(value)
                 }
 
-                SettingsDropdownRow {
-                    visible: !Style.motionOff
+                SettingsButtonGroupRow {
+                    visible: !Style.reduceMotion
                     text: I18n.tr("Spring", "spring bounce setting name")
-                    options: [I18n.tr("Smooth", "spring bounce"), I18n.tr("Balanced", "spring bounce"), I18n.tr("Playful", "spring bounce")]
-                    optionValues: ["0", "1", "2"]
-                    currentValue: String(SettingsData.springBounce)
-                    onValueChanged: value => SettingsData.springBounce = Number(value)
+                    settingKey: "springBounce"
+                    model: [I18n.tr("Smooth", "spring bounce"), I18n.tr("Balanced", "spring bounce"), I18n.tr("Playful", "spring bounce")]
+                    values: [0, 1, 2]
+                    value: SettingsData.springBounce
+                    onValueSelected: value => SettingsData.springBounce = value
                 }
 
                 SettingsToggleRow {
-                    visible: !Style.motionOff
+                    visible: !Style.reduceMotion
                     text: I18n.tr("Ripple Effects", "setting name")
+                    settingKey: "enableRippleEffects"
                     checked: SettingsData.enableRippleEffects
                     onToggled: checked => SettingsData.enableRippleEffects = checked
                 }
+            }
+        }
+    }
+
+    Component {
+        id: accessibilityPage
+
+        SettingsPage {
+            SettingsCard {
+                title: I18n.tr("General", "settings section")
 
                 SettingsToggleRow {
-                    visible: !Style.motionOff
                     text: I18n.tr("Reduce Motion", "setting name")
+                    settingKey: "reduceMotion"
                     checked: SettingsData.reduceMotion
                     onToggled: checked => SettingsData.reduceMotion = checked
+                }
+
+                SettingsButtonGroupRow {
+                    text: I18n.tr("Interface Density", "setting name")
+                    settingKey: "density"
+                    description: I18n.tr("Room around controls and rows.", "setting description")
+                    model: [I18n.tr("Spacious", "interface density"), I18n.tr("Comfortable", "interface density"), I18n.tr("Compact", "interface density"), I18n.tr("Dense", "interface density")]
+                    values: ["spacious", "comfortable", "compact", "dense"]
+                    value: SettingsData.density
+                    onValueSelected: value => SettingsData.setDensity(value)
+                }
+
+                SettingsToggleRow {
+                    text: I18n.tr("Show On/Off Indicators", "accessibility setting name")
+                    settingKey: "switchStateIcons"
+                    description: I18n.tr("Off switches show an X, on switches keep their check.", "accessibility setting description")
+                    checked: SettingsData.switchStateIcons
+                    onToggled: checked => SettingsData.switchStateIcons = checked
                 }
             }
 
@@ -778,6 +926,7 @@ Rectangle {
 
                 SettingsToggleRow {
                     text: I18n.tr("Focus Ring", "setting name")
+                    settingKey: "focusRingEnabled"
                     description: I18n.tr("Outlines the control that has keyboard focus.", "setting description")
                     checked: SettingsData.focusRingEnabled
                     onToggled: checked => SettingsData.focusRingEnabled = checked
@@ -798,6 +947,7 @@ Rectangle {
 
                 SettingsDropdownRow {
                     text: I18n.tr("Color", "focus ring color setting name")
+                    settingKey: "focusRingColor"
                     enabled: SettingsData.focusRingEnabled
                     options: [I18n.tr("Primary", "focus ring color"), I18n.tr("Secondary", "focus ring color"), I18n.tr("Outline", "focus ring color"), I18n.tr("Text", "focus ring color")]
                     optionValues: ["primary", "secondary", "outline", "surfaceText"]
@@ -811,12 +961,14 @@ Rectangle {
 
                 SettingsToggleRow {
                     text: I18n.tr("Scrollbars", "setting name")
+                    settingKey: "scrollbarsEnabled"
                     checked: SettingsData.scrollbarsEnabled
                     onToggled: checked => SettingsData.scrollbarsEnabled = checked
                 }
 
                 SettingsToggleRow {
                     text: I18n.tr("Scroll Shadows", "setting name")
+                    settingKey: "scrollShadowsEnabled"
                     description: I18n.tr("Fades the edges of lists that scroll.", "setting description")
                     checked: SettingsData.scrollShadowsEnabled
                     onToggled: checked => SettingsData.scrollShadowsEnabled = checked
@@ -838,12 +990,14 @@ Rectangle {
 
                 SettingsToggleRow {
                     text: I18n.tr("Monospace Font", "setting name")
+                    settingKey: "useMonospace"
                     checked: SettingsData.useMonospace
                     onToggled: checked => SettingsData.useMonospace = checked
                 }
 
                 SettingsDropdownRow {
                     text: I18n.tr("Font Family", "setting name")
+                    settingKey: "fontFamily"
                     enableFuzzySearch: true
                     options: [I18n.tr("Default", "font family entry that follows the theme")].concat(editorSettings.families)
                     optionValues: ["default"].concat(editorSettings.families)
@@ -853,6 +1007,7 @@ Rectangle {
 
                 SettingsSliderRow {
                     text: I18n.tr("Font Size", "setting name")
+                    settingKey: "fontSize"
                     minimum: SettingsData.minFontSize
                     maximum: SettingsData.maxFontSize
                     value: SettingsData.fontSize
@@ -865,12 +1020,14 @@ Rectangle {
 
                 SettingsToggleRow {
                     text: I18n.tr("Line Numbers", "setting name")
+                    settingKey: "showLineNumbers"
                     checked: SettingsData.showLineNumbers
                     onToggled: checked => SettingsData.showLineNumbers = checked
                 }
 
                 SettingsToggleRow {
                     text: I18n.tr("Highlight Current Line", "setting name")
+                    settingKey: "highlightCurrentLine"
                     checked: SettingsData.highlightCurrentLine
                     onToggled: checked => SettingsData.highlightCurrentLine = checked
                 }
@@ -878,6 +1035,7 @@ Rectangle {
                 SettingsToggleRow {
                     visible: EditorMetrics.minimapSupported
                     text: I18n.tr("Minimap", "setting name")
+                    settingKey: "showMinimap"
                     description: I18n.tr("A scaled overview of the text beside the editor.", "setting description")
                     checked: SettingsData.showMinimap
                     onToggled: checked => SettingsData.showMinimap = checked
@@ -885,6 +1043,7 @@ Rectangle {
 
                 SettingsDropdownRow {
                     text: I18n.tr("Wrap Lines", "setting name")
+                    settingKey: "wrapMode"
                     description: I18n.tr("Automatic wraps prose and Markdown and leaves code unwrapped.", "setting description")
                     options: [I18n.tr("Automatic", "wrap mode"), I18n.tr("Always", "wrap mode"), I18n.tr("Never", "wrap mode")]
                     optionValues: ["auto", "on", "off"]
@@ -894,6 +1053,7 @@ Rectangle {
 
                 SettingsSliderRow {
                     text: I18n.tr("Tab Width", "setting name")
+                    settingKey: "tabWidth"
                     minimum: SettingsData.minTabWidth
                     maximum: SettingsData.maxTabWidth
                     value: SettingsData.tabWidth
@@ -902,6 +1062,7 @@ Rectangle {
 
                 SettingsToggleRow {
                     text: I18n.tr("Insert Spaces", "setting name")
+                    settingKey: "insertSpaces"
                     description: I18n.tr("The Tab key inserts spaces instead of a tab.", "setting description")
                     checked: SettingsData.insertSpaces
                     onToggled: checked => SettingsData.insertSpaces = checked
@@ -919,6 +1080,7 @@ Rectangle {
 
                 SettingsDropdownRow {
                     text: I18n.tr("Markdown Preview", "setting name")
+                    settingKey: "markdownPreviewMode"
                     description: I18n.tr("How a Markdown document opens.", "setting description")
                     options: [I18n.tr("Off", "markdown preview mode"), I18n.tr("Side by Side", "markdown preview mode"), I18n.tr("Top and Bottom", "markdown preview mode"), I18n.tr("Preview Only", "markdown preview mode")]
                     optionValues: ["off", "split", "stack", "full"]
@@ -928,6 +1090,7 @@ Rectangle {
 
                 SettingsToggleRow {
                     text: I18n.tr("Formatting Toolbar", "setting name")
+                    settingKey: "formatToolbarAdvanced"
                     description: I18n.tr("Buttons for bold, lists, links and more in Markdown and new documents.", "setting description")
                     checked: SettingsData.formatToolbarAdvanced
                     onToggled: checked => SettingsData.formatToolbarAdvanced = checked
@@ -935,23 +1098,26 @@ Rectangle {
 
                 SettingsToggleRow {
                     text: I18n.tr("Formatting Toolbar in Simple Mode", "setting name")
+                    settingKey: "formatToolbarSimple"
                     checked: SettingsData.formatToolbarSimple
                     onToggled: checked => SettingsData.formatToolbarSimple = checked
                 }
 
                 SettingsDropdownRow {
                     text: I18n.tr("Toolbar Position", "setting name")
+                    settingKey: "formatToolbar"
                     enabled: SettingsData.formatToolbarAdvanced || SettingsData.formatToolbarSimple
-                    options: [I18n.tr("Top", "formatting toolbar position"), I18n.tr("Bottom", "formatting toolbar position"), I18n.tr("Left", "formatting toolbar position"), I18n.tr("Right", "formatting toolbar position")]
-                    optionValues: ["top", "bottom", "left", "right"]
+                    options: [I18n.tr("In Toolbar", "formatting toolbar position"), I18n.tr("Top", "formatting toolbar position"), I18n.tr("Bottom", "formatting toolbar position"), I18n.tr("Left", "formatting toolbar position"), I18n.tr("Right", "formatting toolbar position")]
+                    optionValues: ["toolbar", "top", "bottom", "left", "right"]
                     currentValue: SettingsData.formatToolbar
                     onValueChanged: value => SettingsData.formatToolbar = value
                 }
 
                 SettingsToggleRow {
                     text: I18n.tr("Search Button", "setting name")
-                    description: I18n.tr("Shows a find button beside the formatting toolbar.", "setting description")
-                    enabled: SettingsData.formatToolbarAdvanced || SettingsData.formatToolbarSimple
+                    settingKey: "formatToolbarSearch"
+                    description: I18n.tr("Shows a find button beside the floating formatting toolbar.", "setting description")
+                    enabled: (SettingsData.formatToolbarAdvanced || SettingsData.formatToolbarSimple) && SettingsData.formatToolbar !== "toolbar"
                     checked: SettingsData.formatToolbarSearch
                     onToggled: checked => SettingsData.formatToolbarSearch = checked
                 }
@@ -966,6 +1132,7 @@ Rectangle {
             SettingsCard {
                 SettingsToggleRow {
                     text: I18n.tr("Autosave", "setting name")
+                    settingKey: "autoSave"
                     description: I18n.tr("Save files two seconds after the last edit.", "setting description")
                     checked: SettingsData.autoSave
                     onToggled: checked => SettingsData.autoSave = checked
@@ -973,6 +1140,7 @@ Rectangle {
 
                 SettingsToggleRow {
                     text: I18n.tr("Restore Session", "setting name")
+                    settingKey: "restoreSession"
                     description: I18n.tr("Reopen the last tabs on start. Unsaved work is always kept.", "setting description")
                     checked: SettingsData.restoreSession
                     onToggled: checked => SettingsData.restoreSession = checked
@@ -980,6 +1148,7 @@ Rectangle {
 
                 SettingsDropdownRow {
                     text: I18n.tr("Closing the Window", "setting name")
+                    settingKey: "closeBehavior"
                     options: [I18n.tr("Quits Dux Edit", "close behavior"), I18n.tr("Keeps It Running in the Background", "close behavior")]
                     optionValues: ["quit", "background"]
                     currentValue: SettingsData.closeBehavior
@@ -998,6 +1167,21 @@ Rectangle {
                         text: I18n.tr("Import", "button that imports DMS notes")
                         variant: "tonal"
                         onClicked: Documents.importDms()
+                    }
+                }
+            }
+
+            SettingsCard {
+                title: I18n.tr("Reset", "settings section")
+
+                SettingsRow {
+                    title: I18n.tr("Reset All Settings", "setting name")
+                    subtitle: I18n.tr("Restore all preferences and custom colors to their defaults.", "setting description")
+
+                    DButton {
+                        text: I18n.tr("Reset…", "button that resets every setting to defaults")
+                        variant: "tonal"
+                        onClicked: root.resetAllRequested()
                     }
                 }
             }
@@ -1021,6 +1205,7 @@ Rectangle {
             SettingsCard {
                 SettingsToggleRow {
                     text: I18n.tr("Check Spelling", "setting name")
+                    settingKey: "spellcheckEnabled"
                     description: Spell.available || Spell.unavailableReason === "" ? "" : (Spell.unavailableReason === "NOHUNSPELL" ? I18n.tr("Install hunspell to check spelling.", "setting description") : I18n.tr("No dictionary is installed for this language.", "setting description"))
                     checked: SettingsData.spellcheckEnabled
                     onToggled: checked => SettingsData.spellcheckEnabled = checked
@@ -1028,6 +1213,7 @@ Rectangle {
 
                 SettingsDropdownRow {
                     text: I18n.tr("Language", "setting name")
+                    settingKey: "spellcheckLanguage"
                     enabled: SettingsData.spellcheckEnabled
                     enableFuzzySearch: true
                     options: [I18n.tr("Follow System", "spellcheck language")].concat(Spell.languages.map(language => language.code))
@@ -1038,6 +1224,7 @@ Rectangle {
 
                 SettingsToggleRow {
                     text: I18n.tr("Check String Literals", "setting name")
+                    settingKey: "spellcheckStrings"
                     description: I18n.tr("Also check text inside quotes in code.", "setting description")
                     enabled: SettingsData.spellcheckEnabled
                     checked: SettingsData.spellcheckStrings
