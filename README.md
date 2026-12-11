@@ -13,7 +13,11 @@ Built with [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base) and [Go](ht
 [![Discord](https://img.shields.io/badge/discord-join?style=for-the-badge&logo=discord&logoColor=ffffff&label=discord&labelColor=101418&color=5865f2)](https://discord.gg/ppWTpKmPgT)
 [![Ko-Fi donate](https://img.shields.io/badge/donate-kofi?style=for-the-badge&logo=ko-fi&logoColor=ffffff&label=ko-fi&labelColor=101418&color=f16061&link=https%3A%2F%2Fko-fi.com%2Fduxlabs)](https://ko-fi.com/duxlabs)
 
-<img src="assets/screenshot.png" alt="Dux Edit editing a Markdown file" width="720">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
+  <img src="assets/hero-dark.png" alt="Dux Edit in light and dark themes, editing and previewing a Markdown document" width="900">
+</picture>
 
 </div>
 
