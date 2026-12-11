@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>dev.duxlabs.edit</id>
   <launchable type="desktop-id">dev.duxlabs.edit.desktop</launchable>
-  <name>Dux Edit</name>
+  <name>Editor</name>
   <summary>Text and document editor for the dux desktop</summary>
 
   <description>

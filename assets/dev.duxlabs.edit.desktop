@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Dux Edit
+Name=Editor
 GenericName=Text Editor
 Comment=Edit text, code and Markdown documents
 Exec=dux-edit %F

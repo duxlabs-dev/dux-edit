@@ -360,7 +360,7 @@ FloatingWindow {
         SettingsData.setFontSize(step === 0 ? SettingsData.defaultFontSize : SettingsData.fontSize + step);
     }
 
-    title: doc ? doc.title : I18n.tr("Dux Edit", "application name")
+    title: doc ? doc.title : I18n.tr("Editor", "main window title")
     implicitWidth: SessionData.windowWidth
     implicitHeight: SessionData.windowHeight
     minimumSize: Qt.size(EditorMetrics.windowMinWidth, EditorMetrics.windowMinHeight)

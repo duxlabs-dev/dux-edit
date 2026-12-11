@@ -49,7 +49,7 @@ FloatingWindow {
         });
     }
 
-    title: I18n.tr("Dux Edit Settings", "settings window title")
+    title: I18n.tr("Editor Settings", "settings window title")
     implicitWidth: WindowFit.width(settingsWindow, 960)
     implicitHeight: WindowFit.height(settingsWindow, 720)
     minimumSize: WindowFit.minimumSize(settingsWindow, EditorMetrics.windowMinWidth, EditorMetrics.windowMinHeight)
