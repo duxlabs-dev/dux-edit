@@ -32,10 +32,9 @@ Item {
     readonly property real tabMinWidth: Style.tabMinWidth * 2
     readonly property real tabMaxWidth: Style.fieldDefaultWidth
     readonly property real focusHeadroom: Style.spacingXS
-    readonly property real tabAddGap: Style.spacingXS + Style.spacingXXS
-    readonly property real addGap: tabAddGap - filletSize
+    readonly property real buttonMargin: Style.spacingXS + Style.spacingXXS - filletSize
     // Whole pixels so a fractional row width cannot sawtooth the strapline against stripRoom.
-    readonly property real stripRoom: Math.max(0, Math.floor(width - addButton.width - addGap))
+    readonly property real stripRoom: Math.max(0, Math.floor(width - addButton.width - buttonMargin))
     readonly property bool motion: !Style.reduceMotion && !Style.motionOff
     // Where an eased contentX write is heading; layout() redirects if that overshoots nextMax.
     property real scrollTarget: 0
@@ -606,7 +605,7 @@ Item {
         id: addButton
 
         anchors.left: strip.right
-        anchors.leftMargin: strapline.width > 0 ? row.addGap : 0
+        anchors.leftMargin: strapline.width > 0 ? row.buttonMargin : 0
         anchors.verticalCenter: parent.verticalCenter
         focusPolicy: Qt.TabFocus
         buttonSize: Style.buttonHeightXS

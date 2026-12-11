@@ -538,6 +538,7 @@ FloatingWindow {
                 anchors.left: parent.left
                 anchors.leftMargin: Style.spacingS
                 anchors.verticalCenter: parent.verticalCenter
+                z: 1 // Scrolled tabs can extend under the button's edge.
                 buttonSize: Style.buttonHeightS
                 focusPolicy: Qt.TabFocus
                 enabled: SessionData.recentFiles.length > 0
@@ -551,7 +552,7 @@ FloatingWindow {
 
                 anchors.top: parent.top
                 anchors.left: recentButton.right
-                anchors.leftMargin: Style.spacingXS
+                anchors.leftMargin: tabStrip.buttonMargin
                 anchors.right: parent.right
                 anchors.rightMargin: tabRow.rightReserve
                 connected: window.actionBarOn
