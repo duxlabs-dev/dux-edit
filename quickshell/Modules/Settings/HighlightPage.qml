@@ -95,7 +95,7 @@ SettingsPage {
 
         SettingsRow {
             title: I18n.tr("Custom Colors", "setting name")
-            subtitle: I18n.tr("Colors follow the theme until you change them.", "setting description")
+            subtitle: I18n.tr("Follows the theme until customized", "setting description")
             visible: SettingsData.highlightEnabled
 
             DButton {

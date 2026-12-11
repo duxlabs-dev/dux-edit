@@ -25,7 +25,7 @@ Column {
             anchors.right: rescanButton.left
             anchors.rightMargin: Style.spacingM
             anchors.verticalCenter: parent.verticalCenter
-            text: I18n.tr("Plugins run with your user's privileges. Only enable plugins you trust.", "plugin settings intro")
+            text: I18n.tr("Plugins run with your permissions. Only enable ones you trust.", "plugin settings intro")
             font.pixelSize: Style.fontSizeSmall
             color: Style.surfaceVariantText
             wrapMode: Text.Wrap

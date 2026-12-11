@@ -31,7 +31,7 @@ Rectangle {
     readonly property real sidePadding: Style.spacingL
     readonly property real toolSize: Style.buttonHeightS
     readonly property real toolGap: Style.spacingXS
-    readonly property color activeToolColor: Style.floatingWindowTransparency < 1 || Style.floatingWindowForegroundAlpha < 1 ? Style.withAlpha(Style.onSurface, Style.stateLayerDrag) : Style.chipSurface
+    readonly property color activeToolColor: Style.surfaceHover
     readonly property real sepSlot: Style.spacingS + Style.dividerWidth + Style.spacingS
     readonly property int totalGroups: formatShown ? 6 : 3
     readonly property var groupSizes: [3, 2, 1, 4, 4, 3]

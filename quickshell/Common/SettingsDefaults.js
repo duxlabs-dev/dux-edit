@@ -32,7 +32,7 @@ var STATIC_DEFAULTS = {
     showLineNumbers: true,
     highlightCurrentLine: true,
     showMinimap: false,
-    wrapMode: "on",
+    wrapMode: "auto",
     tabWidth: 4,
     insertSpaces: false,
     autoSave: false,
