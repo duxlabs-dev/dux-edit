@@ -489,11 +489,10 @@ FloatingWindow {
             width: ownButtons ? buttonsReserve : 0
             z: ownButtons ? 1 : 0
             transform: Translate {
-                y: window.inlineSettingsOpen ? ((settingsLoader.item?.headerHeight ?? header.height) - header.height) / 2 : (tabRow.visible ? tabRow.anchors.topMargin + (tabRow.height - header.height) / 2 : 0)
+                y: window.inlineSettingsOpen ? ((settingsLoader.item?.headerHeight ?? header.height) - header.height) / 2 : 0
             }
             visible: SettingsData.titleBar && !compositorDecorated
             height: visible ? implicitHeight : 0
-            verticalPadding: Style.spacingXS
             controls: windowControls
             title: ""
             onCloseRequested: window.closeRequested(false)
@@ -504,15 +503,17 @@ FloatingWindow {
             id: tabRow
 
             readonly property real rightReserve: (header.ownButtons ? header.buttonsReserve + windowDivider.width + Style.spacingXS : Style.spacingS) + (tabMenuButton.visible ? tabMenuButton.width + Style.spacingXS : 0)
+            readonly property real bandHeight: header.ownButtons ? header.height : tabStrip.implicitHeight
+            readonly property real topInset: header.ownButtons || handle.visible ? 0 : Style.spacingM
 
             opacity: window.inlineSettingsOpen ? 0 : 1
             enabled: !window.inlineSettingsOpen
             anchors.top: handle.bottom
-            anchors.topMargin: visible ? (handle.visible ? 0 : Style.spacingM) : 0
+            anchors.topMargin: visible ? topInset : 0
             anchors.left: parent.left
             anchors.right: parent.right
             visible: window.tabRowShown
-            height: visible ? tabStrip.implicitHeight : 0
+            height: visible ? bandHeight : 0
 
             MouseArea {
                 anchors.fill: parent
@@ -551,11 +552,13 @@ FloatingWindow {
                 id: tabStrip
 
                 anchors.top: parent.top
+                anchors.bottom: parent.bottom
                 anchors.left: recentButton.right
                 anchors.leftMargin: tabStrip.buttonMargin
                 anchors.right: parent.right
                 anchors.rightMargin: tabRow.rightReserve
                 connected: window.actionBarOn
+                tabTopGap: (tabRow.bandHeight - implicitHeight) / 2
                 visible: window.showTabs
                 onRenameRequested: target => window.renameDraft(target)
             }
@@ -621,7 +624,7 @@ FloatingWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: status.top
-            anchors.topMargin: window.actionBarOn ? Style.spacingS : (window.tabRowShown ? Style.spacingXS : 0)
+            anchors.topMargin: window.actionBarOn ? Style.spacingS : (window.tabRowShown && !header.ownButtons ? Style.spacingXS : 0)
             anchors.leftMargin: window.cardInset
             anchors.rightMargin: window.cardInset
             anchors.bottomMargin: Style.groupedListGap
