@@ -14,6 +14,7 @@ Rectangle {
     property EditorDocument doc: null
     property bool canSave: false
     property bool formatShown: false
+    readonly property bool formatOpen: formatShown && !SettingsData.formatToolbarCollapsed
     property FloatingWindowControls windowControls: null
     // The split button's options as indexes into the preview lists: off, split or stack, full.
     property var previewSegments: []
@@ -31,29 +32,17 @@ Rectangle {
     readonly property real sidePadding: Style.spacingL
     readonly property real toolSize: Style.buttonHeightS
     readonly property real toolGap: Style.spacingXS
-    readonly property color activeToolColor: Style.surfaceHover
+    // The same alpha reads much stronger on a dark bar.
+    readonly property color activeToolColor: Style.isLightMode ? Style.surfaceVariantAlpha : Style.surfaceLight
     readonly property real sepSlot: Style.spacingS + Style.dividerWidth + Style.spacingS
-    readonly property int totalGroups: formatShown ? 6 : 3
+    readonly property int totalGroups: formatOpen ? 6 : 3
     readonly property var groupSizes: [3, 2, 1, 4, 4, 3]
-    readonly property real availableLeft: Math.max(0, width - sidePadding * 2 - rightRow.width - Style.spacingS)
-    readonly property int visibleGroups: {
-        let total = 0;
-        for (let i = 0; i < totalGroups; i++)
-            total += groupWidth(i);
-        if (total <= availableLeft)
-            return totalGroups;
-        const limit = availableLeft - toolGap - toolSize;
-        let used = 0;
-        let fit = 0;
-        for (let i = 0; i < totalGroups; i++) {
-            const w = groupWidth(i);
-            if (fit > 0 && used + w > limit)
-                break;
-            used += w;
-            fit++;
-        }
-        return Math.max(1, fit);
-    }
+    // The separator and chevron around the formatting tools.
+    readonly property real collapseRoom: formatShown ? toolGap + sepSlot + toolGap + toolGap + toolSize : 0
+    readonly property real availableLeft: Math.max(0, width - sidePadding * 2 - rightRow.width - Style.spacingS - collapseRoom)
+    readonly property int visibleGroups: fitGroups(totalGroups)
+    // Laid out as if open, so the tools don't reflow while they fold.
+    readonly property int formatGroups: fitGroups(formatShown ? 6 : 3)
     readonly property bool overflowing: visibleGroups < totalGroups
     onOverflowingChanged: {
         if (!overflowing)
@@ -66,10 +55,29 @@ Rectangle {
     signal previewMenuRequested(Item button)
     signal windowMenuRequested(Item button)
 
+    function fitGroups(count: int): int {
+        let total = 0;
+        for (let i = 0; i < count; i++)
+            total += groupWidth(i);
+        if (total <= availableLeft)
+            return count;
+        const limit = availableLeft - toolGap - toolSize;
+        let used = 0;
+        let fit = 0;
+        for (let i = 0; i < count; i++) {
+            const w = groupWidth(i);
+            if (fit > 0 && used + w > limit)
+                break;
+            used += w;
+            fit++;
+        }
+        return Math.max(1, fit);
+    }
+
     function groupWidth(index: int): real {
         const count = groupSizes[index];
         const buttons = count * toolSize + Math.max(0, count - 1) * toolGap;
-        return index === 0 ? buttons : toolGap + sepSlot + toolGap + buttons;
+        return index === 0 || index === 3 ? buttons : toolGap + sepSlot + toolGap + buttons;
     }
 
     function tip(label: string, id: string): string {
@@ -102,13 +110,20 @@ Rectangle {
     }
 
     component Tool: DIconButton {
+        property bool active: false
+
         anchors.verticalCenter: parent?.verticalCenter
         buttonSize: root.toolSize
         width: buttonSize
         iconSize: Style.iconSizeMedium
+        variant: active ? "tonal" : "standard"
         containerColor: root.activeToolColor
         contentColor: Style.onSurface
         focusPolicy: Qt.TabFocus
+    }
+
+    component FormatTool: Tool {
+        enabled: root.canEdit
     }
 
     component Separator: Item {
@@ -188,114 +203,142 @@ Rectangle {
             visible: root.visibleGroups > 2
             iconName: "wrap_text"
             enabled: typeof root.pane?.toggleWrap === "function"
-            variant: wrapping ? "tonal" : "standard"
+            active: wrapping
             tooltipText: root.tip(I18n.tr("Word Wrap", "toolbar button"), "toggleWrap")
             Accessible.checkable: true
             Accessible.checked: wrapping
             onClicked: root.actionRequested("toggleWrap")
         }
 
-        // Group 3: Inline formatting
+        // Groups 3 to 5: formatting
         Separator {
-            visible: root.formatShown && root.visibleGroups > 3
+            visible: root.formatShown && root.visibleGroups > 2
         }
 
         Tool {
-            visible: root.formatShown && root.visibleGroups > 3
-            iconName: "format_bold"
-            enabled: root.canEdit
-            tooltipText: root.tip(I18n.tr("Bold", "formatting toolbar button"), "formatBold")
-            onClicked: root.formatRequested("bold")
+            readonly property bool pointsBack: root.formatOpen !== root.LayoutMirroring.enabled
+
+            visible: root.formatShown && root.visibleGroups > 2
+            iconName: pointsBack ? "chevron_left" : "chevron_right"
+            tooltipText: root.formatOpen ? I18n.tr("Hide Formatting Tools", "tooltip on the toolbar chevron that folds the formatting buttons away") : I18n.tr("Show Formatting Tools", "tooltip on the toolbar chevron that unfolds the formatting buttons")
+            Accessible.checkable: true
+            Accessible.checked: root.formatOpen
+            onClicked: SettingsData.formatToolbarCollapsed = root.formatOpen
         }
 
-        Tool {
-            visible: root.formatShown && root.visibleGroups > 3
-            iconName: "format_italic"
-            enabled: root.canEdit
-            tooltipText: root.tip(I18n.tr("Italic", "formatting toolbar button"), "formatItalic")
-            onClicked: root.formatRequested("italic")
-        }
+        Item {
+            id: formatSlot
 
-        Tool {
-            visible: root.formatShown && root.visibleGroups > 3
-            iconName: "format_underlined"
-            enabled: root.canEdit
-            tooltipText: root.tip(I18n.tr("Underline", "formatting toolbar button"), "formatUnderline")
-            onClicked: root.formatRequested("underline")
-        }
+            property real reveal: root.formatOpen ? 1 : 0
 
-        Tool {
-            visible: root.formatShown && root.visibleGroups > 3
-            iconName: "strikethrough_s"
-            enabled: root.canEdit
-            tooltipText: I18n.tr("Strikethrough", "formatting toolbar button")
-            onClicked: root.formatRequested("strike")
-        }
+            anchors.verticalCenter: parent.verticalCenter
+            width: Math.round(formatTools.width * reveal)
+            height: formatTools.height
+            // Hidden once folded so it leaves the tab chain and the row spacing.
+            visible: root.formatShown && root.visibleGroups > 2 && reveal > 0
+            clip: true
 
-        // Group 4: Block formatting
-        Separator {
-            visible: root.formatShown && root.visibleGroups > 4
-        }
+            Behavior on reveal {
+                enabled: !Style.reduceMotion && !Style.motionOff
 
-        Tool {
-            visible: root.formatShown && root.visibleGroups > 4
-            iconName: "title"
-            enabled: root.canEdit
-            tooltipText: I18n.tr("Heading", "formatting toolbar button")
-            onClicked: root.formatRequested("heading")
-        }
+                DAnim {
+                    duration: Style.expressiveDurations.expressiveDefaultSpatial
+                    easing.bezierCurve: Style.expressiveCurves.expressiveDefaultSpatial
+                }
+            }
 
-        Tool {
-            visible: root.formatShown && root.visibleGroups > 4
-            iconName: "format_list_bulleted"
-            enabled: root.canEdit
-            tooltipText: I18n.tr("Bulleted list", "formatting toolbar button")
-            onClicked: root.formatRequested("bullet")
-        }
+            Row {
+                id: formatTools
 
-        Tool {
-            visible: root.formatShown && root.visibleGroups > 4
-            iconName: "format_list_numbered"
-            enabled: root.canEdit
-            tooltipText: I18n.tr("Numbered list", "formatting toolbar button")
-            onClicked: root.formatRequested("number")
-        }
+                x: root.LayoutMirroring.enabled ? formatSlot.width - width : 0
+                spacing: root.toolGap
+                opacity: Math.min(1, formatSlot.reveal)
 
-        Tool {
-            visible: root.formatShown && root.visibleGroups > 4
-            iconName: "format_quote"
-            enabled: root.canEdit
-            tooltipText: I18n.tr("Quote", "formatting toolbar button")
-            onClicked: root.formatRequested("quote")
-        }
+                FormatTool {
+                    visible: root.formatGroups > 3
+                    iconName: "format_bold"
+                    tooltipText: root.tip(I18n.tr("Bold", "formatting toolbar button"), "formatBold")
+                    onClicked: root.formatRequested("bold")
+                }
 
-        // Group 5: Insert
-        Separator {
-            visible: root.formatShown && root.visibleGroups > 5
-        }
+                FormatTool {
+                    visible: root.formatGroups > 3
+                    iconName: "format_italic"
+                    tooltipText: root.tip(I18n.tr("Italic", "formatting toolbar button"), "formatItalic")
+                    onClicked: root.formatRequested("italic")
+                }
 
-        Tool {
-            visible: root.formatShown && root.visibleGroups > 5
-            iconName: "code"
-            enabled: root.canEdit
-            tooltipText: I18n.tr("Code", "formatting toolbar button")
-            onClicked: root.formatRequested("code")
-        }
+                FormatTool {
+                    visible: root.formatGroups > 3
+                    iconName: "format_underlined"
+                    tooltipText: root.tip(I18n.tr("Underline", "formatting toolbar button"), "formatUnderline")
+                    onClicked: root.formatRequested("underline")
+                }
 
-        Tool {
-            visible: root.formatShown && root.visibleGroups > 5
-            iconName: "link"
-            enabled: root.canEdit
-            tooltipText: root.tip(I18n.tr("Link", "formatting toolbar button"), "formatLink")
-            onClicked: root.formatRequested("link")
-        }
+                FormatTool {
+                    visible: root.formatGroups > 3
+                    iconName: "strikethrough_s"
+                    tooltipText: I18n.tr("Strikethrough", "formatting toolbar button")
+                    onClicked: root.formatRequested("strike")
+                }
 
-        Tool {
-            visible: root.formatShown && root.visibleGroups > 5
-            iconName: "image"
-            enabled: root.canEdit
-            tooltipText: I18n.tr("Image", "formatting toolbar button")
-            onClicked: root.formatRequested("image")
+                Separator {
+                    visible: root.formatGroups > 4
+                }
+
+                FormatTool {
+                    visible: root.formatGroups > 4
+                    iconName: "title"
+                    tooltipText: I18n.tr("Heading", "formatting toolbar button")
+                    onClicked: root.formatRequested("heading")
+                }
+
+                FormatTool {
+                    visible: root.formatGroups > 4
+                    iconName: "format_list_bulleted"
+                    tooltipText: I18n.tr("Bulleted list", "formatting toolbar button")
+                    onClicked: root.formatRequested("bullet")
+                }
+
+                FormatTool {
+                    visible: root.formatGroups > 4
+                    iconName: "format_list_numbered"
+                    tooltipText: I18n.tr("Numbered list", "formatting toolbar button")
+                    onClicked: root.formatRequested("number")
+                }
+
+                FormatTool {
+                    visible: root.formatGroups > 4
+                    iconName: "format_quote"
+                    tooltipText: I18n.tr("Quote", "formatting toolbar button")
+                    onClicked: root.formatRequested("quote")
+                }
+
+                Separator {
+                    visible: root.formatGroups > 5
+                }
+
+                FormatTool {
+                    visible: root.formatGroups > 5
+                    iconName: "code"
+                    tooltipText: I18n.tr("Code", "formatting toolbar button")
+                    onClicked: root.formatRequested("code")
+                }
+
+                FormatTool {
+                    visible: root.formatGroups > 5
+                    iconName: "link"
+                    tooltipText: root.tip(I18n.tr("Link", "formatting toolbar button"), "formatLink")
+                    onClicked: root.formatRequested("link")
+                }
+
+                FormatTool {
+                    visible: root.formatGroups > 5
+                    iconName: "image"
+                    tooltipText: I18n.tr("Image", "formatting toolbar button")
+                    onClicked: root.formatRequested("image")
+                }
+            }
         }
 
         Tool {
@@ -322,26 +365,26 @@ Rectangle {
         LayoutMirroring.enabled: I18n.isRtl
         LayoutMirroring.childrenInherit: true
 
-        DButtonGroup {
+        Row {
             anchors.verticalCenter: parent.verticalCenter
             visible: root.previewShown && !root.compact
-            size: "small"
-            iconOnly: true
-            minButtonWidth: Style.buttonHeightXS
-            buttonPadding: Style.spacingS
-            optionIconSize: Style.iconSizeMedium
-            selectedColor: root.activeToolColor
-            selectedContentColor: Style.onSurface
-            unselectedColor: "transparent"
-            unselectedContentColor: Style.onSurfaceVariant
-            currentIndex: root.previewSegments.indexOf(root.previewIndex)
-            model: root.previewSegments.map(index => ({
-                        "icon": root.previewIcons[index],
-                        "text": root.previewLabels[index]
-                    }))
-            onSelectionChanged: (index, selected) => {
-                if (selected)
-                    root.segmentChosen(index);
+            spacing: root.toolGap
+
+            Repeater {
+                model: root.previewSegments
+
+                Tool {
+                    required property int modelData
+                    required property int index
+
+                    iconName: root.previewIcons[modelData] ?? ""
+                    tooltipText: root.previewLabels[modelData] ?? ""
+                    active: root.previewIndex === modelData
+                    Accessible.role: Accessible.RadioButton
+                    Accessible.checkable: true
+                    Accessible.checked: active
+                    onClicked: root.segmentChosen(index)
+                }
             }
         }
 
@@ -401,11 +444,11 @@ Rectangle {
         }
 
         FileMenuDivider {
-            visible: root.formatShown && root.visibleGroups <= 2
+            visible: root.formatOpen && root.visibleGroups <= 2
         }
 
         FileMenuItem {
-            visible: root.formatShown && root.visibleGroups <= 3
+            visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "format_bold"
             enabled: root.canEdit
             text: I18n.tr("Bold", "formatting toolbar button")
@@ -414,7 +457,7 @@ Rectangle {
         }
 
         FileMenuItem {
-            visible: root.formatShown && root.visibleGroups <= 3
+            visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "format_italic"
             enabled: root.canEdit
             text: I18n.tr("Italic", "formatting toolbar button")
@@ -423,7 +466,7 @@ Rectangle {
         }
 
         FileMenuItem {
-            visible: root.formatShown && root.visibleGroups <= 3
+            visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "format_underlined"
             enabled: root.canEdit
             text: I18n.tr("Underline", "formatting toolbar button")
@@ -432,7 +475,7 @@ Rectangle {
         }
 
         FileMenuItem {
-            visible: root.formatShown && root.visibleGroups <= 3
+            visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "strikethrough_s"
             enabled: root.canEdit
             text: I18n.tr("Strikethrough", "formatting toolbar button")
@@ -440,11 +483,11 @@ Rectangle {
         }
 
         FileMenuDivider {
-            visible: root.formatShown && root.visibleGroups <= 3
+            visible: root.formatOpen && root.visibleGroups <= 3
         }
 
         FileMenuItem {
-            visible: root.formatShown && root.visibleGroups <= 4
+            visible: root.formatOpen && root.visibleGroups <= 4
             iconName: "title"
             enabled: root.canEdit
             text: I18n.tr("Heading", "formatting toolbar button")
@@ -452,7 +495,7 @@ Rectangle {
         }
 
         FileMenuItem {
-            visible: root.formatShown && root.visibleGroups <= 4
+            visible: root.formatOpen && root.visibleGroups <= 4
             iconName: "format_list_bulleted"
             enabled: root.canEdit
             text: I18n.tr("Bulleted list", "formatting toolbar button")
@@ -460,7 +503,7 @@ Rectangle {
         }
 
         FileMenuItem {
-            visible: root.formatShown && root.visibleGroups <= 4
+            visible: root.formatOpen && root.visibleGroups <= 4
             iconName: "format_list_numbered"
             enabled: root.canEdit
             text: I18n.tr("Numbered list", "formatting toolbar button")
@@ -468,7 +511,7 @@ Rectangle {
         }
 
         FileMenuItem {
-            visible: root.formatShown && root.visibleGroups <= 4
+            visible: root.formatOpen && root.visibleGroups <= 4
             iconName: "format_quote"
             enabled: root.canEdit
             text: I18n.tr("Quote", "formatting toolbar button")
@@ -476,11 +519,11 @@ Rectangle {
         }
 
         FileMenuDivider {
-            visible: root.formatShown && root.visibleGroups <= 4
+            visible: root.formatOpen && root.visibleGroups <= 4
         }
 
         FileMenuItem {
-            visible: root.formatShown && root.visibleGroups <= 5
+            visible: root.formatOpen && root.visibleGroups <= 5
             iconName: "code"
             enabled: root.canEdit
             text: I18n.tr("Code", "formatting toolbar button")
@@ -488,7 +531,7 @@ Rectangle {
         }
 
         FileMenuItem {
-            visible: root.formatShown && root.visibleGroups <= 5
+            visible: root.formatOpen && root.visibleGroups <= 5
             iconName: "link"
             enabled: root.canEdit
             text: I18n.tr("Link", "formatting toolbar button")
@@ -497,7 +540,7 @@ Rectangle {
         }
 
         FileMenuItem {
-            visible: root.formatShown && root.visibleGroups <= 5
+            visible: root.formatOpen && root.visibleGroups <= 5
             iconName: "image"
             enabled: root.canEdit
             text: I18n.tr("Image", "formatting toolbar button")

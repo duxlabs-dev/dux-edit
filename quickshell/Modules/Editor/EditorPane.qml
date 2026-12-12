@@ -142,14 +142,14 @@ Item {
     readonly property real toolbarRoom: toolbarThickness + toolbarMargin
     // The scrollbar runs inside the toolbar's outer margin.
     readonly property real toolbarRightGap: minimapReserved ? toolbarMargin : Math.max(toolbarMargin, scrollbarRoom)
-    readonly property real toolbarBottomGap: wrapping ? toolbarMargin : Math.max(toolbarMargin, scrollbarRoom)
     readonly property real toolbarLeftInset: toolbarEdge === "left" ? toolbarRoom : 0
     readonly property real toolbarRightInset: toolbarEdge === "right" ? toolbarThickness + toolbarRightGap : 0
     readonly property real toolbarTopInset: toolbarEdge === "top" ? toolbarRoom : 0
     // The find bar floats over the text; this keeps the first lines clear of it.
     readonly property real findInset: findOpen && !previewOnly ? findLoader.height + toolbarMargin : 0
     readonly property real coveredTop: findInset + toolbarTopInset
-    readonly property real toolbarBottomInset: toolbarEdge === "bottom" ? toolbarThickness + toolbarBottomGap : 0
+    // The text stops above a bottom bar instead of scrolling under it.
+    readonly property real toolbarBottomRoom: toolbarEdge === "bottom" ? toolbarThickness + toolbarMargin * 2 : 0
 
     readonly property bool highlightRequested: SettingsData.highlightEnabled
     readonly property bool highlightOn: highlightRequested && root.doc.tier === "exact"
@@ -668,8 +668,8 @@ Item {
         const bottom = top + rect.height;
         if (top < flickable.contentY + root.coveredTop)
             flickable.contentY = Math.max(0, top - root.coveredTop - root.padding);
-        else if (bottom > flickable.contentY + flickable.height - root.toolbarBottomInset)
-            flickable.contentY = Math.min(flickable.contentHeight - flickable.height, bottom - flickable.height + root.toolbarBottomInset + root.padding);
+        else if (bottom > flickable.contentY + flickable.height)
+            flickable.contentY = Math.min(flickable.contentHeight - flickable.height, bottom - flickable.height + root.padding);
         if (root.wrapping)
             return;
         const left = rect.x + textEdit.x;
@@ -1252,6 +1252,7 @@ Item {
 
             anchors.top: parent.top
             anchors.bottom: parent.bottom
+            anchors.bottomMargin: root.toolbarBottomRoom
             anchors.left: parent.left
             visible: root.gutterShown
             width: visible ? implicitWidth : 0
@@ -1267,6 +1268,7 @@ Item {
 
             anchors.top: parent.top
             anchors.bottom: parent.bottom
+            anchors.bottomMargin: root.toolbarBottomRoom
             anchors.left: gutter.right
             anchors.right: minimapLoader.left
             clip: true
@@ -1317,7 +1319,6 @@ Item {
                 leftPadding: root.padding + root.toolbarLeftInset
                 rightPadding: root.padding + root.toolbarRightInset
                 topPadding: root.padding + root.coveredTop
-                bottomPadding: root.padding + root.toolbarBottomInset
                 textFormat: TextEdit.PlainText
                 wrapMode: root.wrapping ? TextEdit.Wrap : TextEdit.NoWrap
                 readOnly: root.doc.readOnly || !root.doc.loaded
@@ -1442,7 +1443,7 @@ Item {
                 case "top":
                     return root.findInset + root.toolbarMargin;
                 case "bottom":
-                    return parent.height - root.toolbarBottomGap - height;
+                    return parent.height - root.toolbarMargin - height;
                 }
                 return (parent.height - height) / 2;
             }

@@ -487,9 +487,12 @@ Item {
                         visible: row.connected && !tab.current && tab.index < tabRepeater.count - 1 && (tab.index + 1) !== Documents.currentIndex && row.draggingIndex < 0
                     }
 
+                    // No ripple: it would fill only the inset layer while the selected tab grows its fillets.
                     StateLayer {
                         control: tab
+                        anchors.topMargin: row.connected ? Style.spacingXS : 0
                         anchors.bottomMargin: row.connected ? Style.spacingXS : 0
+                        enableRipple: !row.connected && Style.enableRippleEffects
                         bottomLeftRadius: row.connected ? row.tabRadius : tab.bottomLeftRadius
                         bottomRightRadius: row.connected ? row.tabRadius : tab.bottomRightRadius
                         hovered: !(row.connected && tab.current) && tab.hovered

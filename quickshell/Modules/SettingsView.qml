@@ -31,11 +31,20 @@ Rectangle {
 
     // "" is the category list when narrow; wide shows the first category instead.
     property string page: ""
-    property bool forward: true
     readonly property bool wide: width >= Style.mediumBreakpoint
     readonly property bool validPage: pages.some(entry => entry.id === page)
     readonly property string shownPage: validPage ? page : (wide ? pages[0].id : "")
-    readonly property bool motion: !Style.reduceMotion
+    readonly property bool motion: !Style.reduceMotion && !Style.motionOff
+    // Matches the DMS settings app: fade through between pages, shared axis into and out of a category.
+    readonly property int pageTransitionDuration: Style.motionMs(450)
+    readonly property var pageTransitionCurve: [0.05, 0, 0.133333, 0.06, 0.166666, 0.4, 0.208333, 0.82, 0.25, 1, 1, 1]
+    readonly property real pageFadeThreshold: 0.35
+    readonly property real pageEnterScale: 0.92
+    readonly property real pageSlideDistance: (I18n.isRtl ? -1 : 1) * 30
+    readonly property Component shownComponent: pageComponent(shownPage)
+    property real pageProgress: 1
+    property real slideFrom: 0
+    property int activeSlot: 0
     readonly property bool expressive: SettingsData.interfaceStyle !== "classic"
     readonly property real sidebarWidth: EditorMetrics.settingsSidebarWidth + (expressive ? Style.avatarSize + Style.spacingM : 0)
     readonly property real inset: EditorMetrics.cardInset(width)
@@ -128,6 +137,13 @@ Rectangle {
             "accent": "red",
             "title": I18n.tr("Keyboard Shortcuts", "settings category"),
             "hint": I18n.tr("Every shortcut, searchable", "settings category description")
+        },
+        {
+            "id": "about",
+            "icon": "info",
+            "accent": "blue",
+            "title": I18n.tr("About", "settings sidebar tab label"),
+            "hint": I18n.tr("Version, links and runtime", "settings category description")
         }
     ]
 
@@ -167,6 +183,10 @@ Rectangle {
             "rows": [[I18n.tr("Check Spelling", "setting name")], [I18n.tr("Language", "setting name")], [I18n.tr("Check String Literals", "setting name"), I18n.tr("Check quoted strings in code", "setting description")]]
         },
         {
+            "page": "about",
+            "rows": [[I18n.tr("Docs", "about page resource button"), I18n.tr("documentation help manual", "settings search keywords, space separated, add synonyms in your language")], ["GitHub", I18n.tr("source code repository issues", "settings search keywords, space separated, add synonyms in your language")], ["Discord", I18n.tr("chat server community", "settings search keywords, space separated, add synonyms in your language")], [I18n.tr("Version", "about page daemon version column label"), I18n.tr("daemon release build", "settings search keywords, space separated, add synonyms in your language")], [I18n.tr("Socket", "about page daemon socket row label"), I18n.tr("daemon path unix", "settings search keywords, space separated, add synonyms in your language")]]
+        },
+        {
             "page": "shortcuts",
             "rows": [[I18n.tr("%1 keys", "toggle label for vim style navigation, %1 is Vim").arg("Vim")]].concat([].concat(...Array.from(Shortcuts.groups).map(group => Shortcuts.inGroup(group.id, SettingsData.vimKeys))).map(entry => [entry.label]), Array.from(PluginService.commands).filter(command => !!command.shortcut).map(command => [command.title]))
         }
@@ -176,16 +196,45 @@ Rectangle {
                     "keywords": row[1] ?? ""
                 }))))
 
-    function pageIndex(id) {
-        return pages.findIndex(entry => entry.id === id);
-    }
-
     function open(id) {
         if (id === shownPage)
             return;
-        forward = pageIndex(id) > pageIndex(shownPage);
         page = id;
     }
+
+    function slotAt(index) {
+        return index === 0 ? slotA : slotB;
+    }
+
+    function showPage(component, from) {
+        const leaving = slotAt(activeSlot);
+        const arriving = slotAt(1 - activeSlot);
+        pageMotion.stop();
+        arriving.sourceComponent = null;
+        if (!motion || !leaving.sourceComponent || !component) {
+            leaving.sourceComponent = component;
+            pageProgress = 1;
+            return;
+        }
+        leaving.holdPose();
+        slideFrom = from;
+        activeSlot = 1 - activeSlot;
+        pageProgress = 0;
+        arriving.sourceComponent = component;
+        pageMotion.restart();
+    }
+
+    onShownComponentChanged: {
+        const leaving = slotAt(activeSlot).sourceComponent;
+        let from = 0;
+        if (!wide && leaving === pageComponent(""))
+            from = pageSlideDistance;
+        else if (!wide && shownPage === "")
+            from = -pageSlideDistance;
+        showPage(shownComponent, from);
+    }
+
+    Component.onCompleted: slotA.sourceComponent = shownComponent
 
     function back() {
         if (wide || page === "") {
@@ -225,6 +274,8 @@ Rectangle {
             return pluginsPage;
         case "shortcuts":
             return shortcutsPage;
+        case "about":
+            return aboutPage;
         }
         return expressive ? navigationPage : categoriesPage;
     }
@@ -236,10 +287,7 @@ Rectangle {
     }
 
     onWideChanged: {
-        if (!motion)
-            return;
-        enter.restart();
-        if (wide)
+        if (motion && wide)
             sidebarEnter.restart();
     }
 
@@ -379,10 +427,10 @@ Rectangle {
         DAnim {
             target: sidebarShift
             property: "x"
-            from: (I18n.isRtl ? 1 : -1) * Style.spacingXL * 2
+            from: -root.pageSlideDistance
             to: 0
-            duration: Style.expressiveDurations.expressiveFastSpatial
-            easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
+            duration: root.pageTransitionDuration
+            easing.bezierCurve: root.pageTransitionCurve
         }
 
         DAnim {
@@ -390,8 +438,8 @@ Rectangle {
             property: "opacity"
             from: 0
             to: 1
-            duration: Style.expressiveDurations.expressiveEffects
-            easing.bezierCurve: Style.expressiveCurves.expressiveEffects
+            duration: root.pageTransitionDuration
+            easing.bezierCurve: root.pageTransitionCurve
         }
     }
 
@@ -417,40 +465,68 @@ Rectangle {
             anchors.rightMargin: Style.spacingL
         }
 
-        Loader {
-            id: pageLoader
+        PageSlot {
+            id: slotA
 
-            parent: pageArea
-            width: pageArea.width
-            height: pageArea.height
-            sourceComponent: root.pageComponent(root.shownPage)
-            onLoaded: {
-                root.focusPage();
-                if (root.motion)
-                    enter.restart();
-            }
+            entering: root.activeSlot === 0
         }
 
-        ParallelAnimation {
-            id: enter
+        PageSlot {
+            id: slotB
 
-            DAnim {
-                target: pageLoader
-                property: "x"
-                from: (root.forward === I18n.isRtl ? -1 : 1) * Style.spacingXL * 2
-                to: 0
-                duration: Style.expressiveDurations.expressiveFastSpatial
-                easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
-            }
+            entering: root.activeSlot === 1
+        }
 
-            DAnim {
-                target: pageLoader
-                property: "opacity"
-                from: 0
-                to: 1
-                duration: Style.expressiveDurations.expressiveEffects
-                easing.bezierCurve: Style.expressiveCurves.expressiveEffects
-            }
+        DAnim {
+            id: pageMotion
+
+            target: root
+            property: "pageProgress"
+            from: 0
+            to: 1
+            duration: root.pageTransitionDuration
+            easing.bezierCurve: root.pageTransitionCurve
+            onFinished: root.slotAt(1 - root.activeSlot).sourceComponent = null
+        }
+    }
+
+    component PageSlot: Loader {
+        id: slot
+
+        required property bool entering
+        property real heldOpacity: 1
+        property real heldX: 0
+        property real heldScale: 1
+        // The curve overshoots; clamp so the page never passes its resting pose.
+        readonly property real motionProgress: Math.max(0, Math.min(1, root.pageProgress))
+        readonly property real fadeIn: Math.max(0, (motionProgress - root.pageFadeThreshold) / (1 - root.pageFadeThreshold))
+        readonly property real fadeOut: Math.max(0, 1 - motionProgress / root.pageFadeThreshold)
+        readonly property real slideX: entering ? root.slideFrom * (1 - motionProgress) : heldX - root.slideFrom * motionProgress
+        readonly property real dpr: Window.window?.devicePixelRatio ?? 1
+
+        function holdPose() {
+            heldOpacity = opacity;
+            heldX = slideX;
+            heldScale = scale;
+        }
+
+        parent: pageArea
+        width: pageArea.width
+        height: pageArea.height
+        visible: sourceComponent !== null && opacity > 0
+        enabled: entering
+        z: entering ? 1 : 0
+        opacity: entering ? fadeIn : heldOpacity * fadeOut
+        scale: entering ? (root.slideFrom === 0 ? root.pageEnterScale + (1 - root.pageEnterScale) * motionProgress : 1) : heldScale
+        // Scaled text shakes as glyphs snap to pixels, so a scaling page is drawn as one image.
+        layer.enabled: motionProgress < 1 && scale !== 1
+        layer.smooth: true
+        transform: Translate {
+            x: Math.round(slot.slideX * slot.dpr) / slot.dpr
+        }
+        onLoaded: {
+            if (entering)
+                root.focusPage();
         }
     }
 
@@ -1233,5 +1309,11 @@ Rectangle {
         id: shortcutsPage
 
         ShortcutsPage {}
+    }
+
+    Component {
+        id: aboutPage
+
+        AboutPage {}
     }
 }

@@ -43,6 +43,7 @@ Singleton {
     property alias formatToolbarAdvanced: adapter.formatToolbarAdvanced
     property alias formatToolbarSimple: adapter.formatToolbarSimple
     property alias formatToolbarSearch: adapter.formatToolbarSearch
+    property alias formatToolbarCollapsed: adapter.formatToolbarCollapsed
 
     property alias enabledPlugins: adapter.enabledPlugins
 
@@ -136,6 +137,7 @@ Singleton {
         syntaxColors = ({});
         markdownSplitRatio = 0.5;
         markdownStackRatio = 0.5;
+        formatToolbarCollapsed = true;
     }
 
     function setDensity(next: string): void {
@@ -258,6 +260,7 @@ Singleton {
             property bool formatToolbarAdvanced: true
             property bool formatToolbarSimple: false
             property bool formatToolbarSearch: true
+            property bool formatToolbarCollapsed: true
 
             // Plugin id to true.
             property var enabledPlugins: ({})
