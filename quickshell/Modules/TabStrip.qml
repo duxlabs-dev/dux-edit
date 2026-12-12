@@ -15,7 +15,6 @@ Item {
     id: row
 
     property bool connected: true
-    property real tabTopGap: 0
     property int draggingIndex: -1
     property var order: []
     property var positions: []
@@ -27,8 +26,7 @@ Item {
     property real entrySum: 0
     property real closingCount: 0
     readonly property real tabSpacing: connected ? Style.spacingS : Style.spacingXS
-    readonly property real tabHeight: connected ? Math.max(0, height - tabTopGap) : Style.buttonHeightXS
-    readonly property real hoverBottomGap: Math.max(Style.spacingXS, tabTopGap)
+    readonly property real tabHeight: connected ? Style.buttonHeightS : Style.buttonHeightXS
     readonly property real tabRadius: Style.cornerRadiusM
     readonly property real filletSize: connected ? Math.min(tabRadius, tabHeight / 2) : 0
     readonly property real tabMinWidth: Style.tabMinWidth * 2
@@ -482,7 +480,6 @@ Item {
                         LayoutMirroring.enabled: false
                         x: row.LayoutMirroring.enabled ? -(row.tabSpacing + width) / 2 : tab.width + (row.tabSpacing - width) / 2
                         anchors.verticalCenter: parent.verticalCenter
-                        anchors.verticalCenterOffset: -row.tabTopGap / 2
                         width: Style.dividerWidth
                         height: Style.iconSizeSmall
                         color: Style.outlineVariant
@@ -492,7 +489,7 @@ Item {
 
                     StateLayer {
                         control: tab
-                        anchors.bottomMargin: row.connected ? row.hoverBottomGap : 0
+                        anchors.bottomMargin: row.connected ? Style.spacingXS : 0
                         bottomLeftRadius: row.connected ? row.tabRadius : tab.bottomLeftRadius
                         bottomRightRadius: row.connected ? row.tabRadius : tab.bottomRightRadius
                         hovered: !(row.connected && tab.current) && tab.hovered
@@ -516,7 +513,6 @@ Item {
 
                     Item {
                         anchors.fill: parent
-                        anchors.bottomMargin: row.connected ? row.tabTopGap : 0
                         clip: true
                         opacity: Math.min(1, tab.entry * 2)
 
