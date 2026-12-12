@@ -931,3 +931,25 @@ func TestASaveStillWritesWhenTheSwapDirCannotTakeItsLock(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "new", string(written))
 }
+
+func TestAHardLinkedFileStillSavesWhenTheSwapDirCannotTakeItsCopy(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root ignores directory modes")
+	}
+	dir := t.TempDir()
+	h := newHarness(t, dir)
+	files := t.TempDir()
+	path, link := filepath.Join(files, "note.txt"), filepath.Join(files, "link.txt")
+	require.NoError(t, os.WriteFile(path, []byte("old"), 0o644))
+	require.NoError(t, os.Link(path, link))
+	doc := h.open(t, OpenRequest{Path: path})
+	h.edit(t, doc.DocID, 1, 0, 3, "new")
+	require.NoError(t, os.Chmod(dir, 0o500))
+	t.Cleanup(func() { os.Chmod(dir, 0o700) })
+	require.IsType(t, SaveResult{}, h.save(SaveRequest{DocID: doc.DocID, Version: 1}))
+	for _, name := range []string{path, link} {
+		written, err := os.ReadFile(name)
+		require.NoError(t, err)
+		assert.Equal(t, "new", string(written), "a write in place reaches every link")
+	}
+}

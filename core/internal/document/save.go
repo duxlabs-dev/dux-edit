@@ -438,6 +438,11 @@ func (s *Store) writeDirect(target string, data []byte, loaded string, saveAs bo
 		return "", &Failure{Code: CodeConflict}
 	}
 	identity, err := atomicfile.Save(resolved, data, atomicfile.Options{BackupDir: string(backup)})
+	if errors.Is(err, atomicfile.ErrBackup) {
+		// The swap dir cannot take the copy and the file is untouched, so it is written without one.
+		log.Warnf("save backup for %s: %v", resolved, err)
+		identity, err = atomicfile.Save(resolved, data, atomicfile.Options{})
+	}
 	switch {
 	case errors.Is(err, os.ErrPermission):
 		return "", s.accessFailure(err)
