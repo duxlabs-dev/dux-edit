@@ -31,6 +31,7 @@ func (b *Backend) routes() *ipc.Mux {
 	mux.Handle("version", handle(b.versionInfo))
 	mux.Handle("describe", handle(b.describe))
 
+	mux.Handle("ui.launch", handle(b.uiLaunch))
 	mux.Handle("ui.show", handle(b.uiShow))
 	mux.Handle("ui.hide", handle(b.uiHide))
 	mux.Handle("ui.toggle", handle(b.uiToggle))

@@ -6,7 +6,6 @@ import (
 	"path/filepath"
 
 	"github.com/duxlabs-dev/dux-edit/core/internal/watch"
-	"github.com/duxlabs-dev/dux-go/atomicfile"
 )
 
 // watchDoc watches the file d.path resolves to. Files read through elevation are never watched.
@@ -77,7 +76,7 @@ func (s *Store) checkDisk(d *Doc) {
 		return
 	}
 
-	current, err := atomicfile.Stat(path)
+	current, err := diskIdentity(path, reported)
 	kind := "modified"
 	switch {
 	case errors.Is(err, os.ErrNotExist):
@@ -92,4 +91,16 @@ func (s *Store) checkDisk(d *Doc) {
 	d.reported = current
 	d.mu.Unlock()
 	s.publish("docs", map[string]any{"type": "changed", "docId": d.ID, "kind": kind})
+}
+
+// Called under saveMu. A prior watcher event also covers changes with preserved timestamps.
+func diskChanged(d *Doc) bool {
+	d.mu.RLock()
+	path, identity, reported := d.path, d.identity, d.reported
+	d.mu.RUnlock()
+	if reported != identity {
+		return true
+	}
+	current, err := diskIdentity(path, identity)
+	return err != nil || current != identity
 }

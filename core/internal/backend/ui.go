@@ -19,6 +19,8 @@ func (b *Backend) uiAction(action string) any {
 	return ok()
 }
 
+func (b *Backend) uiLaunch(context.Context, map[string]any) any { return b.uiAction("launch") }
+
 func (b *Backend) uiShow(context.Context, map[string]any) any { return b.uiAction("show") }
 
 func (b *Backend) uiHide(context.Context, map[string]any) any { return b.uiAction("hide") }
@@ -54,9 +56,11 @@ func (b *Backend) uiOpen(_ context.Context, p map[string]any) any {
 	return ok()
 }
 
-func (b *Backend) uiQuit(context.Context, map[string]any) any {
+func (b *Backend) uiQuit(_ context.Context, p map[string]any) any {
+	if !params.BoolOpt(p, "confirmed", false) {
+		return b.uiAction("quit")
+	}
 	b.docs.Flush()
-	// The reply is written before the signal is handled, since handle() responds after we return.
 	go func() { _ = syscall.Kill(os.Getpid(), syscall.SIGTERM) }()
 	return ok()
 }

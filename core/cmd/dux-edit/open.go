@@ -134,9 +134,11 @@ func openFiles(args []string) error {
 	if openFlags.newInstance {
 		return launchNewInstance(params)
 	}
+	// Run from inside a secondary window, this must still reach or start the main one.
+	_ = os.Unsetenv(ephemeralEnv)
 	method := "ui.open"
 	if len(params["paths"].([]string)) == 0 && !openFlags.simple {
-		method, params = "ui.show", nil
+		method, params = "ui.launch", nil
 	}
 	if openFlags.ignoreSession {
 		if shellApp.CallUI(method, params) == nil {
@@ -173,9 +175,12 @@ func launchNewInstance(params map[string]any) error {
 	if err != nil {
 		return err
 	}
-	if err := os.Setenv(backend.OpenEnv, string(payload)); err != nil {
-		return err
+	if len(params["paths"].([]string)) > 0 || openFlags.simple {
+		if err := os.Setenv(backend.OpenEnv, string(payload)); err != nil {
+			return err
+		}
 	}
+	_ = os.Unsetenv(envPrefix + "_START_HIDDEN")
 	if err := os.Setenv(ephemeralEnv, "1"); err != nil {
 		return err
 	}

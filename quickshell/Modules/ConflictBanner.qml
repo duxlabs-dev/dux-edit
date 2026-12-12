@@ -6,8 +6,6 @@ import qs.DCommon.Common
 import qs.DCommon.Widgets
 import qs.Services
 
-// Shown while the current document's file changed or vanished on disk under unsaved edits, and, before any
-// save fails, for a file that cannot be written as it is.
 Rectangle {
     id: root
 
@@ -35,50 +33,72 @@ Rectangle {
     implicitHeight: visible ? content.implicitHeight + Style.spacingS * 2 : 0
     color: conflict !== "" ? Style.errorContainer : Style.secondaryContainer
 
-    Row {
+    Item {
         id: content
+
+        readonly property bool stacked: width < notice.implicitWidth + actions.width + Style.spacingS
+        implicitHeight: stacked ? notice.height + Style.spacingS + actions.height : Math.max(notice.height, actions.height)
 
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         anchors.leftMargin: Style.spacingM
         anchors.rightMargin: Style.spacingS
-        spacing: Style.spacingS
-
-        DIcon {
-            anchors.verticalCenter: parent.verticalCenter
-            name: root.deleted ? "delete" : (root.conflict !== "" ? "sync_problem" : "lock")
-            size: Style.iconSizeMedium
-            color: root.contentColor
-        }
-
-        StyledText {
-            anchors.verticalCenter: parent.verticalCenter
-            width: content.width - x - actions.width - content.spacing
-            text: root.message
-            color: root.contentColor
-            font.pixelSize: Style.fontSizeMedium
-            elide: Text.ElideRight
-        }
 
         Row {
+            id: notice
+
+            anchors.verticalCenter: content.stacked ? undefined : parent.verticalCenter
+            spacing: Style.spacingS
+
+            DIcon {
+                anchors.verticalCenter: parent.verticalCenter
+                name: root.deleted ? "delete" : (root.conflict !== "" ? "sync_problem" : "lock")
+                size: Style.iconSizeMedium
+                color: root.contentColor
+            }
+
+            StyledText {
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.min(implicitWidth, Math.max(0, content.width - x))
+                text: root.message
+                color: root.contentColor
+                font.pixelSize: Style.fontSizeMedium
+                wrapMode: Text.WordWrap
+            }
+        }
+
+        Flow {
             id: actions
 
-            anchors.verticalCenter: parent.verticalCenter
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            readonly property real rowWidth: visibleChildren.reduce((sum, item) => sum + item.width + spacing, 0) - spacing
+            width: Math.min(Math.max(0, rowWidth), content.width)
             spacing: Style.spacingXS
+            enabled: root.fileLoaded && !root.doc.saving && !root.doc.reloading
 
             DButton {
-                visible: root.conflict !== "" && !root.deleted
-                text: I18n.tr("Reload From Disk", "conflict banner button that drops unsaved edits")
+                visible: root.conflict !== ""
+                text: I18n.tr("Save As…", "conflict banner button that saves a separate copy")
                 variant: "text"
                 buttonHeight: Style.buttonHeightXS
                 textColor: root.contentColor
-                onClicked: Documents.reloadFromDisk(root.doc, null)
+                onClicked: Documents.saveAs(root.doc, null, null)
+            }
+
+            DButton {
+                visible: root.conflict !== "" && !root.deleted
+                text: I18n.tr("Reload", "conflict banner button that reloads the file from disk")
+                variant: "text"
+                buttonHeight: Style.buttonHeightXS
+                textColor: root.contentColor
+                onClicked: root.doc.dirty ? Documents.discardChanges(root.doc) : Documents.reloadFromDisk(root.doc, null)
             }
 
             DButton {
                 visible: root.conflict !== ""
-                text: root.deleted ? I18n.tr("Save", "conflict banner button that writes the file again") : I18n.tr("Keep My Edits", "conflict banner button that overwrites the file on disk")
+                text: root.deleted ? I18n.tr("Recreate", "conflict banner button that writes the file again") : I18n.tr("Overwrite…", "conflict banner button that overwrites the file on disk")
                 variant: "filled"
                 buttonHeight: Style.buttonHeightXS
                 onClicked: Documents.keepMine(root.doc)
@@ -116,18 +136,12 @@ Rectangle {
             }
 
             DActionButton {
-                anchors.verticalCenter: parent.verticalCenter
+                visible: root.readOnlyNotice
                 iconName: "close"
                 iconSize: Style.iconSizeSmall
                 iconColor: root.contentColor
                 tooltipText: I18n.tr("Dismiss", "tooltip on a button that hides a banner")
-                onClicked: {
-                    if (root.conflict !== "") {
-                        root.doc.conflict = "";
-                        return;
-                    }
-                    root.doc.readOnlyNoticeDismissed = true;
-                }
+                onClicked: root.doc.readOnlyNoticeDismissed = true
             }
         }
     }

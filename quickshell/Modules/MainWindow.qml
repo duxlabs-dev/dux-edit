@@ -245,6 +245,9 @@ FloatingWindow {
         case "new":
             Documents.newDraft();
             return;
+        case "newWindow":
+            Backend.newWindow();
+            return;
         case "open":
             Documents.openWithDialog();
             return;
@@ -809,6 +812,13 @@ FloatingWindow {
             width: window.menuWidth
 
             FileMenuItem {
+                iconName: "open_in_new"
+                text: I18n.tr("New Window", "window menu item")
+                shortcutText: Shortcuts.hint("newWindow")
+                onClicked: window.menuAction(windowMenu, "newWindow")
+            }
+
+            FileMenuItem {
                 iconName: "folder_open"
                 visible: !window.actionBarOn
                 text: I18n.tr("Open…", "window menu item that opens files")
@@ -889,6 +899,16 @@ FloatingWindow {
                 text: I18n.tr("Reopen Closed Tab", "window menu item")
                 shortcutText: Shortcuts.hint("reopenTab")
                 onClicked: window.menuAction(windowMenu, "reopenTab")
+            }
+
+            FileMenuItem {
+                visible: !SessionData.ephemeral
+                iconName: "history"
+                text: I18n.tr("Recover Unsaved Documents…", "window menu item for drafts from closed windows")
+                onClicked: {
+                    windowMenu.close();
+                    Documents.offerRecovery(true);
+                }
             }
 
             FileMenuItem {

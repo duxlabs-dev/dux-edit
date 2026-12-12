@@ -31,6 +31,7 @@ type Failure struct {
 	OK        bool   `json:"ok"`
 	Code      string `json:"code"`
 	Message   string `json:"message,omitempty"`
+	Conflict  string `json:"conflict,omitempty"`
 	Elevation string `json:"elevation,omitempty"`
 	Size      int64  `json:"size,omitempty"`
 	// Char and Encoding name what an UNENCODABLE save could not write.
@@ -106,6 +107,7 @@ type SaveRequest struct {
 	Elevated  bool
 	Force     bool
 	Overwrite bool
+	Recreate  bool
 }
 
 type SaveResult struct {

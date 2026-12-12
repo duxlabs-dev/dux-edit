@@ -5,6 +5,7 @@ import (
 	"crypto/md5"
 	"encoding/hex"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -13,8 +14,11 @@ import (
 
 	"github.com/duxlabs-dev/dux-go/atomicfile"
 	"github.com/duxlabs-dev/dux-go/files"
+	"github.com/duxlabs-dev/dux-go/log"
+	"golang.org/x/sys/unix"
 
 	"github.com/duxlabs-dev/dux-edit/core/internal/buffer"
+	"github.com/duxlabs-dev/dux-edit/core/internal/swap"
 	"github.com/duxlabs-dev/dux-edit/core/internal/textcodec"
 )
 
@@ -119,7 +123,35 @@ func readFile(path string) ([]byte, string, error) {
 	if err != nil {
 		return nil, "", err
 	}
-	return raw, atomicfile.Identity(info), nil
+	return raw, contentIdentity(atomicfile.Identity(info), raw), nil
+}
+
+// A sync tool can preserve both the size and mtime of a file it rewrites.
+func contentIdentity(stat string, raw []byte) string {
+	sum := md5.Sum(raw)
+	return stat + "@" + hex.EncodeToString(sum[:])
+}
+
+func statPart(identity string) string {
+	stat, _, _ := strings.Cut(identity, "@")
+	return stat
+}
+
+func diskIdentity(path, expected string) (string, error) {
+	stat, err := atomicfile.Stat(path)
+	if err != nil || stat != statPart(expected) || stat == expected {
+		return stat, err
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return "", err
+	}
+	defer f.Close()
+	hash := md5.New()
+	if _, err := io.Copy(hash, f); err != nil {
+		return "", err
+	}
+	return stat + "@" + hex.EncodeToString(hash.Sum(nil)), nil
 }
 
 func ptr[T any](v T) *T { return &v }
@@ -250,7 +282,7 @@ func (s *Store) Save(ctx context.Context, req SaveRequest) any {
 	}
 	if fail != nil {
 		if fail.Code == CodeIO {
-			// The file may be cut short; the swap keeps a full copy and the UI will not auto-reload over it.
+			// The file may be cut short. Keep a full copy in the swap.
 			d.mu.Lock()
 			s.touchLocked(d)
 			d.mu.Unlock()
@@ -258,6 +290,8 @@ func (s *Store) Save(ctx context.Context, req SaveRequest) any {
 		return *fail
 	}
 
+	// A checkpoint for a newer edit must not slip between marking clean and removing the old swap.
+	d.swapMu.Lock()
 	d.mu.Lock()
 	d.path = target
 	d.title = filepath.Base(target)
@@ -277,17 +311,17 @@ func (s *Store) Save(ctx context.Context, req SaveRequest) any {
 	if stillDirty {
 		s.touchLocked(d)
 	} else {
-		d.swapStale = false
+		d.stopSwapLocked()
+		d.swapStale, d.swapFailed = false, false
 	}
 	oldWatch := d.watchPath
 	drain := d.queueLocked(notice{kind: noticeSaved})
 	d.mu.Unlock()
 
 	if !stillDirty {
-		d.swapMu.Lock()
 		s.removeSwapLocked(d)
-		d.swapMu.Unlock()
 	}
+	d.swapMu.Unlock()
 	if saveAs || (oldWatch == "" && !elevated) {
 		d.mu.Lock()
 		d.watchPath = ""
@@ -357,22 +391,70 @@ func encode(snap saveSnapshot, info textcodec.Info, ends []textcodec.EOL) ([]byt
 	return textcodec.Encode(snap.text, info)
 }
 
-// A file deleted under a plain save is recreated; any other change since load is a conflict.
 func (s *Store) writeDirect(target string, data []byte, loaded string, saveAs bool, req SaveRequest) (string, *Failure) {
-	current, err := atomicfile.Stat(target)
-	if !saveAs && !req.Force && err == nil && current != loaded {
+	resolved, err := atomicfile.Resolve(target)
+	if err != nil {
+		if errors.Is(err, os.ErrPermission) {
+			return "", s.accessFailure(err)
+		}
+		return "", &Failure{Code: CodeIO, Message: err.Error()}
+	}
+	// Two editor windows must not both pass the identity check before either renames.
+	backup, _ := s.swaps()
+	if backup != "" {
+		lock, err := backup.Lock(saveLockID(resolved))
+		switch {
+		case errors.Is(err, swap.ErrLocked) && saveAs:
+			return "", &Failure{Code: CodeLocked}
+		case errors.Is(err, swap.ErrLocked):
+			return "", &Failure{Code: CodeConflict}
+		case err != nil:
+			// A full or read-only state dir cannot hold the lock; that must not block saving elsewhere.
+			log.Warnf("save lock for %s: %v", resolved, err)
+		default:
+			defer lock.Release()
+		}
+	}
+	current, err := diskIdentity(resolved, loaded)
+	switch {
+	case errors.Is(err, os.ErrNotExist):
+		current = ""
+	case errors.Is(err, os.ErrPermission):
+		return "", s.accessFailure(err)
+	case err != nil:
+		return "", &Failure{Code: CodeIO, Message: err.Error()}
+	}
+	switch {
+	case saveAs && !req.Overwrite && current != "":
+		return "", &Failure{Code: CodeExists}
+	case !saveAs && req.Recreate:
+		if current != "" {
+			return "", &Failure{Code: CodeConflict, Conflict: "modified"}
+		}
+	case !saveAs && !req.Force && current != loaded:
+		if current == "" {
+			return "", &Failure{Code: CodeConflict, Conflict: "deleted"}
+		}
 		return "", &Failure{Code: CodeConflict}
 	}
-	// A file that can only be written in place is copied to the swap dir first, so a failed write can be undone.
-	backup, _ := s.swaps()
-	identity, err := atomicfile.Save(target, data, atomicfile.Options{BackupDir: string(backup)})
+	identity, err := atomicfile.Save(resolved, data, atomicfile.Options{BackupDir: string(backup)})
 	switch {
 	case errors.Is(err, os.ErrPermission):
 		return "", s.accessFailure(err)
 	case err != nil:
 		return "", &Failure{Code: CodeIO, Message: err.Error()}
 	}
-	return identity, nil
+	return contentIdentity(identity, data), nil
+}
+
+// Hard links to one file share a lock: a file with several links is written in place.
+func saveLockID(resolved string) string {
+	var st unix.Stat_t
+	if unix.Stat(resolved, &st) == nil {
+		return fmt.Sprintf("save-%d-%d", st.Dev, st.Ino)
+	}
+	key := md5.Sum([]byte(resolved))
+	return "save-" + hex.EncodeToString(key[:])
 }
 
 // The helper checks the file as root, so nothing here depends on what the user may stat.
@@ -394,18 +476,18 @@ func (s *Store) writeElevated(target string, data []byte, loaded string, saveAs 
 		if errors.Is(err, os.ErrNotExist) {
 			identity, err = s.elevator.Create(resolved, data)
 		}
-	case loaded == "":
+	case loaded == "" || req.Recreate:
 		// The file did not exist when it was opened; one that appeared since is someone else's.
 		identity, err = s.elevator.Create(resolved, data)
 		if errors.Is(err, os.ErrExist) {
 			err = ErrConflict
 		}
 	default:
-		identity, err = s.elevator.Replace(resolved, data, loaded)
+		identity, err = s.elevator.Replace(resolved, data, statPart(loaded))
 	}
 	switch {
 	case errors.Is(err, ErrConflict):
-		return "", &Failure{Code: CodeConflict}
+		return "", &Failure{Code: CodeConflict, Conflict: "modified"}
 	case errors.Is(err, os.ErrExist):
 		return "", &Failure{Code: CodeExists}
 	case errors.Is(err, os.ErrPermission):
@@ -442,6 +524,7 @@ func (s *Store) Reload(docID, encoding string) any {
 		return Fail(CodeNotFound, "")
 	}
 
+	d.swapMu.Lock()
 	d.mu.Lock()
 	d.buf = buffer.New(ld.doc.Text)
 	d.version = 0
@@ -452,7 +535,8 @@ func (s *Store) Reload(docID, encoding string) any {
 	d.info, d.ends, d.lossy = ld.doc.Info, ld.doc.Ends, ld.doc.Lossy
 	d.clearEndUndo()
 	d.identity, d.reported, d.writable = ld.identity, ld.identity, ld.writable
-	d.dirty, d.swapStale = false, false
+	d.stopSwapLocked()
+	d.dirty, d.swapStale, d.swapFailed = false, false, false
 	result := OpenResult{
 		OK:       true,
 		DocID:    d.ID,
@@ -477,7 +561,6 @@ func (s *Store) Reload(docID, encoding string) any {
 	drain := d.queueLocked(notice{kind: noticeReset})
 	d.mu.Unlock()
 
-	d.swapMu.Lock()
 	s.removeSwapLocked(d)
 	d.swapMu.Unlock()
 	if !watched && !elevated {

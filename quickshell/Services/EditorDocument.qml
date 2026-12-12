@@ -22,6 +22,8 @@ QtObject {
     // A close that keeps the swap is in flight; a load waits for it in queuedLoad.
     property bool closing: false
     property var queuedLoad: null
+    property var afterStash: null
+    property var afterSave: null
     // The core could not write this document's swap, so its unsaved edits live only in the core's memory.
     property bool swapFailed: false
     property bool existed: false
@@ -68,9 +70,11 @@ QtObject {
     property int lastUsed: 0
     property bool readOnlyNoticeDismissed: false
 
-    // "" | "modified" | "deleted": the file changed on disk under unsaved edits.
+    // "" | "modified" | "deleted": the open copy differs from disk.
     property string conflict: ""
     property bool saving: false
+    property bool reloading: false
+    property bool autosavePending: false
     property bool autoSaved: false
     // A line ending picked for the next save, "" for what the file has.
     property string pendingEol: ""
@@ -199,14 +203,19 @@ QtObject {
         if (text !== null)
             params.md5 = Qt.md5(text);
         const finish = result => {
-            const closed = result.ok === true || result.code === "NODOC";
+            const closed = result.ok === true;
             root.closing = false;
             root.swapFailed = !closed;
             if (closed) {
                 root.docId = "";
                 root.held = false;
             }
+            if (!closed)
+                root.recoveredDirty = true;
+            const waiting = root.afterStash;
+            root.afterStash = null;
             done?.(closed);
+            waiting?.(closed);
             const queued = root.queuedLoad;
             root.queuedLoad = null;
             if (queued && !root.orphaned) {
@@ -226,19 +235,33 @@ QtObject {
                     "text": text
                 }, () => Backend.call("doc.close", params, finish));
             });
-        Highlight.forget(id);
-        Spell.forget(id);
-        if (saveFirst && !saving)
-            save({}, result => {
+        // Runs after a save already in flight too, which may have left before the last edits.
+        const saveThenSend = () => {
+            // A Save As as administrator may have just ended; an elevated save would ask at quit.
+            if (!root.dirty || root.conflict !== "" || root.elevated) {
+                send();
+                return;
+            }
+            root.sendSave(text === null ? {} : {
+                "md5": params.md5
+            }, result => {
                 if (result.ok)
                     root.autoSaved = true;
                 send();
             });
+        };
+        Highlight.forget(id);
+        Spell.forget(id);
+        held = true;
+        closing = true;
+        autosavePending = false;
+        if (saving)
+            afterSave = saveFirst ? saveThenSend : send;
+        else if (saveFirst)
+            saveThenSend();
         else
             send();
         loaded = false;
-        held = true;
-        closing = true;
     }
 
     // The core kept the text and its version; only the pane needs it back.
@@ -271,6 +294,8 @@ QtObject {
                 root.version = result.version;
                 root.recoveredDirty = true;
             }
+            // Once the editor is back, a later quit can retry the kept close.
+            root.swapFailed = false;
             root.loaded = true;
             root.textLoaded(result.text);
             callback?.(result);
@@ -306,14 +331,19 @@ QtObject {
 
     // options: {path, encoding, bom, eol, elevated, force, overwrite}
     function save(options, callback) {
-        if (!loaded || saving)
+        if (!loaded || saving || reloading)
             return;
+        sendSave(options, callback);
+    }
+
+    // A stash saves after the pane is gone, with the md5 of the text it took from it.
+    function sendSave(options, callback) {
         saving = true;
         const params = Object.assign({
             "docId": docId,
             "version": version
         }, options || {});
-        if (editor)
+        if (editor && !params.md5)
             params.md5 = Qt.md5(editor.getText());
         Backend.call("doc.save", params, result => {
             root.saving = false;
@@ -333,16 +363,26 @@ QtObject {
                 root.encodingGuessed = root.encodingGuessed && result.encoding === "iso-8859-1";
                 root.saved();
             }
+            const waiting = root.afterSave;
+            root.afterSave = null;
             callback?.(result);
+            waiting?.();
+            if (root.autosavePending) {
+                root.autosavePending = false;
+                Documents.autosave(root, null, false);
+            }
         });
     }
 
     function reload(options, callback) {
+        reloading = true;
         const sent = version;
         Backend.call("doc.reload", Object.assign({
             "docId": docId
         }, options || {}), result => {
-            if (result.ok && result.docId !== root.docId)
+            root.reloading = false;
+            // A document stashed meanwhile is unloaded; applying the result would mark it loaded again.
+            if (root.closing || root.orphaned || (result.ok && result.docId !== root.docId))
                 return;
             if (result.ok && root.version !== sent) {
                 // Typed while the reload was in flight: the pane's text wins and the core takes it back.

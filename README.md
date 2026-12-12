@@ -48,10 +48,15 @@ Release binaries, building from source and making it your default editor are cov
 ## Using it
 
 ```sh
-dux-edit                          # show the window, start the app first if it is not running
-dux-edit notes.md todo.txt        # open files as tabs in the running app
+dux-edit                          # open a window or bring back the hidden main window
+dux-edit notes.md todo.txt        # open files as tabs in the main window
+dux-edit -n notes.md              # open the file in a separate window
 dux-edit main.go --line 42 --column 7
 ```
+
+Use **New Window** (Ctrl+Shift+N) for a separate window and Ctrl+T for a tab. The main window restores your session. To bring back unsaved tabs from a closed secondary window, choose **Recover Unsaved Documents** in the main window menu.
+
+Drafts have automatic recovery even when file autosave is off. If another program changes an open file, autosave pauses for that file. Choose **Save As** to keep both copies, **Reload** to use the disk copy, or **Overwrite** to replace it.
 
 CLI commands, settings, keyboard shortcuts, plugins and the IPC surface are in the [Dux Edit documentation](https://duxlabs.dev/docs/dedit/).
 

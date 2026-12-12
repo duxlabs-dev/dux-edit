@@ -16,7 +16,7 @@ func StateDir() (string, error) { return app.StateDir() }
 
 func CacheDir() (string, error) { return app.CacheDir() }
 
-// Swap files hold document contents, so the directory is private.
+// Swap files hold document contents, so the directory is private. A failure still names the path it was tried at.
 func SwapDir() (string, error) {
 	state, err := StateDir()
 	if err != nil {
@@ -24,7 +24,7 @@ func SwapDir() (string, error) {
 	}
 	dir := filepath.Join(state, "swap")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
-		return "", err
+		return dir, err
 	}
 	return dir, os.Chmod(dir, 0o700)
 }
@@ -40,6 +40,9 @@ func CustomDictionary() (string, error) {
 // UIEnv hands the resolved directories to the QML side so it never recomputes them.
 func UIEnv(prefix string) []string {
 	var env []string
+	if exe, err := os.Executable(); err == nil {
+		env = append(env, prefix+"_BINARY="+exe)
+	}
 	for name, resolve := range map[string]func() (string, error){
 		"_CONFIG_DIR": ConfigDir,
 		"_STATE_DIR":  StateDir,

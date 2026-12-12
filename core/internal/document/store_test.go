@@ -1,6 +1,7 @@
 package document
 
 import (
+	"bytes"
 	"context"
 	"crypto/md5"
 	"encoding/hex"
@@ -15,6 +16,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/duxlabs-dev/dux-edit/core/internal/buffer"
+	"github.com/duxlabs-dev/dux-edit/core/internal/swap"
 	"github.com/duxlabs-dev/dux-edit/core/internal/watch"
 )
 
@@ -340,7 +342,13 @@ func TestSaveChecksTheFileAndTheText(t *testing.T) {
 	assert.IsType(t, SaveResult{}, h.save(SaveRequest{DocID: doc.DocID, Version: 1, Force: true}))
 
 	require.NoError(t, os.Remove(path))
-	assert.IsType(t, SaveResult{}, h.save(SaveRequest{DocID: doc.DocID, Version: 1}), "a deleted file is recreated")
+	assert.Equal(t, Failure{Code: CodeConflict, Conflict: "deleted"}, h.save(SaveRequest{DocID: doc.DocID, Version: 1}))
+	assert.NoFileExists(t, path)
+	require.NoError(t, os.WriteFile(path, []byte("reappeared"), 0o600))
+	recreate := SaveRequest{DocID: doc.DocID, Version: 1, Recreate: true}
+	assert.Equal(t, Failure{Code: CodeConflict, Conflict: "modified"}, h.save(recreate))
+	require.NoError(t, os.Remove(path))
+	assert.IsType(t, SaveResult{}, h.save(recreate))
 
 	other := filepath.Join(filepath.Dir(path), "other.txt")
 	require.NoError(t, os.WriteFile(other, []byte("keep"), 0o644))
@@ -730,4 +738,196 @@ func TestOpenAndReloadReportIndentHints(t *testing.T) {
 	reloaded := h.Reload(doc.DocID, "").(OpenResult)
 	assert.Equal(t, "tab", reloaded.IndentStyle)
 	assert.Equal(t, 8, reloaded.IndentWidth)
+}
+
+func TestSameSizeRewriteWithRestoredTimestampConflicts(t *testing.T) {
+	h := newHarness(t, t.TempDir())
+	path := filepath.Join(t.TempDir(), "note.txt")
+	require.NoError(t, os.WriteFile(path, []byte("mine"), 0o600))
+	info, err := os.Stat(path)
+	require.NoError(t, err)
+	doc := h.open(t, OpenRequest{Path: path})
+	h.edit(t, doc.DocID, 1, 4, 0, "!")
+	require.NoError(t, os.WriteFile(path, []byte("them"), 0o600))
+	require.NoError(t, os.Chtimes(path, info.ModTime(), info.ModTime()))
+	d, _ := h.Get(doc.DocID)
+	h.checkDisk(d)
+	assert.Equal(t, []string{"modified"}, h.changes())
+	require.Equal(t, map[string]any{"ok": true}, h.close(CloseRequest{DocID: doc.DocID, Version: 1}))
+	restored := h.open(t, OpenRequest{SwapID: doc.SwapID})
+	assert.Equal(t, "modified", restored.Conflict)
+	assert.Equal(t, "mine!", restored.Text)
+	assert.Equal(t, Fail(CodeConflict, ""), h.save(SaveRequest{DocID: restored.DocID}))
+	raw, err := os.ReadFile(path)
+	require.NoError(t, err)
+	assert.Equal(t, "them", string(raw))
+}
+
+func TestKeptClosePreservesCleanFileChangedBeforeWatchEvent(t *testing.T) {
+	for _, kind := range []string{"deleted", "modified"} {
+		t.Run(kind, func(t *testing.T) {
+			h := newHarness(t, t.TempDir())
+			path := filepath.Join(t.TempDir(), "note.txt")
+			require.NoError(t, os.WriteFile(path, []byte("original"), 0o600))
+			doc := h.open(t, OpenRequest{Path: path})
+			require.NoError(t, os.Remove(path))
+			if kind == "modified" {
+				require.NoError(t, os.WriteFile(path, []byte("other"), 0o600))
+			}
+			require.Equal(t, map[string]any{"ok": true}, h.close(CloseRequest{DocID: doc.DocID}))
+			restored := h.open(t, OpenRequest{Path: path, SwapID: doc.SwapID})
+			assert.Equal(t, "original", restored.Text)
+			assert.Equal(t, kind, restored.Conflict)
+			assert.True(t, restored.Dirty)
+		})
+	}
+}
+
+func TestDraftCheckpointsWhileTypingAndAfterDeletion(t *testing.T) {
+	dir := t.TempDir()
+	h := newHarness(t, dir)
+	doc := h.open(t, OpenRequest{})
+	path := filepath.Join(dir, doc.SwapID+".txt")
+	h.edit(t, doc.DocID, 1, 0, 0, "abc")
+	version := int64(1)
+	require.Eventually(t, func() bool {
+		version++
+		h.Edit(doc.DocID, version, 0, 1, string('a'+rune(version)), 3, nil)
+		raw, err := os.ReadFile(path)
+		return err == nil && len(raw) == 3 && string(raw[1:]) == "bc"
+	}, 3*time.Second, 100*time.Millisecond)
+	h.edit(t, doc.DocID, version+1, 0, 3, "")
+	require.Eventually(t, func() bool {
+		raw, err := os.ReadFile(path)
+		return err == nil && len(raw) == 0
+	}, 3*time.Second, 20*time.Millisecond)
+}
+
+func TestInvalidDeltaCannotReplaceLastGoodDraft(t *testing.T) {
+	dir := t.TempDir()
+	h := newHarness(t, dir)
+	doc := h.open(t, OpenRequest{})
+	h.edit(t, doc.DocID, 1, 0, 0, "keep")
+	h.Edit(doc.DocID, 2, 0, 4, "", 7, nil)
+	h.Flush()
+	raw, err := os.ReadFile(filepath.Join(dir, doc.SwapID+".txt"))
+	require.NoError(t, err)
+	assert.Equal(t, "keep", string(raw))
+}
+
+func TestInterruptedFirstSwapIsRecoverableWithoutSidecar(t *testing.T) {
+	dir := t.TempDir()
+	h := newHarness(t, dir)
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "draft.txt"), []byte("last edit"), 0o600))
+	items := h.Recovery()
+	require.Len(t, items, 1)
+	doc := h.open(t, OpenRequest{SwapID: items[0].SwapID})
+	assert.Equal(t, "last edit", doc.Text)
+	assert.True(t, doc.Dirty)
+	assert.Empty(t, doc.Path)
+}
+
+func TestAFileAnotherWindowIsSavingIsNotWrittenOver(t *testing.T) {
+	dir := t.TempDir()
+	files := t.TempDir()
+	path, copyFrom := filepath.Join(files, "shared"), filepath.Join(files, "other")
+	require.NoError(t, os.WriteFile(path, []byte("old"), 0o600))
+	require.NoError(t, os.WriteFile(copyFrom, []byte("old"), 0o600))
+	h := newHarness(t, dir)
+	doc := h.open(t, OpenRequest{Path: path})
+	h.edit(t, doc.DocID, 1, 0, 3, "one")
+	source := h.open(t, OpenRequest{Path: copyFrom})
+	h.edit(t, source.DocID, 1, 0, 3, "two")
+
+	other, err := swap.Dir(dir).Lock(saveLockID(path))
+	require.NoError(t, err)
+	fail, failed := h.save(SaveRequest{DocID: doc.DocID, Version: 1}).(Failure)
+	require.True(t, failed, "saved while the other window held the file")
+	assert.Equal(t, CodeConflict, fail.Code)
+	fail, failed = h.save(SaveRequest{DocID: source.DocID, Version: 1, Path: path, Overwrite: true}).(Failure)
+	require.True(t, failed, "Save As wrote over the file the other window held")
+	assert.Equal(t, CodeLocked, fail.Code)
+	written, err := os.ReadFile(path)
+	require.NoError(t, err)
+	assert.Equal(t, "old", string(written))
+	other.Release()
+	require.IsType(t, SaveResult{}, h.save(SaveRequest{DocID: doc.DocID, Version: 1}))
+}
+
+func TestHardLinksToOneFileShareTheSaveLock(t *testing.T) {
+	dir := t.TempDir()
+	files := t.TempDir()
+	path, link := filepath.Join(files, "shared"), filepath.Join(files, "link")
+	require.NoError(t, os.WriteFile(path, []byte("old"), 0o600))
+	require.NoError(t, os.Link(path, link))
+	h := newHarness(t, dir)
+	doc := h.open(t, OpenRequest{Path: link})
+	h.edit(t, doc.DocID, 1, 0, 3, "new")
+
+	other, err := swap.Dir(dir).Lock(saveLockID(path))
+	require.NoError(t, err)
+	fail, failed := h.save(SaveRequest{DocID: doc.DocID, Version: 1}).(Failure)
+	require.True(t, failed, "saved through the link while the other window held the file")
+	assert.Equal(t, CodeConflict, fail.Code)
+	other.Release()
+	require.IsType(t, SaveResult{}, h.save(SaveRequest{DocID: doc.DocID, Version: 1}))
+}
+
+func TestADraftThatOutgrewTheOpenLimitIsStillRestored(t *testing.T) {
+	dir := t.TempDir()
+	text := bytes.Repeat([]byte("x"), MaxOpenBytes+1)
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "big.txt"), text, 0o600))
+	h := newHarness(t, dir)
+	fail, failed := h.Open(OpenRequest{SwapID: "big"}).(Failure)
+	require.True(t, failed)
+	assert.Equal(t, CodeConfirmLarge, fail.Code)
+	doc := h.open(t, OpenRequest{SwapID: "big", Force: true})
+	assert.Len(t, doc.Text, len(text))
+	assert.True(t, doc.Dirty)
+}
+
+func TestASessionTabOpensWhenTheSwapDirCannotTakeItsLock(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root ignores directory modes")
+	}
+	dir := t.TempDir()
+	h := newHarness(t, dir)
+	path := filepath.Join(t.TempDir(), "note.txt")
+	require.NoError(t, os.WriteFile(path, []byte("hello"), 0o644))
+	require.NoError(t, os.Chmod(dir, 0o500))
+	t.Cleanup(func() { os.Chmod(dir, 0o700) })
+	doc := h.open(t, OpenRequest{Path: path, SwapID: "tab"})
+	assert.Equal(t, "hello", doc.Text)
+	assert.False(t, doc.Dirty)
+}
+
+func TestASessionTabOpensWhenTheSwapDirCannotBeMade(t *testing.T) {
+	state := filepath.Join(t.TempDir(), "state")
+	t.Setenv("XDG_STATE_HOME", state)
+	require.NoError(t, os.MkdirAll(filepath.Join(state, "dux", "edit"), 0o755))
+	require.NoError(t, os.WriteFile(filepath.Join(state, "dux", "edit", "swap"), nil, 0o600))
+	h := newHarness(t, "")
+	path := filepath.Join(t.TempDir(), "note.txt")
+	require.NoError(t, os.WriteFile(path, []byte("hello"), 0o644))
+	doc := h.open(t, OpenRequest{Path: path, SwapID: "tab"})
+	assert.Equal(t, "hello", doc.Text)
+	assert.False(t, doc.Dirty)
+}
+
+func TestASaveStillWritesWhenTheSwapDirCannotTakeItsLock(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root ignores directory modes")
+	}
+	dir := t.TempDir()
+	h := newHarness(t, dir)
+	path := filepath.Join(t.TempDir(), "note.txt")
+	require.NoError(t, os.WriteFile(path, []byte("old"), 0o644))
+	doc := h.open(t, OpenRequest{Path: path})
+	h.edit(t, doc.DocID, 1, 0, 3, "new")
+	require.NoError(t, os.Chmod(dir, 0o500))
+	t.Cleanup(func() { os.Chmod(dir, 0o700) })
+	require.IsType(t, SaveResult{}, h.save(SaveRequest{DocID: doc.DocID, Version: 1}))
+	written, err := os.ReadFile(path)
+	require.NoError(t, err)
+	assert.Equal(t, "new", string(written))
 }

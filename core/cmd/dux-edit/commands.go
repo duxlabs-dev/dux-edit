@@ -9,7 +9,7 @@ import (
 var rootCmd = &cobra.Command{
 	Use:   appID + " [file...]",
 	Short: "Text and document editor",
-	Long: `Without arguments ` + appID + ` shows its window and starts the app first when it is not running.
+	Long: `Without arguments ` + appID + ` opens a window, reusing the main window if it is hidden.
 Files open as tabs in the running app.
 
 Each file can open at a line and column: ` + appID + ` a:LINE[:COL] b:LINE[:COL].
@@ -46,6 +46,7 @@ func init() {
 	rootCmd.Flags().IntVar(&openFlags.column, "column", 0, "Column to jump to in the first file")
 	rootCmd.Flags().BoolVarP(&openFlags.simple, "simple", "s", false, "Open in Simple mode")
 	rootCmd.Flags().BoolVarP(&openFlags.newInstance, "new-instance", "n", false, "Start a separate app instead of opening tabs in the running one")
+	rootCmd.Flags().BoolVar(&openFlags.newInstance, "new-window", false, "Open a separate window (alias for --new-instance)")
 	rootCmd.Flags().BoolVar(&openFlags.ignoreSession, ignoreSessionFlag, false, ignoreSessionUsage)
 
 	rootCmd.AddCommand(versionCmd)

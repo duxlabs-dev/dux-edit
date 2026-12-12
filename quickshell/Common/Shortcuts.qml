@@ -54,6 +54,12 @@ Singleton {
             "label": I18n.tr("New document", "shortcut description")
         },
         {
+            "id": "newWindow",
+            "group": "files",
+            "keys": ["Ctrl+Shift+N"],
+            "label": I18n.tr("New window", "shortcut description")
+        },
+        {
             "id": "open",
             "group": "files",
             "keys": ["Ctrl+O"],

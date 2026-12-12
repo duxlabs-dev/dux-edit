@@ -6,7 +6,10 @@ import (
 	"path/filepath"
 	"slices"
 	"testing"
+	"time"
 
+	"github.com/duxlabs-dev/dux-edit/core/internal/paths"
+	"github.com/duxlabs-dev/dux-edit/core/internal/swap"
 	"github.com/duxlabs-dev/dux-go/ipc"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -15,7 +18,11 @@ import (
 func startBackend(t *testing.T) *Backend {
 	t.Helper()
 	dir := t.TempDir()
-	t.Setenv("XDG_RUNTIME_DIR", dir)
+	// A socket path is capped near 108 bytes, so its dir leaves the test name out.
+	runtime, err := os.MkdirTemp("", "dux")
+	require.NoError(t, err)
+	t.Cleanup(func() { os.RemoveAll(runtime) })
+	t.Setenv("XDG_RUNTIME_DIR", runtime)
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(dir, "config"))
 	t.Setenv("XDG_STATE_HOME", filepath.Join(dir, "state"))
 	t.Setenv("XDG_CACHE_HOME", filepath.Join(dir, "cache"))
@@ -95,4 +102,58 @@ func TestEveryRouteIsDescribed(t *testing.T) {
 		require.NoError(t, err)
 		assert.NotContains(t, resp.Error, "unknown method", spec.Name)
 	}
+}
+
+func TestSecondWindowLeavesMainSessionAndSocketAlone(t *testing.T) {
+	t.Setenv("DUX_EDIT_EPHEMERAL", "")
+	first := startBackend(t)
+	t.Setenv("DUX_EDIT_EPHEMERAL", "1")
+	second, err := Start(context.Background(), "dux-edit", "test")
+	require.NoError(t, err)
+	t.Cleanup(second.Close)
+	assert.False(t, first.Ephemeral())
+	assert.True(t, second.Ephemeral())
+	assert.NotEqual(t, first.SocketPath(), second.SocketPath())
+	socket, err := ipc.FindRunningSocket("dux-edit")
+	require.NoError(t, err)
+	assert.Equal(t, first.SocketPath(), socket)
+}
+
+func TestALostStartRaceNeverBecomesASecondWindow(t *testing.T) {
+	t.Setenv("DUX_EDIT_EPHEMERAL", "")
+	sessionWait = 100 * time.Millisecond
+	t.Cleanup(func() { sessionWait = 3 * time.Second })
+	startBackend(t)
+	_, err := Start(context.Background(), "dux-edit", "test")
+	require.ErrorIs(t, err, ErrSessionHeld)
+}
+
+func TestARestartWaitsForTheOldCoreToLetGoOfTheSession(t *testing.T) {
+	t.Setenv("DUX_EDIT_EPHEMERAL", "1")
+	startBackend(t)
+	dir, err := paths.StateDir()
+	require.NoError(t, err)
+	old, err := swap.Dir(dir).Lock("session")
+	require.NoError(t, err)
+	time.AfterFunc(100*time.Millisecond, old.Release)
+
+	t.Setenv("DUX_EDIT_EPHEMERAL", "")
+	next, err := Start(context.Background(), "dux-edit", "test")
+	require.NoError(t, err)
+	t.Cleanup(next.Close)
+	assert.False(t, next.Ephemeral())
+}
+
+func TestTabSwitchFlushIsScopedToTheOutgoingDocument(t *testing.T) {
+	b := startBackend(t)
+	first := request(t, b, "doc.open", nil)
+	second := request(t, b, "doc.open", nil)
+	for _, doc := range []map[string]any{first, second} {
+		request(t, b, "doc.edit", map[string]any{"docId": doc["docId"], "version": 1, "text": "draft", "length": 5})
+	}
+	reply := request(t, b, "doc.flush", map[string]any{"docId": first["docId"], "version": 1})
+	require.Equal(t, true, reply["ok"])
+	dir := filepath.Join(os.Getenv("XDG_STATE_HOME"), "dux", "edit", "swap")
+	assert.FileExists(t, filepath.Join(dir, first["swapId"].(string)+".txt"))
+	assert.NoFileExists(t, filepath.Join(dir, second["swapId"].(string)+".txt"))
 }

@@ -94,6 +94,7 @@ func (b *Backend) docSave(ctx context.Context, p map[string]any) any {
 		Elevated:  params.BoolOpt(p, "elevated", false),
 		Force:     params.BoolOpt(p, "force", false),
 		Overwrite: params.BoolOpt(p, "overwrite", false),
+		Recreate:  params.BoolOpt(p, "recreate", false),
 	}
 	if bom, err := params.Bool(p, "bom"); err == nil {
 		req.BOM = &bom
@@ -126,8 +127,25 @@ func (b *Backend) docText(ctx context.Context, p map[string]any) any {
 	})
 }
 
-func (b *Backend) docFlush(context.Context, map[string]any) any {
-	if failed := b.docs.Flush(); len(failed) > 0 {
+func (b *Backend) docFlush(ctx context.Context, p map[string]any) any {
+	var failed []string
+	if id := params.StringOpt(p, "docId", ""); id != "" {
+		d, ok := b.docs.Get(id)
+		if !ok {
+			return fail(document.CodeUnknownDoc, "")
+		}
+		ctx, cancel := context.WithTimeout(ctx, awaitEdits)
+		defer cancel()
+		if d.Await(ctx, int64(params.IntOpt(p, "version", 0))) != nil {
+			return fail(document.CodeDesync, "")
+		}
+		if b.docs.FlushDoc(d) != nil {
+			failed = []string{id}
+		}
+	} else {
+		failed = b.docs.Flush()
+	}
+	if len(failed) > 0 {
 		return map[string]any{"ok": false, "code": document.CodeIO, "docIds": failed}
 	}
 	return ok()

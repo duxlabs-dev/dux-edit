@@ -4,17 +4,26 @@ package backend
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"os"
 	"slices"
+	"time"
 
 	"github.com/duxlabs-dev/dux-edit/core/internal/document"
 	"github.com/duxlabs-dev/dux-edit/core/internal/elevate"
 	"github.com/duxlabs-dev/dux-edit/core/internal/highlight"
 	"github.com/duxlabs-dev/dux-edit/core/internal/paths"
 	"github.com/duxlabs-dev/dux-edit/core/internal/spell"
+	"github.com/duxlabs-dev/dux-edit/core/internal/swap"
 	"github.com/duxlabs-dev/dux-go/colorscheme"
 	"github.com/duxlabs-dev/dux-go/ipc"
+	"github.com/duxlabs-dev/dux-go/log"
 )
+
+var ErrSessionHeld = errors.New("another dux-edit session is starting or running")
+
+// A core that is restarting still holds the session lock until its process is gone.
+var sessionWait = 3 * time.Second
 
 const APIVersion = 1
 
@@ -31,6 +40,9 @@ type Backend struct {
 	server  *ipc.Server
 	done    chan error
 	pending ipc.PendingOpen
+	session *swap.Lock
+	// A secondary window: private socket, no session.
+	ephemeral bool
 
 	docs      *document.Store
 	highlight *highlight.Service
@@ -44,10 +56,17 @@ func Start(ctx context.Context, appID, version string) (*Backend, error) {
 		version: version,
 		bus:     ipc.NewEventBus(),
 		done:    make(chan error, 1),
+
+		ephemeral: os.Getenv("DUX_EDIT_EPHEMERAL") == "1",
 	}
 	dictionary, err := paths.CustomDictionary()
 	if err != nil {
 		return nil, err
+	}
+	if !b.ephemeral {
+		if err := b.claimSession(); err != nil {
+			return nil, err
+		}
 	}
 	b.docs = document.NewStore(b.bus.Publish)
 	b.docs.SetElevator(elevate.New())
@@ -58,8 +77,13 @@ func Start(ctx context.Context, appID, version string) (*Backend, error) {
 	b.scheme = colorscheme.New(func(s colorscheme.State) { b.bus.Publish(colorscheme.Topic, s) })
 	b.takeOpenEnv()
 
+	// Secondary windows have private sockets. CLI opens always reach the session owner.
+	socketID := appID
+	if b.Ephemeral() {
+		socketID += ".window"
+	}
 	b.server = ipc.NewServer(ipc.Config{
-		AppName:                appID,
+		AppName:                socketID,
 		APIVersion:             APIVersion,
 		Capabilities:           []string{"subscribe", "ui", "docs", "highlight", "spell", "search", "markdown", "plugins"},
 		MaxLineSize:            maxLineSize,
@@ -69,11 +93,38 @@ func Start(ctx context.Context, appID, version string) (*Backend, error) {
 	}, b.routes().ServeIPC)
 
 	if err := b.server.Listen(); err != nil {
+		b.session.Release()
 		return nil, err
 	}
 	go func() { b.done <- b.server.Serve(ctx) }()
 	return b, nil
 }
+
+// Simultaneous cold starts may both get past socket discovery; the loser leaves and its caller reaches the winner.
+func (b *Backend) claimSession() error {
+	dir, err := paths.StateDir()
+	if err != nil {
+		log.Warnf("session lock: %v", err)
+		return nil
+	}
+	deadline := time.Now().Add(sessionWait)
+	for {
+		b.session, err = swap.Dir(dir).Lock("session")
+		switch {
+		case err == nil:
+			return nil
+		case !errors.Is(err, swap.ErrLocked):
+			// A state dir that cannot hold the lock must not keep the editor from starting.
+			log.Warnf("session lock: %v", err)
+			return nil
+		case time.Now().After(deadline):
+			return ErrSessionHeld
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+}
+
+func (b *Backend) Ephemeral() bool { return b.ephemeral }
 
 func (b *Backend) SocketPath() string { return b.server.SocketPath() }
 
@@ -88,6 +139,7 @@ func (b *Backend) Close() {
 	b.highlight.Close()
 	b.scheme.Close()
 	b.server.Close()
+	b.session.Release()
 }
 
 func (b *Backend) replayState(topics []string, _ *ipc.Subscriber) {

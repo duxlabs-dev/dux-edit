@@ -18,6 +18,8 @@ Singleton {
     property var topicHandlers: ({})
     property int lastCallId: 0
 
+    signal quitRequested
+    signal launchRequested
     signal showRequested
     signal hideRequested
     signal toggleRequested
@@ -65,12 +67,16 @@ Singleton {
             }, null);
     }
 
+    function newWindow() {
+        Quickshell.execDetached([Quickshell.env("DUX_EDIT_BINARY") || "dux-edit", "-c", Quickshell.shellDir, "--new-window"]);
+    }
+
     function quit() {
         if (!connected) {
             Qt.quit();
             return;
         }
-        call("ui.quit", null, null);
+        call("ui.quit", { "confirmed": true }, null);
     }
 
     function handleLine(line) {
@@ -80,7 +86,7 @@ Singleton {
         try {
             message = JSON.parse(line);
         } catch (e) {
-            console.warn("backend sent a line that is not JSON:", line.substring(0, 200));
+            console.warn("backend sent a line that is not JSON");
             return;
         }
         if (message.event) {
@@ -109,6 +115,12 @@ Singleton {
     Component.onCompleted: {
         subscribe("ui", data => {
             switch (data.action) {
+            case "quit":
+                root.quitRequested();
+                return;
+            case "launch":
+                root.launchRequested();
+                return;
             case "show":
                 root.showRequested();
                 return;

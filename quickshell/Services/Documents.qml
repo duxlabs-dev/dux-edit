@@ -92,6 +92,11 @@ Singleton {
         if (index < 0 || index >= tabs.length)
             return;
         const doc = tabs[index];
+        if (current && current !== doc && current.loaded && current.dirty && current.recoverable)
+            Backend.notify("doc.flush", {
+                "docId": current.docId,
+                "version": current.version
+            });
         if (autosaveDoc && autosaveDoc !== doc)
             autosaveNow(null);
         currentIndex = index;
@@ -134,7 +139,7 @@ Singleton {
     // Not a document in the middle of a request, one whose swap failed or that has none (read as
     // administrator), and not one with a conflict: a clean deleted file's editor holds its last copy.
     function unloadable(doc) {
-        return doc.loaded && !doc.loading && !doc.closing && !doc.saving && !doc.swapFailed && doc.recoverable && doc.conflict === "" && doc.docId !== "" && doc !== autosaveDoc;
+        return doc.loaded && !doc.loading && !doc.closing && !doc.saving && !doc.reloading && !doc.swapFailed && doc.recoverable && doc.conflict === "" && doc.docId !== "" && doc !== autosaveDoc;
     }
 
     function moveCurrent(step) {
@@ -284,7 +289,7 @@ Singleton {
         }
         switch (result.code) {
         case "CONFIRM_LARGE":
-            if (approvedLarge[doc.path]) {
+            if (approvedLarge[doc.path || doc.swapId]) {
                 load(doc, Object.assign({}, options, {
                     "force": true
                 }), then);
@@ -332,7 +337,7 @@ Singleton {
     }
 
     function confirmLargeFile(doc) {
-        approvedLarge[doc.path] = true;
+        approvedLarge[doc.path || doc.swapId] = true;
         load(doc, {
             "force": true
         }, null);
@@ -398,11 +403,12 @@ Singleton {
         const doc = tabs[index];
         if (!doc)
             return;
-        const emptyDraft = doc.isDraft && doc.loaded && doc.charCount === 0;
-        if (doc.dirty && !emptyDraft && !force) {
+        if (!force && (doc.dirty || doc.conflict || (doc.recoveryPending && doc.swapId))) {
             closeConfirmationNeeded(doc);
             return;
         }
+        if (doc.closing || doc.saving || doc.reloading)
+            return;
         if (doc.loaded || doc.held) {
             doc.close(true);
         } else if (doc.dirty && doc.swapId !== "") {
@@ -615,7 +621,7 @@ Singleton {
     }
 
     function saveWith(doc, options, done, retried) {
-        if (doc.saving)
+        if (!doc?.loaded || doc.saving || doc.reloading)
             return;
         const params = Object.assign({}, options);
         if (doc.pendingEol !== "" && !params.eol)
@@ -656,7 +662,7 @@ Singleton {
             });
             return;
         case "CONFLICT":
-            doc.conflict = doc.conflict || "modified";
+            doc.conflict = result.conflict || doc.conflict || "modified";
             return;
         case "EACCES":
             if (result.elevation !== "available") {
@@ -711,12 +717,26 @@ Singleton {
     }
 
     function keepMine(doc) {
-        saveWith(doc, {
-            "force": true
-        }, null, false);
+        if (doc.conflict === "deleted") {
+            saveWith(doc, { "recreate": true }, null, false);
+            return;
+        }
+        promptRequested({
+            "title": I18n.tr("Overwrite File?", "dialog title when replacing an external change"),
+            "message": I18n.tr("Saving your copy of %1 will overwrite the changes made on disk.", "conflict warning; %1 is a file name").arg(doc.title),
+            "actions": [
+                {
+                    "label": I18n.tr("Overwrite", "button that overwrites external changes"),
+                    "danger": true,
+                    "run": () => root.saveWith(doc, { "force": true }, null, false)
+                }
+            ]
+        });
     }
 
     function reloadFromDisk(doc, options) {
+        if (!doc.loaded || doc.saving || doc.reloading)
+            return;
         doc.pendingCursor = doc.cursorPosition;
         doc.reload(options, result => {
             if (result.error || result.ok)
@@ -765,7 +785,7 @@ Singleton {
     property var autosaveDoc: null
 
     function autosaveEligible(doc) {
-        return SettingsData.autoSave && !!doc && doc.loaded && doc.dirty && !doc.isDraft && doc.writable && !doc.readOnly && !doc.elevated && doc.conflict === "";
+        return SettingsData.autoSave && !!doc && doc.loaded && !doc.reloading && doc.dirty && !doc.isDraft && doc.writable && !doc.readOnly && !doc.elevated && doc.conflict === "";
     }
 
     // Called by a document for each edit, so only a tab the user typed in is ever autosaved.
@@ -780,7 +800,16 @@ Singleton {
         autosaveTimer.stop();
         const doc = autosaveDoc;
         autosaveDoc = null;
-        if (!autosaveEligible(doc) || doc.saving) {
+        autosave(doc, done, false);
+    }
+
+    function autosave(doc, done, retried) {
+        if (!autosaveEligible(doc)) {
+            done?.();
+            return;
+        }
+        if (doc.saving) {
+            doc.autosavePending = true;
             done?.();
             return;
         }
@@ -788,9 +817,15 @@ Singleton {
             if (result.ok) {
                 doc.autoSaved = true;
             } else if (result.code === "CONFLICT") {
-                doc.conflict = doc.conflict || "modified";
-            } else if (result.code === "DESYNC") {
-                doc.resync(null, false);
+                doc.conflict = result.conflict || doc.conflict || "modified";
+            } else if (result.code === "DESYNC" && !retried && doc.editor) {
+                doc.resync(reset => {
+                    if (reset.ok)
+                        root.autosave(doc, done, true);
+                    else
+                        done?.();
+                }, false);
+                return;
             } else {
                 ToastService.showError(I18n.tr("Autosave failed for %1.", "error; %1 is a file name").arg(doc.title) + " " + (result.error ? root.requestErrorText(result) : result.message || ""));
             }
@@ -806,6 +841,10 @@ Singleton {
     function storeSession() {
         if (!resumed)
             return;
+        writeSession();
+    }
+
+    function writeSession() {
         SessionData.tabs = tabs.map(doc => ({
                     "tabId": doc.tabId,
                     "path": doc.path,
@@ -840,7 +879,7 @@ Singleton {
     function confirmQuit(proceed) {
         const lost = unsafeDocs();
         if (lost.length === 0) {
-            proceed();
+            confirmWindowClose(proceed);
             return;
         }
         const elevatedOnly = lost.every(doc => !doc.recoverable);
@@ -862,34 +901,72 @@ Singleton {
         });
     }
 
-    // The editors may be destroyed as soon as this returns; done gets the documents the core could not put in a swap.
-    function suspend(done) {
-        if (!resumed) {
-            done?.([]);
+    // A secondary window has no session to bring its tabs back; their drafts wait in recovery.
+    function unsavedInWindow() {
+        return SessionData.ephemeral ? tabs.filter(doc => doc.dirty || doc.conflict) : [];
+    }
+
+    // The question needs a window to show in.
+    function quitAsks() {
+        return unsafeDocs().length > 0 || unsavedInWindow().length > 0;
+    }
+
+    function confirmWindowClose(proceed) {
+        const unsaved = unsavedInWindow();
+        if (unsaved.length === 0) {
+            proceed();
             return;
         }
-        storeSession();
-        resumed = false;
-        SessionData.flush();
-        SettingsData.flush();
-        autosaveTimer.stop();
+        const message = unsaved.length === 1 ? I18n.tr("%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.", "dialog message; %1 is a file name").arg(unsaved[0].title) : I18n.tr("%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.", "dialog message; %1 is a count").arg(unsaved.length);
+        promptRequested({
+            "title": I18n.tr("Close Window With Unsaved Changes?", "dialog title"),
+            "message": message,
+            "actions": [
+                {
+                    "label": I18n.tr("Close Window", "button that closes a window and keeps its unsaved changes as drafts"),
+                    "run": proceed
+                }
+            ]
+        });
+    }
+
+    // The editors may be destroyed as soon as this returns; done gets the documents the core could not put in a swap.
+    function suspend(done) {
         const saving = autosaveEligible(autosaveDoc) ? autosaveDoc : null;
-        autosaveDoc = null;
-        PluginService.suspend?.();
-        const docs = tabs.filter(doc => doc.loaded);
+        if (resumed) {
+            storeSession();
+            resumed = false;
+            SessionData.flush();
+            SettingsData.flush();
+            autosaveTimer.stop();
+            autosaveDoc = null;
+            PluginService.suspend?.();
+        }
+        const docs = tabs.filter(doc => doc.loaded || doc.closing);
         const failed = [];
         let waiting = docs.length;
         if (waiting === 0) {
             done?.(failed);
             return;
         }
-        for (const doc of docs)
-            unload(doc, doc === saving, safe => {
+        for (const doc of docs) {
+            const finished = safe => {
                 if (!safe)
                     failed.push(doc);
-                if (--waiting === 0)
-                    done?.(failed);
-            });
+                if (--waiting > 0)
+                    return;
+                // A Save As that ended after the session was stored gave its tab a path.
+                if (restored) {
+                    writeSession();
+                    SessionData.flush();
+                }
+                done?.(failed);
+            };
+            if (doc.closing)
+                doc.afterStash = finished;
+            else
+                unload(doc, doc === saving || (doc.autosavePending && autosaveEligible(doc)), finished);
+        }
     }
 
     function resume() {
@@ -920,6 +997,8 @@ Singleton {
 
     function restoreSession() {
         // Skipped tabs' swaps are not discarded: offerRecovery lists them as unowned.
+        if (SessionData.ephemeral)
+            return;
         const saved = SettingsData.restoreSession && !SessionData.ignoreTabs && Array.isArray(SessionData.tabs) ? SessionData.tabs : [];
         for (const entry of saved) {
             if (!entry || typeof entry !== "object")
@@ -942,11 +1021,11 @@ Singleton {
         if (tabs.length > 0)
             activate(Math.max(0, Math.min(SessionData.currentIndex, tabs.length - 1)));
         offerRecovery();
-        if (!SessionData.dmsImportOffered && !SessionData.ephemeral)
+        if (!SessionData.dmsImportOffered)
             checkDmsImport();
     }
 
-    function offerRecovery() {
+    function offerRecovery(manual) {
         Backend.call("recovery.list", null, result => {
             if (!result.ok)
                 return;
@@ -962,25 +1041,40 @@ Singleton {
             }
             const known = root.tabs.map(doc => doc.swapId).filter(id => id !== "");
             const items = (result.items || []).filter(item => !known.includes(item.swapId));
-            if (items.length === 0)
+            if (items.length === 0) {
+                if (manual)
+                    ToastService.showInfo(I18n.tr("No other unsaved documents were found.", "recovery notice"));
                 return;
-            ToastService.show(items.length === 1 ? I18n.tr("1 document has unsaved changes from an earlier session.", "recovery notice") : I18n.tr("%1 documents have unsaved changes from an earlier session.", "recovery notice; %1 is a count").arg(items.length), {
-                "level": "warning",
-                "actionLabel": I18n.tr("Restore", "button that restores unsaved documents"),
-                "action": () => root.restoreSwaps(items)
+            }
+            root.promptRequested({
+                "title": I18n.tr("Restore Unsaved Documents?", "recovery dialog title"),
+                "message": items.length === 1 ? I18n.tr("1 document has unsaved changes from an earlier session.", "recovery notice") : I18n.tr("%1 documents have unsaved changes from an earlier session.", "recovery notice; %1 is a count").arg(items.length),
+                "cancelLabel": I18n.tr("Not Now", "button that postpones recovery"),
+                "actions": [
+                    {
+                        "label": I18n.tr("Restore", "button that restores unsaved documents"),
+                        "run": () => root.restoreSwaps(items)
+                    }
+                ]
             });
         });
     }
 
     function restoreSwaps(items) {
+        items = items.filter(item => !tabs.some(doc => doc.swapId === item.swapId));
+        if (items.length === 0)
+            return;
         const placeholder = pristineDraft();
         const first = tabs.length;
-        for (const item of items)
+        for (const item of items) {
+            const duplicate = !item.path && tabs.some(doc => doc.title === item.title);
             addTab({
                 "path": item.path || "",
                 "swapId": item.swapId,
-                "title": item.title || (item.path ? AppPaths.baseName(item.path) : draftTitle())
+                "recoveredDirty": true,
+                "title": duplicate ? I18n.tr("%1 (Recovered)", "name of a recovered draft with a duplicate title").arg(item.title) : item.title || (item.path ? AppPaths.baseName(item.path) : draftTitle())
             });
+        }
         activate(first);
         if (placeholder)
             closeTab(tabs.indexOf(placeholder), true);
@@ -1041,6 +1135,7 @@ Singleton {
             addTab({
                 "path": tab.path || "",
                 "swapId": tab.swapId || "",
+                "recoveredDirty": !!tab.swapId,
                 "title": tab.title || (tab.path ? AppPaths.baseName(tab.path) : draftTitle())
             });
         const settings = result.settings || {};
@@ -1087,15 +1182,10 @@ Singleton {
     }
 
     function fileChanged(doc, kind) {
-        if (doc.dirty) {
-            doc.conflict = kind;
-            return;
+        doc.conflict = kind;
+        if (autosaveDoc === doc) {
+            autosaveTimer.stop();
+            autosaveDoc = null;
         }
-        if (kind === "deleted") {
-            doc.conflict = "deleted";
-            ToastService.showWarning(I18n.tr("%1 was deleted from disk.", "notice; %1 is a file name").arg(doc.title));
-            return;
-        }
-        reloadFromDisk(doc, null);
     }
 }

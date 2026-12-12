@@ -309,9 +309,10 @@ func (s *Store) Open(req OpenRequest) any {
 		d.title = filepath.Base(path)
 	}
 	if restored != nil {
-		if size := int64(len(restored.text)); size > MaxOpenBytes || (!req.Force && size > ConfirmLargeBytes) {
+		// Editing has no size cap, so a draft is never too large to get back.
+		if size := int64(len(restored.text)); !req.Force && size > ConfirmLargeBytes {
 			restored.release()
-			return largeFailure(size)
+			return Failure{Code: CodeConfirmLarge, Size: size}
 		}
 		result.Conflict = restored.apply(d, req.Encoding == "")
 		if unreadable {
@@ -390,6 +391,11 @@ func (s *Store) applyPendingLocked(d *Doc) (desync, drain bool) {
 			break
 		}
 		delete(d.pending, d.version+1)
+		// Reject a malformed delta before it can reach the next recovery checkpoint.
+		if d.buf.Len16()-next.removed+buffer.Len16(next.text) != next.length {
+			desync = true
+			break
+		}
 		change, err := d.replace(next)
 		if err != nil || d.buf.Len16() != next.length {
 			desync = true
@@ -450,12 +456,11 @@ func (s *Store) touchLocked(d *Doc) {
 		return
 	}
 	d.swapStale = true
-	delay := swapDelay(d.buf.Len16())
+	// Start at the first unswapped edit. Continuous typing must not postpone recovery forever.
 	if d.swapTimer != nil {
-		d.swapTimer.Reset(delay)
 		return
 	}
-	d.swapTimer = time.AfterFunc(delay, func() { _ = s.flushSwap(d) })
+	d.swapTimer = time.AfterFunc(swapDelay(d.buf.Len16()), func() { _ = s.FlushDoc(d) })
 }
 
 // Reset replaces the mirror with the UI's text at version; conflict marks the file as changed under it.
@@ -557,10 +562,16 @@ func (s *Store) closeDoc(d *Doc, discard bool, sum string, verify bool) any {
 	}
 	d.closed = true
 	d.stopGapLocked()
-	if d.swapTimer != nil {
-		d.swapTimer.Stop()
-	}
+	d.stopSwapLocked()
+	checkDisk := !discard && !d.dirty && !d.readElevated && d.path != "" && d.identity != ""
 	d.mu.Unlock()
+
+	// The window can close before the coalesced file event arrives.
+	if checkDisk && diskChanged(d) {
+		d.mu.Lock()
+		d.dirty, d.swapStale = true, true
+		d.mu.Unlock()
+	}
 
 	d.swapMu.Lock()
 	if discard {

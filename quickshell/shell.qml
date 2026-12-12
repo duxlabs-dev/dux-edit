@@ -27,7 +27,8 @@ ShellRoot {
             return;
         }
         // Looked up on demand: a binding would wake the UI for every window change on the desktop.
-        const ownToplevel = ToplevelManager.toplevels.values.find(toplevel => toplevel.appId === appId) ?? null;
+        const windows = ToplevelManager.toplevels.values.filter(toplevel => toplevel.appId === appId);
+        const ownToplevel = windows.find(toplevel => toplevel.title === (windowLoader.item as MainWindow)?.title) ?? windows[0];
         if (!ownToplevel)
             return;
         if (ownToplevel.minimized)
@@ -50,16 +51,18 @@ ShellRoot {
 
     // gone: the compositor already closed the window, so a question needs it back.
     function closeWindow(gone) {
-        if (SettingsData.closeBehavior === "background" && !(gone && Backend.lost)) {
+        if (!SessionData.ephemeral && SettingsData.closeBehavior === "background" && !(gone && Backend.lost)) {
             hideWindow();
             return;
         }
-        if (gone && Documents.unsafeDocs().length > 0)
+        if (gone && Documents.quitAsks())
             reviveWindow();
         quitApp();
     }
 
     function quitApp() {
+        if (!windowLoader.active && Documents.quitAsks())
+            showWindow();
         Documents.confirmQuit(() => root.quit(Backend.lost));
     }
 
@@ -71,15 +74,25 @@ ShellRoot {
         windowLoader.item.visible = true;
     }
 
-    // Quits once every unsaved document is in its swap; otherwise the window comes back to ask first.
+    property bool quitting: false
+
+    // A failed swap brings the window back for confirmation.
     function quit(discard) {
+        if (quitting)
+            return;
+        quitting = true;
         Documents.suspend(failed => {
             if (failed.length === 0 || discard) {
                 Backend.quit();
                 return;
             }
-            reviveWindow();
-            Documents.resume();
+            root.quitting = false;
+            if (windowLoader.active) {
+                reviveWindow();
+                Documents.resume();
+            } else {
+                showWindow();
+            }
             Documents.confirmQuit(() => root.quit(true));
         });
     }
@@ -100,6 +113,15 @@ ShellRoot {
     Connections {
         target: Backend
 
+        function onQuitRequested() {
+            root.quitApp();
+        }
+        function onLaunchRequested() {
+            if (windowLoader.active)
+                Backend.newWindow();
+            else
+                root.showWindow();
+        }
         function onShowRequested() {
             root.showWindow();
         }

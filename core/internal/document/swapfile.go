@@ -5,6 +5,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/duxlabs-dev/dux-edit/core/internal/paths"
 	"github.com/duxlabs-dev/dux-edit/core/internal/swap"
 	"github.com/duxlabs-dev/dux-edit/core/internal/textcodec"
 	"github.com/duxlabs-dev/dux-go/log"
@@ -20,8 +21,12 @@ type restoredSwap struct {
 // document that is still writing this swap on its way out is seen as LOCKED, never as a missing swap.
 func (s *Store) restoreSwap(id string) (*restoredSwap, *Failure) {
 	dir, err := s.swaps()
-	if err != nil {
+	switch {
+	case err != nil && !swapLeftBehind(id):
+		// Without a usable swap dir there is no swap; the document still opens from disk.
 		return nil, nil
+	case err != nil:
+		return nil, &Failure{Code: CodeIO, Message: err.Error()}
 	}
 	lock := s.takeParked(id)
 	if lock == nil {
@@ -31,6 +36,7 @@ func (s *Store) restoreSwap(id string) (*restoredSwap, *Failure) {
 	case errors.Is(err, swap.ErrLocked):
 		return nil, &Failure{Code: CodeLocked}
 	case err != nil && !dir.Exists(id):
+		// A full or read-only state dir cannot take the lock, and there is no swap to protect.
 		return nil, nil
 	case err != nil:
 		return nil, &Failure{Code: CodeIO, Message: err.Error()}
@@ -44,6 +50,13 @@ func (s *Store) restoreSwap(id string) (*restoredSwap, *Failure) {
 		return nil, &Failure{Code: CodeIO, Message: err.Error()}
 	}
 	return &restoredSwap{text: text, side: side, lock: lock}, nil
+}
+
+// swapLeftBehind reports a swap in a dir that could not be made ready.
+func swapLeftBehind(id string) bool {
+	dir, _ := paths.SwapDir()
+	info, err := os.Stat(dir)
+	return err == nil && info.IsDir() && swap.Dir(dir).Exists(id)
 }
 
 func (s *Store) lockSwap(dir swap.Dir, id string) (*swap.Lock, error) {
@@ -113,8 +126,12 @@ func (r *restoredSwap) apply(d *Doc, useEncoding bool) string {
 	}
 	onDisk := d.identity
 	d.identity = r.side.Identity
+	// Older swaps contain just the stat identity.
+	if onDisk != "" && d.identity == statPart(onDisk) {
+		d.identity = onDisk
+	}
 	switch {
-	case d.path == "" || onDisk == r.side.Identity:
+	case d.path == "" || onDisk == d.identity:
 		return ""
 	case onDisk == "":
 		return "deleted"
@@ -122,7 +139,14 @@ func (r *restoredSwap) apply(d *Doc, useEncoding bool) string {
 	return "modified"
 }
 
-func (s *Store) flushSwap(d *Doc) error {
+func (d *Doc) stopSwapLocked() {
+	if d.swapTimer != nil {
+		d.swapTimer.Stop()
+		d.swapTimer = nil
+	}
+}
+
+func (s *Store) FlushDoc(d *Doc) error {
 	d.swapMu.Lock()
 	defer d.swapMu.Unlock()
 	if d.released {
@@ -134,6 +158,7 @@ func (s *Store) flushSwap(d *Doc) error {
 // writeSwapLocked writes the swap when it is behind the mirror; the caller holds d.swapMu.
 func (s *Store) writeSwapLocked(d *Doc) error {
 	d.mu.Lock()
+	d.stopSwapLocked()
 	if !d.swapStale || d.readElevated {
 		d.mu.Unlock()
 		return nil
@@ -235,7 +260,7 @@ func (s *Store) Flush() []string {
 	s.mu.Unlock()
 	var failed []string
 	for _, d := range docs {
-		if s.flushSwap(d) != nil {
+		if s.FlushDoc(d) != nil {
 			failed = append(failed, d.ID)
 		}
 	}

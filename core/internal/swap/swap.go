@@ -69,8 +69,12 @@ func (d Dir) Exists(id string) bool {
 	if !ValidID(id) {
 		return false
 	}
-	_, err := os.Stat(d.file(id, ".json"))
-	return err == nil
+	// If only metadata remains, Read must report the missing text.
+	if _, err := os.Stat(d.file(id, ".json")); !errors.Is(err, os.ErrNotExist) {
+		return true
+	}
+	_, err := os.Stat(d.file(id, ".txt"))
+	return !errors.Is(err, os.ErrNotExist)
 }
 
 // Write stores the text before the sidecar, so a listed sidecar always has its text.
@@ -107,6 +111,10 @@ func (d Dir) Read(id string) (string, Sidecar, error) {
 func (d Dir) sidecar(id string) (Sidecar, error) {
 	var side Sidecar
 	raw, err := os.ReadFile(d.file(id, ".json"))
+	// A crash between the first text write and its sidecar still leaves a recoverable draft.
+	if errors.Is(err, os.ErrNotExist) {
+		return side, nil
+	}
 	if err != nil {
 		return side, err
 	}
@@ -121,15 +129,15 @@ func (d Dir) Remove(id string) {
 	_ = os.Remove(d.file(id, ".txt"))
 }
 
-// List returns every swap with readable text and sidecar, locked or not.
+// List includes text left behind by an interrupted first checkpoint.
 func (d Dir) List() ([]Entry, error) {
-	names, err := filepath.Glob(filepath.Join(string(d), "*.json"))
+	names, err := filepath.Glob(filepath.Join(string(d), "*.txt"))
 	if err != nil {
 		return nil, err
 	}
 	var entries []Entry
 	for _, name := range names {
-		id := strings.TrimSuffix(filepath.Base(name), ".json")
+		id := strings.TrimSuffix(filepath.Base(name), ".txt")
 		if !ValidID(id) {
 			continue
 		}
