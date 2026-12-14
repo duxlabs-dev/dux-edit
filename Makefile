@@ -15,6 +15,11 @@ METAINFO_DIR=$(DATA_DIR)/metainfo
 # polkit reads actions from /usr/share only, whatever the prefix.
 POLKIT_ACTIONS_DIR ?= /usr/share/polkit-1/actions
 
+# Embed the dux-qt-base runtime when none is installed, so a plain `make` always starts.
+# QTBASE=0 or QTBASE=1 forces either way.
+QTBASE ?= $(if $(shell /sbin/ldconfig -p 2>/dev/null | grep -F libdux-qt-base.so.0),0,1)
+export QTBASE
+
 .PHONY: all build dev run clean test test-js fmt vet lint lint-qml update-common update-qtbase check-bin install install-metainfo install-polkit uninstall help
 
 all: build
@@ -94,7 +99,7 @@ uninstall:
 	@test -n "$(DESTDIR)" || update-desktop-database -q $(APPLICATIONS_DIR) 2>/dev/null || true
 
 help:
-	@echo "build          - Release build, UI embedded (QTBASE=1 also embeds the dux-qt-base runtime)"
+	@echo "build          - Release build, UI embedded; embeds the dux-qt-base runtime when none is installed (QTBASE=0/1 to force)"
 	@echo "dev            - Fast build without the embedded UI"
 	@echo "run            - dev build, then run against quickshell/ with hot reload"
 	@echo "lint-qml       - qmllint shell.qml through the Quickshell tooling VFS (writes quickshell/.qmlls.ini with `dedit qs tooling`)"
