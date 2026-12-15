@@ -346,7 +346,7 @@ Item {
         Repeater {
             model: root.placements
 
-            FileMenuItem {
+            DMenuItem {
                 required property var modelData
 
                 iconName: modelData.icon
@@ -356,9 +356,9 @@ Item {
             }
         }
 
-        FileMenuDivider {}
+        DMenuDivider {}
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "search"
             checked: root.searchShown
             text: I18n.tr("Search Button", "formatting toolbar menu item that shows or hides the find button")
@@ -368,7 +368,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "visibility_off"
             text: I18n.tr("Hide", "formatting toolbar placement menu item, turns the toolbar off")
             onClicked: root.hide()

@@ -5,9 +5,10 @@ import Quickshell
 import Quickshell.Wayland
 import qs.DCommon.Common
 import qs.DCommon.FileBrowser
+import qs.DCommon.Widgets
 
-// FileMenu hosted in a PopupWindow while blur is active so the compositor blurs behind it cleanly.
-FileMenu {
+// DMenu hosted in a PopupWindow while blur is active so the compositor blurs behind it cleanly.
+DMenu {
     id: menu
 
     readonly property bool translucent: Style.floatingWindowTransparency < 1

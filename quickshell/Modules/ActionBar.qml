@@ -411,7 +411,7 @@ Rectangle {
 
         width: Style.spacingXL * 11
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.visibleGroups <= 1
             iconName: "undo"
             enabled: root.pane?.canUndo ?? false
@@ -420,7 +420,7 @@ Rectangle {
             onClicked: root.runOverflowAction("undo")
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.visibleGroups <= 1
             iconName: "redo"
             enabled: root.pane?.canRedo ?? false
@@ -429,11 +429,11 @@ Rectangle {
             onClicked: root.runOverflowAction("redo")
         }
 
-        FileMenuDivider {
+        DMenuDivider {
             visible: root.visibleGroups <= 1
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.visibleGroups <= 2
             iconName: "wrap_text"
             enabled: typeof root.pane?.toggleWrap === "function"
@@ -443,11 +443,11 @@ Rectangle {
             onClicked: root.runOverflowAction("toggleWrap")
         }
 
-        FileMenuDivider {
+        DMenuDivider {
             visible: root.formatOpen && root.visibleGroups <= 2
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "format_bold"
             enabled: root.canEdit
@@ -456,7 +456,7 @@ Rectangle {
             onClicked: root.runOverflowFormat("bold")
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "format_italic"
             enabled: root.canEdit
@@ -465,7 +465,7 @@ Rectangle {
             onClicked: root.runOverflowFormat("italic")
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "format_underlined"
             enabled: root.canEdit
@@ -474,7 +474,7 @@ Rectangle {
             onClicked: root.runOverflowFormat("underline")
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "strikethrough_s"
             enabled: root.canEdit
@@ -482,11 +482,11 @@ Rectangle {
             onClicked: root.runOverflowFormat("strike")
         }
 
-        FileMenuDivider {
+        DMenuDivider {
             visible: root.formatOpen && root.visibleGroups <= 3
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.formatOpen && root.visibleGroups <= 4
             iconName: "title"
             enabled: root.canEdit
@@ -494,7 +494,7 @@ Rectangle {
             onClicked: root.runOverflowFormat("heading")
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.formatOpen && root.visibleGroups <= 4
             iconName: "format_list_bulleted"
             enabled: root.canEdit
@@ -502,7 +502,7 @@ Rectangle {
             onClicked: root.runOverflowFormat("bullet")
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.formatOpen && root.visibleGroups <= 4
             iconName: "format_list_numbered"
             enabled: root.canEdit
@@ -510,7 +510,7 @@ Rectangle {
             onClicked: root.runOverflowFormat("number")
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.formatOpen && root.visibleGroups <= 4
             iconName: "format_quote"
             enabled: root.canEdit
@@ -518,11 +518,11 @@ Rectangle {
             onClicked: root.runOverflowFormat("quote")
         }
 
-        FileMenuDivider {
+        DMenuDivider {
             visible: root.formatOpen && root.visibleGroups <= 4
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.formatOpen && root.visibleGroups <= 5
             iconName: "code"
             enabled: root.canEdit
@@ -530,7 +530,7 @@ Rectangle {
             onClicked: root.runOverflowFormat("code")
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.formatOpen && root.visibleGroups <= 5
             iconName: "link"
             enabled: root.canEdit
@@ -539,7 +539,7 @@ Rectangle {
             onClicked: root.runOverflowFormat("link")
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.formatOpen && root.visibleGroups <= 5
             iconName: "image"
             enabled: root.canEdit

@@ -628,7 +628,7 @@ Item {
         width: Style.spacingXL * 12
         onClosed: doc = null
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "close"
             text: I18n.tr("Close", "tab menu item")
             shortcutText: Shortcuts.hint("closeTab")
@@ -639,7 +639,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "tab_close"
             enabled: Documents.tabs.length > 1
             text: I18n.tr("Close Others", "tab menu item")
@@ -650,7 +650,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "tab_close_right"
             enabled: tabMenu.index >= 0 && tabMenu.index < Documents.tabs.length - 1
             text: I18n.tr("Close to the Right", "tab menu item")
@@ -661,7 +661,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "tab"
             enabled: Documents.closedTabs.length > 0
             text: I18n.tr("Reopen Closed Tab", "tab menu item")
@@ -672,9 +672,9 @@ Item {
             }
         }
 
-        FileMenuDivider {}
+        DMenuDivider {}
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "content_copy"
             visible: tabMenu.doc !== null && !tabMenu.doc.isDraft
             text: I18n.tr("Copy Path", "tab menu item")
@@ -686,7 +686,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "edit"
             visible: tabMenu.doc?.isDraft ?? false
             text: I18n.tr("Rename…", "tab menu item that names an unsaved document")

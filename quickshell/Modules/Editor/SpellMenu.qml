@@ -6,6 +6,7 @@ import qs.DCommon.Common
 import qs.DCommon.FileBrowser
 import qs.Modules
 import qs.Services
+import qs.DCommon.Widgets
 
 // The editor's context menu: spelling suggestions for a misspelled word, then the clipboard actions.
 AppMenu {
@@ -24,10 +25,10 @@ AppMenu {
     readonly property bool hasSelection: editor.selectionEnd > editor.selectionStart
 
     // A Popup is not an Item, so it is held by a property and given the menu's parent to show in.
-    property FileMenu subMenu: AppMenu {
+    property DMenu subMenu: AppMenu {
         parent: root.homeParent ?? root.parent
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.subMenuKind === "lines"
             iconName: "content_copy"
             text: I18n.tr("Duplicate", "editor context menu, duplicate the line or selection")
@@ -35,7 +36,7 @@ AppMenu {
             onClicked: root.pick(() => root.editor.duplicate())
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.subMenuKind === "lines"
             iconName: "delete"
             text: I18n.tr("Delete Lines", "editor context menu action")
@@ -43,7 +44,7 @@ AppMenu {
             onClicked: root.pick(() => root.editor.deleteLines())
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.subMenuKind === "lines"
             iconName: "arrow_upward"
             text: I18n.tr("Move Up", "editor context menu, move lines up")
@@ -51,7 +52,7 @@ AppMenu {
             onClicked: root.pick(() => root.editor.moveLinesUp())
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.subMenuKind === "lines"
             iconName: "arrow_downward"
             text: I18n.tr("Move Down", "editor context menu, move lines down")
@@ -59,7 +60,7 @@ AppMenu {
             onClicked: root.pick(() => root.editor.moveLinesDown())
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.subMenuKind === "lines"
             iconName: "format_indent_increase"
             text: I18n.tr("Indent", "editor context menu action")
@@ -67,7 +68,7 @@ AppMenu {
             onClicked: root.pick(() => root.editor.indent())
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.subMenuKind === "lines"
             iconName: "format_indent_decrease"
             text: I18n.tr("Unindent", "editor context menu action")
@@ -75,7 +76,7 @@ AppMenu {
             onClicked: root.pick(() => root.editor.unindent())
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.subMenuKind === "lines"
             iconName: "merge_type"
             text: I18n.tr("Join Lines", "editor context menu action")
@@ -83,7 +84,7 @@ AppMenu {
             onClicked: root.pick(() => root.editor.joinLines())
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.subMenuKind === "lines"
             iconName: "sort_by_alpha"
             text: I18n.tr("Sort Lines", "editor context menu action")
@@ -91,26 +92,26 @@ AppMenu {
             onClicked: root.pick(() => root.editor.sortLines())
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.subMenuKind === "lines"
             iconName: "horizontal_rule"
             text: I18n.tr("Select Line", "editor context menu action")
             onClicked: root.pick(() => root.editor.selectLine())
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.subMenuKind === "case"
             text: I18n.tr("UPPER CASE", "editor context menu, change case")
             onClicked: root.pick(() => root.editor.upperCase())
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.subMenuKind === "case"
             text: I18n.tr("lower case", "editor context menu, change case")
             onClicked: root.pick(() => root.editor.lowerCase())
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.subMenuKind === "case"
             text: I18n.tr("Title Case", "editor context menu, change case")
             onClicked: root.pick(() => root.editor.titleCase())
@@ -154,7 +155,7 @@ AppMenu {
     Repeater {
         model: root.misspelling ? root.suggestions : []
 
-        FileMenuItem {
+        DMenuItem {
             required property string modelData
 
             text: modelData
@@ -162,13 +163,13 @@ AppMenu {
         }
     }
 
-    FileMenuItem {
+    DMenuItem {
         visible: root.misspelling !== null && root.suggestions.length === 0
         enabled: false
         text: root.loadingSuggestions ? I18n.tr("Looking up suggestions…", "spelling menu, while suggestions load") : I18n.tr("No suggestions", "spelling menu")
     }
 
-    FileMenuItem {
+    DMenuItem {
         visible: root.misspelling !== null
         iconName: "library_add"
         text: I18n.tr("Add to Dictionary", "spelling menu action")
@@ -179,7 +180,7 @@ AppMenu {
         }
     }
 
-    FileMenuItem {
+    DMenuItem {
         visible: root.misspelling !== null
         iconName: "visibility_off"
         text: I18n.tr("Ignore", "spelling menu action, for this session")
@@ -190,63 +191,63 @@ AppMenu {
         }
     }
 
-    FileMenuDivider {
+    DMenuDivider {
         visible: root.misspelling !== null
     }
 
-    FileMenuItem {
+    DMenuItem {
         iconName: "undo"
         text: I18n.tr("Undo", "edit menu action")
         enabled: root.editor.canUndo && root.canEdit
         onClicked: root.pick(() => root.editor.undo())
     }
 
-    FileMenuItem {
+    DMenuItem {
         iconName: "redo"
         text: I18n.tr("Redo", "edit menu action")
         enabled: root.editor.canRedo && root.canEdit
         onClicked: root.pick(() => root.editor.redo())
     }
 
-    FileMenuDivider {}
+    DMenuDivider {}
 
-    FileMenuItem {
+    DMenuItem {
         iconName: "content_cut"
         text: I18n.tr("Cut", "edit menu action")
         enabled: root.hasSelection && root.canEdit
         onClicked: root.pick(() => root.editor.cut())
     }
 
-    FileMenuItem {
+    DMenuItem {
         iconName: "content_copy"
         text: I18n.tr("Copy", "edit menu action")
         enabled: root.hasSelection
         onClicked: root.pick(() => root.editor.copy())
     }
 
-    FileMenuItem {
+    DMenuItem {
         iconName: "content_paste"
         text: I18n.tr("Paste", "edit menu action")
         enabled: root.canEdit
         onClicked: root.pick(() => root.editor.paste())
     }
 
-    FileMenuItem {
+    DMenuItem {
         iconName: "select_all"
         text: I18n.tr("Select All", "edit menu action")
         onClicked: root.pick(() => root.editor.selectAll())
     }
 
-    FileMenuDivider {}
+    DMenuDivider {}
 
-    FileMenuItem {
+    DMenuItem {
         iconName: "format_list_bulleted"
         text: I18n.tr("Lines", "editor context menu, submenu of line actions")
         submenu: true
         onClicked: root.openSub("lines")
     }
 
-    FileMenuItem {
+    DMenuItem {
         iconName: "match_case"
         text: I18n.tr("Change Case", "editor context menu, submenu")
         submenu: true
