@@ -193,7 +193,7 @@ Item {
 
         readonly property bool hasSelection: previewText.selectionEnd > previewText.selectionStart
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "content_copy"
             text: I18n.tr("Copy", "edit menu action")
             enabled: menu.hasSelection
@@ -203,7 +203,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "code"
             text: I18n.tr("Copy HTML", "markdown preview context menu action")
             enabled: root.html !== ""
@@ -213,9 +213,9 @@ Item {
             }
         }
 
-        FileMenuDivider {}
+        DMenuDivider {}
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "select_all"
             text: I18n.tr("Select All", "edit menu action")
             enabled: previewText.length > 0

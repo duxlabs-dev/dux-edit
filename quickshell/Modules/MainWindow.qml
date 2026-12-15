@@ -880,14 +880,14 @@ FloatingWindow {
 
             width: window.menuWidth
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "open_in_new"
                 text: I18n.tr("New Window", "window menu item")
                 shortcutText: Shortcuts.hint("newWindow")
                 onClicked: window.menuAction(windowMenu, "newWindow")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "folder_open"
                 visible: !window.actionBarOn
                 text: I18n.tr("Open…", "window menu item that opens files")
@@ -895,7 +895,7 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "open")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "history"
                 visible: !window.tabRowShown
                 enabled: SessionData.recentFiles.length > 0
@@ -904,7 +904,7 @@ FloatingWindow {
                 onClicked: windowMenu.openSubmenu(recentMenu)
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "save"
                 visible: !window.actionBarOn
                 enabled: window.canSave
@@ -913,7 +913,7 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "save")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "save_as"
                 visible: !window.actionBarOn
                 enabled: window.doc?.loaded ?? false
@@ -922,11 +922,11 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "saveAs")
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: !window.actionBarOn
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "undo"
                 visible: !window.actionBarOn
                 enabled: window.hasEditor && window.doc.editor.canUndo
@@ -935,7 +935,7 @@ FloatingWindow {
                 onClicked: window.editAction(windowMenu, "undo")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "redo"
                 visible: !window.actionBarOn
                 enabled: window.hasEditor && window.doc.editor.canRedo
@@ -944,7 +944,7 @@ FloatingWindow {
                 onClicked: window.editAction(windowMenu, "redo")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "content_copy"
                 enabled: window.hasEditor && window.canCall("copyAll")
                 text: I18n.tr("Copy All", "window menu item that copies the whole document")
@@ -952,7 +952,7 @@ FloatingWindow {
                 onClicked: window.editAction(windowMenu, "copyAll")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "format_list_bulleted"
                 enabled: window.canEdit
                 submenu: true
@@ -960,9 +960,9 @@ FloatingWindow {
                 onClicked: windowMenu.openSubmenu(linesMenu)
             }
 
-            FileMenuDivider {}
+            DMenuDivider {}
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "tab"
                 enabled: Documents.closedTabs.length > 0
                 text: I18n.tr("Reopen Closed Tab", "window menu item")
@@ -970,7 +970,7 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "reopenTab")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: !SessionData.ephemeral
                 iconName: "history"
                 text: I18n.tr("Recover Unsaved Documents…", "window menu item for drafts from closed windows")
@@ -980,7 +980,7 @@ FloatingWindow {
                 }
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "restore_page"
                 enabled: window.doc !== null && window.doc.loaded && !window.doc.isDraft && window.doc.dirty
                 danger: true
@@ -988,9 +988,9 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "discardChanges")
             }
 
-            FileMenuDivider {}
+            DMenuDivider {}
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "search"
                 enabled: window.hasEditor
                 text: I18n.tr("Find", "window menu item")
@@ -998,7 +998,7 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "find")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "find_replace"
                 enabled: window.hasEditor
                 text: I18n.tr("Replace", "window menu item")
@@ -1006,7 +1006,7 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "replace")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "format_list_numbered"
                 enabled: window.hasEditor
                 text: I18n.tr("Go to Line…", "window menu item")
@@ -1014,9 +1014,9 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "goToLine")
             }
 
-            FileMenuDivider {}
+            DMenuDivider {}
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: window.previewIcons[window.previewIndex]
                 visible: window.markdownDoc && !(window.actionBarOn && actionBar.previewShown)
                 submenu: true
@@ -1024,7 +1024,7 @@ FloatingWindow {
                 onClicked: windowMenu.openSubmenu(previewMenu)
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "wrap_text"
                 visible: !window.actionBarOn
                 enabled: window.hasEditor && window.canCall("toggleWrap")
@@ -1034,7 +1034,7 @@ FloatingWindow {
                 onClicked: window.editAction(windowMenu, "toggleWrap")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "map"
                 visible: EditorMetrics.minimapSupported
                 checked: SettingsData.showMinimap
@@ -1045,7 +1045,7 @@ FloatingWindow {
                 }
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "toolbar"
                 checked: window.actionBarOn
                 text: I18n.tr("Toolbar", "window menu item that shows or hides the toolbar under the tabs")
@@ -1053,7 +1053,7 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "toggleActionBar")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "text_format"
                 checked: window.formatToolbarOn
                 text: I18n.tr("Formatting Toolbar", "window menu item that shows or hides the formatting toolbar")
@@ -1061,7 +1061,7 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "toggleFormatToolbar")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "dock_to_bottom"
                 visible: SettingsData.formatToolbar === "toolbar"
                 text: I18n.tr("Float Formatting Toolbar", "window menu item that separates the formatting toolbar into a floating bar")
@@ -1073,9 +1073,9 @@ FloatingWindow {
                 }
             }
 
-            FileMenuDivider {}
+            DMenuDivider {}
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "view_agenda"
                 checked: Documents.simple
                 text: I18n.tr("Simple Mode", "window menu item")
@@ -1085,7 +1085,7 @@ FloatingWindow {
                 }
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "fullscreen"
                 checked: window.fullscreen
                 text: I18n.tr("Full Screen", "window menu item")
@@ -1093,7 +1093,7 @@ FloatingWindow {
                 onClicked: window.menuAction(windowMenu, "fullscreen")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "minimize"
                 visible: windowControls.canMinimize
                 text: I18n.tr("Minimize", "window menu item")
@@ -1103,7 +1103,7 @@ FloatingWindow {
                 }
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "settings"
                 text: I18n.tr("Settings", "window menu item")
                 shortcutText: Shortcuts.hint("settings")
@@ -1113,21 +1113,21 @@ FloatingWindow {
                 }
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "power_settings_new"
                 text: I18n.tr("Quit", "window menu item")
                 shortcutText: Shortcuts.hint("quit")
                 onClicked: window.menuAction(windowMenu, "quit")
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: PluginService.commands.length > 0 || PluginService.sidePanels.length > 0
             }
 
             Repeater {
                 model: PluginService.sidePanels
 
-                FileMenuItem {
+                DMenuItem {
                     required property var modelData
 
                     iconName: PluginService.manifest(modelData.pluginId)?.icon || "view_sidebar"
@@ -1143,7 +1143,7 @@ FloatingWindow {
             Repeater {
                 model: PluginService.commands
 
-                FileMenuItem {
+                DMenuItem {
                     required property var modelData
 
                     iconName: modelData.icon || "extension"
@@ -1183,7 +1183,7 @@ FloatingWindow {
                 first: true
                 last: !window.scratchpadSupported
 
-                FileMenuItem {
+                DMenuItem {
                     iconName: "fullscreen"
                     radius: windowGroup.rowRadius
                     checked: window.fullscreen
@@ -1191,7 +1191,7 @@ FloatingWindow {
                     onClicked: window.menuAction(handleMenu, "fullscreen")
                 }
 
-                FileMenuItem {
+                DMenuItem {
                     iconName: "close"
                     radius: windowGroup.rowRadius
                     text: I18n.tr("Close", "grab handle menu item that closes the window")
@@ -1208,7 +1208,7 @@ FloatingWindow {
                 last: true
                 visible: window.scratchpadSupported
 
-                FileMenuItem {
+                DMenuItem {
                     iconName: "apps"
                     radius: scratchpadGroup.rowRadius
                     text: I18n.tr("Scratchpad", "grab handle menu item that moves the window to the compositor scratchpad")
@@ -1228,7 +1228,7 @@ FloatingWindow {
             Repeater {
                 model: window.previewModes
 
-                FileMenuItem {
+                DMenuItem {
                     required property string modelData
                     required property int index
 
@@ -1251,7 +1251,7 @@ FloatingWindow {
             Repeater {
                 model: SessionData.recentFiles.slice(0, window.recentLimit)
 
-                FileMenuItem {
+                DMenuItem {
                     required property string modelData
 
                     iconName: "description"
@@ -1265,9 +1265,9 @@ FloatingWindow {
                 }
             }
 
-            FileMenuDivider {}
+            DMenuDivider {}
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "delete_sweep"
                 text: I18n.tr("Clear Recent", "menu item that forgets the recent files")
                 onClicked: {
@@ -1282,7 +1282,7 @@ FloatingWindow {
 
             width: window.menuWidth
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "content_copy"
                 enabled: window.canEdit && window.canCall("duplicate")
                 text: I18n.tr("Duplicate Line", "window menu item")
@@ -1290,7 +1290,7 @@ FloatingWindow {
                 onClicked: window.editAction(linesMenu, "duplicate")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "backspace"
                 enabled: window.canEdit && window.canCall("deleteLines")
                 text: I18n.tr("Delete Line", "window menu item")
@@ -1298,7 +1298,7 @@ FloatingWindow {
                 onClicked: window.editAction(linesMenu, "deleteLines")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "arrow_upward"
                 enabled: window.canEdit && window.canCall("moveLinesUp")
                 text: I18n.tr("Move Lines Up", "window menu item")
@@ -1306,7 +1306,7 @@ FloatingWindow {
                 onClicked: window.editAction(linesMenu, "moveLinesUp")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "arrow_downward"
                 enabled: window.canEdit && window.canCall("moveLinesDown")
                 text: I18n.tr("Move Lines Down", "window menu item")
@@ -1314,7 +1314,7 @@ FloatingWindow {
                 onClicked: window.editAction(linesMenu, "moveLinesDown")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "select_all"
                 enabled: window.hasEditor && window.canCall("selectLine")
                 text: I18n.tr("Select Line", "window menu item")
@@ -1322,7 +1322,7 @@ FloatingWindow {
                 onClicked: window.editAction(linesMenu, "selectLine")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "vertical_align_center"
                 enabled: window.canEdit && window.canCall("joinLines")
                 text: I18n.tr("Join Lines", "window menu item")
@@ -1330,30 +1330,30 @@ FloatingWindow {
                 onClicked: window.editAction(linesMenu, "joinLines")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "sort"
                 enabled: window.canEdit && window.canCall("sortLines")
                 text: I18n.tr("Sort Lines", "window menu item")
                 onClicked: window.editAction(linesMenu, "sortLines")
             }
 
-            FileMenuDivider {}
+            DMenuDivider {}
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "text_fields"
                 enabled: window.canEdit && window.canCall("upperCase")
                 text: I18n.tr("UPPERCASE", "window menu item that changes the selection to upper case")
                 onClicked: window.editAction(linesMenu, "upperCase")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "text_fields"
                 enabled: window.canEdit && window.canCall("lowerCase")
                 text: I18n.tr("lowercase", "window menu item that changes the selection to lower case")
                 onClicked: window.editAction(linesMenu, "lowerCase")
             }
 
-            FileMenuItem {
+            DMenuItem {
                 iconName: "text_fields"
                 enabled: window.canEdit && window.canCall("titleCase")
                 text: I18n.tr("Title Case", "window menu item that capitalizes each word of the selection")
