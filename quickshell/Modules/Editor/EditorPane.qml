@@ -714,6 +714,7 @@ Item {
         updateCursor();
         refreshView(true);
         preview?.documentEdited();
+        root.doc.textShown();
     }
 
     function applyPendingPosition() {
@@ -1143,7 +1144,7 @@ Item {
     onHighlightOnChanged: restyle()
     onSpellOnChanged: resendViews()
     onHighlightRequestedChanged: resendViews()
-    onWrappingChanged: refreshView(true)
+    onWrappingChanged: Qt.callLater(root.refreshView, true)
     onLineHighlightOnChanged: placeLineHighlight()
     onFontFamilyChanged: refreshView(true)
     onFontSizeChanged: refreshView(true)

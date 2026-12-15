@@ -15,6 +15,19 @@ QtObject {
     property var commands: []
     property Component statusItem: null
     property Component sidePanel: null
+    readonly property bool sidePanelShown: pluginService?.openPanel === pluginId
+
+    function showSidePanel() {
+        pluginService?.showSidePanel(pluginId);
+    }
+
+    function hideSidePanel() {
+        pluginService?.hideSidePanel(pluginId);
+    }
+
+    function toggleSidePanel() {
+        pluginService?.toggleSidePanel(pluginId);
+    }
 
     onCommandsChanged: pluginService?.collectContributions()
     onStatusItemChanged: pluginService?.collectContributions()

@@ -32,6 +32,7 @@ Singleton {
     readonly property real minimapLineHeight: 2
     readonly property real minimapCharWidth: 1
     readonly property real minimapWidth: Style.spacingXL * 4
+    readonly property real pluginPanelWidth: Style.sidebarWidth + Style.spacingXL * 2
     // An older dux-qt-base has no TextMinimap, so Minimap.qml does not compile.
     readonly property bool minimapSupported: Qt.createComponent("Minimap.qml").status === Component.Ready
 

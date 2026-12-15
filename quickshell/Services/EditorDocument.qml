@@ -110,6 +110,8 @@ QtObject {
 
     // The pane replaces its whole text with this: emitted after open and reload.
     signal textLoaded(string text)
+    // The pane holds the loaded text, so getText() returns it.
+    signal textShown
     signal saved
 
     function applyOpenResult(result) {

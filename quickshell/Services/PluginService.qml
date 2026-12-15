@@ -30,6 +30,9 @@ Singleton {
     // statusItems and sidePanels: [{pluginId, component}]
     readonly property var statusItems: _statusItems
     readonly property var sidePanels: _sidePanels
+    // The plugin whose side panel is shown, "" for none. It survives suspend, so the panel returns with the window.
+    property string openPanel: ""
+    readonly property var openPanelEntry: _sidePanels.find(p => p.pluginId === openPanel) ?? null
 
     signal pluginDataChanged(string pluginId)
     signal pluginStateChanged(string pluginId)
@@ -104,6 +107,19 @@ Singleton {
         delete enabled[pluginId];
         SettingsData.set("enabledPlugins", enabled);
         _unload(pluginId);
+    }
+
+    function showSidePanel(pluginId) {
+        openPanel = pluginId;
+    }
+
+    function hideSidePanel(pluginId) {
+        if (openPanel === pluginId)
+            openPanel = "";
+    }
+
+    function toggleSidePanel(pluginId) {
+        openPanel = openPanel === pluginId ? "" : pluginId;
     }
 
     function getPluginPath(pluginId) {
@@ -367,7 +383,7 @@ Singleton {
         }
     }
 
-    // Every save of an open document, for editor.documentSaved; only while a plugin is loaded.
+    // Every save and load of an open document, for editor.documentSaved and documentLoaded; only while a plugin is loaded.
     Instantiator {
         active: Object.keys(root.loadedPlugins).length > 0
         model: active ? Documents.tabs : []
@@ -379,6 +395,10 @@ Singleton {
 
             function onSaved() {
                 editorApi.documentSaved(modelData.path);
+            }
+
+            function onTextShown() {
+                editorApi.documentLoaded(modelData.path);
             }
         }
     }
@@ -408,6 +428,7 @@ Singleton {
 
         signal activeDocumentChanged
         signal documentSaved(string path)
+        signal documentLoaded(string path)
 
         onDocumentChanged: activeDocumentChanged()
 

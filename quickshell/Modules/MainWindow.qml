@@ -688,7 +688,10 @@ FloatingWindow {
                         required property int index
                         readonly property EditorDocument doc: Documents.byTabId(tabId)
 
-                        anchors.fill: parent
+                        anchors.top: parent.top
+                        anchors.bottom: parent.bottom
+                        anchors.left: parent.left
+                        anchors.right: pluginPanel.active ? pluginPanel.left : parent.right
                         // An editor holds roughly 80 MB per MB of text, so tabs load on first use.
                         active: paneLoader.doc !== null && (paneLoader.doc.loaded || paneLoader.doc.loading)
                         visible: paneLoader.index === Documents.currentIndex
@@ -703,6 +706,72 @@ FloatingWindow {
 
                         sourceComponent: EditorPane {
                             doc: paneLoader.doc
+                        }
+                    }
+                }
+
+                Loader {
+                    id: pluginPanel
+
+                    readonly property var entry: PluginService.openPanelEntry
+
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    anchors.right: parent.right
+                    width: EditorMetrics.pluginPanelWidth
+                    active: entry !== null && !Documents.simple
+
+                    sourceComponent: Item {
+                        Rectangle {
+                            id: panelDivider
+
+                            anchors.top: parent.top
+                            anchors.bottom: parent.bottom
+                            anchors.left: parent.left
+                            width: Style.outlineWidth
+                            color: Style.outlineVariant
+                        }
+
+                        Item {
+                            id: panelHeader
+
+                            anchors.top: parent.top
+                            anchors.left: panelDivider.right
+                            anchors.right: parent.right
+                            height: Style.iconButtonSize + Style.spacingS * 2
+
+                            StyledText {
+                                anchors.left: parent.left
+                                anchors.right: panelClose.left
+                                anchors.leftMargin: Style.spacingM
+                                anchors.rightMargin: Style.spacingS
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: PluginService.manifest(pluginPanel.entry?.pluginId)?.name || (pluginPanel.entry?.pluginId ?? "")
+                                color: Style.onSurface
+                                font.pixelSize: Style.fontSizeMedium
+                                font.weight: Style.fontWeightMedium
+                                elide: Text.ElideRight
+                                horizontalAlignment: Text.AlignLeft
+                            }
+
+                            DIconButton {
+                                id: panelClose
+
+                                anchors.right: parent.right
+                                anchors.rightMargin: Style.spacingS
+                                anchors.verticalCenter: parent.verticalCenter
+                                iconName: "close"
+                                tooltipText: I18n.tr("Close", "side panel button")
+                                onClicked: PluginService.openPanel = ""
+                            }
+                        }
+
+                        Loader {
+                            anchors.top: panelHeader.bottom
+                            anchors.bottom: parent.bottom
+                            anchors.left: panelDivider.right
+                            anchors.right: parent.right
+                            sourceComponent: pluginPanel.entry?.component ?? null
                         }
                     }
                 }
@@ -1052,7 +1121,23 @@ FloatingWindow {
             }
 
             FileMenuDivider {
-                visible: PluginService.commands.length > 0
+                visible: PluginService.commands.length > 0 || PluginService.sidePanels.length > 0
+            }
+
+            Repeater {
+                model: PluginService.sidePanels
+
+                FileMenuItem {
+                    required property var modelData
+
+                    iconName: PluginService.manifest(modelData.pluginId)?.icon || "view_sidebar"
+                    checked: PluginService.openPanel === modelData.pluginId
+                    text: PluginService.manifest(modelData.pluginId)?.name || modelData.pluginId
+                    onClicked: {
+                        windowMenu.close();
+                        PluginService.toggleSidePanel(modelData.pluginId);
+                    }
+                }
             }
 
             Repeater {
