@@ -11,7 +11,7 @@ import qs.Modules
 Item {
     id: root
 
-    required property EditorPane editor
+    required property var editor
     property string edge: "bottom"
     readonly property bool vertical: edge === "left" || edge === "right"
     readonly property bool mirrored: I18n.isRtl && !vertical

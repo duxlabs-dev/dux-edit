@@ -13,7 +13,7 @@ Item {
     id: root
 
     required property var doc
-    required property EditorPane editor
+    required property var editor
 
     property bool opened: false
     property bool replaceVisible: false

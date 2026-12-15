@@ -8,7 +8,7 @@ import "../../Common/VimKeys.js" as VimKeys
 QtObject {
     id: root
 
-    required property EditorPane editor
+    required property var editor
     required property TextEdit field
     property real spaceWidth: 0
 

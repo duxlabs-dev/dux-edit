@@ -11,7 +11,7 @@ import qs.Services
 AppMenu {
     id: root
 
-    required property EditorPane editor
+    required property var editor
 
     // {start, end, word} of the misspelling under the click, or null.
     property var misspelling: null
