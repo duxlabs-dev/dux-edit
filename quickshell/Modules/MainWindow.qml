@@ -473,9 +473,9 @@ FloatingWindow {
             // Shares the top row with either the tab bar or inline settings.
             readonly property bool ownButtons: visible && !compositorDecorated
 
-            anchors.top: window.inlineSettingsOpen ? settingsLoader.top : tabRow.top
+            anchors.top: parent.top
             anchors.right: parent.right
-            height: window.inlineSettingsOpen ? (settingsLoader.item?.headerHeight ?? 0) : tabRow.height
+            height: implicitHeight
             z: 1
             visible: SettingsData.activeWindowLayout === "integrated"
             buttonsOnly: true
@@ -488,15 +488,13 @@ FloatingWindow {
         Item {
             id: tabRow
 
-            // The reserve ends in the header's title gap, spacingXS short of the divider.
-            readonly property real buttonsEdge: header.ownButtons ? header.buttonsReserve - header.titleGap + Style.spacingXS : Style.spacingS
-            readonly property real rightReserve: buttonsEdge + (tabMenuButton.visible ? tabMenuButton.width + Style.spacingXS : 0)
+            readonly property real buttonsEdge: header.ownButtons ? header.rowReserve : Style.windowChromeColumn - Style.windowButtonSize / 2
+            readonly property real rightReserve: buttonsEdge + (tabMenuButton.visible ? tabMenuButton.width + Style.spacingS : 0)
 
             opacity: window.inlineSettingsOpen ? 0 : 1
             enabled: !window.inlineSettingsOpen
             anchors.top: parent.top
-            // Centers the 40px tabs on the window buttons.
-            anchors.topMargin: handleLoader.active || !visible ? handleLoader.height : (header.compositorDecorated ? Style.spacingM : Style.spacingS)
+            anchors.topMargin: handleLoader.active || !visible ? handleLoader.height : Math.max(0, Style.windowChromeHeight - height)
             anchors.left: parent.left
             anchors.right: parent.right
             visible: window.tabRowShown
@@ -519,10 +517,10 @@ FloatingWindow {
                 id: recentButton
 
                 anchors.left: parent.left
-                anchors.leftMargin: Style.spacingS
-                anchors.verticalCenter: parent.verticalCenter
+                anchors.leftMargin: Style.windowChromeColumn - buttonSize / 2
+                y: tabStrip.contentCenter - height / 2
                 z: 1 // Scrolled tabs can extend under the button's edge.
-                buttonSize: Style.buttonHeightS
+                buttonSize: Style.windowButtonSize
                 focusPolicy: Qt.TabFocus
                 enabled: SessionData.recentFiles.length > 0
                 iconName: "history"
@@ -548,9 +546,9 @@ FloatingWindow {
 
                 anchors.right: parent.right
                 anchors.rightMargin: tabRow.buttonsEdge
-                anchors.verticalCenter: parent.verticalCenter
+                y: tabStrip.contentCenter - height / 2
                 visible: !window.actionBarOn
-                buttonSize: Style.buttonHeightS
+                buttonSize: Style.windowButtonSize
                 focusPolicy: Qt.TabFocus
                 iconName: "more_vert"
                 tooltipText: I18n.tr("Menu", "tooltip on the window menu button")

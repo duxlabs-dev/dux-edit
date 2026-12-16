@@ -29,7 +29,7 @@ Rectangle {
     // Too narrow for the chooser: the window menu holds it instead.
     readonly property bool previewShown: (doc?.isMarkdown ?? false) && !narrow
 
-    readonly property real sidePadding: Style.spacingL
+    readonly property real sidePadding: Style.windowChromeColumn - toolSize / 2
     readonly property real toolSize: Style.buttonHeightS
     readonly property real toolGap: Style.spacingXS
     // The same alpha reads much stronger on a dark bar.
