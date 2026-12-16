@@ -175,7 +175,7 @@ jobs:
             --transform "s,^,dux-edit-${VERSION_NUM}/,S" \
             --exclude-vcs \
             --exclude=artifacts --exclude="dux-edit-*.tar.gz" \
-            --exclude=dux-qt-base *
+            --exclude=dux-qt-runtime *
 
       - name: Create release and upload assets
         env:

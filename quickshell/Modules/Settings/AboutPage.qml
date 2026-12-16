@@ -27,9 +27,9 @@ SettingsPage {
 
     // The launcher exports these only to the process it started, so a stale copy in the environment is ignored.
     function runtimeValue(field) {
-        if (Quickshell.env("QTBASE_RUNTIME_PID") !== String(Quickshell.processId))
+        if (Quickshell.env("QTRUNTIME_PID") !== String(Quickshell.processId))
             return "";
-        return Quickshell.env("QTBASE_RUNTIME_" + field) || "";
+        return Quickshell.env("QTRUNTIME_" + field) || "";
     }
 
     function host(url) {
@@ -89,7 +89,7 @@ SettingsPage {
         title: I18n.tr("Runtime", "about page runtime section header")
 
         SettingsRow {
-            title: root.runtimeLibrary ? "dux-qt-base" : "Quickshell"
+            title: root.runtimeLibrary ? "dux-qt-runtime" : "Quickshell"
             trailingBadge: root.runtimeVersion
         }
 
