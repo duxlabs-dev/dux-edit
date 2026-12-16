@@ -27,7 +27,7 @@ func startBackend(t *testing.T) *Backend {
 	t.Setenv("XDG_STATE_HOME", filepath.Join(dir, "state"))
 	t.Setenv("XDG_CACHE_HOME", filepath.Join(dir, "cache"))
 	t.Setenv("DBUS_SESSION_BUS_ADDRESS", "unix:path="+filepath.Join(dir, "no-bus"))
-	b, err := Start(context.Background(), "dux-edit", "test")
+	b, err := Start(context.Background(), "dedit", "test")
 	require.NoError(t, err)
 	t.Cleanup(b.Close)
 	return b
@@ -105,31 +105,31 @@ func TestEveryRouteIsDescribed(t *testing.T) {
 }
 
 func TestSecondWindowLeavesMainSessionAndSocketAlone(t *testing.T) {
-	t.Setenv("DUX_EDIT_EPHEMERAL", "")
+	t.Setenv("DEDIT_EPHEMERAL", "")
 	first := startBackend(t)
-	t.Setenv("DUX_EDIT_EPHEMERAL", "1")
-	second, err := Start(context.Background(), "dux-edit", "test")
+	t.Setenv("DEDIT_EPHEMERAL", "1")
+	second, err := Start(context.Background(), "dedit", "test")
 	require.NoError(t, err)
 	t.Cleanup(second.Close)
 	assert.False(t, first.Ephemeral())
 	assert.True(t, second.Ephemeral())
 	assert.NotEqual(t, first.SocketPath(), second.SocketPath())
-	socket, err := ipc.FindRunningSocket("dux-edit")
+	socket, err := ipc.FindRunningSocket("dedit")
 	require.NoError(t, err)
 	assert.Equal(t, first.SocketPath(), socket)
 }
 
 func TestALostStartRaceNeverBecomesASecondWindow(t *testing.T) {
-	t.Setenv("DUX_EDIT_EPHEMERAL", "")
+	t.Setenv("DEDIT_EPHEMERAL", "")
 	sessionWait = 100 * time.Millisecond
 	t.Cleanup(func() { sessionWait = 3 * time.Second })
 	startBackend(t)
-	_, err := Start(context.Background(), "dux-edit", "test")
+	_, err := Start(context.Background(), "dedit", "test")
 	require.ErrorIs(t, err, ErrSessionHeld)
 }
 
 func TestARestartWaitsForTheOldCoreToLetGoOfTheSession(t *testing.T) {
-	t.Setenv("DUX_EDIT_EPHEMERAL", "1")
+	t.Setenv("DEDIT_EPHEMERAL", "1")
 	startBackend(t)
 	dir, err := paths.StateDir()
 	require.NoError(t, err)
@@ -137,8 +137,8 @@ func TestARestartWaitsForTheOldCoreToLetGoOfTheSession(t *testing.T) {
 	require.NoError(t, err)
 	time.AfterFunc(100*time.Millisecond, old.Release)
 
-	t.Setenv("DUX_EDIT_EPHEMERAL", "")
-	next, err := Start(context.Background(), "dux-edit", "test")
+	t.Setenv("DEDIT_EPHEMERAL", "")
+	next, err := Start(context.Background(), "dedit", "test")
 	require.NoError(t, err)
 	t.Cleanup(next.Close)
 	assert.False(t, next.Ephemeral())

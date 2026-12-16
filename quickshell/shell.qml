@@ -98,7 +98,7 @@ ShellRoot {
     }
 
     Component.onCompleted: {
-        Quickshell.watchFiles = Quickshell.env("DUX_EDIT_DISABLE_HOT_RELOAD") !== "1";
+        Quickshell.watchFiles = Quickshell.env("DEDIT_DISABLE_HOT_RELOAD") !== "1";
         DC.Log.backend = Log;
         DC.I18n.backend = I18n;
         DC.Paths.backend = AppPaths;
@@ -149,7 +149,7 @@ ShellRoot {
     LazyLoader {
         id: windowLoader
 
-        active: Quickshell.env("DUX_EDIT_START_HIDDEN") !== "1"
+        active: Quickshell.env("DEDIT_START_HIDDEN") !== "1"
 
         MainWindow {
             onCloseRequested: gone => root.closeWindow(gone)

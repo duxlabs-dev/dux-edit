@@ -7,7 +7,7 @@ import (
 	duxpaths "github.com/duxlabs-dev/dux-go/paths"
 )
 
-// The socket and pid files stay under the shellapp ID "dux-edit"; only config, state and cache live under dux/edit.
+// The socket and pid files stay under the shellapp ID "dedit"; only config, state and cache live under dux/edit.
 var app = duxpaths.New("dux/edit")
 
 func ConfigDir() (string, error) { return app.ConfigDir() }

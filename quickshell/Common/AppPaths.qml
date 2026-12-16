@@ -11,9 +11,9 @@ Singleton {
     id: root
 
     readonly property string home: Quickshell.env("HOME")
-    readonly property string configDir: Quickshell.env("DUX_EDIT_CONFIG_DIR")
-    readonly property string stateDir: Quickshell.env("DUX_EDIT_STATE_DIR")
-    readonly property string cacheDir: Quickshell.env("DUX_EDIT_CACHE_DIR")
+    readonly property string configDir: Quickshell.env("DEDIT_CONFIG_DIR")
+    readonly property string stateDir: Quickshell.env("DEDIT_STATE_DIR")
+    readonly property string cacheDir: Quickshell.env("DEDIT_CACHE_DIR")
     readonly property string settingsFile: configDir + "/settings.json"
     readonly property string sessionFile: stateDir + "/session.json"
     readonly property string pluginSettingsFile: configDir + "/plugin_settings.json"

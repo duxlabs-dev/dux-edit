@@ -1,4 +1,4 @@
-BINARY_NAME=dux-edit
+BINARY_NAME=dedit
 SOURCE_DIR=cmd/$(BINARY_NAME)
 BUILD_DIR=bin
 SHELL_SRC=../quickshell

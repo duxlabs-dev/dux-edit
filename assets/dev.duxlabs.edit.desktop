@@ -3,7 +3,7 @@ Type=Application
 Name=Editor
 GenericName=Text Editor
 Comment=Edit text, code and Markdown documents
-Exec=dux-edit %F
+Exec=dedit %F
 Icon=dev.duxlabs.edit
 Terminal=false
 Categories=Utility;TextEditor;Qt;
@@ -15,4 +15,4 @@ Actions=new-instance;
 
 [Desktop Action new-instance]
 Name=New Window
-Exec=dux-edit --new-instance
+Exec=dedit --new-instance

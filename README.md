@@ -48,10 +48,10 @@ Release binaries, building from source and making it your default editor are cov
 ## Using it
 
 ```sh
-dux-edit                          # open a window or bring back the hidden main window
-dux-edit notes.md todo.txt        # open files as tabs in the main window
-dux-edit -n notes.md              # open the file in a separate window
-dux-edit main.go --line 42 --column 7
+dedit                             # open a window or bring back the hidden main window
+dedit notes.md todo.txt           # open files as tabs in the main window
+dedit -n notes.md                 # open the file in a separate window
+dedit main.go --line 42 --column 7
 ```
 
 Use **New Window** (Ctrl+Shift+N) for a separate window and Ctrl+T for a tab. The main window restores your session. To bring back unsaved tabs from a closed secondary window, choose **Recover Unsaved Documents** in the main window menu.

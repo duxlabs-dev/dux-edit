@@ -9,7 +9,7 @@ import qs.DCommon.Common
 Singleton {
     id: root
 
-    readonly property string socketPath: Quickshell.env("DUX_EDIT_SOCKET")
+    readonly property string socketPath: Quickshell.env("DEDIT_SOCKET")
     readonly property bool connected: socket.linkUp
     // The core was reachable and no longer is: nothing typed from here on can be saved or kept for recovery.
     property bool lost: false
@@ -68,7 +68,7 @@ Singleton {
     }
 
     function newWindow() {
-        Quickshell.execDetached([Quickshell.env("DUX_EDIT_BINARY") || "dux-edit", "-c", Quickshell.shellDir, "--new-window"]);
+        Quickshell.execDetached([Quickshell.env("DEDIT_BINARY") || "dedit", "-c", Quickshell.shellDir, "--new-window"]);
     }
 
     function quit() {

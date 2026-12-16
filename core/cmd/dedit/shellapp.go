@@ -13,8 +13,8 @@ import (
 )
 
 const (
-	appID     = "dux-edit"
-	envPrefix = "DUX_EDIT"
+	appID     = "dedit"
+	envPrefix = "DEDIT"
 	desktopID = "dev.duxlabs.edit"
 )
 

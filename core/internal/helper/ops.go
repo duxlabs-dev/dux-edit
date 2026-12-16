@@ -66,7 +66,7 @@ func replace(path, identity string, in io.Reader, ready io.Writer) (string, erro
 }
 
 func replaceByRename(parent int, name, path string, original int, st *unix.Stat_t, in io.Reader) (string, error) {
-	tmpName := ".dux-edit-" + randomHex() + ".tmp"
+	tmpName := ".dedit-" + randomHex() + ".tmp"
 	fd, err := dhelper.OpenNoSymlinks(parent, tmpName, unix.O_WRONLY|unix.O_CREAT|unix.O_EXCL, 0o600)
 	if err != nil {
 		return "", err

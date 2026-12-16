@@ -1,4 +1,4 @@
-// Package helper is the root side of an elevated read or save, run by pkexec as `dux-edit helper <op> ...`.
+// Package helper is the root side of an elevated read or save, run by pkexec as `dedit helper <op> ...`.
 package helper
 
 import (
@@ -21,9 +21,9 @@ type Success struct {
 	Identity string `json:"identity"`
 }
 
-// UnderPkexec runs "dux-edit helper <op> ..." and exits when pkexec started this process.
+// UnderPkexec runs "dedit helper <op> ..." and exits when pkexec started this process.
 func UnderPkexec() {
-	dhelper.UnderPkexec("dux-edit", Run)
+	dhelper.UnderPkexec("dedit", Run)
 }
 
 func Run(args []string, stdin io.Reader, stdout io.Writer) (any, error) {

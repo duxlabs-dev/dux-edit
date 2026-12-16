@@ -1,5 +1,4 @@
-BINARY_NAME=dux-edit
-ALIAS_NAME=dedit
+BINARY_NAME=dedit
 DESKTOP_ID=dev.duxlabs.edit
 CORE_DIR=core
 BUILD_DIR=$(CORE_DIR)/bin
@@ -74,7 +73,7 @@ install-metainfo:
 # The policy names the installed binary; pkexec refuses any other path.
 install-polkit:
 	@install -d -m 755 $(DESTDIR)$(POLKIT_ACTIONS_DIR)
-	@sed 's|/usr/bin/dux-edit|$(INSTALL_DIR)/$(BINARY_NAME)|g' $(ASSETS_DIR)/$(DESKTOP_ID).policy > $(DESTDIR)$(POLKIT_ACTIONS_DIR)/$(DESKTOP_ID).policy
+	@sed 's|/usr/bin/dedit|$(INSTALL_DIR)/$(BINARY_NAME)|g' $(ASSETS_DIR)/$(DESKTOP_ID).policy > $(DESTDIR)$(POLKIT_ACTIONS_DIR)/$(DESKTOP_ID).policy
 	@chmod 644 $(DESTDIR)$(POLKIT_ACTIONS_DIR)/$(DESKTOP_ID).policy
 
 check-bin:
@@ -82,15 +81,14 @@ check-bin:
 
 install: check-bin install-metainfo install-polkit
 	@install -D -m 755 $(BUILD_DIR)/$(BINARY_NAME) $(DESTDIR)$(INSTALL_DIR)/$(BINARY_NAME)
-	@ln -sf $(BINARY_NAME) $(DESTDIR)$(INSTALL_DIR)/$(ALIAS_NAME)
 	@install -D -m 644 $(ASSETS_DIR)/$(DESKTOP_ID).svg $(DESTDIR)$(ICON_DIR)/$(DESKTOP_ID).svg
 	@install -D -m 644 $(ASSETS_DIR)/$(DESKTOP_ID).desktop $(DESTDIR)$(APPLICATIONS_DIR)/$(DESKTOP_ID).desktop
 	@test -n "$(DESTDIR)" || gtk-update-icon-cache -q $(DATA_DIR)/icons/hicolor 2>/dev/null || true
 	@test -n "$(DESTDIR)" || update-desktop-database -q $(APPLICATIONS_DIR) 2>/dev/null || true
-	@echo "Installed. Launch with '$(BINARY_NAME)', '$(ALIAS_NAME)' or the desktop entry."
+	@echo "Installed. Launch with '$(BINARY_NAME)' or the desktop entry."
 
 uninstall:
-	@rm -f $(DESTDIR)$(INSTALL_DIR)/$(BINARY_NAME) $(DESTDIR)$(INSTALL_DIR)/$(ALIAS_NAME)
+	@rm -f $(DESTDIR)$(INSTALL_DIR)/$(BINARY_NAME)
 	@rm -f $(DESTDIR)$(ICON_DIR)/$(DESKTOP_ID).svg
 	@rm -f $(DESTDIR)$(APPLICATIONS_DIR)/$(DESKTOP_ID).desktop
 	@rm -f $(DESTDIR)$(METAINFO_DIR)/$(DESKTOP_ID).metainfo.xml

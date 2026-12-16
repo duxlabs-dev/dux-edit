@@ -20,7 +20,7 @@ import (
 	"github.com/duxlabs-dev/dux-edit/core/internal/helper"
 )
 
-const fakeEnv = "DUX_EDIT_ELEVATE_FAKE_HELPER"
+const fakeEnv = "DEDIT_ELEVATE_FAKE_HELPER"
 
 // The test binary stands in for pkexec: "<binary> <exe> helper <op> ..." runs the operation unprivileged.
 func TestMain(m *testing.M) {
@@ -40,7 +40,7 @@ func fakeClient(t *testing.T) *Client {
 	t.Helper()
 	self, err := os.Executable()
 	require.NoError(t, err)
-	return &Client{helper: &elevate.Client{Pkexec: self, Exe: "dux-edit", Env: []string{fakeEnv + "=1"}}}
+	return &Client{helper: &elevate.Client{Pkexec: self, Exe: "dedit", Env: []string{fakeEnv + "=1"}}}
 }
 
 func identityOf(t *testing.T, path string) string {

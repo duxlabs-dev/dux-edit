@@ -20,7 +20,7 @@ import (
 	"github.com/duxlabs-dev/dux-go/log"
 )
 
-var ErrSessionHeld = errors.New("another dux-edit session is starting or running")
+var ErrSessionHeld = errors.New("another dedit session is starting or running")
 
 // A core that is restarting still holds the session lock until its process is gone.
 var sessionWait = 3 * time.Second
@@ -31,7 +31,7 @@ const APIVersion = 1
 const maxLineSize = 96 << 20
 
 // OpenEnv carries a ui.open payload into a --new-instance child.
-const OpenEnv = "DUX_EDIT_OPEN"
+const OpenEnv = "DEDIT_OPEN"
 
 type Backend struct {
 	appID   string
@@ -57,7 +57,7 @@ func Start(ctx context.Context, appID, version string) (*Backend, error) {
 		bus:     ipc.NewEventBus(),
 		done:    make(chan error, 1),
 
-		ephemeral: os.Getenv("DUX_EDIT_EPHEMERAL") == "1",
+		ephemeral: os.Getenv("DEDIT_EPHEMERAL") == "1",
 	}
 	dictionary, err := paths.CustomDictionary()
 	if err != nil {

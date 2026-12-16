@@ -24,11 +24,11 @@ func TestUIPIDIsTheChildWeSupervise(t *testing.T) {
 	// Another instance's live UI, whose parent is not us, listed first.
 	other := os.Getpid()
 	write := func(parent, ui int) {
-		path := filepath.Join(runtime, fmt.Sprintf("dux-edit-%d.pid", parent))
+		path := filepath.Join(runtime, fmt.Sprintf("dedit-%d.pid", parent))
 		require.NoError(t, os.WriteFile(path, []byte(strconv.Itoa(ui)), 0o644))
 	}
 	write(1, other)
 	write(os.Getpid(), child.Process.Pid)
 
-	assert.Equal(t, child.Process.Pid, (&Backend{appID: "dux-edit"}).uiPID())
+	assert.Equal(t, child.Process.Pid, (&Backend{appID: "dedit"}).uiPID())
 }

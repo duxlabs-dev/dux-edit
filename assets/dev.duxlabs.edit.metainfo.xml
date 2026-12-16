@@ -18,7 +18,7 @@
   <project_license>MIT</project_license>
 
   <provides>
-    <binary>dux-edit</binary>
+    <binary>dedit</binary>
     <mediatype>text/plain</mediatype>
     <mediatype>text/markdown</mediatype>
   </provides>

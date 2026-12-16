@@ -63,10 +63,10 @@ jobs:
         run: |
           VERSION=${{ github.ref_name }}
           BUILD_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          BINARY_NAME="dux-edit-${{ matrix.goos }}-${{ matrix.goarch }}"
+          BINARY_NAME="dedit-${{ matrix.goos }}-${{ matrix.goarch }}"
           make -C core sync-shell
           cd core
-          go build -tags withshell -ldflags "-s -w -X main.Version=${VERSION#v} -X main.Commit=${{ github.sha }} -X main.BuildTime=${BUILD_TIME}" -o "../${BINARY_NAME}" ./cmd/dux-edit
+          go build -tags withshell -ldflags "-s -w -X main.Version=${VERSION#v} -X main.Commit=${{ github.sha }} -X main.BuildTime=${BUILD_TIME}" -o "../${BINARY_NAME}" ./cmd/dedit
           cd ..
           gzip -c "${BINARY_NAME}" > "${BINARY_NAME}.gz"
           tar -czf "${BINARY_NAME}.tar.gz" "${BINARY_NAME}"
@@ -76,12 +76,12 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: dux-edit-${{ matrix.goos }}-${{ matrix.goarch }}
+          name: dedit-${{ matrix.goos }}-${{ matrix.goarch }}
           path: |
-            dux-edit-${{ matrix.goos }}-${{ matrix.goarch }}.gz
-            dux-edit-${{ matrix.goos }}-${{ matrix.goarch }}.gz.sha256
-            dux-edit-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz
-            dux-edit-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz.sha256
+            dedit-${{ matrix.goos }}-${{ matrix.goarch }}.gz
+            dedit-${{ matrix.goos }}-${{ matrix.goarch }}.gz.sha256
+            dedit-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz
+            dedit-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz.sha256
 
   package_completions:
     name: Package Shell Completions
@@ -102,22 +102,22 @@ jobs:
         run: |
           VERSION_NUM=${GITHUB_REF_NAME#v}
           cd core
-          go build -o /tmp/dux-edit ./cmd/dux-edit
+          go build -o /tmp/dedit ./cmd/dedit
           mkdir -p completions
-          /tmp/dux-edit completion bash > completions/dux-edit
-          /tmp/dux-edit completion zsh > completions/_dux-edit
-          /tmp/dux-edit completion fish > completions/dux-edit.fish
-          tar -czf "../dux-edit-completions-${VERSION_NUM}.tar.gz" -C completions .
+          /tmp/dedit completion bash > completions/dedit
+          /tmp/dedit completion zsh > completions/_dedit
+          /tmp/dedit completion fish > completions/dedit.fish
+          tar -czf "../dedit-completions-${VERSION_NUM}.tar.gz" -C completions .
           cd ..
-          sha256sum "dux-edit-completions-${VERSION_NUM}.tar.gz" > "dux-edit-completions-${VERSION_NUM}.tar.gz.sha256"
+          sha256sum "dedit-completions-${VERSION_NUM}.tar.gz" > "dedit-completions-${VERSION_NUM}.tar.gz.sha256"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: dux-edit-completions
+          name: dedit-completions
           path: |
-            dux-edit-completions-*.tar.gz
-            dux-edit-completions-*.tar.gz.sha256
+            dedit-completions-*.tar.gz
+            dedit-completions-*.tar.gz.sha256
 
   create_release:
     name: Create GitHub Release
@@ -171,10 +171,10 @@ jobs:
         run: |
           VERSION_NUM=${GITHUB_REF_NAME#v}
           cd core && go mod vendor && cd ..
-          tar czf "dux-edit-${VERSION_NUM}.tar.gz" \
-            --transform "s,^,dux-edit-${VERSION_NUM}/,S" \
+          tar czf "dedit-${VERSION_NUM}.tar.gz" \
+            --transform "s,^,dedit-${VERSION_NUM}/,S" \
             --exclude-vcs \
-            --exclude=artifacts --exclude="dux-edit-*.tar.gz" \
+            --exclude=artifacts --exclude="dedit-*.tar.gz" \
             --exclude=dux-qt-runtime *
 
       - name: Create release and upload assets
@@ -192,12 +192,12 @@ jobs:
             --notes-file CHANGELOG.md \
             $PRERELEASE_FLAG
 
-          find ./artifacts -type f -name "dux-edit-*" | while read file; do
+          find ./artifacts -type f -name "dedit-*" | while read file; do
             echo "Uploading: $file"
             gh release upload "$VERSION" "$file" --clobber
           done
 
           VERSION_NUM=${VERSION#v}
-          gh release upload "$VERSION" "dux-edit-${VERSION_NUM}.tar.gz" --clobber
+          gh release upload "$VERSION" "dedit-${VERSION_NUM}.tar.gz" --clobber
 
           gh release upload "$VERSION" "assets/dev.duxlabs.edit.svg" --clobber

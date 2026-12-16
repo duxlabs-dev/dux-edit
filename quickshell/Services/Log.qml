@@ -4,7 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 
-// Leveled console logging; DUX_EDIT_LOG_LEVEL picks the threshold. Also serves as DC.Log.backend.
+// Leveled console logging; DEDIT_LOG_LEVEL picks the threshold. Also serves as DC.Log.backend.
 // Never log document text.
 Singleton {
     id: root
@@ -16,7 +16,7 @@ Singleton {
         Error
     }
 
-    readonly property int level: _parseLevel(Quickshell.env("DUX_EDIT_LOG_LEVEL"))
+    readonly property int level: _parseLevel(Quickshell.env("DEDIT_LOG_LEVEL"))
 
     function scoped(module) {
         return {
