@@ -102,11 +102,9 @@ Rectangle {
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
 
-    MouseArea {
+    DWindowDragArea {
         anchors.fill: parent
-        enabled: root.windowControls !== null
-        onPressed: root.windowControls.tryStartMove()
-        onDoubleClicked: root.windowControls.tryToggleMaximize()
+        controls: root.windowControls
     }
 
     component Tool: DIconButton {

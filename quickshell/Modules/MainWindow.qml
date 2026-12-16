@@ -10,7 +10,6 @@ import qs.Modules.Dialogs
 import qs.Modules.Editor
 import qs.Services
 
-// Title bar or grab handle, tab strip, action row, conflict banner, one editor pane per loaded tab, status bar, settings page and dialogs.
 FloatingWindow {
     id: window
 
@@ -260,6 +259,9 @@ FloatingWindow {
         case "quit":
             quitRequested();
             return;
+        case "closeWindow":
+            closeRequested(false);
+            return;
         case "closeTab":
             Documents.closeTab(Documents.currentIndex, false);
             return;
@@ -447,11 +449,6 @@ FloatingWindow {
         }
     }
 
-    FloatingWindowControls {
-        id: windowControls
-        targetWindow: window
-    }
-
     Loader {
         active: Style.blurLayersActive
 
@@ -469,36 +466,20 @@ FloatingWindow {
 
         anchors.fill: parent
 
-        WindowHandle {
-            id: handle
-
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            visible: !SettingsData.titleBar
-            height: visible ? implicitHeight : 0
-            controls: windowControls
-            onMenuRequested: at => window.openHandleMenu(handle, at)
-        }
-
         DWindowHeader {
             id: header
 
             // Shares the top row with either the tab bar or inline settings.
             readonly property bool ownButtons: visible && !compositorDecorated
 
-            anchors.top: handle.bottom
+            anchors.top: window.inlineSettingsOpen ? settingsLoader.top : tabRow.top
             anchors.right: parent.right
-            width: ownButtons ? buttonsReserve : 0
-            z: ownButtons ? 1 : 0
-            transform: Translate {
-                y: window.inlineSettingsOpen ? ((settingsLoader.item?.headerHeight ?? header.height) - header.height) / 2 : (tabRow.visible ? tabRow.anchors.topMargin + (tabRow.height - header.height) / 2 : 0)
-            }
-            visible: SettingsData.titleBar && !compositorDecorated
-            height: visible ? implicitHeight : 0
-            verticalPadding: Style.spacingXS
+            height: window.inlineSettingsOpen ? (settingsLoader.item?.headerHeight ?? 0) : tabRow.height
+            z: 1
+            visible: SettingsData.activeWindowLayout === "integrated"
+            buttonsOnly: true
+            buttonsDivider: !window.inlineSettingsOpen
             controls: windowControls
-            title: ""
             onCloseRequested: window.closeRequested(false)
         }
 
@@ -506,34 +487,31 @@ FloatingWindow {
         Item {
             id: tabRow
 
-            readonly property real rightReserve: (header.ownButtons ? header.buttonsReserve + windowDivider.width + Style.spacingXS : Style.spacingS) + (tabMenuButton.visible ? tabMenuButton.width + Style.spacingXS : 0)
+            // The reserve ends in the header's title gap, spacingXS short of the divider.
+            readonly property real buttonsEdge: header.ownButtons ? header.buttonsReserve - header.titleGap + Style.spacingXS : Style.spacingS
+            readonly property real rightReserve: buttonsEdge + (tabMenuButton.visible ? tabMenuButton.width + Style.spacingXS : 0)
 
             opacity: window.inlineSettingsOpen ? 0 : 1
             enabled: !window.inlineSettingsOpen
-            anchors.top: handle.bottom
-            // spacingS centers the 40px tabs where the header buttons sit windowInset from the top.
-            anchors.topMargin: visible ? (handle.visible ? 0 : (header.ownButtons ? Style.spacingS : Style.spacingM)) : 0
+            anchors.top: parent.top
+            // Centers the 40px tabs on the window buttons.
+            anchors.topMargin: handleLoader.active || !visible ? handleLoader.height : (header.compositorDecorated ? Style.spacingM : Style.spacingS)
             anchors.left: parent.left
             anchors.right: parent.right
             visible: window.tabRowShown
             height: visible ? tabStrip.implicitHeight : 0
+            // Buttons and tabs mirror themselves, so the reserve must follow them.
+            LayoutMirroring.enabled: I18n.isRtl
+            LayoutMirroring.childrenInherit: true
 
-            MouseArea {
+            DWindowDragArea {
+                id: tabRowDrag
+
                 anchors.fill: parent
-                anchors.topMargin: handle.visible ? 0 : -tabRow.anchors.topMargin
-                acceptedButtons: Qt.LeftButton | Qt.RightButton
-                onPressed: mouse => {
-                    if (mouse.button === Qt.LeftButton)
-                        windowControls.tryStartMove();
-                }
-                onClicked: mouse => {
-                    if (mouse.button === Qt.RightButton)
-                        window.openHandleMenu(tabRow, Qt.point(mouse.x, mouse.y));
-                }
-                onDoubleClicked: mouse => {
-                    if (mouse.button === Qt.LeftButton)
-                        windowControls.tryToggleMaximize();
-                }
+                // Also the band beside the handle, which only grabs its middle.
+                anchors.topMargin: -tabRow.anchors.topMargin
+                controls: windowControls
+                onMenuRequested: at => window.openHandleMenu(tabRowDrag, at)
             }
 
             DActionButton {
@@ -567,27 +545,15 @@ FloatingWindow {
             DActionButton {
                 id: tabMenuButton
 
-                anchors.right: windowDivider.visible ? windowDivider.left : parent.right
-                anchors.rightMargin: windowDivider.visible ? Style.spacingXS : Style.spacingS
+                anchors.right: parent.right
+                anchors.rightMargin: tabRow.buttonsEdge
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !window.actionBarOn
                 buttonSize: Style.buttonHeightS
                 focusPolicy: Qt.TabFocus
                 iconName: "more_vert"
                 tooltipText: I18n.tr("Menu", "tooltip on the window menu button")
-                onClicked: window.openMenuBelow(windowMenu, tabMenuButton, false)
-            }
-
-            Rectangle {
-                id: windowDivider
-
-                anchors.right: parent.right
-                anchors.rightMargin: header.buttonsReserve
-                anchors.verticalCenter: parent.verticalCenter
-                visible: header.ownButtons
-                width: Style.outlineWidth
-                height: Style.iconSizeSmall
-                color: Style.outlineVariant
+                onClicked: window.openMenuBelow(windowMenu, tabMenuButton, I18n.isRtl)
             }
         }
 
@@ -625,7 +591,7 @@ FloatingWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: status.top
-            anchors.topMargin: window.actionBarOn ? Style.spacingS : (window.tabRowShown ? Style.spacingXS : 0)
+            anchors.topMargin: Style.spacingS
             anchors.leftMargin: window.cardInset
             anchors.rightMargin: window.cardInset
             anchors.bottomMargin: Style.groupedListGap
@@ -797,9 +763,8 @@ FloatingWindow {
         Loader {
             id: settingsLoader
 
-            anchors.top: handle.bottom
-            // Under the grab handle settings rides up so the pill sits as far above the search as the sidebar sits below it
-            anchors.topMargin: handle.visible ? Style.spacingXS + Style.bottomSheetHandleHeight / 2 - handle.height / 2 : 0
+            anchors.top: parent.top
+            anchors.topMargin: handleLoader.height
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
@@ -818,7 +783,8 @@ FloatingWindow {
                 onPageChanged: window.settingsPage = page
                 onCloseRequested: window.settingsOpen = false
                 windowButtonsReserve: header.ownButtons ? header.buttonsReserve : 0
-                windowControls: header.ownButtons ? windowControls : null
+                windowControls: header.compositorDecorated ? null : windowControls
+                dragOverhang: handleLoader.height
                 onColorEditRequested: (role, label, current) => window.editSyntaxColor(role, label, current)
                 onSurfaceColorEditRequested: (role, label, current) => window.editSurfaceColor(role, label, current)
                 onResetAllRequested: window.confirmResetSettings()
@@ -846,7 +812,8 @@ FloatingWindow {
         DropArea {
             id: fileDrop
 
-            anchors.top: handle.bottom
+            anchors.top: parent.top
+            anchors.topMargin: handleLoader.height
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
@@ -1116,7 +1083,8 @@ FloatingWindow {
             DMenuItem {
                 iconName: "power_settings_new"
                 text: I18n.tr("Quit", "window menu item")
-                shortcutText: Shortcuts.hint("quit")
+                // Ctrl+Q only quits while closing the window does.
+                shortcutText: SettingsData.closeBehavior === "background" ? "" : Shortcuts.hint("closeWindow")
                 onClicked: window.menuAction(windowMenu, "quit")
             }
 
@@ -1381,6 +1349,29 @@ FloatingWindow {
 
             anchors.fill: parent
             z: 2000
+        }
+    }
+
+    // After the content, so the resize edges win over the tab row.
+    FloatingWindowControls {
+        id: windowControls
+        targetWindow: window
+    }
+
+    // After the resize edges, so the top edge under the grip moves the window instead.
+    Loader {
+        id: handleLoader
+
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        active: SettingsData.activeWindowLayout === "handle"
+        height: active ? implicitHeight : 0
+        sourceComponent: DWindowHandle {
+            id: handle
+
+            controls: windowControls
+            defaultMenu: false
+            onMenuRequested: at => window.openHandleMenu(handle, at)
         }
     }
 }

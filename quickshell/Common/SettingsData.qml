@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import qs.DCommon.Common as DC
 import "SettingsDefaults.js" as Defaults
+import "../DCommon/Common/WindowLayout.js" as WindowLayout
 
 // settings.json in the config dir. The Go core never reads it; what it needs arrives as request params.
 Singleton {
@@ -68,7 +69,9 @@ Singleton {
     property alias fontSource: adapter.fontSource
     property alias fontWeight: adapter.fontWeight
     property alias fontScale: adapter.fontScale
-    property alias titleBar: adapter.titleBar
+    property alias windowLayout: adapter.windowLayout
+    property alias windowTitleBars: adapter.windowTitleBars
+    readonly property string activeWindowLayout: WindowLayout.effective(windowLayout, windowTitleBars)
     property alias settingsWindow: adapter.settingsWindow
     property alias actionBarAdvanced: adapter.actionBarAdvanced
     property alias actionBarSimple: adapter.actionBarSimple
@@ -190,6 +193,12 @@ Singleton {
         formatToolbarAdvanced = shown;
     }
 
+    function adoptLegacyTitleBar(saved: var): void {
+        if (typeof saved?.titleBar !== "boolean" || "windowLayout" in saved)
+            return;
+        windowLayout = WindowLayout.fromTitleBar(saved.titleBar);
+    }
+
     // "off" was a placement before the toolbar could be hidden in each mode.
     function adoptLegacyToolbar(): void {
         switch (formatToolbar) {
@@ -216,7 +225,9 @@ Singleton {
         name: "settings"
         path: AppPaths.settingsFile
         parse: text => {
-            root.adoptLegacyAnimationDuration(store.objectFrom(text));
+            const saved = store.objectFrom(text);
+            root.adoptLegacyAnimationDuration(saved);
+            root.adoptLegacyTitleBar(saved);
             root.adoptLegacyToolbar();
         }
 
@@ -293,8 +304,10 @@ Singleton {
             property string fontSource: "auto"
             property int fontWeight: 400
             property real fontScale: 1.0
-            // Off swaps the window buttons for a grab handle.
-            property bool titleBar: true
+            // "integrated" | "handle" | "hidden", while windowTitleBars is on
+            property string windowLayout: "integrated"
+            // Off leaves the window frame to the compositor.
+            property bool windowTitleBars: true
             // "inline" | "window"
             property string settingsWindow: "inline"
             property bool actionBarAdvanced: true

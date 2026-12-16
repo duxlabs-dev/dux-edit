@@ -25,6 +25,8 @@ Rectangle {
     // Set while the window buttons sit on the header row, which then also moves the window
     property real windowButtonsReserve: 0
     property FloatingWindowControls windowControls: null
+    // Also drags the window above the header, over the band beside a window handle.
+    property real dragOverhang: 0
     readonly property real headerHeight: header.height
     // Under the window buttons the search drops to even room above and below it
     readonly property real searchDrop: searchField.visible && windowButtonsReserve > 0 ? Style.spacingXS : 0
@@ -156,7 +158,7 @@ Rectangle {
         },
         {
             "page": "interface",
-            "rows": [[I18n.tr("Style", "interface style setting name"), [I18n.tr("Classic uses uniform corners and simpler controls", "interface style setting description"), I18n.tr("Expressive", "interface style option"), I18n.tr("Classic", "interface style option")].join("\n")], [I18n.tr("Mode", "setting name"), [I18n.tr("Simple hides status details and single tabs", "setting description"), I18n.tr("Advanced", "view mode"), I18n.tr("Simple", "view mode")].join("\n")], [I18n.tr("Corner Rounding", "setting name"), I18n.tr("50 is the %1 default", "corner rounding description, %1 is Material").arg("Material")], [I18n.tr("Settings Window", "setting name"), [I18n.tr("Inline", "settings window option"), I18n.tr("Separate Window", "settings window option")].join("\n")], [I18n.tr("Title Bar", "setting name"), I18n.tr("Off shows a grab handle; hold or right-click it for the menu", "setting description")], [I18n.tr("Toolbar", "setting name"), I18n.tr("Action bar under the tabs", "setting description")], [I18n.tr("Toolbar in Simple Mode", "setting name")], [I18n.tr("Opacity", "window opacity setting name")], [I18n.tr("Foreground Layers", "setting name"), I18n.tr("Keep panels solid over a translucent window", "setting description")], [I18n.tr("Layer Opacity", "foreground layer opacity setting name")], [I18n.tr("Background Blur", "setting name"), I18n.tr("Requires opacity below 100%", "setting description")]]
+            "rows": [[I18n.tr("Style", "interface style setting name"), [I18n.tr("Classic uses uniform corners and simpler controls", "interface style setting description"), I18n.tr("Expressive", "interface style option"), I18n.tr("Classic", "interface style option")].join("\n")], [I18n.tr("Mode", "setting name"), [I18n.tr("Simple hides status details and single tabs", "setting description"), I18n.tr("Advanced", "view mode"), I18n.tr("Simple", "view mode")].join("\n")], [I18n.tr("Corner Rounding", "setting name"), I18n.tr("50 is the %1 default", "corner rounding description, %1 is Material").arg("Material")], [I18n.tr("Settings Window", "setting name"), [I18n.tr("Inline", "settings window option"), I18n.tr("Separate Window", "settings window option")].join("\n")], [I18n.tr("Window Layout", "setting name"), [I18n.tr("Integrated", "window layout: window buttons sit in the top row"), I18n.tr("Handle", "window layout: a thin drag handle replaces the title row"), I18n.tr("Hidden", "window layout: no title area at all")].join("\n")], [I18n.tr("Compositor Title Bars", "setting name; on lets the compositor decorate the window instead of the editor"), I18n.tr("Applies once the window is reopened", "compositor title bars setting description")], [I18n.tr("Toolbar", "setting name"), I18n.tr("Action bar under the tabs", "setting description")], [I18n.tr("Toolbar in Simple Mode", "setting name")], [I18n.tr("Opacity", "window opacity setting name")], [I18n.tr("Foreground Layers", "setting name"), I18n.tr("Keep panels solid over a translucent window", "setting description")], [I18n.tr("Layer Opacity", "foreground layer opacity setting name")], [I18n.tr("Background Blur", "setting name"), I18n.tr("Requires opacity below 100%", "setting description")]]
         },
         {
             "page": "motion",
@@ -341,23 +343,25 @@ Rectangle {
     ]
 
     color: "transparent"
+    LayoutMirroring.enabled: I18n.isRtl
+    LayoutMirroring.childrenInherit: true
     Keys.onEscapePressed: back()
 
     Item {
         id: header
 
-        readonly property real pageInset: host.x + pageArea.x + (pageArea.width - Math.min(pageArea.width, SettingsMetrics.contentMaxWidth)) / 2
+        // From the leading edge, which mirrored anchors measure from.
+        readonly property real pageInset: (root.LayoutMirroring.enabled ? root.width - host.x - host.width : host.x) + pageArea.x + (pageArea.width - Math.min(pageArea.width, SettingsMetrics.contentMaxWidth)) / 2
 
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
         height: (root.expressive ? Style.fieldHeightLarge : Style.buttonHeightS) + Style.spacingS * 2
 
-        MouseArea {
+        DWindowDragArea {
             anchors.fill: parent
-            enabled: root.windowControls !== null
-            onPressed: root.windowControls.tryStartMove()
-            onDoubleClicked: root.windowControls.tryToggleMaximize()
+            anchors.topMargin: -root.dragOverhang
+            controls: root.windowControls
         }
 
         SettingsSearchField {
@@ -443,13 +447,13 @@ Rectangle {
         }
     }
 
-    // Positions, not switched anchors: the sidebar comes and goes with the width.
+    // Positions, not anchors: the sidebar comes and goes. x is not mirrored.
     Rectangle {
         id: host
 
-        x: root.wide ? sidebar.x + sidebar.width + root.inset : root.inset
+        x: root.LayoutMirroring.enabled ? root.inset : root.width - root.inset - width
         y: header.height + Style.spacingXS + root.searchDrop
-        width: Math.max(0, root.width - x - root.inset)
+        width: Math.max(0, root.width - root.inset * 2 - (root.wide ? sidebar.width + root.inset : 0))
         height: Math.max(0, root.height - y - root.inset)
         radius: EditorMetrics.cardRadius
         // Light rows are the brightest tier, so the pane keeps the host tone under them
@@ -760,12 +764,26 @@ Rectangle {
                     onValueSelected: value => SettingsData.settingsWindow = value
                 }
 
+                SettingsRow {
+                    title: I18n.tr("Window Layout", "setting name")
+                    settingKey: "windowLayout"
+                    subtitle: SettingsData.windowTitleBars ? "" : I18n.tr("Unavailable while compositor title bars are on", "window layout setting, disabled reason")
+                    enabled: SettingsData.windowTitleBars
+
+                    body: SettingsWindowLayoutPicker {
+                        value: SettingsData.windowLayout
+                        hiddenDescription: I18n.tr("No title area, close with Ctrl+Q", "window layout description; Ctrl+Q closes the window")
+                        previewSplit: 0
+                        onChosen: value => SettingsData.windowLayout = value
+                    }
+                }
+
                 SettingsToggleRow {
-                    text: I18n.tr("Title Bar", "setting name")
-                    settingKey: "titleBar"
-                    description: I18n.tr("Off shows a grab handle; hold or right-click it for the menu", "setting description")
-                    checked: SettingsData.titleBar
-                    onToggled: checked => SettingsData.titleBar = checked
+                    text: I18n.tr("Compositor Title Bars", "setting name; on lets the compositor decorate the window instead of the editor")
+                    settingKey: "windowTitleBars"
+                    description: I18n.tr("Applies once the window is reopened", "compositor title bars setting description")
+                    checked: !SettingsData.windowTitleBars
+                    onToggled: checked => SettingsData.windowTitleBars = !checked
                 }
 
                 SettingsToggleRow {

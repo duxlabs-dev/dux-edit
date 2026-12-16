@@ -106,6 +106,7 @@ ShellRoot {
         DC.Style.theme = Theme;
         DC.Host.session = SessionService;
         DC.Host.cache = CacheData;
+        DC.Host.ownWindowDecorations = Qt.binding(() => SettingsData.windowTitleBars);
         Theme.watching = Qt.binding(() => windowLoader.active);
         Theme.settingsShown = Qt.binding(() => (windowLoader.item as MainWindow)?.settingsOpen ?? false);
     }

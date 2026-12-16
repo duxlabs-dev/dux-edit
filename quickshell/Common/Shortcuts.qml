@@ -78,10 +78,10 @@ Singleton {
             "label": I18n.tr("Save as", "shortcut description")
         },
         {
-            "id": "quit",
+            "id": "closeWindow",
             "group": "files",
             "keys": ["Ctrl+Q"],
-            "label": I18n.tr("Quit", "shortcut description")
+            "label": I18n.tr("Close window", "shortcut description; follows the close behavior setting, so it may keep the editor running in the background")
         },
         {
             "id": "closeTab",

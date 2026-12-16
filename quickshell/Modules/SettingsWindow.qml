@@ -63,12 +63,6 @@ FloatingWindow {
         onActivated: settingsWindow.closeRequested()
     }
 
-    FloatingWindowControls {
-        id: windowControls
-
-        targetWindow: settingsWindow
-    }
-
     Loader {
         active: Style.blurLayersActive
 
@@ -84,42 +78,26 @@ FloatingWindow {
 
         anchors.fill: parent
 
-        WindowHandle {
-            id: handle
-
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            visible: !SettingsData.titleBar
-            height: visible ? implicitHeight : 0
-            controls: windowControls
-        }
-
         DWindowHeader {
             id: header
 
             readonly property bool integrated: visible && !compositorDecorated
 
-            anchors.top: handle.bottom
+            anchors.top: view.top
             anchors.right: parent.right
-            width: integrated ? buttonsReserve : parent.width
-            z: integrated ? 1 : 0
-            transform: Translate {
-                y: header.integrated ? (view.headerHeight - header.height) / 2 : 0
-            }
-            visible: SettingsData.titleBar
-            height: visible ? implicitHeight : 0
-            verticalPadding: collapsed ? Style.spacingS : Style.spacingXS
+            height: view.headerHeight
+            z: 1
+            visible: SettingsData.activeWindowLayout === "integrated"
+            buttonsOnly: true
             controls: windowControls
-            title: ""
             onCloseRequested: settingsWindow.closeRequested()
         }
 
         SettingsView {
             id: view
 
-            anchors.top: header.integrated ? handle.bottom : header.bottom
-            anchors.topMargin: handle.visible ? Style.spacingXS + Style.bottomSheetHandleHeight / 2 - handle.height / 2 : 0
+            anchors.top: parent.top
+            anchors.topMargin: handleLoader.active ? handleLoader.height : (header.compositorDecorated ? Style.spacingS : 0)
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
@@ -128,7 +106,8 @@ FloatingWindow {
             onPageChanged: settingsWindow.page = page
             onCloseRequested: settingsWindow.closeRequested()
             windowButtonsReserve: header.integrated ? header.buttonsReserve : 0
-            windowControls: header.integrated ? windowControls : null
+            windowControls: header.compositorDecorated ? null : windowControls
+            dragOverhang: handleLoader.height
             onColorEditRequested: (role, label, current) => settingsWindow.editColor(label, current, color => SettingsData.setSyntaxColor(role, color))
             onSurfaceColorEditRequested: (role, label, current) => settingsWindow.editColor(label, current, color => {
                 SettingsData[`${role}CustomColor`] = color;
@@ -158,6 +137,27 @@ FloatingWindow {
 
             anchors.fill: parent
             z: 2000
+        }
+    }
+
+    // After the content, so the resize edges win over the header.
+    FloatingWindowControls {
+        id: windowControls
+
+        targetWindow: settingsWindow
+    }
+
+    // After the resize edges, so the top edge under the grip moves the window instead.
+    Loader {
+        id: handleLoader
+
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        active: SettingsData.activeWindowLayout === "handle"
+        height: active ? implicitHeight : 0
+        sourceComponent: DWindowHandle {
+            controls: windowControls
+            onCloseRequested: settingsWindow.closeRequested()
         }
     }
 }
