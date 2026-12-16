@@ -7,7 +7,7 @@ import qs.DCommon.FileBrowser
 import qs.DCommon.Widgets
 import qs.Services
 
-// Full-width toolbar under the tabs: files, history, word wrap, optional inline formatting tools, Markdown view and menu.
+// Full-width toolbar under the tabs: files, history, optional inline formatting tools with word wrap, Markdown view and menu.
 Rectangle {
     id: root
 
@@ -35,14 +35,14 @@ Rectangle {
     // The same alpha reads much stronger on a dark bar.
     readonly property color activeToolColor: Style.isLightMode ? Style.surfaceVariantAlpha : Style.surfaceLight
     readonly property real sepSlot: Style.spacingS + Style.dividerWidth + Style.spacingS
-    readonly property int totalGroups: formatOpen ? 6 : 3
-    readonly property var groupSizes: [3, 2, 1, 4, 4, 3]
+    readonly property int totalGroups: formatOpen ? 6 : 2
+    readonly property var groupSizes: [3, 2, 4, 4, 3, 1]
     // The separator and chevron around the formatting tools.
     readonly property real collapseRoom: formatShown ? toolGap + sepSlot + toolGap + toolGap + toolSize : 0
     readonly property real availableLeft: Math.max(0, width - sidePadding * 2 - rightRow.width - Style.spacingS - collapseRoom)
     readonly property int visibleGroups: fitGroups(totalGroups)
     // Laid out as if open, so the tools don't reflow while they fold.
-    readonly property int formatGroups: fitGroups(formatShown ? 6 : 3)
+    readonly property int formatGroups: fitGroups(formatShown ? 6 : 2)
     readonly property bool overflowing: visibleGroups < totalGroups
     onOverflowingChanged: {
         if (!overflowing)
@@ -77,7 +77,7 @@ Rectangle {
     function groupWidth(index: int): real {
         const count = groupSizes[index];
         const buttons = count * toolSize + Math.max(0, count - 1) * toolGap;
-        return index === 0 || index === 3 ? buttons : toolGap + sepSlot + toolGap + buttons;
+        return index === 0 || index === 2 ? buttons : toolGap + sepSlot + toolGap + buttons;
     }
 
     function tip(label: string, id: string): string {
@@ -190,33 +190,15 @@ Rectangle {
             onClicked: root.actionRequested("redo")
         }
 
-        // Group 2: Wrap
+        // Groups 2 to 5: formatting, then word wrap
         Separator {
-            visible: root.visibleGroups > 2
-        }
-
-        Tool {
-            readonly property bool wrapping: root.pane?.wrapping ?? false
-
-            visible: root.visibleGroups > 2
-            iconName: "wrap_text"
-            enabled: typeof root.pane?.toggleWrap === "function"
-            active: wrapping
-            tooltipText: root.tip(I18n.tr("Word Wrap", "toolbar button"), "toggleWrap")
-            Accessible.checkable: true
-            Accessible.checked: wrapping
-            onClicked: root.actionRequested("toggleWrap")
-        }
-
-        // Groups 3 to 5: formatting
-        Separator {
-            visible: root.formatShown && root.visibleGroups > 2
+            visible: root.formatShown && root.visibleGroups > 1
         }
 
         Tool {
             readonly property bool pointsBack: root.formatOpen !== root.LayoutMirroring.enabled
 
-            visible: root.formatShown && root.visibleGroups > 2
+            visible: root.formatShown && root.visibleGroups > 1
             iconName: pointsBack ? "chevron_left" : "chevron_right"
             tooltipText: root.formatOpen ? I18n.tr("Hide Formatting Tools", "tooltip on the toolbar chevron that folds the formatting buttons away") : I18n.tr("Show Formatting Tools", "tooltip on the toolbar chevron that unfolds the formatting buttons")
             Accessible.checkable: true
@@ -233,7 +215,7 @@ Rectangle {
             width: Math.round(formatTools.width * reveal)
             height: formatTools.height
             // Hidden once folded so it leaves the tab chain and the row spacing.
-            visible: root.formatShown && root.visibleGroups > 2 && reveal > 0
+            visible: root.formatShown && root.visibleGroups > 1 && reveal > 0
             clip: true
 
             Behavior on reveal {
@@ -253,88 +235,105 @@ Rectangle {
                 opacity: Math.min(1, formatSlot.reveal)
 
                 FormatTool {
-                    visible: root.formatGroups > 3
+                    visible: root.formatGroups > 2
                     iconName: "format_bold"
                     tooltipText: root.tip(I18n.tr("Bold", "formatting toolbar button"), "formatBold")
                     onClicked: root.formatRequested("bold")
                 }
 
                 FormatTool {
-                    visible: root.formatGroups > 3
+                    visible: root.formatGroups > 2
                     iconName: "format_italic"
                     tooltipText: root.tip(I18n.tr("Italic", "formatting toolbar button"), "formatItalic")
                     onClicked: root.formatRequested("italic")
                 }
 
                 FormatTool {
-                    visible: root.formatGroups > 3
+                    visible: root.formatGroups > 2
                     iconName: "format_underlined"
                     tooltipText: root.tip(I18n.tr("Underline", "formatting toolbar button"), "formatUnderline")
                     onClicked: root.formatRequested("underline")
                 }
 
                 FormatTool {
-                    visible: root.formatGroups > 3
+                    visible: root.formatGroups > 2
                     iconName: "strikethrough_s"
                     tooltipText: I18n.tr("Strikethrough", "formatting toolbar button")
                     onClicked: root.formatRequested("strike")
                 }
 
                 Separator {
-                    visible: root.formatGroups > 4
+                    visible: root.formatGroups > 3
                 }
 
                 FormatTool {
-                    visible: root.formatGroups > 4
+                    visible: root.formatGroups > 3
                     iconName: "title"
                     tooltipText: I18n.tr("Heading", "formatting toolbar button")
                     onClicked: root.formatRequested("heading")
                 }
 
                 FormatTool {
-                    visible: root.formatGroups > 4
+                    visible: root.formatGroups > 3
                     iconName: "format_list_bulleted"
                     tooltipText: I18n.tr("Bulleted list", "formatting toolbar button")
                     onClicked: root.formatRequested("bullet")
                 }
 
                 FormatTool {
-                    visible: root.formatGroups > 4
+                    visible: root.formatGroups > 3
                     iconName: "format_list_numbered"
                     tooltipText: I18n.tr("Numbered list", "formatting toolbar button")
                     onClicked: root.formatRequested("number")
                 }
 
                 FormatTool {
-                    visible: root.formatGroups > 4
+                    visible: root.formatGroups > 3
                     iconName: "format_quote"
                     tooltipText: I18n.tr("Quote", "formatting toolbar button")
                     onClicked: root.formatRequested("quote")
                 }
 
                 Separator {
-                    visible: root.formatGroups > 5
+                    visible: root.formatGroups > 4
                 }
 
                 FormatTool {
-                    visible: root.formatGroups > 5
+                    visible: root.formatGroups > 4
                     iconName: "code"
                     tooltipText: I18n.tr("Code", "formatting toolbar button")
                     onClicked: root.formatRequested("code")
                 }
 
                 FormatTool {
-                    visible: root.formatGroups > 5
+                    visible: root.formatGroups > 4
                     iconName: "link"
                     tooltipText: root.tip(I18n.tr("Link", "formatting toolbar button"), "formatLink")
                     onClicked: root.formatRequested("link")
                 }
 
                 FormatTool {
-                    visible: root.formatGroups > 5
+                    visible: root.formatGroups > 4
                     iconName: "image"
                     tooltipText: I18n.tr("Image", "formatting toolbar button")
                     onClicked: root.formatRequested("image")
+                }
+
+                Separator {
+                    visible: root.formatGroups > 5
+                }
+
+                Tool {
+                    readonly property bool wrapping: root.pane?.wrapping ?? false
+
+                    visible: root.formatGroups > 5
+                    iconName: "wrap_text"
+                    enabled: typeof root.pane?.toggleWrap === "function"
+                    active: wrapping
+                    tooltipText: root.tip(I18n.tr("Word Wrap", "toolbar button"), "toggleWrap")
+                    Accessible.checkable: true
+                    Accessible.checked: wrapping
+                    onClicked: root.actionRequested("toggleWrap")
                 }
             }
         }
@@ -428,25 +427,11 @@ Rectangle {
         }
 
         DMenuDivider {
-            visible: root.visibleGroups <= 1
+            visible: root.formatOpen && root.visibleGroups <= 1
         }
 
         DMenuItem {
-            visible: root.visibleGroups <= 2
-            iconName: "wrap_text"
-            enabled: typeof root.pane?.toggleWrap === "function"
-            checked: root.pane?.wrapping ?? false
-            text: I18n.tr("Word Wrap", "toolbar button")
-            shortcutText: Shortcuts.hint("toggleWrap")
-            onClicked: root.runOverflowAction("toggleWrap")
-        }
-
-        DMenuDivider {
             visible: root.formatOpen && root.visibleGroups <= 2
-        }
-
-        DMenuItem {
-            visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "format_bold"
             enabled: root.canEdit
             text: I18n.tr("Bold", "formatting toolbar button")
@@ -455,7 +440,7 @@ Rectangle {
         }
 
         DMenuItem {
-            visible: root.formatOpen && root.visibleGroups <= 3
+            visible: root.formatOpen && root.visibleGroups <= 2
             iconName: "format_italic"
             enabled: root.canEdit
             text: I18n.tr("Italic", "formatting toolbar button")
@@ -464,7 +449,7 @@ Rectangle {
         }
 
         DMenuItem {
-            visible: root.formatOpen && root.visibleGroups <= 3
+            visible: root.formatOpen && root.visibleGroups <= 2
             iconName: "format_underlined"
             enabled: root.canEdit
             text: I18n.tr("Underline", "formatting toolbar button")
@@ -473,7 +458,7 @@ Rectangle {
         }
 
         DMenuItem {
-            visible: root.formatOpen && root.visibleGroups <= 3
+            visible: root.formatOpen && root.visibleGroups <= 2
             iconName: "strikethrough_s"
             enabled: root.canEdit
             text: I18n.tr("Strikethrough", "formatting toolbar button")
@@ -481,11 +466,11 @@ Rectangle {
         }
 
         DMenuDivider {
-            visible: root.formatOpen && root.visibleGroups <= 3
+            visible: root.formatOpen && root.visibleGroups <= 2
         }
 
         DMenuItem {
-            visible: root.formatOpen && root.visibleGroups <= 4
+            visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "title"
             enabled: root.canEdit
             text: I18n.tr("Heading", "formatting toolbar button")
@@ -493,7 +478,7 @@ Rectangle {
         }
 
         DMenuItem {
-            visible: root.formatOpen && root.visibleGroups <= 4
+            visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "format_list_bulleted"
             enabled: root.canEdit
             text: I18n.tr("Bulleted list", "formatting toolbar button")
@@ -501,7 +486,7 @@ Rectangle {
         }
 
         DMenuItem {
-            visible: root.formatOpen && root.visibleGroups <= 4
+            visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "format_list_numbered"
             enabled: root.canEdit
             text: I18n.tr("Numbered list", "formatting toolbar button")
@@ -509,7 +494,7 @@ Rectangle {
         }
 
         DMenuItem {
-            visible: root.formatOpen && root.visibleGroups <= 4
+            visible: root.formatOpen && root.visibleGroups <= 3
             iconName: "format_quote"
             enabled: root.canEdit
             text: I18n.tr("Quote", "formatting toolbar button")
@@ -517,11 +502,11 @@ Rectangle {
         }
 
         DMenuDivider {
-            visible: root.formatOpen && root.visibleGroups <= 4
+            visible: root.formatOpen && root.visibleGroups <= 3
         }
 
         DMenuItem {
-            visible: root.formatOpen && root.visibleGroups <= 5
+            visible: root.formatOpen && root.visibleGroups <= 4
             iconName: "code"
             enabled: root.canEdit
             text: I18n.tr("Code", "formatting toolbar button")
@@ -529,7 +514,7 @@ Rectangle {
         }
 
         DMenuItem {
-            visible: root.formatOpen && root.visibleGroups <= 5
+            visible: root.formatOpen && root.visibleGroups <= 4
             iconName: "link"
             enabled: root.canEdit
             text: I18n.tr("Link", "formatting toolbar button")
@@ -538,11 +523,25 @@ Rectangle {
         }
 
         DMenuItem {
-            visible: root.formatOpen && root.visibleGroups <= 5
+            visible: root.formatOpen && root.visibleGroups <= 4
             iconName: "image"
             enabled: root.canEdit
             text: I18n.tr("Image", "formatting toolbar button")
             onClicked: root.runOverflowFormat("image")
+        }
+
+        DMenuDivider {
+            visible: root.formatOpen && root.visibleGroups <= 4
+        }
+
+        DMenuItem {
+            visible: root.formatOpen && root.visibleGroups <= 5
+            iconName: "wrap_text"
+            enabled: typeof root.pane?.toggleWrap === "function"
+            checked: root.pane?.wrapping ?? false
+            text: I18n.tr("Word Wrap", "toolbar button")
+            shortcutText: Shortcuts.hint("toggleWrap")
+            onClicked: root.runOverflowAction("toggleWrap")
         }
     }
 }

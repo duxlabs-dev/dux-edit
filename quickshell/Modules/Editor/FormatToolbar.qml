@@ -7,7 +7,7 @@ import qs.DCommon.FileBrowser
 import qs.DCommon.Widgets
 import qs.Modules
 
-// Markdown formatting buttons and search, as a bar above or under the text or a rail beside it.
+// Markdown formatting buttons, word wrap and search, as a bar above or under the text or a rail beside it.
 Item {
     id: root
 
@@ -284,7 +284,7 @@ Item {
 
                 x: root.vertical ? (strip.width - width) / 2 : 0
                 y: root.vertical ? 0 : (strip.height - height) / 2
-                columns: root.vertical ? 1 : Math.max(1, root.actions.length)
+                columns: root.vertical ? 1 : root.actions.length + 1
                 layoutDirection: root.mirrored ? Qt.RightToLeft : Qt.LeftToRight
                 horizontalItemAlignment: Grid.AlignHCenter
                 verticalItemAlignment: Grid.AlignVCenter
@@ -307,6 +307,24 @@ Item {
                         }
                         onClicked: root.editor.format(modelData.id)
                     }
+                }
+
+                ToolbarButton {
+                    id: wrapButton
+
+                    readonly property bool wrapping: root.editor.wrapping
+
+                    iconName: "wrap_text"
+                    label: I18n.tr("Word Wrap", "formatting toolbar button")
+                    shortcut: "toggleWrap"
+                    variant: wrapping ? "tonal" : "standard"
+                    Accessible.checkable: true
+                    Accessible.checked: wrapping
+                    onActiveFocusChanged: {
+                        if (activeFocus)
+                            strip.reveal(wrapButton);
+                    }
+                    onClicked: root.editor.toggleWrap()
                 }
             }
         }

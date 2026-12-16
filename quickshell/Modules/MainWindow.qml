@@ -29,6 +29,7 @@ FloatingWindow {
     readonly property bool dialogOpen: prompt.opened || inputDialog.opened
     readonly property int recentLimit: 10
     readonly property real menuWidth: Style.spacingXL * 12
+    readonly property real menuMaxHeight: Style.menuItemHeight * 14
     readonly property var previewModes: ["off", "split", "stack", "full"]
     readonly property var previewIcons: ["edit_note", "vertical_split", "horizontal_split", "visibility"]
     readonly property var previewLabels: [I18n.tr("Edit", "Markdown view showing only the editor"), I18n.tr("Side by Side", "Markdown view showing the editor and the preview side by side"), I18n.tr("Top and Bottom", "Markdown view showing the editor above the preview"), I18n.tr("Preview", "Markdown view showing only the preview")]
@@ -841,11 +842,12 @@ FloatingWindow {
             }
         }
 
-        // Open, save, undo, redo and wrap show here only while the action row that holds them is hidden.
+        // Open, save, undo and redo show here only while the action row that holds them is hidden.
         AppMenu {
             id: windowMenu
 
             width: window.menuWidth
+            height: Math.min(implicitHeight, window.menuMaxHeight)
 
             DMenuItem {
                 iconName: "open_in_new"
@@ -993,7 +995,6 @@ FloatingWindow {
 
             DMenuItem {
                 iconName: "wrap_text"
-                visible: !window.actionBarOn
                 enabled: window.hasEditor && window.canCall("toggleWrap")
                 checked: window.doc?.editor?.wrapping ?? false
                 text: I18n.tr("Word Wrap", "window menu item")
