@@ -15,12 +15,12 @@ METAINFO_DIR=$(DATA_DIR)/metainfo
 # polkit reads actions from /usr/share only, whatever the prefix.
 POLKIT_ACTIONS_DIR ?= /usr/share/polkit-1/actions
 
-# Embed the dux-qt-base runtime when none is installed, so a plain `make` always starts.
-# QTBASE=0 or QTBASE=1 forces either way.
-QTBASE ?= $(if $(shell /sbin/ldconfig -p 2>/dev/null | grep -F libdux-qt-base.so.0),0,1)
-export QTBASE
+# Embed the dux-qt-runtime library when none is installed, so a plain `make` always starts.
+# QTRUNTIME=0 or QTRUNTIME=1 forces either way.
+QTRUNTIME ?= $(or $(QTBASE),$(if $(shell /sbin/ldconfig -p 2>/dev/null | grep -E 'libdux-qt-(runtime|base)\.so\.0'),0,1))
+export QTRUNTIME
 
-.PHONY: all build dev run clean test test-js fmt vet lint lint-qml update-common update-qtbase check-bin install install-metainfo install-polkit uninstall help
+.PHONY: all build dev run clean test test-js fmt vet lint lint-qml update-common update-qtruntime check-bin install install-metainfo install-polkit uninstall help
 
 all: build
 
@@ -57,8 +57,8 @@ lint-qml:
 update-common:
 	git submodule update --remote --merge dux-qml-common
 
-update-qtbase:
-	git submodule update --remote --merge dux-qt-base
+update-qtruntime:
+	git submodule update --remote --merge dux-qt-runtime
 
 DUX_GO_MODULES ?= dux-go
 
@@ -99,13 +99,13 @@ uninstall:
 	@test -n "$(DESTDIR)" || update-desktop-database -q $(APPLICATIONS_DIR) 2>/dev/null || true
 
 help:
-	@echo "build          - Release build, UI embedded; embeds the dux-qt-base runtime when none is installed (QTBASE=0/1 to force)"
+	@echo "build          - Release build, UI embedded; embeds the dux-qt-runtime library when none is installed (QTRUNTIME=0/1 to force)"
 	@echo "dev            - Fast build without the embedded UI"
 	@echo "run            - dev build, then run against quickshell/ with hot reload"
 	@echo "lint-qml       - qmllint shell.qml through the Quickshell tooling VFS (writes quickshell/.qmlls.ini with `dedit qs tooling`)"
 	@echo "test fmt vet lint clean"
 	@echo "update-common  - Bump the dux-qml-common submodule"
-	@echo "update-qtbase  - Bump the dux-qt-base submodule"
+	@echo "update-qtruntime - Bump the dux-qt-runtime submodule"
 	@echo "update-go      - Bump dux-go to master (DUX_GO_MODULES=... to pick)"
 	@echo "install        - Binary, icon, desktop entry and metainfo under PREFIX=$(PREFIX), polkit policy in $(POLKIT_ACTIONS_DIR)"
 	@echo "uninstall      - Remove them"

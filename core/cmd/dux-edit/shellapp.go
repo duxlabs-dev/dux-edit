@@ -7,7 +7,7 @@ import (
 
 	"github.com/duxlabs-dev/dux-edit/core/internal/backend"
 	"github.com/duxlabs-dev/dux-edit/core/internal/paths"
-	"github.com/duxlabs-dev/dux-edit/core/internal/qtbaseembed"
+	"github.com/duxlabs-dev/dux-edit/core/internal/qtruntimeembed"
 	"github.com/duxlabs-dev/dux-edit/core/internal/shellembed"
 	"github.com/duxlabs-dev/dux-go/shellapp"
 )
@@ -24,7 +24,7 @@ var shellApp = shellapp.New(shellapp.Config{
 	QSAppID:    desktopID,
 	Version:    Version,
 	Embedded:   shellembed.UI,
-	QtBase:     qtbaseembed.Locator,
+	QtRuntime:  qtruntimeembed.Locator,
 	Boot:       bootBackend,
 	ExtraEnv:   func(string) []string { return append(paths.UIEnv(envPrefix), takeIgnoreSession()...) },
 	ShowMethod: "ui.show",

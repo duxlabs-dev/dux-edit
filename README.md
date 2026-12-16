@@ -7,7 +7,7 @@
 
 ### A text and document editor for the dux desktop
 
-Built with [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base) and [Go](https://go.dev/)
+Built with [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime) and [Go](https://go.dev/)
 
 [![GitHub License](https://img.shields.io/github/license/duxlabs-dev/dux-edit?style=for-the-badge&labelColor=101418&color=b9c8da)](https://github.com/duxlabs-dev/dux-edit/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/discord-join?style=for-the-badge&logo=discord&logoColor=ffffff&label=discord&labelColor=101418&color=5865f2)](https://discord.gg/ppWTpKmPgT)
@@ -29,7 +29,7 @@ Dux Edit opens any text file without a project around it: notes, config files, s
 - Keeps encodings and line endings as they are, and saves root-owned files through polkit
 - Simple and Advanced modes, a minimap and Vim keys
 
-Dux Edit is a Go binary that carries its own QML UI and runs it on [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base).
+Dux Edit is a Go binary that carries its own QML UI and runs it on [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime).
 
 ## Installation
 
@@ -62,7 +62,7 @@ CLI commands, settings, keyboard shortcuts, plugins and the IPC surface are in t
 
 ## Development
 
-You need Go and dux-qt-base 0.4.3 or newer.
+You need Go and dux-qt-runtime 0.4.3 or newer.
 
 ```sh
 git clone --recurse-submodules https://github.com/duxlabs-dev/dux-edit.git

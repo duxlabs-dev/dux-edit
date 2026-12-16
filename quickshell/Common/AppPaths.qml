@@ -22,7 +22,7 @@ Singleton {
     readonly property url xdgCache: "file://" + (Quickshell.env("XDG_CACHE_HOME") || home + "/.cache")
     readonly property url imagecache: "file://" + cacheDir + "/imagecache"
 
-    // False on a dux-qt-base without iconThemeRevision, whose icon provider fails on "?rev=".
+    // False on a dux-qt-runtime without iconThemeRevision, whose icon provider fails on "?rev=".
     readonly property bool iconThemeLive: "iconThemeRevision" in Quickshell
     readonly property int iconThemeRevision: iconThemeLive ? Quickshell.iconThemeRevision : 0
 
