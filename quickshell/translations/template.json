@@ -1,5 +1,19 @@
 [
   {
+    "term": "%1 (%2)",
+    "translation": "",
+    "context": "tooltip of a toolbar button; %1 is what it does, %2 its shortcut | tooltip, an action and its shortcut",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 (Recovered)",
+    "translation": "",
+    "context": "name of a recovered draft with a duplicate title",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "%1 (U+%2) cannot be written in this encoding.",
     "translation": "",
     "context": "dialog message; %1 is a character, %2 its Unicode code point",
@@ -28,9 +42,23 @@
     "comment": ""
   },
   {
+    "term": "%1 chars",
+    "translation": "",
+    "context": "short status bar character count",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "%1 documents have unsaved changes from an earlier session.",
     "translation": "",
     "context": "recovery notice; %1 is a count",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.",
+    "translation": "",
+    "context": "dialog message; %1 is a count",
     "reference": "",
     "comment": ""
   },
@@ -43,6 +71,13 @@
   },
   {
     "term": "%1 goes back to the version on disk. Your unsaved changes are lost.",
+    "translation": "",
+    "context": "dialog message; %1 is a file name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.",
     "translation": "",
     "context": "dialog message; %1 is a file name",
     "reference": "",
@@ -98,6 +133,13 @@
     "comment": ""
   },
   {
+    "term": "%1 not found, using %2",
+    "translation": "",
+    "context": "auto color source status, %1 is Dux Shell, %2 is a preset name",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "%1 of %2 characters",
     "translation": "",
     "context": "status bar selected and total characters",
@@ -133,6 +175,20 @@
     "comment": ""
   },
   {
+    "term": "%1/%2 chars",
+    "translation": "",
+    "context": "short status bar selected and total characters",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1:%2",
+    "translation": "",
+    "context": "short status bar cursor position; %1 is the line, %2 the column",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "1 document has unsaved changes from an earlier session.",
     "translation": "",
     "context": "recovery notice",
@@ -147,14 +203,35 @@
     "comment": ""
   },
   {
-    "term": "50 is the %1 default.",
+    "term": "50 is the %1 default",
     "translation": "",
     "context": "corner rounding description, %1 is Material",
     "reference": "",
     "comment": ""
   },
   {
-    "term": "A scaled overview of the text beside the editor.",
+    "term": "API",
+    "translation": "",
+    "context": "about page daemon api version column label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "About",
+    "translation": "",
+    "context": "settings sidebar tab label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Accessibility",
+    "translation": "",
+    "context": "settings category",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Action bar under the tabs",
     "translation": "",
     "context": "setting description",
     "reference": "",
@@ -203,16 +280,9 @@
     "comment": ""
   },
   {
-    "term": "Also check text inside quotes in code.",
+    "term": "All preferences and custom colors will be restored to their default values.",
     "translation": "",
-    "context": "setting description",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Also used when Dux Shell colors are not available.",
-    "translation": "",
-    "context": "setting description",
+    "context": "dialog message confirming resetting every setting",
     "reference": "",
     "comment": ""
   },
@@ -231,9 +301,30 @@
     "comment": ""
   },
   {
+    "term": "Animations",
+    "translation": "",
+    "context": "settings section",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Animations, springs and ripples",
+    "translation": "",
+    "context": "settings category description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Appearance",
     "translation": "",
     "context": "settings category",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Applies once the window is reopened",
+    "translation": "",
+    "context": "compositor title bars setting description",
     "reference": "",
     "comment": ""
   },
@@ -254,7 +345,7 @@
   {
     "term": "Auto",
     "translation": "",
-    "context": "language picker entry that detects the language | spellcheck language entry that follows the system locale",
+    "context": "color source | language picker entry that detects the language | spellcheck language entry that follows the system locale | theme mode",
     "reference": "",
     "comment": ""
   },
@@ -273,14 +364,14 @@
     "comment": ""
   },
   {
-    "term": "Automatic follows the Dux Shell fonts when it publishes them.",
+    "term": "Automatic follows Dux Shell fonts",
     "translation": "",
     "context": "setting description",
     "reference": "",
     "comment": ""
   },
   {
-    "term": "Automatic wraps prose and Markdown and leaves code unwrapped.",
+    "term": "Automatic wraps prose and Markdown only",
     "translation": "",
     "context": "setting description",
     "reference": "",
@@ -301,7 +392,7 @@
     "comment": ""
   },
   {
-    "term": "Autosave, session and closing the window",
+    "term": "Autosave, session and closing",
     "translation": "",
     "context": "settings category description",
     "reference": "",
@@ -336,9 +427,16 @@
     "comment": ""
   },
   {
-    "term": "Blurs what shows through the window. Needs an opacity below 100%.",
+    "term": "Bold",
     "translation": "",
-    "context": "setting description",
+    "context": "formatting toolbar button | shortcut description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Bottom",
+    "translation": "",
+    "context": "formatting toolbar placement menu item | formatting toolbar position",
     "reference": "",
     "comment": ""
   },
@@ -346,6 +444,13 @@
     "term": "Built-in",
     "translation": "",
     "context": "interface font source",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Bulleted list",
+    "translation": "",
+    "context": "formatting toolbar button",
     "reference": "",
     "comment": ""
   },
@@ -385,6 +490,13 @@
     "comment": ""
   },
   {
+    "term": "Cards",
+    "translation": "",
+    "context": "surface role",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Change Case",
     "translation": "",
     "context": "editor context menu, submenu",
@@ -420,6 +532,34 @@
     "comment": ""
   },
   {
+    "term": "Check quoted strings in code",
+    "translation": "",
+    "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Chip",
+    "translation": "",
+    "context": "surface role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Classic",
+    "translation": "",
+    "context": "interface style option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Classic uses uniform corners and simpler controls",
+    "translation": "",
+    "context": "interface style setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Clear Recent",
     "translation": "",
     "context": "menu item that forgets the recent files",
@@ -429,7 +569,7 @@
   {
     "term": "Close",
     "translation": "",
-    "context": "find bar button | tab menu item",
+    "context": "find bar button | grab handle menu item that closes the window | side panel button | tab menu item",
     "reference": "",
     "comment": ""
   },
@@ -448,9 +588,16 @@
     "comment": ""
   },
   {
-    "term": "Close Tab",
+    "term": "Close Window",
     "translation": "",
-    "context": "tooltip on the button closing a tab",
+    "context": "button that closes a window and keeps its unsaved changes as drafts",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Close Window With Unsaved Changes?",
+    "translation": "",
+    "context": "dialog title",
     "reference": "",
     "comment": ""
   },
@@ -469,6 +616,13 @@
     "comment": ""
   },
   {
+    "term": "Close window",
+    "translation": "",
+    "context": "shortcut description; follows the close behavior setting, so it may keep the editor running in the background",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Closing the Window",
     "translation": "",
     "context": "setting name",
@@ -478,7 +632,7 @@
   {
     "term": "Code",
     "translation": "",
-    "context": "syntax color group",
+    "context": "formatting toolbar button | syntax color group",
     "reference": "",
     "comment": ""
   },
@@ -490,23 +644,16 @@
     "comment": ""
   },
   {
+    "term": "Color Source",
+    "translation": "",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Color for %1",
     "translation": "",
-    "context": "dialog title; %1 is a syntax role such as keyword",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Colors",
-    "translation": "",
-    "context": "setting name | settings section",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Colors follow the theme until you change them.",
-    "translation": "",
-    "context": "setting description",
+    "context": "dialog title; %1 is a syntax or surface role",
     "reference": "",
     "comment": ""
   },
@@ -525,6 +672,13 @@
     "comment": ""
   },
   {
+    "term": "Community",
+    "translation": "",
+    "context": "about page card title, chat and community links",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Compact",
     "translation": "",
     "context": "interface density",
@@ -532,9 +686,30 @@
     "comment": ""
   },
   {
+    "term": "Compositor Title Bars",
+    "translation": "",
+    "context": "setting name; on lets the compositor decorate the window instead of the editor",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Connected",
+    "translation": "",
+    "context": "about page daemon status value",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Constant",
     "translation": "",
     "context": "syntax role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Converts on the next save",
+    "translation": "",
+    "context": "properties sheet note under line endings picked for an unsaved document",
     "reference": "",
     "comment": ""
   },
@@ -555,7 +730,7 @@
   {
     "term": "Copy HTML",
     "translation": "",
-    "context": "markdown preview button",
+    "context": "markdown preview context menu action",
     "reference": "",
     "comment": ""
   },
@@ -567,9 +742,9 @@
     "comment": ""
   },
   {
-    "term": "Copy Text",
+    "term": "Copy tabs and settings from DMS notepad",
     "translation": "",
-    "context": "markdown preview button",
+    "context": "setting description",
     "reference": "",
     "comment": ""
   },
@@ -577,13 +752,6 @@
     "term": "Copy the line",
     "translation": "",
     "context": "shortcut description, Vim keys",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Copy the tabs and settings of the DMS notepad.",
-    "translation": "",
-    "context": "setting description",
     "reference": "",
     "comment": ""
   },
@@ -609,6 +777,13 @@
     "comment": ""
   },
   {
+    "term": "Core",
+    "translation": "",
+    "context": "about page section header for the backend process",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Corner Rounding",
     "translation": "",
     "context": "setting name",
@@ -617,6 +792,13 @@
   },
   {
     "term": "Could not import DMS notes.",
+    "translation": "",
+    "context": "error",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Could not move the window to the scratchpad.",
     "translation": "",
     "context": "error",
     "reference": "",
@@ -700,6 +882,13 @@
     "comment": ""
   },
   {
+    "term": "Default view for Markdown files",
+    "translation": "",
+    "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Delete Line",
     "translation": "",
     "context": "window menu item",
@@ -742,9 +931,16 @@
     "comment": ""
   },
   {
-    "term": "Density",
+    "term": "Detected: %1",
     "translation": "",
-    "context": "settings section",
+    "context": "properties sheet note under an automatic language mode; %1 is a language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Disabled while Reduce Motion is on",
+    "translation": "",
+    "context": "motion settings note when reduce motion is active",
     "reference": "",
     "comment": ""
   },
@@ -791,6 +987,13 @@
     "comment": ""
   },
   {
+    "term": "Docs",
+    "translation": "",
+    "context": "about page resource button",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Don't Save",
     "translation": "",
     "context": "button that closes a tab and drops its changes",
@@ -822,13 +1025,6 @@
     "term": "Duration",
     "translation": "",
     "context": "animation duration setting name",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Dux Edit",
-    "translation": "",
-    "context": "application name",
     "reference": "",
     "comment": ""
   },
@@ -868,23 +1064,9 @@
     "comment": ""
   },
   {
-    "term": "Dux Shell",
-    "translation": "",
-    "context": "color source",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Dux Shell colors are used when the shell publishes them.",
-    "translation": "",
-    "context": "setting description",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Edit",
     "translation": "",
-    "context": "shortcut group",
+    "context": "Markdown view showing only the editor | shortcut group",
     "reference": "",
     "comment": ""
   },
@@ -898,7 +1080,14 @@
   {
     "term": "Editor",
     "translation": "",
-    "context": "settings category",
+    "context": "main window title | settings category",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Editor Settings",
+    "translation": "",
+    "context": "settings window title",
     "reference": "",
     "comment": ""
   },
@@ -912,7 +1101,7 @@
   {
     "term": "Encoding",
     "translation": "",
-    "context": "tooltip on the status bar encoding",
+    "context": "properties sheet row",
     "reference": "",
     "comment": ""
   },
@@ -938,7 +1127,21 @@
     "comment": ""
   },
   {
-    "term": "Fades the edges of lists that scroll.",
+    "term": "Expressive",
+    "translation": "",
+    "context": "interface style option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Fade scrollable list edges",
+    "translation": "",
+    "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Fallback for Auto",
     "translation": "",
     "context": "setting description",
     "reference": "",
@@ -954,7 +1157,7 @@
   {
     "term": "Find",
     "translation": "",
-    "context": "find bar placeholder | shortcut description | window menu item",
+    "context": "find bar placeholder | formatting toolbar button | shortcut description | window menu item",
     "reference": "",
     "comment": ""
   },
@@ -962,6 +1165,13 @@
     "term": "Find and Navigate",
     "translation": "",
     "context": "shortcut group",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Find button on the floating formatting toolbar",
+    "translation": "",
+    "context": "setting description",
     "reference": "",
     "comment": ""
   },
@@ -987,6 +1197,13 @@
     "comment": ""
   },
   {
+    "term": "Float Formatting Toolbar",
+    "translation": "",
+    "context": "window menu item that separates the formatting toolbar into a floating bar",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Focus Ring",
     "translation": "",
     "context": "setting name | settings section",
@@ -994,9 +1211,23 @@
     "comment": ""
   },
   {
+    "term": "Follow %1 colors when available",
+    "translation": "",
+    "context": "color source description, %1 is Dux Shell",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Follow System",
     "translation": "",
-    "context": "spellcheck language | theme mode",
+    "context": "spellcheck language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Follows the theme until customized",
+    "translation": "",
+    "context": "setting description",
     "reference": "",
     "comment": ""
   },
@@ -1036,7 +1267,7 @@
     "comment": ""
   },
   {
-    "term": "Font, line numbers, wrapping and indentation",
+    "term": "Font, wrapping and Markdown",
     "translation": "",
     "context": "settings category description",
     "reference": "",
@@ -1046,6 +1277,27 @@
     "term": "Foreground Layers",
     "translation": "",
     "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Formatting Toolbar",
+    "translation": "",
+    "context": "setting name | window menu item that shows or hides the formatting toolbar",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Formatting Toolbar in Simple Mode",
+    "translation": "",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Formatting buttons for Markdown and drafts",
+    "translation": "",
+    "context": "setting description",
     "reference": "",
     "comment": ""
   },
@@ -1067,6 +1319,13 @@
     "term": "Function",
     "translation": "",
     "context": "syntax role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "General",
+    "translation": "",
+    "context": "settings section",
     "reference": "",
     "comment": ""
   },
@@ -1134,9 +1393,37 @@
     "comment": ""
   },
   {
+    "term": "Handle",
+    "translation": "",
+    "context": "window layout: a thin drag handle replaces the title row",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Heading",
     "translation": "",
-    "context": "syntax role",
+    "context": "formatting toolbar button | syntax role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Hidden",
+    "translation": "",
+    "context": "window layout: no title area at all",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Hide",
+    "translation": "",
+    "context": "formatting toolbar placement menu item, turns the toolbar off",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Hide Formatting Tools",
+    "translation": "",
+    "context": "tooltip on the toolbar chevron that folds the formatting buttons away",
     "reference": "",
     "comment": ""
   },
@@ -1176,16 +1463,9 @@
     "comment": ""
   },
   {
-    "term": "How a Markdown document opens.",
+    "term": "Host",
     "translation": "",
-    "context": "setting description",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "How interface text is drawn. Document text is not affected.",
-    "translation": "",
-    "context": "setting description",
+    "context": "surface role",
     "reference": "",
     "comment": ""
   },
@@ -1200,6 +1480,13 @@
     "term": "Ignore",
     "translation": "",
     "context": "spelling menu action, for this session",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Image",
+    "translation": "",
+    "context": "formatting toolbar button",
     "reference": "",
     "comment": ""
   },
@@ -1225,6 +1512,13 @@
     "comment": ""
   },
   {
+    "term": "In Toolbar",
+    "translation": "",
+    "context": "formatting toolbar placement menu item | formatting toolbar position",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Indent",
     "translation": "",
     "context": "editor context menu action",
@@ -1239,9 +1533,23 @@
     "comment": ""
   },
   {
+    "term": "Inline",
+    "translation": "",
+    "context": "settings location option showing settings inside the app window",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Inline Code",
     "translation": "",
     "context": "syntax role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Insert Image",
+    "translation": "",
+    "context": "file chooser title",
     "reference": "",
     "comment": ""
   },
@@ -1253,6 +1561,13 @@
     "comment": ""
   },
   {
+    "term": "Insert a link",
+    "translation": "",
+    "context": "shortcut description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Inserted Line",
     "translation": "",
     "context": "syntax role",
@@ -1260,16 +1575,30 @@
     "comment": ""
   },
   {
-    "term": "Install hunspell to check spelling.",
+    "term": "Install hunspell to check spelling",
     "translation": "",
     "context": "setting description",
     "reference": "",
     "comment": ""
   },
   {
-    "term": "Installed plugins and their settings",
+    "term": "Installed plugins and settings",
     "translation": "",
     "context": "settings category description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Integrated",
+    "translation": "",
+    "context": "window layout: window buttons sit in the top row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Interface",
+    "translation": "",
+    "context": "settings section",
     "reference": "",
     "comment": ""
   },
@@ -1288,9 +1617,30 @@
     "comment": ""
   },
   {
+    "term": "Interface Style",
+    "translation": "",
+    "context": "settings category",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Interface text only",
+    "translation": "",
+    "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Invalid regular expression",
     "translation": "",
     "context": "find bar error",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Italic",
+    "translation": "",
+    "context": "formatting toolbar button | shortcut description",
     "reference": "",
     "comment": ""
   },
@@ -1309,21 +1659,14 @@
     "comment": ""
   },
   {
-    "term": "Keep My Edits",
-    "translation": "",
-    "context": "conflict banner button that overwrites the file on disk",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Keeps It Running in the Background",
+    "term": "Keep Running in Background",
     "translation": "",
     "context": "close behavior",
     "reference": "",
     "comment": ""
   },
   {
-    "term": "Keeps the document and panels solid when the window is see-through.",
+    "term": "Keep panels solid over a translucent window",
     "translation": "",
     "context": "setting description",
     "reference": "",
@@ -1353,7 +1696,14 @@
   {
     "term": "Language",
     "translation": "",
-    "context": "setting name | tooltip on the status bar language",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Language Mode",
+    "translation": "",
+    "context": "properties sheet row",
     "reference": "",
     "comment": ""
   },
@@ -1372,9 +1722,16 @@
     "comment": ""
   },
   {
-    "term": "Lets the desktop show through the window.",
+    "term": "Left",
     "translation": "",
-    "context": "setting description",
+    "context": "formatting toolbar placement menu item | formatting toolbar position",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Library",
+    "translation": "",
+    "context": "about page runtime library path",
     "reference": "",
     "comment": ""
   },
@@ -1388,7 +1745,7 @@
   {
     "term": "Line Endings",
     "translation": "",
-    "context": "tooltip on the status bar line endings",
+    "context": "properties sheet row",
     "reference": "",
     "comment": ""
   },
@@ -1423,7 +1780,7 @@
   {
     "term": "Link",
     "translation": "",
-    "context": "syntax role",
+    "context": "formatting toolbar button | syntax role",
     "reference": "",
     "comment": ""
   },
@@ -1431,6 +1788,13 @@
     "term": "Ln %1, Col %2",
     "translation": "",
     "context": "status bar cursor position",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Location",
+    "translation": "",
+    "context": "properties sheet row showing the file path",
     "reference": "",
     "comment": ""
   },
@@ -1463,6 +1827,13 @@
     "comment": ""
   },
   {
+    "term": "MIT License",
+    "translation": "",
+    "context": "about page license footer link",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Markdown",
     "translation": "",
     "context": "settings section",
@@ -1470,9 +1841,23 @@
     "comment": ""
   },
   {
+    "term": "Markdown Formatting",
+    "translation": "",
+    "context": "shortcut group",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Markdown Preview",
     "translation": "",
     "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Markdown View",
+    "translation": "",
+    "context": "tooltip on the button choosing between the editor and the Markdown preview | window menu item choosing between the editor and the Markdown preview",
     "reference": "",
     "comment": ""
   },
@@ -1519,6 +1904,13 @@
     "comment": ""
   },
   {
+    "term": "Minimize",
+    "translation": "",
+    "context": "window menu item",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Mixed",
     "translation": "",
     "context": "status bar line endings when a file mixes them",
@@ -1547,9 +1939,30 @@
     "comment": ""
   },
   {
+    "term": "More Tools",
+    "translation": "",
+    "context": "tooltip on the toolbar overflow button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "More options",
+    "translation": "",
+    "context": "formatting toolbar button, opens the toolbar placement menu",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Motion",
     "translation": "",
-    "context": "settings section",
+    "context": "settings category",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Motion, density and focus",
+    "translation": "",
+    "context": "settings category description",
     "reference": "",
     "comment": ""
   },
@@ -1631,6 +2044,13 @@
     "comment": ""
   },
   {
+    "term": "Nested chip",
+    "translation": "",
+    "context": "surface role",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Never",
     "translation": "",
     "context": "wrap mode",
@@ -1638,21 +2058,21 @@
     "comment": ""
   },
   {
-    "term": "New",
+    "term": "New Window",
     "translation": "",
-    "context": "tooltip on the button creating a document",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "New Tab",
-    "translation": "",
-    "context": "tooltip on the button opening a new tab",
+    "context": "window menu item",
     "reference": "",
     "comment": ""
   },
   {
     "term": "New document",
+    "translation": "",
+    "context": "shortcut description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "New window",
     "translation": "",
     "context": "shortcut description",
     "reference": "",
@@ -1687,7 +2107,7 @@
     "comment": ""
   },
   {
-    "term": "No dictionary is installed for this language.",
+    "term": "No dictionary for this language",
     "translation": "",
     "context": "setting description",
     "reference": "",
@@ -1704,6 +2124,13 @@
     "term": "No matches",
     "translation": "",
     "context": "find bar, the query matches nothing",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "No other unsaved documents were found.",
+    "translation": "",
+    "context": "recovery notice",
     "reference": "",
     "comment": ""
   },
@@ -1729,6 +2156,13 @@
     "comment": ""
   },
   {
+    "term": "No title area, close with Ctrl+Q",
+    "translation": "",
+    "context": "window layout description; Ctrl+Q closes the window",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Normal",
     "translation": "",
     "context": "text rendering quality",
@@ -1738,7 +2172,7 @@
   {
     "term": "Not Now",
     "translation": "",
-    "context": "button that declines an offer",
+    "context": "button that declines an offer | button that postpones recovery",
     "reference": "",
     "comment": ""
   },
@@ -1750,9 +2184,23 @@
     "comment": ""
   },
   {
+    "term": "Not supported by your compositor",
+    "translation": "",
+    "context": "hint shown instead of the background blur toggle",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Number",
     "translation": "",
     "context": "syntax role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Numbered list",
+    "translation": "",
+    "context": "formatting toolbar button",
     "reference": "",
     "comment": ""
   },
@@ -1778,6 +2226,13 @@
     "comment": ""
   },
   {
+    "term": "Offline",
+    "translation": "",
+    "context": "about page daemon status value",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Opacity",
     "translation": "",
     "context": "window opacity setting name",
@@ -1785,16 +2240,9 @@
     "comment": ""
   },
   {
-    "term": "Opacity, blur, animations and focus ring",
-    "translation": "",
-    "context": "settings category description",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Open",
     "translation": "",
-    "context": "button that opens a file | file chooser title | tooltip on the button opening files",
+    "context": "button that opens a file | file chooser title | toolbar button",
     "reference": "",
     "comment": ""
   },
@@ -1827,9 +2275,23 @@
     "comment": ""
   },
   {
+    "term": "Open settings in",
+    "translation": "",
+    "context": "setting label choosing whether settings open inside the app window or in their own window",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Opened as administrator. This document has no crash recovery.",
     "translation": "",
     "context": "notice when a file was read with administrator rights",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Open…",
+    "translation": "",
+    "context": "window menu item that opens files",
     "reference": "",
     "comment": ""
   },
@@ -1855,9 +2317,30 @@
     "comment": ""
   },
   {
-    "term": "Outlines the control that has keyboard focus.",
+    "term": "Outline the keyboard-focused control",
     "translation": "",
     "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Overwrite",
+    "translation": "",
+    "context": "button that overwrites external changes",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Overwrite File?",
+    "translation": "",
+    "context": "dialog title when replacing an external change",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Overwrite…",
+    "translation": "",
+    "context": "conflict banner button that overwrites the file on disk",
     "reference": "",
     "comment": ""
   },
@@ -1911,7 +2394,7 @@
     "comment": ""
   },
   {
-    "term": "Plugins run with your user's privileges. Only enable plugins you trust.",
+    "term": "Plugins run with your permissions. Only enable ones you trust.",
     "translation": "",
     "context": "plugin settings intro",
     "reference": "",
@@ -1934,7 +2417,7 @@
   {
     "term": "Preview",
     "translation": "",
-    "context": "tooltip on the button cycling the Markdown preview",
+    "context": "Markdown view showing only the preview",
     "reference": "",
     "comment": ""
   },
@@ -1967,6 +2450,13 @@
     "comment": ""
   },
   {
+    "term": "Properties",
+    "translation": "",
+    "context": "title of the document properties sheet | tooltip on the status bar button that opens the document properties",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Punctuation",
     "translation": "",
     "context": "syntax role",
@@ -1990,14 +2480,14 @@
   {
     "term": "Quit",
     "translation": "",
-    "context": "shortcut description | window menu item",
+    "context": "close behavior | window menu item",
     "reference": "",
     "comment": ""
   },
   {
-    "term": "Quits Dux Edit",
+    "term": "Quote",
     "translation": "",
-    "context": "close behavior",
+    "context": "formatting toolbar button",
     "reference": "",
     "comment": ""
   },
@@ -2016,6 +2506,27 @@
     "comment": ""
   },
   {
+    "term": "Recent Files",
+    "translation": "",
+    "context": "tooltip on the recent files button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Recover Unsaved Documents…",
+    "translation": "",
+    "context": "window menu item for drafts from closed windows",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Recreate",
+    "translation": "",
+    "context": "conflict banner button that writes the file again",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Red",
     "translation": "",
     "context": "color palette name",
@@ -2025,7 +2536,7 @@
   {
     "term": "Redo",
     "translation": "",
-    "context": "edit menu action | shortcut description | window menu item",
+    "context": "edit menu action | shortcut description | toolbar button | window menu item",
     "reference": "",
     "comment": ""
   },
@@ -2051,9 +2562,9 @@
     "comment": ""
   },
   {
-    "term": "Reload From Disk",
+    "term": "Reload",
     "translation": "",
-    "context": "conflict banner button that drops unsaved edits",
+    "context": "conflict banner button that reloads the file from disk",
     "reference": "",
     "comment": ""
   },
@@ -2093,6 +2604,13 @@
     "comment": ""
   },
   {
+    "term": "Reopen With…",
+    "translation": "",
+    "context": "properties sheet button that reopens the file in another encoding",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Reopen closed tab",
     "translation": "",
     "context": "shortcut description",
@@ -2100,7 +2618,7 @@
     "comment": ""
   },
   {
-    "term": "Reopen the last tabs on start. Unsaved work is always kept.",
+    "term": "Reopen tabs on start; unsaved work is always kept",
     "translation": "",
     "context": "setting description",
     "reference": "",
@@ -2163,6 +2681,13 @@
     "comment": ""
   },
   {
+    "term": "Requires opacity below 100%",
+    "translation": "",
+    "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Rescan",
     "translation": "",
     "context": "button that looks for newly installed plugins",
@@ -2170,16 +2695,30 @@
     "comment": ""
   },
   {
-    "term": "Reset All",
+    "term": "Reset",
     "translation": "",
-    "context": "button that drops every custom syntax color",
+    "context": "settings section",
     "reference": "",
     "comment": ""
   },
   {
-    "term": "Reset to Default",
+    "term": "Reset All",
     "translation": "",
-    "context": "settings row button restoring the default value",
+    "context": "button that drops every custom syntax color | destructive button that resets every setting to defaults",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Reset All Settings",
+    "translation": "",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Reset All Settings?",
+    "translation": "",
+    "context": "dialog title confirming resetting every setting to defaults",
     "reference": "",
     "comment": ""
   },
@@ -2187,6 +2726,13 @@
     "term": "Reset zoom",
     "translation": "",
     "context": "shortcut description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Reset…",
+    "translation": "",
+    "context": "button that resets every setting to defaults",
     "reference": "",
     "comment": ""
   },
@@ -2205,6 +2751,27 @@
     "comment": ""
   },
   {
+    "term": "Restore Unsaved Documents?",
+    "translation": "",
+    "context": "recovery dialog title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Revision",
+    "translation": "",
+    "context": "about page runtime build revision",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Right",
+    "translation": "",
+    "context": "formatting toolbar placement menu item | formatting toolbar position",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Ripple Effects",
     "translation": "",
     "context": "setting name",
@@ -2212,30 +2779,37 @@
     "comment": ""
   },
   {
-    "term": "Room around controls and rows.",
+    "term": "Runtime",
     "translation": "",
-    "context": "setting description",
+    "context": "about page runtime section header",
     "reference": "",
     "comment": ""
   },
   {
     "term": "Save",
     "translation": "",
-    "context": "button that saves a document | conflict banner button that writes the file again | shortcut description | tooltip on the save button",
+    "context": "button that saves a document | shortcut description | toolbar button | window menu item",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Save 2s after edits",
+    "translation": "",
+    "context": "setting description",
     "reference": "",
     "comment": ""
   },
   {
     "term": "Save As",
     "translation": "",
-    "context": "file chooser title",
+    "context": "file chooser title | toolbar button",
     "reference": "",
     "comment": ""
   },
   {
     "term": "Save As…",
     "translation": "",
-    "context": "banner button that saves the document under another name | window menu item",
+    "context": "banner button that saves the document under another name | conflict banner button that saves a separate copy | window menu item",
     "reference": "",
     "comment": ""
   },
@@ -2243,6 +2817,13 @@
     "term": "Save Changes to %1?",
     "translation": "",
     "context": "dialog title; %1 is a document name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Save With…",
+    "translation": "",
+    "context": "properties sheet button that saves the file in another encoding",
     "reference": "",
     "comment": ""
   },
@@ -2275,13 +2856,6 @@
     "comment": ""
   },
   {
-    "term": "Save files two seconds after the last edit.",
-    "translation": "",
-    "context": "setting description",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Save with Encoding",
     "translation": "",
     "context": "status bar encoding menu section",
@@ -2296,9 +2870,23 @@
     "comment": ""
   },
   {
+    "term": "Saving your copy of %1 will overwrite the changes made on disk.",
+    "translation": "",
+    "context": "conflict warning; %1 is a file name",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Saving…",
     "translation": "",
     "context": "status bar save state",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Scratchpad",
+    "translation": "",
+    "context": "grab handle menu item that moves the window to the compositor scratchpad",
     "reference": "",
     "comment": ""
   },
@@ -2320,6 +2908,20 @@
     "term": "Scrolling",
     "translation": "",
     "context": "settings section",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Search Button",
+    "translation": "",
+    "context": "formatting toolbar menu item that shows or hides the find button | setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Search settings",
+    "translation": "",
+    "context": "placeholder in the settings search field",
     "reference": "",
     "comment": ""
   },
@@ -2366,16 +2968,16 @@
     "comment": ""
   },
   {
-    "term": "Settings",
+    "term": "Separate window",
     "translation": "",
-    "context": "settings page title | shortcut description | window menu item",
+    "context": "settings location option opening settings in their own window",
     "reference": "",
     "comment": ""
   },
   {
-    "term": "Shape",
+    "term": "Settings",
     "translation": "",
-    "context": "settings section",
+    "context": "settings page title | shortcut description | window menu item",
     "reference": "",
     "comment": ""
   },
@@ -2394,6 +2996,20 @@
     "comment": ""
   },
   {
+    "term": "Show Formatting Tools",
+    "translation": "",
+    "context": "tooltip on the toolbar chevron that unfolds the formatting buttons",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Show On/Off Indicators",
+    "translation": "",
+    "context": "accessibility setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Show Why",
     "translation": "",
     "context": "tooltip on the status bar read-only state",
@@ -2401,9 +3017,30 @@
     "comment": ""
   },
   {
+    "term": "Show check and X icons on toggles",
+    "translation": "",
+    "context": "accessibility setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Show or hide the formatting toolbar",
+    "translation": "",
+    "context": "shortcut description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Show or hide the toolbar",
+    "translation": "",
+    "context": "shortcut description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Side by Side",
     "translation": "",
-    "context": "markdown preview mode",
+    "context": "Markdown view showing the editor and the preview side by side | markdown preview mode",
     "reference": "",
     "comment": ""
   },
@@ -2422,7 +3059,7 @@
     "comment": ""
   },
   {
-    "term": "Simple hides the status details, line numbers and a lone tab.",
+    "term": "Simple hides status details and single tabs",
     "translation": "",
     "context": "setting description",
     "reference": "",
@@ -2432,6 +3069,13 @@
     "term": "Smooth",
     "translation": "",
     "context": "spring bounce",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Socket",
+    "translation": "",
+    "context": "about page daemon socket row label",
     "reference": "",
     "comment": ""
   },
@@ -2492,9 +3136,23 @@
     "comment": ""
   },
   {
+    "term": "Status",
+    "translation": "",
+    "context": "about page daemon status column label",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Stop typing and switch to normal mode",
     "translation": "",
     "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Strikethrough",
+    "translation": "",
+    "context": "formatting toolbar button",
     "reference": "",
     "comment": ""
   },
@@ -2509,6 +3167,34 @@
     "term": "Strong Emphasis",
     "translation": "",
     "context": "syntax role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Style",
+    "translation": "",
+    "context": "interface style setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Style, corners, window and blur",
+    "translation": "",
+    "context": "settings category description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Support %1",
+    "translation": "",
+    "context": "about page hero button, opens the Ko-fi donation page, %1 is Dux Labs",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Surfaces",
+    "translation": "",
+    "context": "settings section",
     "reference": "",
     "comment": ""
   },
@@ -2534,6 +3220,13 @@
     "comment": ""
   },
   {
+    "term": "System theme unavailable, using dark",
+    "translation": "",
+    "context": "theme mode setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Tab Width",
     "translation": "",
     "context": "setting name",
@@ -2555,6 +3248,13 @@
     "comment": ""
   },
   {
+    "term": "Tap to play",
+    "translation": "",
+    "context": "motion spring preview prompt",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Text",
     "translation": "",
     "context": "focus ring color | settings section | syntax role",
@@ -2565,20 +3265,6 @@
     "term": "Text Rendering",
     "translation": "",
     "context": "settings section",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Text copied",
-    "translation": "",
-    "context": "toast after copying the preview text",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "The Tab key inserts spaces instead of a tab.",
-    "translation": "",
-    "context": "setting description",
     "reference": "",
     "comment": ""
   },
@@ -2627,7 +3313,14 @@
   {
     "term": "Theme",
     "translation": "",
-    "context": "setting name",
+    "context": "setting name | settings section",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Theme, surfaces and fonts",
+    "translation": "",
+    "context": "settings category description",
     "reference": "",
     "comment": ""
   },
@@ -2649,6 +3342,13 @@
     "term": "This file changed on disk.",
     "translation": "",
     "context": "conflict banner message",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "This file mixes line endings",
+    "translation": "",
+    "context": "properties sheet note under line endings",
     "reference": "",
     "comment": ""
   },
@@ -2688,6 +3388,55 @@
     "comment": ""
   },
   {
+    "term": "Toolbar",
+    "translation": "",
+    "context": "setting name | window menu item that shows or hides the toolbar under the tabs",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Toolbar Position",
+    "translation": "",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Toolbar in Simple Mode",
+    "translation": "",
+    "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Tooltip",
+    "translation": "",
+    "context": "surface role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Top",
+    "translation": "",
+    "context": "formatting toolbar placement menu item | formatting toolbar position",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Top and Bottom",
+    "translation": "",
+    "context": "Markdown view showing the editor above the preview | markdown preview mode",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Translucency and Blur",
+    "translation": "",
+    "context": "settings section",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Type",
     "translation": "",
     "context": "syntax role",
@@ -2723,9 +3472,23 @@
     "comment": ""
   },
   {
+    "term": "Unavailable while compositor title bars are on",
+    "translation": "",
+    "context": "window layout setting, disabled reason",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Underline",
+    "translation": "",
+    "context": "formatting toolbar button | shortcut description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Undo",
     "translation": "",
-    "context": "edit menu action | shortcut description | window menu item",
+    "context": "edit menu action | shortcut description | toolbar button | window menu item",
     "reference": "",
     "comment": ""
   },
@@ -2765,9 +3528,23 @@
     "comment": ""
   },
   {
+    "term": "Use spaces for Tab",
+    "translation": "",
+    "context": "setting description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Use the Theme Color",
     "translation": "",
     "context": "tooltip on a button that resets a syntax color",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Using %1 colors",
+    "translation": "",
+    "context": "auto color source status, %1 is Dux Shell",
     "reference": "",
     "comment": ""
   },
@@ -2793,6 +3570,20 @@
     "comment": ""
   },
   {
+    "term": "Version",
+    "translation": "",
+    "context": "about page daemon version column label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Version, links and runtime",
+    "translation": "",
+    "context": "settings category description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Very High",
     "translation": "",
     "context": "text rendering quality",
@@ -2802,14 +3593,7 @@
   {
     "term": "View",
     "translation": "",
-    "context": "settings section | shortcut group",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "View mode, colors, fonts and density",
-    "translation": "",
-    "context": "settings category description",
+    "context": "shortcut group",
     "reference": "",
     "comment": ""
   },
@@ -2835,16 +3619,16 @@
     "comment": ""
   },
   {
-    "term": "Window and Motion",
+    "term": "Window Layout",
     "translation": "",
-    "context": "settings category",
+    "context": "setting name",
     "reference": "",
     "comment": ""
   },
   {
     "term": "Word Wrap",
     "translation": "",
-    "context": "window menu item",
+    "context": "formatting toolbar button | toolbar button | window menu item",
     "reference": "",
     "comment": ""
   },
@@ -2884,13 +3668,6 @@
     "comment": ""
   },
   {
-    "term": "Your compositor does not support background blur.",
-    "translation": "",
-    "context": "hint shown instead of the background blur toggle",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Zoom in",
     "translation": "",
     "context": "shortcut description",
@@ -2905,6 +3682,83 @@
     "comment": ""
   },
   {
+    "term": "bold text",
+    "translation": "",
+    "context": "placeholder inserted by the bold button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "chat server community",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "code",
+    "translation": "",
+    "context": "placeholder inserted by the code button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "daemon connected offline socket",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "daemon path unix",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "daemon protocol",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "daemon release build",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "documentation help manual",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "image description",
+    "translation": "",
+    "context": "placeholder alt text inserted by the image button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "italic text",
+    "translation": "",
+    "context": "placeholder inserted by the italic button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "link text",
+    "translation": "",
+    "context": "placeholder inserted by the link button",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "lower case",
     "translation": "",
     "context": "editor context menu, change case",
@@ -2915,6 +3769,27 @@
     "term": "lowercase",
     "translation": "",
     "context": "window menu item that changes the selection to lower case",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "source code repository issues",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "struck text",
+    "translation": "",
+    "context": "placeholder inserted by the strikethrough button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "underlined text",
+    "translation": "",
+    "context": "placeholder inserted by the underline button",
     "reference": "",
     "comment": ""
   }

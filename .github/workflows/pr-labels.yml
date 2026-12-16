@@ -46,8 +46,8 @@ jobs:
             });
             const paths = files.map(f => f.filename);
             const pathRules = [
-              ["packaging", p => p.startsWith("assets/")],
-              ["i18n", p => p.startsWith("quickshell/translations/")],
+              ["packaging", p => p.startsWith("assets/") || p.startsWith("distro/") || p === "flake.nix" || p === "flake.lock"],
+              ["i18n", p => p.startsWith("quickshell/translations/poexports/")],
               ["core", p => p.startsWith("core/")],
               ["ui", p => p.startsWith("quickshell/") && !p.startsWith("quickshell/translations/")],
             ];

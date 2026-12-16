@@ -1,110 +1,146 @@
 [
   {
+    "term": "%1 (%2)",
+    "context": "%1 (%2)",
+    "reference": "Modules/ActionBar.qml:87, Modules/Editor/FormatToolbar.qml:92",
+    "comment": "tooltip of a toolbar button; %1 is what it does, %2 its shortcut | tooltip, an action and its shortcut"
+  },
+  {
+    "term": "%1 (Recovered)",
+    "context": "%1 (Recovered)",
+    "reference": "Services/Documents.qml:1075",
+    "comment": "name of a recovered draft with a duplicate title"
+  },
+  {
     "term": "%1 (U+%2) cannot be written in this encoding.",
     "context": "%1 (U+%2) cannot be written in this encoding.",
-    "reference": "Services/Documents.qml:682",
+    "reference": "Services/Documents.qml:688",
     "comment": "dialog message; %1 is a character, %2 its Unicode code point"
   },
   {
     "term": "%1 already exists. Replacing it overwrites its contents.",
     "context": "%1 already exists. Replacing it overwrites its contents.",
-    "reference": "Services/Documents.qml:646",
+    "reference": "Services/Documents.qml:652",
     "comment": "dialog message; %1 is a file name"
   },
   {
     "term": "%1 characters",
     "context": "%1 characters",
-    "reference": "Modules/StatusBar.qml:140",
+    "reference": "Modules/StatusBar.qml:155",
     "comment": "status bar character count"
   },
   {
     "term": "%1 characters, %2 lines",
     "context": "%1 characters, %2 lines",
-    "reference": "Modules/StatusBar.qml:141",
+    "reference": "Modules/StatusBar.qml:156",
     "comment": "status bar document counts"
+  },
+  {
+    "term": "%1 chars",
+    "context": "%1 chars",
+    "reference": "Modules/StatusBar.qml:153",
+    "comment": "short status bar character count"
   },
   {
     "term": "%1 documents have unsaved changes from an earlier session.",
     "context": "%1 documents have unsaved changes from an earlier session.",
-    "reference": "Services/Documents.qml:967",
+    "reference": "Services/Documents.qml:1051",
     "comment": "recovery notice; %1 is a count"
+  },
+  {
+    "term": "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.",
+    "context": "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.",
+    "reference": "Services/Documents.qml:920",
+    "comment": "dialog message; %1 is a count"
   },
   {
     "term": "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.",
     "context": "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.",
-    "reference": "Services/Documents.qml:849",
+    "reference": "Services/Documents.qml:888",
     "comment": "dialog message; %1 is a count"
   },
   {
     "term": "%1 goes back to the version on disk. Your unsaved changes are lost.",
     "context": "%1 goes back to the version on disk. Your unsaved changes are lost.",
-    "reference": "Services/Documents.qml:490",
+    "reference": "Services/Documents.qml:496",
+    "comment": "dialog message; %1 is a file name"
+  },
+  {
+    "term": "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.",
+    "context": "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.",
+    "reference": "Services/Documents.qml:920",
     "comment": "dialog message; %1 is a file name"
   },
   {
     "term": "%1 is %2 MB. Large files use a lot of memory and open without highlighting.",
     "context": "%1 is %2 MB. Large files use a lot of memory and open without highlighting.",
-    "reference": "Modules/MainWindow.qml:309",
+    "reference": "Modules/MainWindow.qml:437",
     "comment": "dialog message; %1 is a file name, %2 a size"
   },
   {
     "term": "%1 is a binary file.",
     "context": "%1 is a binary file.",
-    "reference": "Services/Documents.qml:374",
+    "reference": "Services/Documents.qml:379",
     "comment": "error opening a file; %1 is a file name"
   },
   {
     "term": "%1 is a folder.",
     "context": "%1 is a folder.",
-    "reference": "Services/Documents.qml:378",
+    "reference": "Services/Documents.qml:383",
     "comment": "error opening a file; %1 is a file name"
   },
   {
     "term": "%1 is open in another Dux Edit window.",
     "context": "%1 is open in another Dux Edit window.",
-    "reference": "Services/Documents.qml:380",
+    "reference": "Services/Documents.qml:385",
     "comment": "error opening a file; %1 is a file name"
   },
   {
     "term": "%1 is too large to open.",
     "context": "%1 is too large to open.",
-    "reference": "Services/Documents.qml:376",
+    "reference": "Services/Documents.qml:381",
     "comment": "error opening a file; %1 is a file name"
   },
   {
     "term": "%1 keys",
     "context": "%1 keys",
-    "reference": "Modules/Settings/VimKeysToggle.qml:6",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:193, Modules/Settings/VimKeysToggle.qml:7",
     "comment": "toggle label for vim style navigation, %1 is Vim"
   },
   {
     "term": "%1 no longer exists.",
     "context": "%1 no longer exists.",
-    "reference": "Services/Documents.qml:390",
+    "reference": "Services/Documents.qml:395",
     "comment": "error opening a recent file; %1 is a file name"
+  },
+  {
+    "term": "%1 not found, using %2",
+    "context": "%1 not found, using %2",
+    "reference": "Modules/SettingsView.qml:613",
+    "comment": "auto color source status, %1 is Dux Shell, %2 is a preset name"
   },
   {
     "term": "%1 of %2 characters",
     "context": "%1 of %2 characters",
-    "reference": "Modules/StatusBar.qml:138",
+    "reference": "Modules/StatusBar.qml:151",
     "comment": "status bar selected and total characters"
   },
   {
     "term": "%1 was deleted from disk.",
     "context": "%1 was deleted from disk.",
-    "reference": "Services/Documents.qml:328, Services/Documents.qml:726, Services/Documents.qml:1096",
+    "reference": "Services/Documents.qml:333, Services/Documents.qml:746",
     "comment": "notice; %1 is a file name"
   },
   {
     "term": "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.",
     "context": "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.",
-    "reference": "Services/Documents.qml:849",
+    "reference": "Services/Documents.qml:888",
     "comment": "dialog message; %1 is a file name"
   },
   {
     "term": "%1 words",
     "context": "%1 words",
-    "reference": "Modules/StatusBar.qml:235",
+    "reference": "Modules/StatusBar.qml:329",
     "comment": "status bar word count; %1 is a number"
   },
   {
@@ -114,201 +150,255 @@
     "comment": "find bar counter, current match and total"
   },
   {
+    "term": "%1/%2 chars",
+    "context": "%1/%2 chars",
+    "reference": "Modules/StatusBar.qml:149",
+    "comment": "short status bar selected and total characters"
+  },
+  {
+    "term": "%1:%2",
+    "context": "%1:%2",
+    "reference": "Modules/StatusBar.qml:140",
+    "comment": "short status bar cursor position; %1 is the line, %2 the column"
+  },
+  {
     "term": "1 document has unsaved changes from an earlier session.",
     "context": "1 document has unsaved changes from an earlier session.",
-    "reference": "Services/Documents.qml:967",
+    "reference": "Services/Documents.qml:1051",
     "comment": "recovery notice"
   },
   {
     "term": "1 word",
     "context": "1 word",
-    "reference": "Modules/StatusBar.qml:235",
+    "reference": "Modules/StatusBar.qml:329",
     "comment": "status bar word count"
   },
   {
-    "term": "50 is the %1 default.",
-    "context": "50 is the %1 default.",
-    "reference": "Modules/SettingsView.qml:364",
+    "term": "50 is the %1 default",
+    "context": "50 is the %1 default",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:746",
     "comment": "corner rounding description, %1 is Material"
   },
   {
-    "term": "A scaled overview of the text beside the editor.",
-    "context": "A scaled overview of the text beside the editor.",
-    "reference": "Modules/SettingsView.qml:607",
+    "term": "API",
+    "context": "API",
+    "reference": "Modules/Settings/AboutPage.qml:126",
+    "comment": "about page daemon api version column label"
+  },
+  {
+    "term": "About",
+    "context": "About",
+    "reference": "Modules/SettingsView.qml:147",
+    "comment": "settings sidebar tab label"
+  },
+  {
+    "term": "Accessibility",
+    "context": "Accessibility",
+    "reference": "Modules/SettingsView.qml:98",
+    "comment": "settings category"
+  },
+  {
+    "term": "Action bar under the tabs",
+    "context": "Action bar under the tabs",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:788",
     "comment": "setting description"
   },
   {
     "term": "Add to Dictionary",
     "context": "Add to Dictionary",
-    "reference": "Modules/Editor/SpellMenu.qml:173",
+    "reference": "Modules/Editor/SpellMenu.qml:175",
     "comment": "spelling menu action"
   },
   {
     "term": "Administrator access is not available inside a sandbox.",
     "context": "Administrator access is not available inside a sandbox.",
-    "reference": "Services/Documents.qml:364",
+    "reference": "Services/Documents.qml:369",
     "comment": "reason administrator access is unavailable"
   },
   {
     "term": "Administrator access is not available.",
     "context": "Administrator access is not available.",
-    "reference": "Services/Documents.qml:366",
+    "reference": "Services/Documents.qml:371",
     "comment": "reason administrator access is unavailable"
   },
   {
     "term": "Administrator access needs pkexec, which is not installed.",
     "context": "Administrator access needs pkexec, which is not installed.",
-    "reference": "Services/Documents.qml:362",
+    "reference": "Services/Documents.qml:367",
     "comment": "reason administrator access is unavailable"
   },
   {
     "term": "Administrator access needs the installed polkit policy.",
     "context": "Administrator access needs the installed polkit policy.",
-    "reference": "Services/Documents.qml:360",
+    "reference": "Services/Documents.qml:365",
     "comment": "reason administrator access is unavailable"
   },
   {
     "term": "Advanced",
     "context": "Advanced",
-    "reference": "Modules/SettingsView.qml:285",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:738",
     "comment": "view mode"
   },
   {
-    "term": "Also check text inside quotes in code.",
-    "context": "Also check text inside quotes in code.",
-    "reference": "Modules/SettingsView.qml:737",
-    "comment": "setting description"
-  },
-  {
-    "term": "Also used when Dux Shell colors are not available.",
-    "context": "Also used when Dux Shell colors are not available.",
-    "reference": "Modules/SettingsView.qml:314",
-    "comment": "setting description"
+    "term": "All preferences and custom colors will be restored to their default values.",
+    "context": "All preferences and custom colors will be restored to their default values.",
+    "reference": "Modules/MainWindow.qml:232, Modules/SettingsWindow.qml:41",
+    "comment": "dialog message confirming resetting every setting"
   },
   {
     "term": "Always",
     "context": "Always",
-    "reference": "Modules/SettingsView.qml:615",
+    "reference": "Modules/SettingsView.qml:1124",
     "comment": "wrap mode"
   },
   {
     "term": "Amber",
     "context": "Amber",
-    "reference": "Modules/SettingsView.qml:144",
+    "reference": "Modules/SettingsView.qml:313",
     "comment": "color palette name"
+  },
+  {
+    "term": "Animations",
+    "context": "Animations",
+    "reference": "Modules/SettingsView.qml:856",
+    "comment": "settings section"
+  },
+  {
+    "term": "Animations, springs and ripples",
+    "context": "Animations, springs and ripples",
+    "reference": "Modules/SettingsView.qml:92",
+    "comment": "settings category description"
   },
   {
     "term": "Appearance",
     "context": "Appearance",
-    "reference": "Modules/SettingsView.qml:31",
+    "reference": "Modules/SettingsView.qml:77",
     "comment": "settings category"
+  },
+  {
+    "term": "Applies once the window is reopened",
+    "context": "Applies once the window is reopened",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:780",
+    "comment": "compositor title bars setting description"
   },
   {
     "term": "Apply",
     "context": "Apply",
-    "reference": "Modules/MainWindow.qml:117",
+    "reference": "Modules/MainWindow.qml:206, Modules/SettingsWindow.qml:26",
     "comment": "button that applies a color"
   },
   {
     "term": "Attribute",
     "context": "Attribute",
-    "reference": "Modules/Settings/HighlightPage.qml:48",
+    "reference": "Modules/Settings/HighlightPage.qml:49",
     "comment": "syntax role"
   },
   {
     "term": "Auto",
     "context": "Auto",
-    "reference": "Modules/StatusBar.qml:381, Modules/StatusBar.qml:398",
-    "comment": "language picker entry that detects the language | spellcheck language entry that follows the system locale"
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:157, Modules/SettingsView.qml:590, Modules/SettingsView.qml:600, Modules/PropertiesSheet.qml:107, Modules/PropertiesSheet.qml:123",
+    "comment": "color source | language picker entry that detects the language | spellcheck language entry that follows the system locale | theme mode"
   },
   {
     "term": "Auto saved",
     "context": "Auto saved",
-    "reference": "Modules/StatusBar.qml:124",
+    "reference": "Modules/StatusBar.qml:125",
     "comment": "status bar save state"
   },
   {
     "term": "Automatic",
     "context": "Automatic",
-    "reference": "Modules/SettingsView.qml:328, Modules/SettingsView.qml:615",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:660, Modules/SettingsView.qml:1124",
     "comment": "interface font source | wrap mode"
   },
   {
-    "term": "Automatic follows the Dux Shell fonts when it publishes them.",
-    "context": "Automatic follows the Dux Shell fonts when it publishes them.",
-    "reference": "Modules/SettingsView.qml:327",
+    "term": "Automatic follows Dux Shell fonts",
+    "context": "Automatic follows Dux Shell fonts",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:659",
     "comment": "setting description"
   },
   {
-    "term": "Automatic wraps prose and Markdown and leaves code unwrapped.",
-    "context": "Automatic wraps prose and Markdown and leaves code unwrapped.",
-    "reference": "Modules/SettingsView.qml:614",
+    "term": "Automatic wraps prose and Markdown only",
+    "context": "Automatic wraps prose and Markdown only",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1123",
     "comment": "setting description"
   },
   {
     "term": "Autosave",
     "context": "Autosave",
-    "reference": "Modules/SettingsView.qml:664",
+    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1224",
     "comment": "setting name"
   },
   {
     "term": "Autosave failed for %1.",
     "context": "Autosave failed for %1.",
-    "reference": "Services/Documents.qml:795",
+    "reference": "Services/Documents.qml:830",
     "comment": "error; %1 is a file name"
   },
   {
-    "term": "Autosave, session and closing the window",
-    "context": "Autosave, session and closing the window",
-    "reference": "Modules/SettingsView.qml:50",
+    "term": "Autosave, session and closing",
+    "context": "Autosave, session and closing",
+    "reference": "Modules/SettingsView.qml:113",
     "comment": "settings category description"
   },
   {
     "term": "Back",
     "context": "Back",
-    "reference": "Modules/SettingsView.qml:173",
+    "reference": "Modules/SettingsView.qml:391",
     "comment": "tooltip on the button leaving a settings page"
   },
   {
     "term": "Background Blur",
     "context": "Background Blur",
-    "reference": "Modules/SettingsView.qml:453, Modules/SettingsView.qml:461",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:835, Modules/SettingsView.qml:844",
     "comment": "setting name"
   },
   {
     "term": "Balanced",
     "context": "Balanced",
-    "reference": "Modules/SettingsView.qml:480",
+    "reference": "Modules/SettingsView.qml:165, Modules/SettingsView.qml:952",
     "comment": "spring bounce"
   },
   {
     "term": "Blue",
     "context": "Blue",
-    "reference": "Modules/SettingsView.qml:132",
+    "reference": "Modules/SettingsView.qml:301",
     "comment": "color palette name"
   },
   {
-    "term": "Blurs what shows through the window. Needs an opacity below 100%.",
-    "context": "Blurs what shows through the window. Needs an opacity below 100%.",
-    "reference": "Modules/SettingsView.qml:454",
-    "comment": "setting description"
+    "term": "Bold",
+    "context": "Bold",
+    "reference": "Modules/ActionBar.qml:240, Modules/ActionBar.qml:437, Common/Shortcuts.qml:265, Modules/Editor/EditorPane.qml:69",
+    "comment": "formatting toolbar button | shortcut description"
+  },
+  {
+    "term": "Bottom",
+    "context": "Bottom",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1186, Modules/Editor/FormatToolbar.qml:43",
+    "comment": "formatting toolbar placement menu item | formatting toolbar position"
   },
   {
     "term": "Built-in",
     "context": "Built-in",
-    "reference": "Modules/SettingsView.qml:328",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:660",
     "comment": "interface font source"
+  },
+  {
+    "term": "Bulleted list",
+    "context": "Bulleted list",
+    "reference": "Modules/ActionBar.qml:279, Modules/ActionBar.qml:484, Modules/Editor/EditorPane.qml:97",
+    "comment": "formatting toolbar button"
   },
   {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "Modules/Dialogs/PromptDialog.qml:53, Modules/Dialogs/InputDialog.qml:57",
+    "reference": "Modules/Dialogs/InputDialog.qml:57, Modules/Dialogs/PromptDialog.qml:53",
     "comment": "dialog button to cancel"
   },
   {
     "term": "Cannot Save in %1",
     "context": "Cannot Save in %1",
-    "reference": "Services/Documents.qml:681",
+    "reference": "Services/Documents.qml:687",
     "comment": "dialog title; %1 is a text encoding"
   },
   {
@@ -320,788 +410,992 @@
   {
     "term": "Cannot open %1.",
     "context": "Cannot open %1.",
-    "reference": "Services/Documents.qml:384",
+    "reference": "Services/Documents.qml:389",
     "comment": "error opening a file; %1 is a file name"
   },
   {
     "term": "Cannot read %1.",
     "context": "Cannot read %1.",
-    "reference": "Services/Documents.qml:382",
+    "reference": "Services/Documents.qml:387",
     "comment": "error opening a file; %1 is a file name"
+  },
+  {
+    "term": "Cards",
+    "context": "Cards",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:329",
+    "comment": "surface role"
   },
   {
     "term": "Change Case",
     "context": "Change Case",
-    "reference": "Modules/Editor/SpellMenu.qml:250",
+    "reference": "Modules/Editor/SpellMenu.qml:252",
     "comment": "editor context menu, submenu"
   },
   {
     "term": "Change Color",
     "context": "Change Color",
-    "reference": "Modules/Settings/HighlightPage.qml:151",
+    "reference": "Modules/Settings/HighlightPage.qml:153",
     "comment": "tooltip on a syntax color swatch"
   },
   {
     "term": "Changes and Errors",
     "context": "Changes and Errors",
-    "reference": "Modules/Settings/HighlightPage.qml:28",
+    "reference": "Modules/Settings/HighlightPage.qml:29",
     "comment": "syntax color group"
   },
   {
     "term": "Check Spelling",
     "context": "Check Spelling",
-    "reference": "Modules/SettingsView.qml:719",
+    "reference": "Modules/SettingsView.qml:185, Modules/SettingsView.qml:1282",
     "comment": "setting name"
   },
   {
     "term": "Check String Literals",
     "context": "Check String Literals",
-    "reference": "Modules/SettingsView.qml:736",
+    "reference": "Modules/SettingsView.qml:185, Modules/SettingsView.qml:1301",
     "comment": "setting name"
+  },
+  {
+    "term": "Check quoted strings in code",
+    "context": "Check quoted strings in code",
+    "reference": "Modules/SettingsView.qml:185, Modules/SettingsView.qml:1303",
+    "comment": "setting description"
+  },
+  {
+    "term": "Chip",
+    "context": "Chip",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:333",
+    "comment": "surface role"
+  },
+  {
+    "term": "Classic",
+    "context": "Classic",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:728",
+    "comment": "interface style option"
+  },
+  {
+    "term": "Classic uses uniform corners and simpler controls",
+    "context": "Classic uses uniform corners and simpler controls",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:727",
+    "comment": "interface style setting description"
   },
   {
     "term": "Clear Recent",
     "context": "Clear Recent",
-    "reference": "Modules/MainWindow.qml:763",
+    "reference": "Modules/MainWindow.qml:1239",
     "comment": "menu item that forgets the recent files"
   },
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Modules/TabStrip.qml:355, Modules/Editor/FindBar.qml:340",
-    "comment": "find bar button | tab menu item"
+    "reference": "Modules/MainWindow.qml:729, Modules/MainWindow.qml:1164, Modules/TabStrip.qml:51, Modules/Editor/FindBar.qml:379",
+    "comment": "find bar button | grab handle menu item that closes the window | side panel button | tab menu item"
   },
   {
     "term": "Close Others",
     "context": "Close Others",
-    "reference": "Modules/TabStrip.qml:367",
+    "reference": "Modules/TabStrip.qml:63",
     "comment": "tab menu item"
   },
   {
     "term": "Close Settings",
     "context": "Close Settings",
-    "reference": "Modules/SettingsView.qml:173",
+    "reference": "Modules/SettingsView.qml:391",
     "comment": "tooltip on the button leaving settings"
   },
   {
-    "term": "Close Tab",
-    "context": "Close Tab",
-    "reference": "Modules/TabStrip.qml:288",
-    "comment": "tooltip on the button closing a tab"
+    "term": "Close Window",
+    "context": "Close Window",
+    "reference": "Services/Documents.qml:926",
+    "comment": "button that closes a window and keeps its unsaved changes as drafts"
+  },
+  {
+    "term": "Close Window With Unsaved Changes?",
+    "context": "Close Window With Unsaved Changes?",
+    "reference": "Services/Documents.qml:922",
+    "comment": "dialog title"
   },
   {
     "term": "Close tab",
     "context": "Close tab",
-    "reference": "Common/Shortcuts.qml:81",
+    "reference": "Common/Shortcuts.qml:91",
     "comment": "shortcut description"
   },
   {
     "term": "Close to the Right",
     "context": "Close to the Right",
-    "reference": "Modules/TabStrip.qml:378",
+    "reference": "Modules/TabStrip.qml:74",
     "comment": "tab menu item"
+  },
+  {
+    "term": "Close window",
+    "context": "Close window",
+    "reference": "Common/Shortcuts.qml:84",
+    "comment": "shortcut description; follows the close behavior setting, so it may keep the editor running in the background"
   },
   {
     "term": "Closing the Window",
     "context": "Closing the Window",
-    "reference": "Modules/SettingsView.qml:678",
+    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1240",
     "comment": "setting name"
   },
   {
     "term": "Code",
     "context": "Code",
-    "reference": "Modules/Settings/HighlightPage.qml:20",
-    "comment": "syntax color group"
+    "reference": "Modules/ActionBar.qml:304, Modules/ActionBar.qml:512, Modules/Editor/EditorPane.qml:112, Modules/Settings/HighlightPage.qml:21",
+    "comment": "formatting toolbar button | syntax color group"
   },
   {
     "term": "Color",
     "context": "Color",
-    "reference": "Modules/SettingsView.qml:526",
+    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1026",
     "comment": "focus ring color setting name"
+  },
+  {
+    "term": "Color Source",
+    "context": "Color Source",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:597",
+    "comment": "setting name"
   },
   {
     "term": "Color for %1",
     "context": "Color for %1",
-    "reference": "Modules/MainWindow.qml:119",
-    "comment": "dialog title; %1 is a syntax role such as keyword"
-  },
-  {
-    "term": "Colors",
-    "context": "Colors",
-    "reference": "Modules/SettingsView.qml:293, Modules/SettingsView.qml:304",
-    "comment": "setting name | settings section"
-  },
-  {
-    "term": "Colors follow the theme until you change them.",
-    "context": "Colors follow the theme until you change them.",
-    "reference": "Modules/Settings/HighlightPage.qml:96",
-    "comment": "setting description"
+    "reference": "Modules/MainWindow.qml:208, Modules/SettingsWindow.qml:28",
+    "comment": "dialog title; %1 is a syntax or surface role"
   },
   {
     "term": "Comfortable",
     "context": "Comfortable",
-    "reference": "Modules/SettingsView.qml:380",
+    "reference": "Modules/SettingsView.qml:986",
     "comment": "interface density"
   },
   {
     "term": "Comment",
     "context": "Comment",
-    "reference": "Modules/Settings/HighlightPage.qml:66",
+    "reference": "Modules/Settings/HighlightPage.qml:67",
     "comment": "syntax role"
+  },
+  {
+    "term": "Community",
+    "context": "Community",
+    "reference": "Modules/Settings/AboutPage.qml:77",
+    "comment": "about page card title, chat and community links"
   },
   {
     "term": "Compact",
     "context": "Compact",
-    "reference": "Modules/SettingsView.qml:380",
+    "reference": "Modules/SettingsView.qml:986",
     "comment": "interface density"
+  },
+  {
+    "term": "Compositor Title Bars",
+    "context": "Compositor Title Bars",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:778",
+    "comment": "setting name; on lets the compositor decorate the window instead of the editor"
+  },
+  {
+    "term": "Connected",
+    "context": "Connected",
+    "reference": "Modules/Settings/AboutPage.qml:134",
+    "comment": "about page daemon status value"
   },
   {
     "term": "Constant",
     "context": "Constant",
-    "reference": "Modules/Settings/HighlightPage.qml:42",
+    "reference": "Modules/Settings/HighlightPage.qml:43",
     "comment": "syntax role"
+  },
+  {
+    "term": "Converts on the next save",
+    "context": "Converts on the next save",
+    "reference": "Modules/PropertiesSheet.qml:91",
+    "comment": "properties sheet note under line endings picked for an unsaved document"
   },
   {
     "term": "Copy",
     "context": "Copy",
-    "reference": "Modules/Editor/SpellMenu.qml:221",
+    "reference": "Modules/Editor/MarkdownPreview.qml:198, Modules/Editor/SpellMenu.qml:223",
     "comment": "edit menu action"
   },
   {
     "term": "Copy All",
     "context": "Copy All",
-    "reference": "Modules/MainWindow.qml:587",
+    "reference": "Modules/MainWindow.qml:917",
     "comment": "window menu item that copies the whole document"
   },
   {
     "term": "Copy HTML",
     "context": "Copy HTML",
-    "reference": "Modules/Editor/MarkdownPreview.qml:131",
-    "comment": "markdown preview button"
+    "reference": "Modules/Editor/MarkdownPreview.qml:208",
+    "comment": "markdown preview context menu action"
   },
   {
     "term": "Copy Path",
     "context": "Copy Path",
-    "reference": "Modules/TabStrip.qml:402, Modules/StatusBar.qml:246",
+    "reference": "Modules/PropertiesSheet.qml:134, Modules/TabStrip.qml:98",
     "comment": "tab menu item | tooltip on the status bar path"
   },
   {
-    "term": "Copy Text",
-    "context": "Copy Text",
-    "reference": "Modules/Editor/MarkdownPreview.qml:123",
-    "comment": "markdown preview button"
+    "term": "Copy tabs and settings from DMS notepad",
+    "context": "Copy tabs and settings from DMS notepad",
+    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1254",
+    "comment": "setting description"
   },
   {
     "term": "Copy the line",
     "context": "Copy the line",
-    "reference": "Common/Shortcuts.qml:414",
+    "reference": "Common/Shortcuts.qml:464",
     "comment": "shortcut description, Vim keys"
-  },
-  {
-    "term": "Copy the tabs and settings of the DMS notepad.",
-    "context": "Copy the tabs and settings of the DMS notepad.",
-    "reference": "Modules/SettingsView.qml:691",
-    "comment": "setting description"
   },
   {
     "term": "Copy the whole document",
     "context": "Copy the whole document",
-    "reference": "Common/Shortcuts.qml:189",
+    "reference": "Common/Shortcuts.qml:199",
     "comment": "shortcut description"
   },
   {
     "term": "Copy, delete, change or indent the selection",
     "context": "Copy, delete, change or indent the selection",
-    "reference": "Common/Shortcuts.qml:450",
+    "reference": "Common/Shortcuts.qml:500",
     "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Coral",
     "context": "Coral",
-    "reference": "Modules/SettingsView.qml:146",
+    "reference": "Modules/SettingsView.qml:315",
     "comment": "color palette name"
+  },
+  {
+    "term": "Core",
+    "context": "Core",
+    "reference": "Modules/Settings/AboutPage.qml:117",
+    "comment": "about page section header for the backend process"
   },
   {
     "term": "Corner Rounding",
     "context": "Corner Rounding",
-    "reference": "Modules/SettingsView.qml:363",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:745",
     "comment": "setting name"
   },
   {
     "term": "Could not import DMS notes.",
     "context": "Could not import DMS notes.",
-    "reference": "Services/Documents.qml:1015",
+    "reference": "Services/Documents.qml:1109",
+    "comment": "error"
+  },
+  {
+    "term": "Could not move the window to the scratchpad.",
+    "context": "Could not move the window to the scratchpad.",
+    "reference": "Modules/MainWindow.qml:158",
     "comment": "error"
   },
   {
     "term": "Could not save %1.",
     "context": "Could not save %1.",
-    "reference": "Services/Documents.qml:709",
+    "reference": "Services/Documents.qml:715",
     "comment": "error saving a file; %1 is a file name"
   },
   {
     "term": "Could not save %1. Try again.",
     "context": "Could not save %1. Try again.",
-    "reference": "Services/Documents.qml:697",
+    "reference": "Services/Documents.qml:703",
     "comment": "error saving a file; %1 is a file name"
   },
   {
     "term": "Count Words",
     "context": "Count Words",
-    "reference": "Modules/StatusBar.qml:222",
+    "reference": "Modules/StatusBar.qml:315",
     "comment": "tooltip on the status bar counts"
   },
   {
     "term": "Curves",
     "context": "Curves",
-    "reference": "Modules/SettingsView.qml:393",
+    "reference": "Modules/SettingsView.qml:696",
     "comment": "text rendering method"
   },
   {
     "term": "Custom Colors",
     "context": "Custom Colors",
-    "reference": "Modules/Settings/HighlightPage.qml:95",
+    "reference": "Modules/SettingsView.qml:181, Modules/Settings/HighlightPage.qml:97",
     "comment": "setting name"
   },
   {
     "term": "Cut",
     "context": "Cut",
-    "reference": "Modules/Editor/SpellMenu.qml:214",
+    "reference": "Modules/Editor/SpellMenu.qml:216",
     "comment": "edit menu action"
   },
   {
     "term": "Cyan",
     "context": "Cyan",
-    "reference": "Modules/SettingsView.qml:140",
+    "reference": "Modules/SettingsView.qml:309",
     "comment": "color palette name"
   },
   {
     "term": "Cycle the Markdown preview",
     "context": "Cycle the Markdown preview",
-    "reference": "Common/Shortcuts.qml:293",
+    "reference": "Common/Shortcuts.qml:331",
     "comment": "shortcut description"
   },
   {
     "term": "DMS Notes",
     "context": "DMS Notes",
-    "reference": "Modules/SettingsView.qml:690",
+    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1253",
     "comment": "setting name"
   },
   {
     "term": "Dark",
     "context": "Dark",
-    "reference": "Modules/SettingsView.qml:297",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:590",
     "comment": "theme mode"
   },
   {
     "term": "Default",
     "context": "Default",
-    "reference": "Modules/SettingsView.qml:402, Modules/SettingsView.qml:574",
+    "reference": "Modules/SettingsView.qml:706, Modules/SettingsView.qml:1079",
     "comment": "font family entry that follows the theme | text rendering quality"
+  },
+  {
+    "term": "Default view for Markdown files",
+    "context": "Default view for Markdown files",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1160",
+    "comment": "setting description"
   },
   {
     "term": "Delete Line",
     "context": "Delete Line",
-    "reference": "Modules/MainWindow.qml:787",
+    "reference": "Modules/MainWindow.qml:1263",
     "comment": "window menu item"
   },
   {
     "term": "Delete Lines",
     "context": "Delete Lines",
-    "reference": "Modules/Editor/SpellMenu.qml:40",
+    "reference": "Modules/Editor/SpellMenu.qml:42",
     "comment": "editor context menu action"
   },
   {
     "term": "Delete line",
     "context": "Delete line",
-    "reference": "Common/Shortcuts.qml:210",
+    "reference": "Common/Shortcuts.qml:220",
     "comment": "shortcut description"
   },
   {
     "term": "Delete the character",
     "context": "Delete the character",
-    "reference": "Common/Shortcuts.qml:405",
+    "reference": "Common/Shortcuts.qml:455",
     "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Deleted Line",
     "context": "Deleted Line",
-    "reference": "Modules/Settings/HighlightPage.qml:76",
+    "reference": "Modules/Settings/HighlightPage.qml:77",
     "comment": "syntax role"
   },
   {
     "term": "Dense",
     "context": "Dense",
-    "reference": "Modules/SettingsView.qml:380",
+    "reference": "Modules/SettingsView.qml:986",
     "comment": "interface density"
   },
   {
-    "term": "Density",
-    "context": "Density",
-    "reference": "Modules/SettingsView.qml:375",
-    "comment": "settings section"
+    "term": "Detected: %1",
+    "context": "Detected: %1",
+    "reference": "Modules/PropertiesSheet.qml:104",
+    "comment": "properties sheet note under an automatic language mode; %1 is a language"
+  },
+  {
+    "term": "Disabled while Reduce Motion is on",
+    "context": "Disabled while Reduce Motion is on",
+    "reference": "Modules/SettingsView.qml:860",
+    "comment": "motion settings note when reduce motion is active"
   },
   {
     "term": "Discard Changes",
     "context": "Discard Changes",
-    "reference": "Services/Documents.qml:493",
+    "reference": "Services/Documents.qml:499",
     "comment": "button that drops unsaved edits and reloads the file"
   },
   {
     "term": "Discard Changes…",
     "context": "Discard Changes…",
-    "reference": "Modules/MainWindow.qml:630",
+    "reference": "Modules/MainWindow.qml:954",
     "comment": "window menu item that reloads the file and drops unsaved edits"
   },
   {
     "term": "Discard Unsaved Changes?",
     "context": "Discard Unsaved Changes?",
-    "reference": "Services/Documents.qml:489, Services/Documents.qml:743, Services/Documents.qml:853",
+    "reference": "Services/Documents.qml:495, Services/Documents.qml:763, Services/Documents.qml:892",
     "comment": "dialog title"
   },
   {
     "term": "Discard and Quit",
     "context": "Discard and Quit",
-    "reference": "Services/Documents.qml:857",
+    "reference": "Services/Documents.qml:896",
     "comment": "button that quits and drops unsaved changes"
   },
   {
     "term": "Dismiss",
     "context": "Dismiss",
-    "reference": "Modules/ConflictBanner.qml:123, Modules/Dialogs/Toast.qml:96",
+    "reference": "Modules/ConflictBanner.qml:143, Modules/Dialogs/Toast.qml:96",
     "comment": "tooltip on a button that hides a banner"
   },
   {
     "term": "Distance Field",
     "context": "Distance Field",
-    "reference": "Modules/SettingsView.qml:393",
+    "reference": "Modules/SettingsView.qml:696",
     "comment": "text rendering method"
+  },
+  {
+    "term": "Docs",
+    "context": "Docs",
+    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:61",
+    "comment": "about page resource button"
   },
   {
     "term": "Don't Save",
     "context": "Don't Save",
-    "reference": "Modules/MainWindow.qml:294",
+    "reference": "Modules/MainWindow.qml:422",
     "comment": "button that closes a tab and drops its changes"
   },
   {
     "term": "Duplicate",
     "context": "Duplicate",
-    "reference": "Modules/Editor/SpellMenu.qml:32",
+    "reference": "Modules/Editor/SpellMenu.qml:34",
     "comment": "editor context menu, duplicate the line or selection"
   },
   {
     "term": "Duplicate Line",
     "context": "Duplicate Line",
-    "reference": "Modules/MainWindow.qml:779",
+    "reference": "Modules/MainWindow.qml:1255",
     "comment": "window menu item"
   },
   {
     "term": "Duplicate line",
     "context": "Duplicate line",
-    "reference": "Common/Shortcuts.qml:218",
+    "reference": "Common/Shortcuts.qml:228",
     "comment": "shortcut description"
   },
   {
     "term": "Duration",
     "context": "Duration",
-    "reference": "Modules/SettingsView.qml:470",
+    "reference": "Modules/SettingsView.qml:165, Modules/SettingsView.qml:940",
     "comment": "animation duration setting name"
-  },
-  {
-    "term": "Dux Edit",
-    "context": "Dux Edit",
-    "reference": "Modules/MainWindow.qml:243",
-    "comment": "application name"
   },
   {
     "term": "Dux Edit could not complete the request.",
     "context": "Dux Edit could not complete the request.",
-    "reference": "Services/Documents.qml:595",
+    "reference": "Services/Documents.qml:601",
     "comment": "error when the backend refused a request"
   },
   {
     "term": "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.",
     "context": "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.",
-    "reference": "Services/Documents.qml:1000",
+    "reference": "Services/Documents.qml:1094",
     "comment": "dialog message; %1 is a count"
   },
   {
     "term": "Dux Edit lost the connection to its core.",
     "context": "Dux Edit lost the connection to its core.",
-    "reference": "Services/Documents.qml:593",
+    "reference": "Services/Documents.qml:599",
     "comment": "error when the backend process is unreachable"
   },
   {
     "term": "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.",
     "context": "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.",
-    "reference": "shell.qml:44",
+    "reference": "shell.qml:45",
     "comment": "error when the window is closed while nothing can be saved"
   },
   {
     "term": "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.",
     "context": "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.",
-    "reference": "Modules/MainWindow.qml:444",
+    "reference": "Modules/MainWindow.qml:631",
     "comment": "banner shown when the backend process died"
-  },
-  {
-    "term": "Dux Shell",
-    "context": "Dux Shell",
-    "reference": "Modules/SettingsView.qml:306",
-    "comment": "color source"
-  },
-  {
-    "term": "Dux Shell colors are used when the shell publishes them.",
-    "context": "Dux Shell colors are used when the shell publishes them.",
-    "reference": "Modules/SettingsView.qml:305",
-    "comment": "setting description"
   },
   {
     "term": "Edit",
     "context": "Edit",
-    "reference": "Common/Shortcuts.qml:22",
-    "comment": "shortcut group"
+    "reference": "Modules/MainWindow.qml:35, Common/Shortcuts.qml:22",
+    "comment": "Markdown view showing only the editor | shortcut group"
   },
   {
     "term": "Edit Anyway",
     "context": "Edit Anyway",
-    "reference": "Modules/ConflictBanner.qml:89",
+    "reference": "Modules/ConflictBanner.qml:109",
     "comment": "banner button that allows editing a file the user cannot write"
   },
   {
     "term": "Editor",
     "context": "Editor",
-    "reference": "Modules/SettingsView.qml:43",
-    "comment": "settings category"
+    "reference": "Modules/MainWindow.qml:369, Modules/SettingsView.qml:105, Modules/Settings/AboutPage.qml:47",
+    "comment": "main window title | settings category"
+  },
+  {
+    "term": "Editor Settings",
+    "context": "Editor Settings",
+    "reference": "Modules/SettingsWindow.qml:52",
+    "comment": "settings window title"
   },
   {
     "term": "Emphasis",
     "context": "Emphasis",
-    "reference": "Modules/Settings/HighlightPage.qml:70",
+    "reference": "Modules/Settings/HighlightPage.qml:71",
     "comment": "syntax role"
   },
   {
     "term": "Encoding",
     "context": "Encoding",
-    "reference": "Modules/StatusBar.qml:320",
-    "comment": "tooltip on the status bar encoding"
+    "reference": "Modules/PropertiesSheet.qml:51",
+    "comment": "properties sheet row"
   },
   {
     "term": "Error",
     "context": "Error",
-    "reference": "Modules/Settings/HighlightPage.qml:78",
+    "reference": "Modules/Settings/HighlightPage.qml:79",
     "comment": "syntax role"
   },
   {
     "term": "Escape Sequence",
     "context": "Escape Sequence",
-    "reference": "Modules/Settings/HighlightPage.qml:56",
+    "reference": "Modules/Settings/HighlightPage.qml:57",
     "comment": "syntax role"
   },
   {
     "term": "Every shortcut, searchable",
     "context": "Every shortcut, searchable",
-    "reference": "Modules/SettingsView.qml:74",
+    "reference": "Modules/SettingsView.qml:141",
     "comment": "settings category description"
   },
   {
-    "term": "Fades the edges of lists that scroll.",
-    "context": "Fades the edges of lists that scroll.",
-    "reference": "Modules/SettingsView.qml:546",
+    "term": "Expressive",
+    "context": "Expressive",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:728",
+    "comment": "interface style option"
+  },
+  {
+    "term": "Fade scrollable list edges",
+    "context": "Fade scrollable list edges",
+    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1049",
+    "comment": "setting description"
+  },
+  {
+    "term": "Fallback for Auto",
+    "context": "Fallback for Auto",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:619",
     "comment": "setting description"
   },
   {
     "term": "Files",
     "context": "Files",
-    "reference": "Modules/SettingsView.qml:49, Common/Shortcuts.qml:14",
+    "reference": "Modules/SettingsView.qml:112, Common/Shortcuts.qml:14",
     "comment": "settings category | shortcut group"
   },
   {
     "term": "Find",
     "context": "Find",
-    "reference": "Modules/MainWindow.qml:639, Common/Shortcuts.qml:254, Modules/Editor/FindBar.qml:276",
-    "comment": "find bar placeholder | shortcut description | window menu item"
+    "reference": "Modules/MainWindow.qml:963, Common/Shortcuts.qml:292, Modules/Editor/FormatToolbar.qml:353, Modules/Editor/FindBar.qml:310",
+    "comment": "find bar placeholder | formatting toolbar button | shortcut description | window menu item"
   },
   {
     "term": "Find and Navigate",
     "context": "Find and Navigate",
-    "reference": "Common/Shortcuts.qml:30",
+    "reference": "Common/Shortcuts.qml:34",
     "comment": "shortcut group"
+  },
+  {
+    "term": "Find button on the floating formatting toolbar",
+    "context": "Find button on the floating formatting toolbar",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1195",
+    "comment": "setting description"
   },
   {
     "term": "Find next",
     "context": "Find next",
-    "reference": "Common/Shortcuts.qml:267",
+    "reference": "Common/Shortcuts.qml:305",
     "comment": "shortcut description"
   },
   {
     "term": "Find previous",
     "context": "Find previous",
-    "reference": "Common/Shortcuts.qml:274",
+    "reference": "Common/Shortcuts.qml:312",
     "comment": "shortcut description"
   },
   {
     "term": "First or last line, or the line numbered before it",
     "context": "First or last line, or the line numbered before it",
-    "reference": "Common/Shortcuts.qml:387",
+    "reference": "Common/Shortcuts.qml:437",
     "comment": "shortcut description, Vim keys"
+  },
+  {
+    "term": "Float Formatting Toolbar",
+    "context": "Float Formatting Toolbar",
+    "reference": "Modules/MainWindow.qml:1033",
+    "comment": "window menu item that separates the formatting toolbar into a floating bar"
   },
   {
     "term": "Focus Ring",
     "context": "Focus Ring",
-    "reference": "Modules/SettingsView.qml:502, Modules/SettingsView.qml:505",
+    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1002, Modules/SettingsView.qml:1005",
     "comment": "setting name | settings section"
+  },
+  {
+    "term": "Follow %1 colors when available",
+    "context": "Follow %1 colors when available",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:599",
+    "comment": "color source description, %1 is Dux Shell"
   },
   {
     "term": "Follow System",
     "context": "Follow System",
-    "reference": "Modules/SettingsView.qml:297, Modules/SettingsView.qml:729",
-    "comment": "spellcheck language | theme mode"
+    "reference": "Modules/SettingsView.qml:1294",
+    "comment": "spellcheck language"
+  },
+  {
+    "term": "Follows the theme until customized",
+    "context": "Follows the theme until customized",
+    "reference": "Modules/SettingsView.qml:181, Modules/Settings/HighlightPage.qml:98",
+    "comment": "setting description"
   },
   {
     "term": "Font",
     "context": "Font",
-    "reference": "Modules/SettingsView.qml:563",
+    "reference": "Modules/SettingsView.qml:1066",
     "comment": "settings section"
   },
   {
     "term": "Font Family",
     "context": "Font Family",
-    "reference": "Modules/SettingsView.qml:572",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1076",
     "comment": "setting name"
   },
   {
     "term": "Font Scale",
     "context": "Font Scale",
-    "reference": "Modules/SettingsView.qml:348",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:679",
     "comment": "setting name"
   },
   {
     "term": "Font Size",
     "context": "Font Size",
-    "reference": "Modules/SettingsView.qml:581",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1086",
     "comment": "setting name"
   },
   {
     "term": "Font Weight",
     "context": "Font Weight",
-    "reference": "Modules/SettingsView.qml:336",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:668",
     "comment": "setting name"
   },
   {
-    "term": "Font, line numbers, wrapping and indentation",
-    "context": "Font, line numbers, wrapping and indentation",
-    "reference": "Modules/SettingsView.qml:44",
+    "term": "Font, wrapping and Markdown",
+    "context": "Font, wrapping and Markdown",
+    "reference": "Modules/SettingsView.qml:106",
     "comment": "settings category description"
   },
   {
     "term": "Foreground Layers",
     "context": "Foreground Layers",
-    "reference": "Modules/SettingsView.qml:433",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:815",
     "comment": "setting name"
+  },
+  {
+    "term": "Formatting Toolbar",
+    "context": "Formatting Toolbar",
+    "reference": "Modules/MainWindow.qml:1025, Modules/SettingsView.qml:173, Modules/SettingsView.qml:1168",
+    "comment": "setting name | window menu item that shows or hides the formatting toolbar"
+  },
+  {
+    "term": "Formatting Toolbar in Simple Mode",
+    "context": "Formatting Toolbar in Simple Mode",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1176",
+    "comment": "setting name"
+  },
+  {
+    "term": "Formatting buttons for Markdown and drafts",
+    "context": "Formatting buttons for Markdown and drafts",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1170",
+    "comment": "setting description"
   },
   {
     "term": "Full Screen",
     "context": "Full Screen",
-    "reference": "Modules/MainWindow.qml:685",
+    "reference": "Modules/MainWindow.qml:1057, Modules/MainWindow.qml:1157",
     "comment": "window menu item"
   },
   {
     "term": "Full screen",
     "context": "Full screen",
-    "reference": "Common/Shortcuts.qml:299",
+    "reference": "Common/Shortcuts.qml:349",
     "comment": "shortcut description"
   },
   {
     "term": "Function",
     "context": "Function",
-    "reference": "Modules/Settings/HighlightPage.qml:44",
+    "reference": "Modules/Settings/HighlightPage.qml:45",
     "comment": "syntax role"
+  },
+  {
+    "term": "General",
+    "context": "General",
+    "reference": "Modules/SettingsView.qml:974",
+    "comment": "settings section"
   },
   {
     "term": "Go",
     "context": "Go",
-    "reference": "Modules/MainWindow.qml:97",
+    "reference": "Modules/MainWindow.qml:186",
     "comment": "button that moves the cursor to a line"
   },
   {
     "term": "Go to Line",
     "context": "Go to Line",
-    "reference": "Modules/MainWindow.qml:99",
+    "reference": "Modules/MainWindow.qml:188",
     "comment": "dialog title"
   },
   {
     "term": "Go to Line…",
     "context": "Go to Line…",
-    "reference": "Modules/MainWindow.qml:655",
+    "reference": "Modules/MainWindow.qml:979",
     "comment": "window menu item"
   },
   {
     "term": "Go to line",
     "context": "Go to line",
-    "reference": "Common/Shortcuts.qml:281",
+    "reference": "Common/Shortcuts.qml:319",
     "comment": "shortcut description"
   },
   {
     "term": "Go to tab 1 to 8",
     "context": "Go to tab 1 to 8",
-    "reference": "Common/Shortcuts.qml:121",
+    "reference": "Common/Shortcuts.qml:131",
     "comment": "shortcut description"
   },
   {
     "term": "Go to the first character of the line, then its start",
     "context": "Go to the first character of the line, then its start",
-    "reference": "Common/Shortcuts.qml:203",
+    "reference": "Common/Shortcuts.qml:213",
     "comment": "shortcut description"
   },
   {
     "term": "Go to the last tab",
     "context": "Go to the last tab",
-    "reference": "Common/Shortcuts.qml:167",
+    "reference": "Common/Shortcuts.qml:177",
     "comment": "shortcut description"
   },
   {
     "term": "Green",
     "context": "Green",
-    "reference": "Modules/SettingsView.qml:134",
+    "reference": "Modules/SettingsView.qml:303",
     "comment": "color palette name"
   },
   {
     "term": "HTML copied",
     "context": "HTML copied",
-    "reference": "Modules/Editor/MarkdownPreview.qml:135",
+    "reference": "Modules/Editor/MarkdownPreview.qml:100",
     "comment": "toast after copying the preview HTML"
+  },
+  {
+    "term": "Handle",
+    "context": "Handle",
+    "reference": "Modules/SettingsView.qml:161",
+    "comment": "window layout: a thin drag handle replaces the title row"
   },
   {
     "term": "Heading",
     "context": "Heading",
-    "reference": "Modules/Settings/HighlightPage.qml:68",
-    "comment": "syntax role"
+    "reference": "Modules/ActionBar.qml:272, Modules/ActionBar.qml:476, Modules/Editor/EditorPane.qml:92, Modules/Settings/HighlightPage.qml:69",
+    "comment": "formatting toolbar button | syntax role"
+  },
+  {
+    "term": "Hidden",
+    "context": "Hidden",
+    "reference": "Modules/SettingsView.qml:161",
+    "comment": "window layout: no title area at all"
+  },
+  {
+    "term": "Hide",
+    "context": "Hide",
+    "reference": "Modules/Editor/FormatToolbar.qml:391",
+    "comment": "formatting toolbar placement menu item, turns the toolbar off"
+  },
+  {
+    "term": "Hide Formatting Tools",
+    "context": "Hide Formatting Tools",
+    "reference": "Modules/ActionBar.qml:203",
+    "comment": "tooltip on the toolbar chevron that folds the formatting buttons away"
   },
   {
     "term": "High",
     "context": "High",
-    "reference": "Modules/SettingsView.qml:402",
+    "reference": "Modules/SettingsView.qml:706",
     "comment": "text rendering quality"
   },
   {
     "term": "Highlight Anyway",
     "context": "Highlight Anyway",
-    "reference": "Modules/StatusBar.qml:282",
+    "reference": "Modules/StatusBar.qml:391",
     "comment": "status bar button that highlights a large file"
   },
   {
     "term": "Highlight Current Line",
     "context": "Highlight Current Line",
-    "reference": "Modules/SettingsView.qml:599",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1106",
     "comment": "setting name"
   },
   {
     "term": "Highlighting",
     "context": "Highlighting",
-    "reference": "Modules/SettingsView.qml:55",
+    "reference": "Modules/SettingsView.qml:119",
     "comment": "settings category"
   },
   {
     "term": "Highlighting off for large files",
     "context": "Highlighting off for large files",
-    "reference": "Modules/StatusBar.qml:277",
+    "reference": "Modules/StatusBar.qml:386, Modules/StatusBar.qml:393",
     "comment": "status bar notice"
   },
   {
-    "term": "How a Markdown document opens.",
-    "context": "How a Markdown document opens.",
-    "reference": "Modules/SettingsView.qml:648",
-    "comment": "setting description"
-  },
-  {
-    "term": "How interface text is drawn. Document text is not affected.",
-    "context": "How interface text is drawn. Document text is not affected.",
-    "reference": "Modules/SettingsView.qml:392",
-    "comment": "setting description"
+    "term": "Host",
+    "context": "Host",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:325",
+    "comment": "surface role"
   },
   {
     "term": "INSERT",
     "context": "INSERT",
-    "reference": "Modules/StatusBar.qml:33",
+    "reference": "Modules/StatusBar.qml:32",
     "comment": "status bar marker for the Vim insert mode; keep it short"
   },
   {
     "term": "Ignore",
     "context": "Ignore",
-    "reference": "Modules/Editor/SpellMenu.qml:184",
+    "reference": "Modules/Editor/SpellMenu.qml:186",
     "comment": "spelling menu action, for this session"
+  },
+  {
+    "term": "Image",
+    "context": "Image",
+    "reference": "Modules/ActionBar.qml:318, Modules/ActionBar.qml:529, Modules/Editor/EditorPane.qml:123",
+    "comment": "formatting toolbar button"
   },
   {
     "term": "Import",
     "context": "Import",
-    "reference": "Modules/SettingsView.qml:687, Modules/SettingsView.qml:694, Services/Documents.qml:1003",
+    "reference": "Modules/SettingsView.qml:1250, Modules/SettingsView.qml:1257, Services/Documents.qml:1097",
     "comment": "button that imports DMS notes | settings section"
   },
   {
     "term": "Import DMS Notes?",
     "context": "Import DMS Notes?",
-    "reference": "Services/Documents.qml:999",
+    "reference": "Services/Documents.qml:1093",
     "comment": "dialog title"
   },
   {
     "term": "Imported %1 DMS notes.",
     "context": "Imported %1 DMS notes.",
-    "reference": "Services/Documents.qml:1052",
+    "reference": "Services/Documents.qml:1147",
     "comment": "notice; %1 is a count"
+  },
+  {
+    "term": "In Toolbar",
+    "context": "In Toolbar",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1186, Modules/Editor/FormatToolbar.qml:33",
+    "comment": "formatting toolbar placement menu item | formatting toolbar position"
   },
   {
     "term": "Indent",
     "context": "Indent",
-    "reference": "Modules/Editor/SpellMenu.qml:64",
+    "reference": "Modules/Editor/SpellMenu.qml:66",
     "comment": "editor context menu action"
   },
   {
     "term": "Indent or unindent the line",
     "context": "Indent or unindent the line",
-    "reference": "Common/Shortcuts.qml:432",
+    "reference": "Common/Shortcuts.qml:482",
     "comment": "shortcut description, Vim keys"
+  },
+  {
+    "term": "Inline",
+    "context": "Inline",
+    "reference": "Modules/SettingsView.qml:161",
+    "comment": "settings location option showing settings inside the app window"
   },
   {
     "term": "Inline Code",
     "context": "Inline Code",
-    "reference": "Modules/Settings/HighlightPage.qml:82",
+    "reference": "Modules/Settings/HighlightPage.qml:83",
     "comment": "syntax role"
+  },
+  {
+    "term": "Insert Image",
+    "context": "Insert Image",
+    "reference": "Modules/Editor/EditorPane.qml:625",
+    "comment": "file chooser title"
   },
   {
     "term": "Insert Spaces",
     "context": "Insert Spaces",
-    "reference": "Modules/SettingsView.qml:630",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1140",
     "comment": "setting name"
+  },
+  {
+    "term": "Insert a link",
+    "context": "Insert a link",
+    "reference": "Common/Shortcuts.qml:286",
+    "comment": "shortcut description"
   },
   {
     "term": "Inserted Line",
     "context": "Inserted Line",
-    "reference": "Modules/Settings/HighlightPage.qml:74",
+    "reference": "Modules/Settings/HighlightPage.qml:75",
     "comment": "syntax role"
   },
   {
-    "term": "Install hunspell to check spelling.",
-    "context": "Install hunspell to check spelling.",
-    "reference": "Modules/SettingsView.qml:720",
+    "term": "Install hunspell to check spelling",
+    "context": "Install hunspell to check spelling",
+    "reference": "Modules/SettingsView.qml:1284",
     "comment": "setting description"
   },
   {
-    "term": "Installed plugins and their settings",
-    "context": "Installed plugins and their settings",
-    "reference": "Modules/SettingsView.qml:68",
+    "term": "Installed plugins and settings",
+    "context": "Installed plugins and settings",
+    "reference": "Modules/SettingsView.qml:134",
     "comment": "settings category description"
+  },
+  {
+    "term": "Integrated",
+    "context": "Integrated",
+    "reference": "Modules/SettingsView.qml:161",
+    "comment": "window layout: window buttons sit in the top row"
+  },
+  {
+    "term": "Interface",
+    "context": "Interface",
+    "reference": "Modules/SettingsView.qml:722",
+    "comment": "settings section"
   },
   {
     "term": "Interface Density",
     "context": "Interface Density",
-    "reference": "Modules/SettingsView.qml:378",
+    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:984",
     "comment": "setting name"
   },
   {
     "term": "Interface Font",
     "context": "Interface Font",
-    "reference": "Modules/SettingsView.qml:326",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:657",
     "comment": "setting name"
+  },
+  {
+    "term": "Interface Style",
+    "context": "Interface Style",
+    "reference": "Modules/SettingsView.qml:84",
+    "comment": "settings category"
+  },
+  {
+    "term": "Interface text only",
+    "context": "Interface text only",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:695",
+    "comment": "setting description"
   },
   {
     "term": "Invalid regular expression",
@@ -1110,351 +1404,417 @@
     "comment": "find bar error"
   },
   {
+    "term": "Italic",
+    "context": "Italic",
+    "reference": "Modules/ActionBar.qml:247, Modules/ActionBar.qml:446, Common/Shortcuts.qml:272, Modules/Editor/EditorPane.qml:75",
+    "comment": "formatting toolbar button | shortcut description"
+  },
+  {
     "term": "Join Lines",
     "context": "Join Lines",
-    "reference": "Modules/MainWindow.qml:819, Modules/Editor/SpellMenu.qml:80",
+    "reference": "Modules/MainWindow.qml:1295, Modules/Editor/SpellMenu.qml:82",
     "comment": "editor context menu action | window menu item"
   },
   {
     "term": "Join lines",
     "context": "Join lines",
-    "reference": "Common/Shortcuts.qml:247",
+    "reference": "Common/Shortcuts.qml:257",
     "comment": "shortcut description"
   },
   {
-    "term": "Keep My Edits",
-    "context": "Keep My Edits",
-    "reference": "Modules/ConflictBanner.qml:81",
-    "comment": "conflict banner button that overwrites the file on disk"
-  },
-  {
-    "term": "Keeps It Running in the Background",
-    "context": "Keeps It Running in the Background",
-    "reference": "Modules/SettingsView.qml:679",
+    "term": "Keep Running in Background",
+    "context": "Keep Running in Background",
+    "reference": "Modules/SettingsView.qml:1242",
     "comment": "close behavior"
   },
   {
-    "term": "Keeps the document and panels solid when the window is see-through.",
-    "context": "Keeps the document and panels solid when the window is see-through.",
-    "reference": "Modules/SettingsView.qml:434",
+    "term": "Keep panels solid over a translucent window",
+    "context": "Keep panels solid over a translucent window",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:817",
     "comment": "setting description"
   },
   {
     "term": "Keyboard",
     "context": "Keyboard",
-    "reference": "Modules/SettingsView.qml:638",
+    "reference": "Modules/SettingsView.qml:1149",
     "comment": "settings section"
   },
   {
     "term": "Keyboard Shortcuts",
     "context": "Keyboard Shortcuts",
-    "reference": "Modules/SettingsView.qml:73",
+    "reference": "Modules/SettingsView.qml:140",
     "comment": "settings category"
   },
   {
     "term": "Keyword",
     "context": "Keyword",
-    "reference": "Modules/Settings/HighlightPage.qml:38",
+    "reference": "Modules/Settings/HighlightPage.qml:39",
     "comment": "syntax role"
   },
   {
     "term": "Language",
     "context": "Language",
-    "reference": "Modules/SettingsView.qml:726, Modules/StatusBar.qml:341",
-    "comment": "setting name | tooltip on the status bar language"
+    "reference": "Modules/SettingsView.qml:185, Modules/SettingsView.qml:1290",
+    "comment": "setting name"
+  },
+  {
+    "term": "Language Mode",
+    "context": "Language Mode",
+    "reference": "Modules/PropertiesSheet.qml:103",
+    "comment": "properties sheet row"
   },
   {
     "term": "Language and what gets checked",
     "context": "Language and what gets checked",
-    "reference": "Modules/SettingsView.qml:62",
+    "reference": "Modules/SettingsView.qml:127",
     "comment": "settings category description"
   },
   {
     "term": "Layer Opacity",
     "context": "Layer Opacity",
-    "reference": "Modules/SettingsView.qml:440",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:823",
     "comment": "foreground layer opacity setting name"
   },
   {
-    "term": "Lets the desktop show through the window.",
-    "context": "Lets the desktop show through the window.",
-    "reference": "Modules/SettingsView.qml:422",
-    "comment": "setting description"
+    "term": "Left",
+    "context": "Left",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1186, Modules/Editor/FormatToolbar.qml:48",
+    "comment": "formatting toolbar placement menu item | formatting toolbar position"
+  },
+  {
+    "term": "Library",
+    "context": "Library",
+    "reference": "Modules/Settings/AboutPage.qml:104",
+    "comment": "about page runtime library path"
   },
   {
     "term": "Light",
     "context": "Light",
-    "reference": "Modules/SettingsView.qml:297",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:590",
     "comment": "theme mode"
   },
   {
     "term": "Line Endings",
     "context": "Line Endings",
-    "reference": "Modules/StatusBar.qml:329",
-    "comment": "tooltip on the status bar line endings"
+    "reference": "Modules/PropertiesSheet.qml:86",
+    "comment": "properties sheet row"
   },
   {
     "term": "Line Numbers",
     "context": "Line Numbers",
-    "reference": "Modules/SettingsView.qml:593",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1099",
     "comment": "setting name"
   },
   {
     "term": "Line or line:column",
     "context": "Line or line:column",
-    "reference": "Modules/MainWindow.qml:98",
+    "reference": "Modules/MainWindow.qml:187",
     "comment": "placeholder of the go to line field"
   },
   {
     "term": "Lines",
     "context": "Lines",
-    "reference": "Common/Shortcuts.qml:26, Modules/Editor/SpellMenu.qml:243",
+    "reference": "Common/Shortcuts.qml:26, Modules/Editor/SpellMenu.qml:245",
     "comment": "editor context menu, submenu of line actions | shortcut group"
   },
   {
     "term": "Lines and Case",
     "context": "Lines and Case",
-    "reference": "Modules/MainWindow.qml:596",
+    "reference": "Modules/MainWindow.qml:926",
     "comment": "window menu item opening line and letter case commands"
   },
   {
     "term": "Link",
     "context": "Link",
-    "reference": "Modules/Settings/HighlightPage.qml:80",
-    "comment": "syntax role"
+    "reference": "Modules/ActionBar.qml:311, Modules/ActionBar.qml:520, Modules/Editor/EditorPane.qml:117, Modules/Settings/HighlightPage.qml:81",
+    "comment": "formatting toolbar button | syntax role"
   },
   {
     "term": "Ln %1, Col %2",
     "context": "Ln %1, Col %2",
-    "reference": "Modules/StatusBar.qml:130",
+    "reference": "Modules/StatusBar.qml:141",
     "comment": "status bar cursor position"
+  },
+  {
+    "term": "Location",
+    "context": "Location",
+    "reference": "Modules/PropertiesSheet.qml:130",
+    "comment": "properties sheet row showing the file path"
   },
   {
     "term": "Long",
     "context": "Long",
-    "reference": "Modules/SettingsView.qml:471",
+    "reference": "Modules/SettingsView.qml:942",
     "comment": "animation duration option"
   },
   {
     "term": "Longer",
     "context": "Longer",
-    "reference": "Modules/SettingsView.qml:471",
+    "reference": "Modules/SettingsView.qml:942",
     "comment": "animation duration option"
   },
   {
     "term": "Looking up suggestions…",
     "context": "Looking up suggestions…",
-    "reference": "Modules/Editor/SpellMenu.qml:167",
+    "reference": "Modules/Editor/SpellMenu.qml:169",
     "comment": "spelling menu, while suggestions load"
   },
   {
     "term": "Low",
     "context": "Low",
-    "reference": "Modules/SettingsView.qml:402",
+    "reference": "Modules/SettingsView.qml:706",
     "comment": "text rendering quality"
+  },
+  {
+    "term": "MIT License",
+    "context": "MIT License",
+    "reference": "Modules/Settings/AboutPage.qml:147",
+    "comment": "about page license footer link"
   },
   {
     "term": "Markdown",
     "context": "Markdown",
-    "reference": "Modules/SettingsView.qml:644",
+    "reference": "Modules/SettingsView.qml:1155",
     "comment": "settings section"
+  },
+  {
+    "term": "Markdown Formatting",
+    "context": "Markdown Formatting",
+    "reference": "Common/Shortcuts.qml:30",
+    "comment": "shortcut group"
   },
   {
     "term": "Markdown Preview",
     "context": "Markdown Preview",
-    "reference": "Modules/SettingsView.qml:647",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1158",
     "comment": "setting name"
+  },
+  {
+    "term": "Markdown View",
+    "context": "Markdown View",
+    "reference": "Modules/MainWindow.qml:990, Modules/ActionBar.qml:393",
+    "comment": "tooltip on the button choosing between the editor and the Markdown preview | window menu item choosing between the editor and the Markdown preview"
   },
   {
     "term": "Markup",
     "context": "Markup",
-    "reference": "Modules/Settings/HighlightPage.qml:24",
+    "reference": "Modules/Settings/HighlightPage.qml:25",
     "comment": "syntax color group"
   },
   {
     "term": "Match case",
     "context": "Match case",
-    "reference": "Modules/Editor/FindBar.qml:295",
+    "reference": "Modules/Editor/FindBar.qml:334",
     "comment": "find bar toggle"
   },
   {
     "term": "Medium",
     "context": "Medium",
-    "reference": "Modules/SettingsView.qml:471",
+    "reference": "Modules/SettingsView.qml:942",
     "comment": "animation duration option"
   },
   {
     "term": "Menu",
     "context": "Menu",
-    "reference": "Modules/MainWindow.qml:391",
+    "reference": "Modules/MainWindow.qml:554, Modules/ActionBar.qml:401",
     "comment": "tooltip on the window menu button"
   },
   {
     "term": "Method",
     "context": "Method",
-    "reference": "Modules/SettingsView.qml:391",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:693",
     "comment": "text rendering setting name"
   },
   {
     "term": "Minimap",
     "context": "Minimap",
-    "reference": "Modules/MainWindow.qml:675, Modules/SettingsView.qml:606",
+    "reference": "Modules/MainWindow.qml:1007, Modules/SettingsView.qml:173, Modules/SettingsView.qml:1114",
     "comment": "setting name | window menu item"
+  },
+  {
+    "term": "Minimize",
+    "context": "Minimize",
+    "reference": "Modules/MainWindow.qml:1065",
+    "comment": "window menu item"
   },
   {
     "term": "Mixed",
     "context": "Mixed",
-    "reference": "Modules/StatusBar.qml:328",
+    "reference": "Modules/StatusBar.qml:163",
     "comment": "status bar line endings when a file mixes them"
   },
   {
     "term": "Mode",
     "context": "Mode",
-    "reference": "Modules/SettingsView.qml:283",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:735",
     "comment": "setting name"
   },
   {
     "term": "Monochrome",
     "context": "Monochrome",
-    "reference": "Modules/SettingsView.qml:148",
+    "reference": "Modules/SettingsView.qml:317",
     "comment": "color palette name"
   },
   {
     "term": "Monospace Font",
     "context": "Monospace Font",
-    "reference": "Modules/SettingsView.qml:566",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1069",
     "comment": "setting name"
+  },
+  {
+    "term": "More Tools",
+    "context": "More Tools",
+    "reference": "Modules/ActionBar.qml:346",
+    "comment": "tooltip on the toolbar overflow button"
+  },
+  {
+    "term": "More options",
+    "context": "More options",
+    "reference": "Modules/Editor/FormatToolbar.qml:338",
+    "comment": "formatting toolbar button, opens the toolbar placement menu"
   },
   {
     "term": "Motion",
     "context": "Motion",
-    "reference": "Modules/SettingsView.qml:467",
-    "comment": "settings section"
+    "reference": "Modules/SettingsView.qml:91",
+    "comment": "settings category"
+  },
+  {
+    "term": "Motion, density and focus",
+    "context": "Motion, density and focus",
+    "reference": "Modules/SettingsView.qml:99",
+    "comment": "settings category description"
   },
   {
     "term": "Move Down",
     "context": "Move Down",
-    "reference": "Modules/Editor/SpellMenu.qml:56",
+    "reference": "Modules/Editor/SpellMenu.qml:58",
     "comment": "editor context menu, move lines down"
   },
   {
     "term": "Move Lines Down",
     "context": "Move Lines Down",
-    "reference": "Modules/MainWindow.qml:803",
+    "reference": "Modules/MainWindow.qml:1279",
     "comment": "window menu item"
   },
   {
     "term": "Move Lines Up",
     "context": "Move Lines Up",
-    "reference": "Modules/MainWindow.qml:795",
+    "reference": "Modules/MainWindow.qml:1271",
     "comment": "window menu item"
   },
   {
     "term": "Move Up",
     "context": "Move Up",
-    "reference": "Modules/Editor/SpellMenu.qml:48",
+    "reference": "Modules/Editor/SpellMenu.qml:50",
     "comment": "editor context menu, move lines up"
   },
   {
     "term": "Move left, down, up or right",
     "context": "Move left, down, up or right",
-    "reference": "Common/Shortcuts.qml:360",
+    "reference": "Common/Shortcuts.qml:410",
     "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Move lines down",
     "context": "Move lines down",
-    "reference": "Common/Shortcuts.qml:232",
+    "reference": "Common/Shortcuts.qml:242",
     "comment": "shortcut description"
   },
   {
     "term": "Move lines up",
     "context": "Move lines up",
-    "reference": "Common/Shortcuts.qml:225",
+    "reference": "Common/Shortcuts.qml:235",
     "comment": "shortcut description"
   },
   {
     "term": "Move tab left",
     "context": "Move tab left",
-    "reference": "Common/Shortcuts.qml:108",
+    "reference": "Common/Shortcuts.qml:118",
     "comment": "shortcut description"
   },
   {
     "term": "Move tab right",
     "context": "Move tab right",
-    "reference": "Common/Shortcuts.qml:114",
+    "reference": "Common/Shortcuts.qml:124",
     "comment": "shortcut description"
   },
   {
     "term": "NORMAL",
     "context": "NORMAL",
-    "reference": "Modules/StatusBar.qml:27",
+    "reference": "Modules/StatusBar.qml:26",
     "comment": "status bar marker for the Vim normal mode; keep it short"
   },
   {
     "term": "Native",
     "context": "Native",
-    "reference": "Modules/SettingsView.qml:393",
+    "reference": "Modules/SettingsView.qml:696",
     "comment": "text rendering method"
+  },
+  {
+    "term": "Nested chip",
+    "context": "Nested chip",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:337",
+    "comment": "surface role"
   },
   {
     "term": "Never",
     "context": "Never",
-    "reference": "Modules/SettingsView.qml:615",
+    "reference": "Modules/SettingsView.qml:1124",
     "comment": "wrap mode"
   },
   {
-    "term": "New",
-    "context": "New",
-    "reference": "Modules/MainWindow.qml:359",
-    "comment": "tooltip on the button creating a document"
-  },
-  {
-    "term": "New Tab",
-    "context": "New Tab",
-    "reference": "Modules/TabStrip.qml:340",
-    "comment": "tooltip on the button opening a new tab"
+    "term": "New Window",
+    "context": "New Window",
+    "reference": "Modules/MainWindow.qml:852",
+    "comment": "window menu item"
   },
   {
     "term": "New document",
     "context": "New document",
-    "reference": "Common/Shortcuts.qml:50",
+    "reference": "Common/Shortcuts.qml:54",
+    "comment": "shortcut description"
+  },
+  {
+    "term": "New window",
+    "context": "New window",
+    "reference": "Common/Shortcuts.qml:60",
     "comment": "shortcut description"
   },
   {
     "term": "Next match",
     "context": "Next match",
-    "reference": "Modules/Editor/FindBar.qml:325",
+    "reference": "Modules/Editor/FindBar.qml:364",
     "comment": "find bar button"
   },
   {
     "term": "Next tab",
     "context": "Next tab",
-    "reference": "Common/Shortcuts.qml:93",
+    "reference": "Common/Shortcuts.qml:103",
     "comment": "shortcut description"
   },
   {
     "term": "Next word, previous word or end of the word",
     "context": "Next word, previous word or end of the word",
-    "reference": "Common/Shortcuts.qml:369",
+    "reference": "Common/Shortcuts.qml:419",
     "comment": "shortcut description, Vim keys"
   },
   {
     "term": "No DMS notes found.",
     "context": "No DMS notes found.",
-    "reference": "Services/Documents.qml:1035",
+    "reference": "Services/Documents.qml:1129",
     "comment": "notice"
   },
   {
-    "term": "No dictionary is installed for this language.",
-    "context": "No dictionary is installed for this language.",
-    "reference": "Modules/SettingsView.qml:720",
+    "term": "No dictionary for this language",
+    "context": "No dictionary for this language",
+    "reference": "Modules/SettingsView.qml:1284",
     "comment": "setting description"
   },
   {
     "term": "No file chooser is available. Install a desktop portal.",
     "context": "No file chooser is available. Install a desktop portal.",
-    "reference": "Services/Documents.qml:609",
+    "reference": "Services/Documents.qml:615",
     "comment": "error when the portal file chooser is missing"
   },
   {
@@ -1462,6 +1822,12 @@
     "context": "No matches",
     "reference": "Modules/Editor/FindBar.qml:41",
     "comment": "find bar, the query matches nothing"
+  },
+  {
+    "term": "No other unsaved documents were found.",
+    "context": "No other unsaved documents were found.",
+    "reference": "Services/Documents.qml:1046",
+    "comment": "recovery notice"
   },
   {
     "term": "No plugins found. Install plugins in %1.",
@@ -1472,38 +1838,56 @@
   {
     "term": "No shortcuts match.",
     "context": "No shortcuts match.",
-    "reference": "Modules/Settings/ShortcutsPage.qml:52",
+    "reference": "Modules/Settings/ShortcutsPage.qml:53",
     "comment": "empty state of the shortcut search"
   },
   {
     "term": "No suggestions",
     "context": "No suggestions",
-    "reference": "Modules/Editor/SpellMenu.qml:167",
+    "reference": "Modules/Editor/SpellMenu.qml:169",
     "comment": "spelling menu"
+  },
+  {
+    "term": "No title area, close with Ctrl+Q",
+    "context": "No title area, close with Ctrl+Q",
+    "reference": "Modules/SettingsView.qml:771",
+    "comment": "window layout description; Ctrl+Q closes the window"
   },
   {
     "term": "Normal",
     "context": "Normal",
-    "reference": "Modules/SettingsView.qml:402",
+    "reference": "Modules/SettingsView.qml:706",
     "comment": "text rendering quality"
   },
   {
     "term": "Not Now",
     "context": "Not Now",
-    "reference": "Services/Documents.qml:1007",
-    "comment": "button that declines an offer"
+    "reference": "Services/Documents.qml:1052, Services/Documents.qml:1101",
+    "comment": "button that declines an offer | button that postpones recovery"
   },
   {
     "term": "Not Writable",
     "context": "Not Writable",
-    "reference": "Modules/StatusBar.qml:289",
+    "reference": "Modules/PropertiesSheet.qml:154, Modules/StatusBar.qml:378",
     "comment": "status bar state of a file the user may not write"
+  },
+  {
+    "term": "Not supported by your compositor",
+    "context": "Not supported by your compositor",
+    "reference": "Modules/SettingsView.qml:845",
+    "comment": "hint shown instead of the background blur toggle"
   },
   {
     "term": "Number",
     "context": "Number",
-    "reference": "Modules/Settings/HighlightPage.qml:60",
+    "reference": "Modules/Settings/HighlightPage.qml:61",
     "comment": "syntax role"
+  },
+  {
+    "term": "Numbered list",
+    "context": "Numbered list",
+    "reference": "Modules/ActionBar.qml:286, Modules/ActionBar.qml:492, Modules/Editor/EditorPane.qml:102",
+    "comment": "formatting toolbar button"
   },
   {
     "term": "OK",
@@ -1514,337 +1898,397 @@
   {
     "term": "OVR",
     "context": "OVR",
-    "reference": "Modules/StatusBar.qml:302",
+    "reference": "Modules/StatusBar.qml:373",
     "comment": "status bar marker for overwrite mode; keep it short"
   },
   {
     "term": "Off",
     "context": "Off",
-    "reference": "Modules/SettingsView.qml:471, Modules/SettingsView.qml:649",
+    "reference": "Modules/SettingsView.qml:942, Modules/SettingsView.qml:1161",
     "comment": "animation duration option | markdown preview mode"
+  },
+  {
+    "term": "Offline",
+    "context": "Offline",
+    "reference": "Modules/Settings/AboutPage.qml:134",
+    "comment": "about page daemon status value"
   },
   {
     "term": "Opacity",
     "context": "Opacity",
-    "reference": "Modules/SettingsView.qml:421",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:805",
     "comment": "window opacity setting name"
-  },
-  {
-    "term": "Opacity, blur, animations and focus ring",
-    "context": "Opacity, blur, animations and focus ring",
-    "reference": "Modules/SettingsView.qml:38",
-    "comment": "settings category description"
   },
   {
     "term": "Open",
     "context": "Open",
-    "reference": "Modules/MainWindow.qml:312, Modules/MainWindow.qml:366, Services/Documents.qml:580",
-    "comment": "button that opens a file | file chooser title | tooltip on the button opening files"
+    "reference": "Modules/MainWindow.qml:440, Modules/ActionBar.qml:154, Services/Documents.qml:586",
+    "comment": "button that opens a file | file chooser title | toolbar button"
   },
   {
     "term": "Open Large File?",
     "context": "Open Large File?",
-    "reference": "Modules/MainWindow.qml:308",
+    "reference": "Modules/MainWindow.qml:436",
     "comment": "dialog title"
   },
   {
     "term": "Open Recent",
     "context": "Open Recent",
-    "reference": "Modules/MainWindow.qml:606",
+    "reference": "Modules/MainWindow.qml:870",
     "comment": "window menu item"
   },
   {
     "term": "Open as Administrator",
     "context": "Open as Administrator",
-    "reference": "Services/Documents.qml:347",
+    "reference": "Services/Documents.qml:352",
     "comment": "button that reads a file with administrator rights"
   },
   {
     "term": "Open files",
     "context": "Open files",
-    "reference": "Common/Shortcuts.qml:56",
+    "reference": "Common/Shortcuts.qml:66",
     "comment": "shortcut description"
+  },
+  {
+    "term": "Open settings in",
+    "context": "Open settings in",
+    "reference": "Modules/SettingsView.qml:161",
+    "comment": "setting label choosing whether settings open inside the app window or in their own window"
   },
   {
     "term": "Opened as administrator. This document has no crash recovery.",
     "context": "Opened as administrator. This document has no crash recovery.",
-    "reference": "Services/Documents.qml:330",
+    "reference": "Services/Documents.qml:335",
     "comment": "notice when a file was read with administrator rights"
+  },
+  {
+    "term": "Open…",
+    "context": "Open…",
+    "reference": "Modules/MainWindow.qml:860",
+    "comment": "window menu item that opens files"
   },
   {
     "term": "Operator",
     "context": "Operator",
-    "reference": "Modules/Settings/HighlightPage.qml:62",
+    "reference": "Modules/Settings/HighlightPage.qml:63",
     "comment": "syntax role"
   },
   {
     "term": "Orange",
     "context": "Orange",
-    "reference": "Modules/SettingsView.qml:136",
+    "reference": "Modules/SettingsView.qml:305",
     "comment": "color palette name"
   },
   {
     "term": "Outline",
     "context": "Outline",
-    "reference": "Modules/SettingsView.qml:528",
+    "reference": "Modules/SettingsView.qml:1029",
     "comment": "focus ring color"
   },
   {
-    "term": "Outlines the control that has keyboard focus.",
-    "context": "Outlines the control that has keyboard focus.",
-    "reference": "Modules/SettingsView.qml:506",
+    "term": "Outline the keyboard-focused control",
+    "context": "Outline the keyboard-focused control",
+    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1007",
     "comment": "setting description"
+  },
+  {
+    "term": "Overwrite",
+    "context": "Overwrite",
+    "reference": "Services/Documents.qml:729",
+    "comment": "button that overwrites external changes"
+  },
+  {
+    "term": "Overwrite File?",
+    "context": "Overwrite File?",
+    "reference": "Services/Documents.qml:725",
+    "comment": "dialog title when replacing an external change"
+  },
+  {
+    "term": "Overwrite…",
+    "context": "Overwrite…",
+    "reference": "Modules/ConflictBanner.qml:101",
+    "comment": "conflict banner button that overwrites the file on disk"
   },
   {
     "term": "Paste",
     "context": "Paste",
-    "reference": "Modules/Editor/SpellMenu.qml:228",
+    "reference": "Modules/Editor/SpellMenu.qml:230",
     "comment": "edit menu action"
   },
   {
     "term": "Paste after or before the cursor",
     "context": "Paste after or before the cursor",
-    "reference": "Common/Shortcuts.qml:423",
+    "reference": "Common/Shortcuts.qml:473",
     "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Path copied",
     "context": "Path copied",
-    "reference": "Modules/TabStrip.qml:407, Modules/StatusBar.qml:249",
+    "reference": "Modules/TabStrip.qml:103, Modules/StatusBar.qml:459",
     "comment": "notice after copying a file path"
   },
   {
     "term": "Permission Denied",
     "context": "Permission Denied",
-    "reference": "Services/Documents.qml:343, Services/Documents.qml:667",
+    "reference": "Services/Documents.qml:348, Services/Documents.qml:673",
     "comment": "dialog title when a file cannot be read | dialog title when a file cannot be written"
   },
   {
     "term": "Pink",
     "context": "Pink",
-    "reference": "Modules/SettingsView.qml:142",
+    "reference": "Modules/SettingsView.qml:311",
     "comment": "color palette name"
   },
   {
     "term": "Playful",
     "context": "Playful",
-    "reference": "Modules/SettingsView.qml:480",
+    "reference": "Modules/SettingsView.qml:165, Modules/SettingsView.qml:952",
     "comment": "spring bounce"
   },
   {
     "term": "Plugins",
     "context": "Plugins",
-    "reference": "Modules/SettingsView.qml:67, Modules/Settings/ShortcutsPage.qml:24",
+    "reference": "Modules/SettingsView.qml:133, Modules/Settings/ShortcutsPage.qml:25",
     "comment": "settings category | shortcut group"
   },
   {
-    "term": "Plugins run with your user's privileges. Only enable plugins you trust.",
-    "context": "Plugins run with your user's privileges. Only enable plugins you trust.",
+    "term": "Plugins run with your permissions. Only enable ones you trust.",
+    "context": "Plugins run with your permissions. Only enable ones you trust.",
     "reference": "Modules/Plugins/PluginsSettings.qml:28",
     "comment": "plugin settings intro"
   },
   {
     "term": "Preprocessor",
     "context": "Preprocessor",
-    "reference": "Modules/Settings/HighlightPage.qml:50",
+    "reference": "Modules/Settings/HighlightPage.qml:51",
     "comment": "syntax role"
   },
   {
     "term": "Preset",
     "context": "Preset",
-    "reference": "Modules/SettingsView.qml:306, Modules/SettingsView.qml:313",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:157, Modules/SettingsView.qml:600, Modules/SettingsView.qml:617",
     "comment": "color source | setting name"
   },
   {
     "term": "Preview",
     "context": "Preview",
-    "reference": "Modules/MainWindow.qml:382",
-    "comment": "tooltip on the button cycling the Markdown preview"
+    "reference": "Modules/MainWindow.qml:35",
+    "comment": "Markdown view showing only the preview"
   },
   {
     "term": "Preview Only",
     "context": "Preview Only",
-    "reference": "Modules/SettingsView.qml:649",
+    "reference": "Modules/SettingsView.qml:1161",
     "comment": "markdown preview mode"
   },
   {
     "term": "Previous match",
     "context": "Previous match",
-    "reference": "Modules/Editor/FindBar.qml:318",
+    "reference": "Modules/Editor/FindBar.qml:357",
     "comment": "find bar button"
   },
   {
     "term": "Previous tab",
     "context": "Previous tab",
-    "reference": "Common/Shortcuts.qml:101",
+    "reference": "Common/Shortcuts.qml:111",
     "comment": "shortcut description"
   },
   {
     "term": "Primary",
     "context": "Primary",
-    "reference": "Modules/SettingsView.qml:528",
+    "reference": "Modules/SettingsView.qml:1029",
     "comment": "focus ring color"
+  },
+  {
+    "term": "Properties",
+    "context": "Properties",
+    "reference": "Modules/PropertiesSheet.qml:37, Modules/StatusBar.qml:437",
+    "comment": "title of the document properties sheet | tooltip on the status bar button that opens the document properties"
   },
   {
     "term": "Punctuation",
     "context": "Punctuation",
-    "reference": "Modules/Settings/HighlightPage.qml:64",
+    "reference": "Modules/Settings/HighlightPage.qml:65",
     "comment": "syntax role"
   },
   {
     "term": "Purple",
     "context": "Purple",
-    "reference": "Modules/SettingsView.qml:130",
+    "reference": "Modules/SettingsView.qml:299",
     "comment": "color palette name"
   },
   {
     "term": "Quality",
     "context": "Quality",
-    "reference": "Modules/SettingsView.qml:400",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:703",
     "comment": "text rendering setting name"
   },
   {
     "term": "Quit",
     "context": "Quit",
-    "reference": "Modules/MainWindow.qml:712, Common/Shortcuts.qml:74",
-    "comment": "shortcut description | window menu item"
+    "reference": "Modules/MainWindow.qml:1084, Modules/SettingsView.qml:1242",
+    "comment": "close behavior | window menu item"
   },
   {
-    "term": "Quits Dux Edit",
-    "context": "Quits Dux Edit",
-    "reference": "Modules/SettingsView.qml:679",
-    "comment": "close behavior"
+    "term": "Quote",
+    "context": "Quote",
+    "reference": "Modules/ActionBar.qml:293, Modules/ActionBar.qml:500, Modules/Editor/EditorPane.qml:107",
+    "comment": "formatting toolbar button"
   },
   {
     "term": "Read-Only",
     "context": "Read-Only",
-    "reference": "Modules/StatusBar.qml:289",
+    "reference": "Modules/PropertiesSheet.qml:154, Modules/StatusBar.qml:378",
     "comment": "status bar state of a document that cannot be edited as it is"
   },
   {
     "term": "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.",
     "context": "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.",
-    "reference": "Modules/ConflictBanner.qml:31",
+    "reference": "Modules/ConflictBanner.qml:29, Modules/PropertiesSheet.qml:155",
     "comment": "banner message for a file opened read-only because of its encoding"
+  },
+  {
+    "term": "Recent Files",
+    "context": "Recent Files",
+    "reference": "Modules/MainWindow.qml:527",
+    "comment": "tooltip on the recent files button"
+  },
+  {
+    "term": "Recover Unsaved Documents…",
+    "context": "Recover Unsaved Documents…",
+    "reference": "Modules/MainWindow.qml:943",
+    "comment": "window menu item for drafts from closed windows"
+  },
+  {
+    "term": "Recreate",
+    "context": "Recreate",
+    "reference": "Modules/ConflictBanner.qml:101",
+    "comment": "conflict banner button that writes the file again"
   },
   {
     "term": "Red",
     "context": "Red",
-    "reference": "Modules/SettingsView.qml:138",
+    "reference": "Modules/SettingsView.qml:307",
     "comment": "color palette name"
   },
   {
     "term": "Redo",
     "context": "Redo",
-    "reference": "Modules/MainWindow.qml:579, Common/Shortcuts.qml:182, Modules/Editor/SpellMenu.qml:205",
-    "comment": "edit menu action | shortcut description | window menu item"
+    "reference": "Modules/MainWindow.qml:909, Modules/ActionBar.qml:189, Modules/ActionBar.qml:424, Common/Shortcuts.qml:192, Modules/Editor/SpellMenu.qml:207",
+    "comment": "edit menu action | shortcut description | toolbar button | window menu item"
   },
   {
     "term": "Reduce Motion",
     "context": "Reduce Motion",
-    "reference": "Modules/SettingsView.qml:495",
+    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:977",
     "comment": "setting name"
   },
   {
     "term": "Regular Expression",
     "context": "Regular Expression",
-    "reference": "Modules/Settings/HighlightPage.qml:58",
+    "reference": "Modules/Settings/HighlightPage.qml:59",
     "comment": "syntax role"
   },
   {
     "term": "Regular expression",
     "context": "Regular expression",
-    "reference": "Modules/Editor/FindBar.qml:311",
+    "reference": "Modules/Editor/FindBar.qml:350",
     "comment": "find bar toggle"
   },
   {
-    "term": "Reload From Disk",
-    "context": "Reload From Disk",
-    "reference": "Modules/ConflictBanner.qml:72",
-    "comment": "conflict banner button that drops unsaved edits"
+    "term": "Reload",
+    "context": "Reload",
+    "reference": "Modules/ConflictBanner.qml:92",
+    "comment": "conflict banner button that reloads the file from disk"
   },
   {
     "term": "Rename",
     "context": "Rename",
-    "reference": "Modules/MainWindow.qml:108",
+    "reference": "Modules/MainWindow.qml:197",
     "comment": "button that renames a document"
   },
   {
     "term": "Rename Document",
     "context": "Rename Document",
-    "reference": "Modules/MainWindow.qml:110",
+    "reference": "Modules/MainWindow.qml:199",
     "comment": "dialog title"
   },
   {
     "term": "Rename…",
     "context": "Rename…",
-    "reference": "Modules/TabStrip.qml:414",
+    "reference": "Modules/TabStrip.qml:110",
     "comment": "tab menu item that names an unsaved document"
   },
   {
     "term": "Reopen",
     "context": "Reopen",
-    "reference": "Services/Documents.qml:747",
+    "reference": "Services/Documents.qml:767",
     "comment": "button that reopens a file with another encoding"
   },
   {
     "term": "Reopen Closed Tab",
     "context": "Reopen Closed Tab",
-    "reference": "Modules/TabStrip.qml:389, Modules/MainWindow.qml:613",
+    "reference": "Modules/MainWindow.qml:935, Modules/TabStrip.qml:85",
     "comment": "tab menu item | window menu item"
+  },
+  {
+    "term": "Reopen With…",
+    "context": "Reopen With…",
+    "reference": "Modules/PropertiesSheet.qml:66",
+    "comment": "properties sheet button that reopens the file in another encoding"
   },
   {
     "term": "Reopen closed tab",
     "context": "Reopen closed tab",
-    "reference": "Common/Shortcuts.qml:87",
+    "reference": "Common/Shortcuts.qml:97",
     "comment": "shortcut description"
   },
   {
-    "term": "Reopen the last tabs on start. Unsaved work is always kept.",
-    "context": "Reopen the last tabs on start. Unsaved work is always kept.",
-    "reference": "Modules/SettingsView.qml:672",
+    "term": "Reopen tabs on start; unsaved work is always kept",
+    "context": "Reopen tabs on start; unsaved work is always kept",
+    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1234",
     "comment": "setting description"
   },
   {
     "term": "Reopen with Encoding",
     "context": "Reopen with Encoding",
-    "reference": "Modules/StatusBar.qml:409",
+    "reference": "Modules/PropertiesSheet.qml:67",
     "comment": "status bar encoding menu section"
   },
   {
     "term": "Reopening %1 with another encoding discards your unsaved changes.",
     "context": "Reopening %1 with another encoding discards your unsaved changes.",
-    "reference": "Services/Documents.qml:744",
+    "reference": "Services/Documents.qml:764",
     "comment": "dialog message; %1 is a file name"
   },
   {
     "term": "Repeat the next motion or command",
     "context": "Repeat the next motion or command",
-    "reference": "Common/Shortcuts.qml:396",
+    "reference": "Common/Shortcuts.qml:446",
     "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Replace",
     "context": "Replace",
-    "reference": "Modules/MainWindow.qml:647, Services/Documents.qml:649, Common/Shortcuts.qml:261, Modules/Editor/FindBar.qml:334, Modules/Editor/FindBar.qml:366",
+    "reference": "Modules/MainWindow.qml:971, Common/Shortcuts.qml:299, Services/Documents.qml:655, Modules/Editor/FindBar.qml:373, Modules/Editor/FindBar.qml:396",
     "comment": "button that overwrites an existing file | find bar button | shortcut description | window menu item"
   },
   {
     "term": "Replace All",
     "context": "Replace All",
-    "reference": "Modules/Editor/FindBar.qml:373",
+    "reference": "Modules/Editor/FindBar.qml:404",
     "comment": "find bar button"
   },
   {
     "term": "Replace File?",
     "context": "Replace File?",
-    "reference": "Services/Documents.qml:645",
+    "reference": "Services/Documents.qml:651",
     "comment": "dialog title when saving over an existing file"
   },
   {
     "term": "Replace with",
     "context": "Replace with",
-    "reference": "Modules/Editor/FindBar.qml:362",
+    "reference": "Modules/Editor/FindBar.qml:391",
     "comment": "find bar replacement placeholder"
   },
   {
@@ -1854,327 +2298,477 @@
     "comment": "find bar, after replace all"
   },
   {
+    "term": "Requires opacity below 100%",
+    "context": "Requires opacity below 100%",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:837",
+    "comment": "setting description"
+  },
+  {
     "term": "Rescan",
     "context": "Rescan",
     "reference": "Modules/Plugins/PluginsSettings.qml:41",
     "comment": "button that looks for newly installed plugins"
   },
   {
-    "term": "Reset All",
-    "context": "Reset All",
-    "reference": "Modules/Settings/HighlightPage.qml:100",
-    "comment": "button that drops every custom syntax color"
+    "term": "Reset",
+    "context": "Reset",
+    "reference": "Modules/SettingsView.qml:1203",
+    "comment": "settings section"
   },
   {
-    "term": "Reset to Default",
-    "context": "Reset to Default",
-    "reference": "Modules/Settings/SettingsRow.qml:217",
-    "comment": "settings row button restoring the default value"
+    "term": "Reset All",
+    "context": "Reset All",
+    "reference": "Modules/MainWindow.qml:235, Modules/SettingsWindow.qml:44, Modules/Settings/HighlightPage.qml:102",
+    "comment": "button that drops every custom syntax color | destructive button that resets every setting to defaults"
+  },
+  {
+    "term": "Reset All Settings",
+    "context": "Reset All Settings",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1206",
+    "comment": "setting name"
+  },
+  {
+    "term": "Reset All Settings?",
+    "context": "Reset All Settings?",
+    "reference": "Modules/MainWindow.qml:231, Modules/SettingsWindow.qml:40",
+    "comment": "dialog title confirming resetting every setting to defaults"
   },
   {
     "term": "Reset zoom",
     "context": "Reset zoom",
-    "reference": "Common/Shortcuts.qml:318",
+    "reference": "Common/Shortcuts.qml:368",
     "comment": "shortcut description"
+  },
+  {
+    "term": "Reset…",
+    "context": "Reset…",
+    "reference": "Modules/SettingsView.qml:1209",
+    "comment": "button that resets every setting to defaults"
   },
   {
     "term": "Restore",
     "context": "Restore",
-    "reference": "Services/Documents.qml:969",
+    "reference": "Services/Documents.qml:1055",
     "comment": "button that restores unsaved documents"
   },
   {
     "term": "Restore Session",
     "context": "Restore Session",
-    "reference": "Modules/SettingsView.qml:671",
+    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1232",
     "comment": "setting name"
+  },
+  {
+    "term": "Restore Unsaved Documents?",
+    "context": "Restore Unsaved Documents?",
+    "reference": "Services/Documents.qml:1050",
+    "comment": "recovery dialog title"
+  },
+  {
+    "term": "Revision",
+    "context": "Revision",
+    "reference": "Modules/Settings/AboutPage.qml:98",
+    "comment": "about page runtime build revision"
+  },
+  {
+    "term": "Right",
+    "context": "Right",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1186, Modules/Editor/FormatToolbar.qml:53",
+    "comment": "formatting toolbar placement menu item | formatting toolbar position"
   },
   {
     "term": "Ripple Effects",
     "context": "Ripple Effects",
-    "reference": "Modules/SettingsView.qml:488",
+    "reference": "Modules/SettingsView.qml:165, Modules/SettingsView.qml:960",
     "comment": "setting name"
   },
   {
-    "term": "Room around controls and rows.",
-    "context": "Room around controls and rows.",
-    "reference": "Modules/SettingsView.qml:379",
-    "comment": "setting description"
+    "term": "Runtime",
+    "context": "Runtime",
+    "reference": "Modules/Settings/AboutPage.qml:89",
+    "comment": "about page runtime section header"
   },
   {
     "term": "Save",
     "context": "Save",
-    "reference": "Modules/ConflictBanner.qml:81, Modules/MainWindow.qml:299, Modules/MainWindow.qml:374, Common/Shortcuts.qml:62",
-    "comment": "button that saves a document | conflict banner button that writes the file again | shortcut description | tooltip on the save button"
+    "reference": "Modules/MainWindow.qml:427, Modules/MainWindow.qml:878, Modules/ActionBar.qml:161, Common/Shortcuts.qml:72",
+    "comment": "button that saves a document | shortcut description | toolbar button | window menu item"
+  },
+  {
+    "term": "Save 2s after edits",
+    "context": "Save 2s after edits",
+    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1226",
+    "comment": "setting description"
   },
   {
     "term": "Save As",
     "context": "Save As",
-    "reference": "Services/Documents.qml:565",
-    "comment": "file chooser title"
+    "reference": "Modules/ActionBar.qml:168, Services/Documents.qml:571",
+    "comment": "file chooser title | toolbar button"
   },
   {
     "term": "Save As…",
     "context": "Save As…",
-    "reference": "Modules/ConflictBanner.qml:109, Modules/MainWindow.qml:621",
-    "comment": "banner button that saves the document under another name | window menu item"
+    "reference": "Modules/MainWindow.qml:887, Modules/ConflictBanner.qml:83, Modules/ConflictBanner.qml:129",
+    "comment": "banner button that saves the document under another name | conflict banner button that saves a separate copy | window menu item"
   },
   {
     "term": "Save Changes to %1?",
     "context": "Save Changes to %1?",
-    "reference": "Modules/MainWindow.qml:290",
+    "reference": "Modules/MainWindow.qml:418",
     "comment": "dialog title; %1 is a document name"
+  },
+  {
+    "term": "Save With…",
+    "context": "Save With…",
+    "reference": "Modules/PropertiesSheet.qml:78",
+    "comment": "properties sheet button that saves the file in another encoding"
   },
   {
     "term": "Save as",
     "context": "Save as",
-    "reference": "Common/Shortcuts.qml:68",
+    "reference": "Common/Shortcuts.qml:78",
     "comment": "shortcut description"
   },
   {
     "term": "Save as Administrator",
     "context": "Save as Administrator",
-    "reference": "Modules/ConflictBanner.qml:98, Services/Documents.qml:671",
+    "reference": "Modules/ConflictBanner.qml:118, Services/Documents.qml:677",
     "comment": "button that writes a file with administrator rights"
   },
   {
     "term": "Save as UTF-8",
     "context": "Save as UTF-8",
-    "reference": "Services/Documents.qml:685",
+    "reference": "Services/Documents.qml:691",
     "comment": "button that saves in the UTF-8 encoding"
   },
   {
     "term": "Save as UTF-8…",
     "context": "Save as UTF-8…",
-    "reference": "Modules/ConflictBanner.qml:109",
+    "reference": "Modules/ConflictBanner.qml:129",
     "comment": "banner button that saves a copy of a file in UTF-8"
-  },
-  {
-    "term": "Save files two seconds after the last edit.",
-    "context": "Save files two seconds after the last edit.",
-    "reference": "Modules/SettingsView.qml:665",
-    "comment": "setting description"
   },
   {
     "term": "Save with Encoding",
     "context": "Save with Encoding",
-    "reference": "Modules/StatusBar.qml:419",
+    "reference": "Modules/PropertiesSheet.qml:79",
     "comment": "status bar encoding menu section"
   },
   {
     "term": "Saved",
     "context": "Saved",
-    "reference": "Modules/StatusBar.qml:124",
+    "reference": "Modules/StatusBar.qml:125",
     "comment": "status bar save state"
+  },
+  {
+    "term": "Saving your copy of %1 will overwrite the changes made on disk.",
+    "context": "Saving your copy of %1 will overwrite the changes made on disk.",
+    "reference": "Services/Documents.qml:726",
+    "comment": "conflict warning; %1 is a file name"
   },
   {
     "term": "Saving…",
     "context": "Saving…",
-    "reference": "Modules/StatusBar.qml:119",
+    "reference": "Modules/StatusBar.qml:120",
     "comment": "status bar save state"
+  },
+  {
+    "term": "Scratchpad",
+    "context": "Scratchpad",
+    "reference": "Modules/MainWindow.qml:1181",
+    "comment": "grab handle menu item that moves the window to the compositor scratchpad"
   },
   {
     "term": "Scroll Shadows",
     "context": "Scroll Shadows",
-    "reference": "Modules/SettingsView.qml:545",
+    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1047",
     "comment": "setting name"
   },
   {
     "term": "Scrollbars",
     "context": "Scrollbars",
-    "reference": "Modules/SettingsView.qml:539",
+    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1040",
     "comment": "setting name"
   },
   {
     "term": "Scrolling",
     "context": "Scrolling",
-    "reference": "Modules/SettingsView.qml:536",
+    "reference": "Modules/SettingsView.qml:1037",
     "comment": "settings section"
+  },
+  {
+    "term": "Search Button",
+    "context": "Search Button",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1193, Modules/Editor/FormatToolbar.qml:382",
+    "comment": "formatting toolbar menu item that shows or hides the find button | setting name"
+  },
+  {
+    "term": "Search settings",
+    "context": "Search settings",
+    "reference": "Modules/Settings/SettingsSearchField.qml:13",
+    "comment": "placeholder in the settings search field"
   },
   {
     "term": "Search shortcuts",
     "context": "Search shortcuts",
-    "reference": "Modules/Settings/ShortcutsPage.qml:46",
+    "reference": "Modules/Settings/ShortcutsPage.qml:43",
     "comment": "placeholder of the shortcut search field"
   },
   {
     "term": "Secondary",
     "context": "Secondary",
-    "reference": "Modules/SettingsView.qml:528",
+    "reference": "Modules/SettingsView.qml:1029",
     "comment": "focus ring color"
   },
   {
     "term": "Select All",
     "context": "Select All",
-    "reference": "Modules/Editor/SpellMenu.qml:235",
+    "reference": "Modules/Editor/MarkdownPreview.qml:220, Modules/Editor/SpellMenu.qml:237",
     "comment": "edit menu action"
   },
   {
     "term": "Select Line",
     "context": "Select Line",
-    "reference": "Modules/MainWindow.qml:811, Modules/Editor/SpellMenu.qml:96",
+    "reference": "Modules/MainWindow.qml:1287, Modules/Editor/SpellMenu.qml:98",
     "comment": "editor context menu action | window menu item"
   },
   {
     "term": "Select from the cursor; motions extend the selection",
     "context": "Select from the cursor; motions extend the selection",
-    "reference": "Common/Shortcuts.qml:441",
+    "reference": "Common/Shortcuts.qml:491",
     "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Select line",
     "context": "Select line",
-    "reference": "Common/Shortcuts.qml:239",
+    "reference": "Common/Shortcuts.qml:249",
     "comment": "shortcut description"
+  },
+  {
+    "term": "Separate window",
+    "context": "Separate window",
+    "reference": "Modules/SettingsView.qml:161",
+    "comment": "settings location option opening settings in their own window"
   },
   {
     "term": "Settings",
     "context": "Settings",
-    "reference": "Modules/MainWindow.qml:702, Modules/SettingsView.qml:183, Common/Shortcuts.qml:324",
+    "reference": "Modules/MainWindow.qml:1074, Modules/SettingsView.qml:401, Common/Shortcuts.qml:374",
     "comment": "settings page title | shortcut description | window menu item"
-  },
-  {
-    "term": "Shape",
-    "context": "Shape",
-    "reference": "Modules/SettingsView.qml:360",
-    "comment": "settings section"
   },
   {
     "term": "Short",
     "context": "Short",
-    "reference": "Modules/SettingsView.qml:471",
+    "reference": "Modules/SettingsView.qml:942",
     "comment": "animation duration option"
   },
   {
     "term": "Shorter",
     "context": "Shorter",
-    "reference": "Modules/SettingsView.qml:471",
+    "reference": "Modules/SettingsView.qml:942",
     "comment": "animation duration option"
+  },
+  {
+    "term": "Show Formatting Tools",
+    "context": "Show Formatting Tools",
+    "reference": "Modules/ActionBar.qml:203",
+    "comment": "tooltip on the toolbar chevron that unfolds the formatting buttons"
+  },
+  {
+    "term": "Show On/Off Indicators",
+    "context": "Show On/Off Indicators",
+    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:993",
+    "comment": "accessibility setting name"
   },
   {
     "term": "Show Why",
     "context": "Show Why",
-    "reference": "Modules/StatusBar.qml:291",
+    "reference": "Modules/StatusBar.qml:380",
     "comment": "tooltip on the status bar read-only state"
+  },
+  {
+    "term": "Show check and X icons on toggles",
+    "context": "Show check and X icons on toggles",
+    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:995",
+    "comment": "accessibility setting description"
+  },
+  {
+    "term": "Show or hide the formatting toolbar",
+    "context": "Show or hide the formatting toolbar",
+    "reference": "Common/Shortcuts.qml:343",
+    "comment": "shortcut description"
+  },
+  {
+    "term": "Show or hide the toolbar",
+    "context": "Show or hide the toolbar",
+    "reference": "Common/Shortcuts.qml:337",
+    "comment": "shortcut description"
   },
   {
     "term": "Side by Side",
     "context": "Side by Side",
-    "reference": "Modules/SettingsView.qml:649",
-    "comment": "markdown preview mode"
+    "reference": "Modules/MainWindow.qml:35, Modules/SettingsView.qml:1161",
+    "comment": "Markdown view showing the editor and the preview side by side | markdown preview mode"
   },
   {
     "term": "Simple",
     "context": "Simple",
-    "reference": "Modules/SettingsView.qml:285",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:738",
     "comment": "view mode"
   },
   {
     "term": "Simple Mode",
     "context": "Simple Mode",
-    "reference": "Modules/MainWindow.qml:693",
+    "reference": "Modules/MainWindow.qml:1047",
     "comment": "window menu item"
   },
   {
-    "term": "Simple hides the status details, line numbers and a lone tab.",
-    "context": "Simple hides the status details, line numbers and a lone tab.",
-    "reference": "Modules/SettingsView.qml:284",
+    "term": "Simple hides status details and single tabs",
+    "context": "Simple hides status details and single tabs",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:737",
     "comment": "setting description"
   },
   {
     "term": "Smooth",
     "context": "Smooth",
-    "reference": "Modules/SettingsView.qml:480",
+    "reference": "Modules/SettingsView.qml:165, Modules/SettingsView.qml:952",
     "comment": "spring bounce"
+  },
+  {
+    "term": "Socket",
+    "context": "Socket",
+    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:139",
+    "comment": "about page daemon socket row label"
   },
   {
     "term": "Sort Lines",
     "context": "Sort Lines",
-    "reference": "Modules/MainWindow.qml:827, Modules/Editor/SpellMenu.qml:88",
+    "reference": "Modules/MainWindow.qml:1303, Modules/Editor/SpellMenu.qml:90",
     "comment": "editor context menu action | window menu item"
   },
   {
     "term": "Spacious",
     "context": "Spacious",
-    "reference": "Modules/SettingsView.qml:380",
+    "reference": "Modules/SettingsView.qml:986",
     "comment": "interface density"
   },
   {
     "term": "Spellcheck",
     "context": "Spellcheck",
-    "reference": "Modules/SettingsView.qml:61",
+    "reference": "Modules/SettingsView.qml:126",
     "comment": "settings category"
   },
   {
     "term": "Spellcheck Language",
     "context": "Spellcheck Language",
-    "reference": "Modules/StatusBar.qml:354",
+    "reference": "Modules/PropertiesSheet.qml:119",
     "comment": "tooltip on the status bar spellcheck language"
   },
   {
     "term": "Spring",
     "context": "Spring",
-    "reference": "Modules/SettingsView.qml:479",
+    "reference": "Modules/SettingsView.qml:165, Modules/SettingsView.qml:950",
     "comment": "spring bounce setting name"
   },
   {
     "term": "Start a new line below or above and type",
     "context": "Start a new line below or above and type",
-    "reference": "Common/Shortcuts.qml:351",
+    "reference": "Common/Shortcuts.qml:401",
     "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Start typing…",
     "context": "Start typing…",
-    "reference": "Modules/Editor/EditorPane.qml:1178",
+    "reference": "Modules/Editor/EditorPane.qml:1404",
     "comment": "placeholder in an empty document"
   },
   {
     "term": "Start, first character or end of the line",
     "context": "Start, first character or end of the line",
-    "reference": "Common/Shortcuts.qml:378",
+    "reference": "Common/Shortcuts.qml:428",
     "comment": "shortcut description, Vim keys"
+  },
+  {
+    "term": "Status",
+    "context": "Status",
+    "reference": "Modules/Settings/AboutPage.qml:132",
+    "comment": "about page daemon status column label"
   },
   {
     "term": "Stop typing and switch to normal mode",
     "context": "Stop typing and switch to normal mode",
-    "reference": "Common/Shortcuts.qml:333",
+    "reference": "Common/Shortcuts.qml:383",
     "comment": "shortcut description, Vim keys"
+  },
+  {
+    "term": "Strikethrough",
+    "context": "Strikethrough",
+    "reference": "Modules/ActionBar.qml:261, Modules/ActionBar.qml:464, Modules/Editor/EditorPane.qml:87",
+    "comment": "formatting toolbar button"
   },
   {
     "term": "String",
     "context": "String",
-    "reference": "Modules/Settings/HighlightPage.qml:54",
+    "reference": "Modules/Settings/HighlightPage.qml:55",
     "comment": "syntax role"
   },
   {
     "term": "Strong Emphasis",
     "context": "Strong Emphasis",
-    "reference": "Modules/Settings/HighlightPage.qml:72",
+    "reference": "Modules/Settings/HighlightPage.qml:73",
     "comment": "syntax role"
+  },
+  {
+    "term": "Style",
+    "context": "Style",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:725",
+    "comment": "interface style setting name"
+  },
+  {
+    "term": "Style, corners, window and blur",
+    "context": "Style, corners, window and blur",
+    "reference": "Modules/SettingsView.qml:85",
+    "comment": "settings category description"
+  },
+  {
+    "term": "Support %1",
+    "context": "Support %1",
+    "reference": "Modules/Settings/AboutPage.qml:52",
+    "comment": "about page hero button, opens the Ko-fi donation page, %1 is Dux Labs"
+  },
+  {
+    "term": "Surfaces",
+    "context": "Surfaces",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:628",
+    "comment": "settings section"
   },
   {
     "term": "Syntax Highlighting",
     "context": "Syntax Highlighting",
-    "reference": "Modules/Settings/HighlightPage.qml:89",
+    "reference": "Modules/SettingsView.qml:181, Modules/Settings/HighlightPage.qml:90",
     "comment": "setting name"
   },
   {
     "term": "Syntax highlighting and its colors",
     "context": "Syntax highlighting and its colors",
-    "reference": "Modules/SettingsView.qml:56",
+    "reference": "Modules/SettingsView.qml:120",
     "comment": "settings category description"
   },
   {
     "term": "System",
     "context": "System",
-    "reference": "Modules/SettingsView.qml:328",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:660",
     "comment": "interface font source"
+  },
+  {
+    "term": "System theme unavailable, using dark",
+    "context": "System theme unavailable, using dark",
+    "reference": "Modules/SettingsView.qml:589",
+    "comment": "theme mode setting description"
   },
   {
     "term": "Tab Width",
     "context": "Tab Width",
-    "reference": "Modules/SettingsView.qml:622",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1131",
     "comment": "setting name"
   },
   {
@@ -2186,319 +2780,475 @@
   {
     "term": "Tag",
     "context": "Tag",
-    "reference": "Modules/Settings/HighlightPage.qml:46",
+    "reference": "Modules/Settings/HighlightPage.qml:47",
     "comment": "syntax role"
+  },
+  {
+    "term": "Tap to play",
+    "context": "Tap to play",
+    "reference": "Modules/SettingsView.qml:901",
+    "comment": "motion spring preview prompt"
   },
   {
     "term": "Text",
     "context": "Text",
-    "reference": "Modules/SettingsView.qml:528, Modules/SettingsView.qml:590, Modules/Settings/HighlightPage.qml:36",
+    "reference": "Modules/SettingsView.qml:1029, Modules/SettingsView.qml:1096, Modules/Settings/HighlightPage.qml:37",
     "comment": "focus ring color | settings section | syntax role"
   },
   {
     "term": "Text Rendering",
     "context": "Text Rendering",
-    "reference": "Modules/SettingsView.qml:388",
+    "reference": "Modules/SettingsView.qml:690",
     "comment": "settings section"
-  },
-  {
-    "term": "Text copied",
-    "context": "Text copied",
-    "reference": "Modules/Editor/MarkdownPreview.qml:127",
-    "comment": "toast after copying the preview text"
-  },
-  {
-    "term": "The Tab key inserts spaces instead of a tab.",
-    "context": "The Tab key inserts spaces instead of a tab.",
-    "reference": "Modules/SettingsView.qml:631",
-    "comment": "setting description"
   },
   {
     "term": "The document has characters this encoding cannot hold.",
     "context": "The document has characters this encoding cannot hold.",
-    "reference": "Services/Documents.qml:682",
+    "reference": "Services/Documents.qml:688",
     "comment": "dialog message when saving fails because of the encoding"
   },
   {
     "term": "The editor component's root is not EditorPluginComponent.",
     "context": "The editor component's root is not EditorPluginComponent.",
-    "reference": "Services/PluginService.qml:206",
+    "reference": "Services/PluginService.qml:222",
     "comment": "plugin load error"
   },
   {
     "term": "The preview is not available",
     "context": "The preview is not available",
-    "reference": "Modules/Editor/MarkdownPreview.qml:77",
+    "reference": "Modules/Editor/MarkdownPreview.qml:81",
     "comment": "markdown preview, rendering failed"
   },
   {
     "term": "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.",
     "context": "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.",
-    "reference": "Services/Documents.qml:851",
+    "reference": "Services/Documents.qml:890",
     "comment": "dialog message; %1 is a file name"
   },
   {
     "term": "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.",
     "context": "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.",
-    "reference": "Services/Documents.qml:1080",
+    "reference": "Services/Documents.qml:1175",
     "comment": "error when the crash-recovery copy of a document cannot be written; %1 is a file name"
   },
   {
     "term": "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.",
     "context": "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.",
-    "reference": "Services/Documents.qml:851",
+    "reference": "Services/Documents.qml:890",
     "comment": "dialog message; %1 is a count"
   },
   {
     "term": "Theme",
     "context": "Theme",
-    "reference": "Modules/SettingsView.qml:296",
-    "comment": "setting name"
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:584, Modules/SettingsView.qml:587",
+    "comment": "setting name | settings section"
+  },
+  {
+    "term": "Theme, surfaces and fonts",
+    "context": "Theme, surfaces and fonts",
+    "reference": "Modules/SettingsView.qml:78",
+    "comment": "settings category description"
   },
   {
     "term": "Thickness",
     "context": "Thickness",
-    "reference": "Modules/SettingsView.qml:512",
+    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1013",
     "comment": "focus ring thickness setting name"
   },
   {
     "term": "This document is too large to preview",
     "context": "This document is too large to preview",
-    "reference": "Modules/Editor/MarkdownPreview.qml:71",
+    "reference": "Modules/Editor/MarkdownPreview.qml:75",
     "comment": "markdown preview"
   },
   {
     "term": "This file changed on disk.",
     "context": "This file changed on disk.",
-    "reference": "Modules/ConflictBanner.qml:28",
+    "reference": "Modules/ConflictBanner.qml:26",
     "comment": "conflict banner message"
+  },
+  {
+    "term": "This file mixes line endings",
+    "context": "This file mixes line endings",
+    "reference": "Modules/PropertiesSheet.qml:93",
+    "comment": "properties sheet note under line endings"
   },
   {
     "term": "This file was deleted from disk.",
     "context": "This file was deleted from disk.",
-    "reference": "Modules/ConflictBanner.qml:26",
+    "reference": "Modules/ConflictBanner.qml:24",
     "comment": "conflict banner message"
   },
   {
     "term": "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.",
     "context": "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.",
-    "reference": "Services/Documents.qml:682",
+    "reference": "Services/Documents.qml:688",
     "comment": "warning added to a dialog when the encoding of a file was guessed"
   },
   {
     "term": "Title Case",
     "context": "Title Case",
-    "reference": "Modules/MainWindow.qml:850, Modules/Editor/SpellMenu.qml:114",
+    "reference": "Modules/MainWindow.qml:1326, Modules/Editor/SpellMenu.qml:116",
     "comment": "editor context menu, change case | window menu item that capitalizes each word of the selection"
   },
   {
     "term": "Toggle overwrite mode",
     "context": "Toggle overwrite mode",
-    "reference": "Common/Shortcuts.qml:196",
+    "reference": "Common/Shortcuts.qml:206",
     "comment": "shortcut description"
   },
   {
     "term": "Toggle word wrap for this document",
     "context": "Toggle word wrap for this document",
-    "reference": "Common/Shortcuts.qml:287",
+    "reference": "Common/Shortcuts.qml:325",
     "comment": "shortcut description"
+  },
+  {
+    "term": "Toolbar",
+    "context": "Toolbar",
+    "reference": "Modules/MainWindow.qml:1017, Modules/SettingsView.qml:161, Modules/SettingsView.qml:786",
+    "comment": "setting name | window menu item that shows or hides the toolbar under the tabs"
+  },
+  {
+    "term": "Toolbar Position",
+    "context": "Toolbar Position",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1183",
+    "comment": "setting name"
+  },
+  {
+    "term": "Toolbar in Simple Mode",
+    "context": "Toolbar in Simple Mode",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:794",
+    "comment": "setting name"
+  },
+  {
+    "term": "Tooltip",
+    "context": "Tooltip",
+    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:341",
+    "comment": "surface role"
+  },
+  {
+    "term": "Top",
+    "context": "Top",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1186, Modules/Editor/FormatToolbar.qml:38",
+    "comment": "formatting toolbar placement menu item | formatting toolbar position"
+  },
+  {
+    "term": "Top and Bottom",
+    "context": "Top and Bottom",
+    "reference": "Modules/MainWindow.qml:35, Modules/SettingsView.qml:1161",
+    "comment": "Markdown view showing the editor above the preview | markdown preview mode"
+  },
+  {
+    "term": "Translucency and Blur",
+    "context": "Translucency and Blur",
+    "reference": "Modules/SettingsView.qml:802",
+    "comment": "settings section"
   },
   {
     "term": "Type",
     "context": "Type",
-    "reference": "Modules/Settings/HighlightPage.qml:40",
+    "reference": "Modules/Settings/HighlightPage.qml:41",
     "comment": "syntax role"
   },
   {
     "term": "Type at or after the cursor, or at the line's start or end",
     "context": "Type at or after the cursor, or at the line's start or end",
-    "reference": "Common/Shortcuts.qml:342",
+    "reference": "Common/Shortcuts.qml:392",
     "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Typography",
     "context": "Typography",
-    "reference": "Modules/SettingsView.qml:323",
+    "reference": "Modules/SettingsView.qml:654",
     "comment": "settings section"
   },
   {
     "term": "UPPER CASE",
     "context": "UPPER CASE",
-    "reference": "Modules/Editor/SpellMenu.qml:102",
+    "reference": "Modules/Editor/SpellMenu.qml:104",
     "comment": "editor context menu, change case"
   },
   {
     "term": "UPPERCASE",
     "context": "UPPERCASE",
-    "reference": "Modules/MainWindow.qml:836",
+    "reference": "Modules/MainWindow.qml:1312",
     "comment": "window menu item that changes the selection to upper case"
+  },
+  {
+    "term": "Unavailable while compositor title bars are on",
+    "context": "Unavailable while compositor title bars are on",
+    "reference": "Modules/SettingsView.qml:766",
+    "comment": "window layout setting, disabled reason"
+  },
+  {
+    "term": "Underline",
+    "context": "Underline",
+    "reference": "Modules/ActionBar.qml:254, Modules/ActionBar.qml:455, Common/Shortcuts.qml:279, Modules/Editor/EditorPane.qml:81",
+    "comment": "formatting toolbar button | shortcut description"
   },
   {
     "term": "Undo",
     "context": "Undo",
-    "reference": "Modules/MainWindow.qml:571, Common/Shortcuts.qml:174, Modules/Editor/SpellMenu.qml:198",
-    "comment": "edit menu action | shortcut description | window menu item"
+    "reference": "Modules/MainWindow.qml:900, Modules/ActionBar.qml:181, Modules/ActionBar.qml:415, Common/Shortcuts.qml:184, Modules/Editor/SpellMenu.qml:200",
+    "comment": "edit menu action | shortcut description | toolbar button | window menu item"
   },
   {
     "term": "Unindent",
     "context": "Unindent",
-    "reference": "Modules/Editor/SpellMenu.qml:72",
+    "reference": "Modules/Editor/SpellMenu.qml:74",
     "comment": "editor context menu action"
   },
   {
     "term": "Unsaved changes",
     "context": "Unsaved changes",
-    "reference": "Modules/StatusBar.qml:121",
+    "reference": "Modules/StatusBar.qml:122",
     "comment": "status bar save state"
   },
   {
     "term": "Untitled",
     "context": "Untitled",
-    "reference": "Services/Documents.qml:146",
+    "reference": "Services/Documents.qml:151",
     "comment": "name of a new, unsaved document"
   },
   {
     "term": "Untitled %1",
     "context": "Untitled %1",
-    "reference": "Services/Documents.qml:150",
+    "reference": "Services/Documents.qml:155",
     "comment": "name of a new, unsaved document; %1 is a number"
   },
   {
     "term": "Use a color like #3366cc.",
     "context": "Use a color like #3366cc.",
-    "reference": "Modules/MainWindow.qml:122",
+    "reference": "Modules/MainWindow.qml:211, Modules/SettingsWindow.qml:31",
     "comment": "error for a malformed color"
+  },
+  {
+    "term": "Use spaces for Tab",
+    "context": "Use spaces for Tab",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1142",
+    "comment": "setting description"
   },
   {
     "term": "Use the Theme Color",
     "context": "Use the Theme Color",
-    "reference": "Modules/Settings/HighlightPage.qml:177",
+    "reference": "Modules/Settings/HighlightPage.qml:179",
     "comment": "tooltip on a button that resets a syntax color"
+  },
+  {
+    "term": "Using %1 colors",
+    "context": "Using %1 colors",
+    "reference": "Modules/SettingsView.qml:613",
+    "comment": "auto color source status, %1 is Dux Shell"
   },
   {
     "term": "VISUAL",
     "context": "VISUAL",
-    "reference": "Modules/StatusBar.qml:29",
+    "reference": "Modules/StatusBar.qml:28",
     "comment": "status bar marker for the Vim visual mode; keep it short"
   },
   {
     "term": "VISUAL LINE",
     "context": "VISUAL LINE",
-    "reference": "Modules/StatusBar.qml:31",
+    "reference": "Modules/StatusBar.qml:30",
     "comment": "status bar marker for the Vim line visual mode; keep it short"
   },
   {
     "term": "Variable",
     "context": "Variable",
-    "reference": "Modules/Settings/HighlightPage.qml:52",
+    "reference": "Modules/Settings/HighlightPage.qml:53",
     "comment": "syntax role"
+  },
+  {
+    "term": "Version",
+    "context": "Version",
+    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:120",
+    "comment": "about page daemon version column label"
+  },
+  {
+    "term": "Version, links and runtime",
+    "context": "Version, links and runtime",
+    "reference": "Modules/SettingsView.qml:148",
+    "comment": "settings category description"
   },
   {
     "term": "Very High",
     "context": "Very High",
-    "reference": "Modules/SettingsView.qml:402",
+    "reference": "Modules/SettingsView.qml:706",
     "comment": "text rendering quality"
   },
   {
     "term": "View",
     "context": "View",
-    "reference": "Modules/SettingsView.qml:280, Common/Shortcuts.qml:34",
-    "comment": "settings section | shortcut group"
-  },
-  {
-    "term": "View mode, colors, fonts and density",
-    "context": "View mode, colors, fonts and density",
-    "reference": "Modules/SettingsView.qml:32",
-    "comment": "settings category description"
+    "reference": "Common/Shortcuts.qml:38",
+    "comment": "shortcut group"
   },
   {
     "term": "Vim Normal Mode",
     "context": "Vim Normal Mode",
-    "reference": "Common/Shortcuts.qml:38",
+    "reference": "Common/Shortcuts.qml:42",
     "comment": "shortcut group"
   },
   {
     "term": "Whole word",
     "context": "Whole word",
-    "reference": "Modules/Editor/FindBar.qml:303",
+    "reference": "Modules/Editor/FindBar.qml:342",
     "comment": "find bar toggle"
   },
   {
     "term": "Window",
     "context": "Window",
-    "reference": "Modules/SettingsView.qml:418",
+    "reference": "Modules/SettingsView.qml:756",
     "comment": "settings section"
   },
   {
-    "term": "Window and Motion",
-    "context": "Window and Motion",
-    "reference": "Modules/SettingsView.qml:37",
-    "comment": "settings category"
+    "term": "Window Layout",
+    "context": "Window Layout",
+    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:764",
+    "comment": "setting name"
   },
   {
     "term": "Word Wrap",
     "context": "Word Wrap",
-    "reference": "Modules/MainWindow.qml:666",
-    "comment": "window menu item"
+    "reference": "Modules/MainWindow.qml:998, Modules/ActionBar.qml:333, Modules/ActionBar.qml:542, Modules/Editor/FormatToolbar.qml:318",
+    "comment": "formatting toolbar button | toolbar button | window menu item"
   },
   {
     "term": "Wrap Lines",
     "context": "Wrap Lines",
-    "reference": "Modules/SettingsView.qml:613",
+    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1121",
     "comment": "setting name"
   },
   {
     "term": "You do not have permission to change this file.",
     "context": "You do not have permission to change this file.",
-    "reference": "Modules/ConflictBanner.qml:30",
+    "reference": "Modules/ConflictBanner.qml:28, Modules/PropertiesSheet.qml:155",
     "comment": "banner message for a file the user cannot write"
   },
   {
     "term": "You do not have permission to read %1.",
     "context": "You do not have permission to read %1.",
-    "reference": "Services/Documents.qml:344",
+    "reference": "Services/Documents.qml:349",
     "comment": "dialog message; %1 is a file name"
   },
   {
     "term": "You do not have permission to save %1.",
     "context": "You do not have permission to save %1.",
-    "reference": "Services/Documents.qml:663, Services/Documents.qml:668",
+    "reference": "Services/Documents.qml:669, Services/Documents.qml:674",
     "comment": "error saving a file; %1 is a file name"
   },
   {
     "term": "Your changes will be lost if you don't save them.",
     "context": "Your changes will be lost if you don't save them.",
-    "reference": "Modules/MainWindow.qml:291",
+    "reference": "Modules/MainWindow.qml:419",
     "comment": "dialog message when closing a tab with unsaved changes"
-  },
-  {
-    "term": "Your compositor does not support background blur.",
-    "context": "Your compositor does not support background blur.",
-    "reference": "Modules/SettingsView.qml:462",
-    "comment": "hint shown instead of the background blur toggle"
   },
   {
     "term": "Zoom in",
     "context": "Zoom in",
-    "reference": "Common/Shortcuts.qml:306",
+    "reference": "Common/Shortcuts.qml:356",
     "comment": "shortcut description"
   },
   {
     "term": "Zoom out",
     "context": "Zoom out",
-    "reference": "Common/Shortcuts.qml:312",
+    "reference": "Common/Shortcuts.qml:362",
     "comment": "shortcut description"
+  },
+  {
+    "term": "bold text",
+    "context": "bold text",
+    "reference": "Modules/Editor/EditorPane.qml:577",
+    "comment": "placeholder inserted by the bold button"
+  },
+  {
+    "term": "chat server community",
+    "context": "chat server community",
+    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:82",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "code",
+    "context": "code",
+    "reference": "Modules/Editor/EditorPane.qml:589",
+    "comment": "placeholder inserted by the code button"
+  },
+  {
+    "term": "daemon connected offline socket",
+    "context": "daemon connected offline socket",
+    "reference": "Modules/Settings/AboutPage.qml:133",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "daemon path unix",
+    "context": "daemon path unix",
+    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:140",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "daemon protocol",
+    "context": "daemon protocol",
+    "reference": "Modules/Settings/AboutPage.qml:127",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "daemon release build",
+    "context": "daemon release build",
+    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:121",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "documentation help manual",
+    "context": "documentation help manual",
+    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:62",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "image description",
+    "context": "image description",
+    "reference": "Modules/Editor/EditorPane.qml:644",
+    "comment": "placeholder alt text inserted by the image button"
+  },
+  {
+    "term": "italic text",
+    "context": "italic text",
+    "reference": "Modules/Editor/EditorPane.qml:580",
+    "comment": "placeholder inserted by the italic button"
+  },
+  {
+    "term": "link text",
+    "context": "link text",
+    "reference": "Modules/Editor/EditorPane.qml:598",
+    "comment": "placeholder inserted by the link button"
   },
   {
     "term": "lower case",
     "context": "lower case",
-    "reference": "Modules/Editor/SpellMenu.qml:108",
+    "reference": "Modules/Editor/SpellMenu.qml:110",
     "comment": "editor context menu, change case"
   },
   {
     "term": "lowercase",
     "context": "lowercase",
-    "reference": "Modules/MainWindow.qml:843",
+    "reference": "Modules/MainWindow.qml:1319",
     "comment": "window menu item that changes the selection to lower case"
+  },
+  {
+    "term": "source code repository issues",
+    "context": "source code repository issues",
+    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:70",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "struck text",
+    "context": "struck text",
+    "reference": "Modules/Editor/EditorPane.qml:586",
+    "comment": "placeholder inserted by the strikethrough button"
+  },
+  {
+    "term": "underlined text",
+    "context": "underlined text",
+    "reference": "Modules/Editor/EditorPane.qml:583",
+    "comment": "placeholder inserted by the underline button"
   }
 ]

@@ -19,7 +19,7 @@ POLKIT_ACTIONS_DIR ?= /usr/share/polkit-1/actions
 QTRUNTIME ?= $(or $(QTBASE),$(if $(shell /sbin/ldconfig -p 2>/dev/null | grep -E 'libdux-qt-(runtime|base)\.so\.0'),0,1))
 export QTRUNTIME
 
-.PHONY: all build dev run clean test test-js fmt vet lint lint-qml update-common update-qtruntime check-bin install install-metainfo install-polkit uninstall help
+.PHONY: all build dev run clean test test-js fmt vet lint lint-qml update-common update-qtruntime i18n-extract i18n-local i18n-test i18n-push i18n-sync i18n-check check-bin install install-metainfo install-polkit uninstall help
 
 all: build
 
@@ -55,9 +55,11 @@ lint-qml:
 
 update-common:
 	git submodule update --remote --merge dux-qml-common
+	nix --extra-experimental-features 'nix-command flakes' flake update dank-qml-common
 
 update-qtruntime:
 	git submodule update --remote --merge dux-qt-runtime
+	nix --extra-experimental-features 'nix-command flakes' flake update dux-qt-runtime
 
 DUX_GO_MODULES ?= dux-go
 
@@ -66,6 +68,24 @@ DUX_GO_MODULES ?= dux-go
 update-go:
 	cd core && GOWORK=off GOPROXY=direct go get $(addprefix github.com/duxlabs-dev/,$(addsuffix @master,$(DUX_GO_MODULES)))
 	cd core && GOWORK=off go mod tidy
+
+i18n-extract:
+	@python3 $(SHELL_DIR)/translations/extract_translations.py
+
+i18n-local:
+	@python3 scripts/i18nsync.py local
+
+i18n-test:
+	@python3 scripts/i18nsync.py test
+
+i18n-push:
+	@python3 scripts/i18nsync.py push
+
+i18n-sync:
+	@python3 scripts/i18nsync.py sync
+
+i18n-check:
+	@python3 scripts/i18nsync.py check
 
 install-metainfo:
 	@install -D -m 644 $(ASSETS_DIR)/$(DESKTOP_ID).metainfo.xml $(DESTDIR)$(METAINFO_DIR)/$(DESKTOP_ID).metainfo.xml
@@ -102,8 +122,11 @@ help:
 	@echo "run            - dev build, then run against quickshell/ with hot reload"
 	@echo "lint-qml       - qmllint shell.qml through the Quickshell tooling VFS (writes quickshell/.qmlls.ini with `dedit qs tooling`)"
 	@echo "test fmt vet lint clean"
-	@echo "update-common  - Bump the dux-qml-common submodule"
-	@echo "update-qtruntime - Bump the dux-qt-runtime submodule"
+	@echo "update-common  - Bump the dux-qml-common submodule and flake input"
+	@echo "update-qtruntime - Bump the dux-qt-runtime submodule and flake input"
+	@echo "i18n-extract   - Regenerate en.json and template.json from the QML"
+	@echo "i18n-sync      - Upload terms to POEditor, download translations, stage them"
+	@echo "i18n-push i18n-check i18n-test i18n-local"
 	@echo "update-go      - Bump dux-go to master (DUX_GO_MODULES=... to pick)"
 	@echo "install        - Binary, icon, desktop entry and metainfo under PREFIX=$(PREFIX), polkit policy in $(POLKIT_ACTIONS_DIR)"
 	@echo "uninstall      - Remove them"
