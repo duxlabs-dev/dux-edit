@@ -68,10 +68,11 @@ ShellRoot {
 
     // A compositor close takes the surface and leaves the window object, with its editors.
     function reviveWindow() {
-        if (!windowLoader.item)
+        const window = windowLoader.item as MainWindow;
+        if (!window)
             return;
-        windowLoader.item.visible = false;
-        windowLoader.item.visible = true;
+        window.visible = false;
+        window.visible = true;
     }
 
     property bool quitting: false
