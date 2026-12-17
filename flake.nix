@@ -80,7 +80,7 @@
             duxQtRuntime ? duxQtRuntimeFor pkgs,
           }:
           let
-            version = "0.2.5";
+            version = "2.2.0";
             runtimeTools = pkgs.lib.optional withSpellcheck pkgs.hunspell;
             qtPackages = with pkgs.kdePackages; [
               qtdeclarative
