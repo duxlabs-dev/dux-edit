@@ -92,7 +92,7 @@
             pname = "dux-edit";
             src = ./.;
             modRoot = "core";
-            vendorHash = "sha256-cArgn6+u5LKju70nO3+qmByJwtykQggsTumwupyF164=";
+            vendorHash = "sha256-OetwjTrjqA4AP57IRS7oJFCGrJJrklS4R1gyR+7UzSM=";
 
             subPackages = [ "cmd/dedit" ];
 

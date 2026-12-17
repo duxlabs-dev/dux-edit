@@ -6,6 +6,8 @@ on:
     paths:
       - "core/go.mod"
       - "core/go.sum"
+      - "flake.nix"
+      - "flake.lock"
     branches:
       - master
       - "stable-*"
