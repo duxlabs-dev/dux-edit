@@ -11,7 +11,7 @@ QtObject {
     property var pluginService: null
     property var editor: null
 
-    // [{id, title, icon, shortcut, run}], shown in the window menu.
+    // [{id, title, icon, shortcut, menu, run}], shown in the window menu unless menu is false.
     property var commands: []
     property Component statusItem: null
     property Component sidePanel: null

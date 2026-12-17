@@ -15,7 +15,7 @@ func (b *Backend) pluginsList(context.Context, map[string]any) any {
 	if config, err := paths.ConfigDir(); err == nil {
 		dirs = append([]string{filepath.Join(config, "plugins")}, dirs...)
 	}
-	manifests := plugins.Scan(dirs)
+	manifests := plugins.Scan(dirs, b.version)
 	if manifests == nil {
 		manifests = []plugins.Manifest{}
 	}

@@ -1088,7 +1088,7 @@ FloatingWindow {
             }
 
             DMenuDivider {
-                visible: PluginService.commands.length > 0 || PluginService.sidePanels.length > 0
+                visible: PluginService.commands.some(command => command.menu) || PluginService.sidePanels.length > 0
             }
 
             Repeater {
@@ -1108,7 +1108,7 @@ FloatingWindow {
             }
 
             Repeater {
-                model: PluginService.commands
+                model: PluginService.commands.filter(command => command.menu)
 
                 DMenuItem {
                     required property var modelData

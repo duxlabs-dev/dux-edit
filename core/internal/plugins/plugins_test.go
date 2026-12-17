@@ -28,7 +28,7 @@ func TestScan(t *testing.T) {
 	writeManifest(t, system, "h", `{"id":"absolute","components":{"editor":"/etc/x.qml"}}`)
 
 	byID := map[string]Manifest{}
-	for _, m := range Scan([]string{user, system, filepath.Join(user, "missing")}) {
+	for _, m := range Scan([]string{user, system, filepath.Join(user, "missing")}, "dev") {
 		assert.NotContains(t, byID, m.ID, "duplicate id %s", m.ID)
 		byID[m.ID] = m
 	}
@@ -45,4 +45,21 @@ func TestScan(t *testing.T) {
 	assert.Equal(t, errEscapes.Error(), byID["absolute"].Error)
 	assert.Equal(t, "built in", byID["dankNotepadModule"].Error)
 	assert.Equal(t, "invalid id", byID["g"].Error)
+}
+
+func TestScanChecksRequiredVersion(t *testing.T) {
+	dir := t.TempDir()
+	writeManifest(t, dir, "a", `{"id":"forge","components":{"editor":"./Main.qml"},"requires_dux_edit":">=0.2.4"}`)
+
+	scanError := func(version string) string {
+		return Scan([]string{dir}, version)[0].Error
+	}
+	assert.Equal(t, "requires Dux Edit >=0.2.4", scanError("0.2.3"))
+	assert.Empty(t, scanError("0.2.4"))
+	assert.Empty(t, scanError("0.10.0"))
+	assert.Empty(t, scanError("0.2.3+git62.26d137c9"))
+	assert.Empty(t, scanError("dev"))
+
+	writeManifest(t, dir, "a", `{"id":"forge","components":{"editor":"./Main.qml"},"requires_dux_edit":">=soon"}`)
+	assert.Equal(t, "invalid requires_dux_edit", scanError("0.2.5"))
 }

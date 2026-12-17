@@ -10,19 +10,21 @@ import qs.Services
 Column {
     id: root
 
+    readonly property string browseUrl: "https://duxlabs.dev/plugins?type=dux-edit"
+
     spacing: Style.spacingM
 
     Component.onCompleted: PluginService.rescan()
 
     Item {
         width: parent.width
-        height: Math.max(intro.implicitHeight, rescanButton.implicitHeight)
+        height: Math.max(intro.implicitHeight, actions.implicitHeight)
 
         StyledText {
             id: intro
 
             anchors.left: parent.left
-            anchors.right: rescanButton.left
+            anchors.right: actions.left
             anchors.rightMargin: Style.spacingM
             anchors.verticalCenter: parent.verticalCenter
             text: I18n.tr("Plugins run with your permissions. Only enable ones you trust.", "plugin settings intro")
@@ -31,16 +33,27 @@ Column {
             wrapMode: Text.Wrap
         }
 
-        DButton {
-            id: rescanButton
+        Row {
+            id: actions
 
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            variant: "tonal"
-            iconName: "refresh"
-            text: I18n.tr("Rescan", "button that looks for newly installed plugins")
-            busy: PluginService.scanning
-            onClicked: PluginService.rescan()
+            spacing: Style.spacingS
+
+            DButton {
+                variant: "text"
+                iconName: "open_in_new"
+                text: I18n.tr("Browse plugins", "button that opens the online plugin directory in the browser")
+                onClicked: Qt.openUrlExternally(root.browseUrl)
+            }
+
+            DButton {
+                variant: "tonal"
+                iconName: "refresh"
+                text: I18n.tr("Rescan", "button that looks for newly installed plugins")
+                busy: PluginService.scanning
+                onClicked: PluginService.rescan()
+            }
         }
     }
 

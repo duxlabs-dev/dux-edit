@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 )
 
@@ -37,6 +38,7 @@ type rawManifest struct {
 	Components  map[string]string `json:"components"`
 	Settings    string            `json:"settings"`
 	Permissions []string          `json:"permissions"`
+	Requires    string            `json:"requires_dux_edit"`
 }
 
 // The id names the plugin's state file, so it must not carry path characters.
@@ -45,7 +47,7 @@ var idPattern = regexp.MustCompile(`^[a-zA-Z][a-zA-Z0-9]*$`)
 const builtIn = "dankNotepadModule"
 
 // Scan reads <dir>/*/plugin.json in each dir. The first dir that has an id wins.
-func Scan(dirs []string) []Manifest {
+func Scan(dirs []string, version string) []Manifest {
 	var out []Manifest
 	seen := map[string]bool{}
 	for _, dir := range dirs {
@@ -55,7 +57,7 @@ func Scan(dirs []string) []Manifest {
 		}
 		for _, entry := range entries {
 			pluginDir := filepath.Join(dir, entry.Name())
-			m, ok := read(pluginDir)
+			m, ok := read(pluginDir, version)
 			if !ok || seen[m.ID] {
 				continue
 			}
@@ -66,7 +68,7 @@ func Scan(dirs []string) []Manifest {
 	return out
 }
 
-func read(pluginDir string) (Manifest, bool) {
+func read(pluginDir, version string) (Manifest, bool) {
 	data, err := os.ReadFile(filepath.Join(pluginDir, "plugin.json"))
 	if err != nil {
 		return Manifest{}, false
@@ -88,7 +90,54 @@ func read(pluginDir string) (Manifest, bool) {
 		m.Permissions = raw.Permissions
 	}
 	m.Error = validate(&m, raw)
+	if m.Error == "" {
+		m.Error = requirementError(version, raw.Requires)
+	}
 	return m, true
+}
+
+var requirementPattern = regexp.MustCompile(`^>=(\d+)\.(\d+)\.(\d+)$`)
+
+// A source build ("0.2.5+git62.abc") is ahead of its tag by an unknown amount, so it and "dev"
+// always pass.
+func requirementError(version, requirement string) string {
+	if requirement == "" {
+		return ""
+	}
+	want := requirementPattern.FindStringSubmatch(requirement)
+	if want == nil {
+		return "invalid requires_dux_edit"
+	}
+	have, ok := versionParts(version)
+	if !ok {
+		return ""
+	}
+	for i, field := range want[1:] {
+		minimum, _ := strconv.Atoi(field)
+		if have[i] > minimum {
+			return ""
+		}
+		if have[i] < minimum {
+			return "requires Dux Edit " + requirement
+		}
+	}
+	return ""
+}
+
+func versionParts(version string) ([3]int, bool) {
+	var parts [3]int
+	fields := strings.Split(strings.TrimPrefix(version, "v"), ".")
+	if len(fields) != len(parts) {
+		return parts, false
+	}
+	for i, field := range fields {
+		n, err := strconv.Atoi(field)
+		if err != nil {
+			return parts, false
+		}
+		parts[i] = n
+	}
+	return parts, true
 }
 
 func validate(m *Manifest, raw rawManifest) string {

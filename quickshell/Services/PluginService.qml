@@ -25,7 +25,7 @@ Singleton {
     // Plugin id to why its component failed to load.
     property var loadErrors: ({})
     // Contributions of loaded plugins, read by the shell chrome. Empty while suspended.
-    // commands: [{pluginId, id, title, icon, shortcut, run}], shortcut a key sequence or ""
+    // commands: [{pluginId, id, title, icon, shortcut, menu, run}], shortcut a key sequence or ""
     readonly property var commands: _commands
     // statusItems and sidePanels: [{pluginId, component}]
     readonly property var statusItems: _statusItems
@@ -275,6 +275,7 @@ Singleton {
                     "title": String(c.title ?? ""),
                     "icon": String(c.icon ?? ""),
                     "shortcut": typeof c.shortcut === "string" ? c.shortcut : "",
+                    "menu": c.menu !== false,
                     "run": c.run
                 });
             }

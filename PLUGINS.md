@@ -45,8 +45,9 @@ Keep anything that must outlive this through `pluginService`: data and state sav
 | `type: "editor"` with `component` | The single-surface form of the same thing. |
 | `settings` | Optional settings QML file. Its root must be `PluginSettings`. |
 | `permissions` | Listed for users to read. Not enforced. |
+| `requires_dux_edit` | Optional, `">=x.y.z"`. An older Dux Edit lists the plugin but does not load it. A build from source always loads it. |
 
-Component paths are relative to the plugin folder and must stay inside it. A manifest that cannot load is still listed in settings with the reason: invalid JSON, an invalid id, a path that leaves the folder, no editor surface (for example a DMS bar widget), or the id `dankNotepadModule`, whose features are built into Dux Edit.
+Component paths are relative to the plugin folder and must stay inside it. A manifest that cannot load is still listed in settings with the reason: invalid JSON, an invalid id, a path that leaves the folder, no editor surface (for example a DMS bar widget), a Dux Edit older than `requires_dux_edit` or a value in another form, or the id `dankNotepadModule`, whose features are built into Dux Edit.
 
 ## API
 
@@ -63,7 +64,7 @@ Component paths are relative to the plugin folder and must stay inside it. A man
 
 ### Contributions
 
-- `commands: [{id, title, icon, shortcut, run}]`: shown in the window menu, with shortcuts listed in the Shortcuts settings page. `run` is a function. `shortcut` is a key sequence such as `"Ctrl+Alt+D"`.
+- `commands: [{id, title, icon, shortcut, menu, run}]`: shown in the window menu, with shortcuts listed in the Shortcuts settings page. `run` is a function. `shortcut` is a key sequence such as `"Ctrl+Alt+D"`. `menu: false` leaves a command out of the window menu but keeps its shortcut, for a plugin whose side panel already offers it.
 - `statusItem: Component`: an item shown in the status bar.
 - `sidePanel: Component`: a panel shown beside the editor, under a header with the plugin's name. One panel shows at a time: the window menu lists every plugin's panel, and a plugin can open its own with `showSidePanel()`. The panel's item exists only while it is shown, so build nothing in it that has to outlive a close.
 
