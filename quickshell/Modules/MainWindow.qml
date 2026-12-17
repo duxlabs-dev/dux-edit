@@ -29,7 +29,6 @@ FloatingWindow {
     readonly property bool dialogOpen: prompt.opened || inputDialog.opened
     readonly property int recentLimit: 10
     readonly property real menuWidth: Style.spacingXL * 12
-    readonly property real menuMaxHeight: Style.menuItemHeight * 14
     readonly property var previewModes: ["off", "split", "stack", "full"]
     readonly property var previewIcons: ["edit_note", "vertical_split", "horizontal_split", "visibility"]
     readonly property var previewLabels: [I18n.tr("Edit", "Markdown view showing only the editor"), I18n.tr("Side by Side", "Markdown view showing the editor and the preview side by side"), I18n.tr("Top and Bottom", "Markdown view showing the editor above the preview"), I18n.tr("Preview", "Markdown view showing only the preview")]
@@ -845,7 +844,7 @@ FloatingWindow {
             id: windowMenu
 
             width: window.menuWidth
-            height: Math.min(implicitHeight, window.menuMaxHeight)
+            height: Math.min(implicitHeight, root.height - y - Style.menuScreenMargin)
 
             DMenuItem {
                 iconName: "open_in_new"
