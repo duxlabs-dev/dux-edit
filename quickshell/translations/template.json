@@ -441,6 +441,13 @@
     "comment": ""
   },
   {
+    "term": "Browse plugins",
+    "translation": "",
+    "context": "button that opens the online plugin directory in the browser",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Built-in",
     "translation": "",
     "context": "interface font source",
