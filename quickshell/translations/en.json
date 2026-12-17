@@ -74,7 +74,7 @@
   {
     "term": "%1 is %2 MB. Large files use a lot of memory and open without highlighting.",
     "context": "%1 is %2 MB. Large files use a lot of memory and open without highlighting.",
-    "reference": "Modules/MainWindow.qml:437",
+    "reference": "Modules/MainWindow.qml:436",
     "comment": "dialog message; %1 is a file name, %2 a size"
   },
   {
@@ -242,7 +242,7 @@
   {
     "term": "All preferences and custom colors will be restored to their default values.",
     "context": "All preferences and custom colors will be restored to their default values.",
-    "reference": "Modules/MainWindow.qml:232, Modules/SettingsWindow.qml:41",
+    "reference": "Modules/MainWindow.qml:231, Modules/SettingsWindow.qml:41",
     "comment": "dialog message confirming resetting every setting"
   },
   {
@@ -284,7 +284,7 @@
   {
     "term": "Apply",
     "context": "Apply",
-    "reference": "Modules/MainWindow.qml:206, Modules/SettingsWindow.qml:26",
+    "reference": "Modules/MainWindow.qml:205, Modules/SettingsWindow.qml:26",
     "comment": "button that applies a color"
   },
   {
@@ -368,7 +368,7 @@
   {
     "term": "Bold",
     "context": "Bold",
-    "reference": "Modules/ActionBar.qml:240, Modules/ActionBar.qml:437, Common/Shortcuts.qml:265, Modules/Editor/EditorPane.qml:69",
+    "reference": "Common/Shortcuts.qml:265, Modules/ActionBar.qml:240, Modules/ActionBar.qml:437, Modules/Editor/EditorPane.qml:69",
     "comment": "formatting toolbar button | shortcut description"
   },
   {
@@ -376,6 +376,12 @@
     "context": "Bottom",
     "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1186, Modules/Editor/FormatToolbar.qml:43",
     "comment": "formatting toolbar placement menu item | formatting toolbar position"
+  },
+  {
+    "term": "Browse plugins",
+    "context": "Browse plugins",
+    "reference": "Modules/Plugins/PluginsSettings.qml:46",
+    "comment": "button that opens the online plugin directory in the browser"
   },
   {
     "term": "Built-in",
@@ -404,7 +410,7 @@
   {
     "term": "Cannot load: %1",
     "context": "Cannot load: %1",
-    "reference": "Modules/Plugins/PluginsSettings.qml:147",
+    "reference": "Modules/Plugins/PluginsSettings.qml:160",
     "comment": "plugin settings; %1 is the reason"
   },
   {
@@ -482,13 +488,13 @@
   {
     "term": "Clear Recent",
     "context": "Clear Recent",
-    "reference": "Modules/MainWindow.qml:1239",
+    "reference": "Modules/MainWindow.qml:1238",
     "comment": "menu item that forgets the recent files"
   },
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Modules/MainWindow.qml:729, Modules/MainWindow.qml:1164, Modules/TabStrip.qml:51, Modules/Editor/FindBar.qml:379",
+    "reference": "Modules/MainWindow.qml:728, Modules/MainWindow.qml:1163, Modules/TabStrip.qml:51, Modules/Editor/FindBar.qml:379",
     "comment": "find bar button | grab handle menu item that closes the window | side panel button | tab menu item"
   },
   {
@@ -542,7 +548,7 @@
   {
     "term": "Code",
     "context": "Code",
-    "reference": "Modules/ActionBar.qml:304, Modules/ActionBar.qml:512, Modules/Editor/EditorPane.qml:112, Modules/Settings/HighlightPage.qml:21",
+    "reference": "Modules/ActionBar.qml:304, Modules/ActionBar.qml:512, Modules/Settings/HighlightPage.qml:21, Modules/Editor/EditorPane.qml:112",
     "comment": "formatting toolbar button | syntax color group"
   },
   {
@@ -560,7 +566,7 @@
   {
     "term": "Color for %1",
     "context": "Color for %1",
-    "reference": "Modules/MainWindow.qml:208, Modules/SettingsWindow.qml:28",
+    "reference": "Modules/MainWindow.qml:207, Modules/SettingsWindow.qml:28",
     "comment": "dialog title; %1 is a syntax or surface role"
   },
   {
@@ -620,7 +626,7 @@
   {
     "term": "Copy All",
     "context": "Copy All",
-    "reference": "Modules/MainWindow.qml:917",
+    "reference": "Modules/MainWindow.qml:916",
     "comment": "window menu item that copies the whole document"
   },
   {
@@ -686,7 +692,7 @@
   {
     "term": "Could not move the window to the scratchpad.",
     "context": "Could not move the window to the scratchpad.",
-    "reference": "Modules/MainWindow.qml:158",
+    "reference": "Modules/MainWindow.qml:157",
     "comment": "error"
   },
   {
@@ -764,7 +770,7 @@
   {
     "term": "Delete Line",
     "context": "Delete Line",
-    "reference": "Modules/MainWindow.qml:1263",
+    "reference": "Modules/MainWindow.qml:1262",
     "comment": "window menu item"
   },
   {
@@ -818,7 +824,7 @@
   {
     "term": "Discard Changes…",
     "context": "Discard Changes…",
-    "reference": "Modules/MainWindow.qml:954",
+    "reference": "Modules/MainWindow.qml:953",
     "comment": "window menu item that reloads the file and drops unsaved edits"
   },
   {
@@ -854,7 +860,7 @@
   {
     "term": "Don't Save",
     "context": "Don't Save",
-    "reference": "Modules/MainWindow.qml:422",
+    "reference": "Modules/MainWindow.qml:421",
     "comment": "button that closes a tab and drops its changes"
   },
   {
@@ -866,7 +872,7 @@
   {
     "term": "Duplicate Line",
     "context": "Duplicate Line",
-    "reference": "Modules/MainWindow.qml:1255",
+    "reference": "Modules/MainWindow.qml:1254",
     "comment": "window menu item"
   },
   {
@@ -908,13 +914,13 @@
   {
     "term": "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.",
     "context": "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.",
-    "reference": "Modules/MainWindow.qml:631",
+    "reference": "Modules/MainWindow.qml:630",
     "comment": "banner shown when the backend process died"
   },
   {
     "term": "Edit",
     "context": "Edit",
-    "reference": "Modules/MainWindow.qml:35, Common/Shortcuts.qml:22",
+    "reference": "Common/Shortcuts.qml:22, Modules/MainWindow.qml:34",
     "comment": "Markdown view showing only the editor | shortcut group"
   },
   {
@@ -926,7 +932,7 @@
   {
     "term": "Editor",
     "context": "Editor",
-    "reference": "Modules/MainWindow.qml:369, Modules/SettingsView.qml:105, Modules/Settings/AboutPage.qml:47",
+    "reference": "Modules/MainWindow.qml:368, Modules/SettingsView.qml:105, Modules/Settings/AboutPage.qml:47",
     "comment": "main window title | settings category"
   },
   {
@@ -986,13 +992,13 @@
   {
     "term": "Files",
     "context": "Files",
-    "reference": "Modules/SettingsView.qml:112, Common/Shortcuts.qml:14",
+    "reference": "Common/Shortcuts.qml:14, Modules/SettingsView.qml:112",
     "comment": "settings category | shortcut group"
   },
   {
     "term": "Find",
     "context": "Find",
-    "reference": "Modules/MainWindow.qml:963, Common/Shortcuts.qml:292, Modules/Editor/FormatToolbar.qml:353, Modules/Editor/FindBar.qml:310",
+    "reference": "Common/Shortcuts.qml:292, Modules/MainWindow.qml:962, Modules/Editor/FindBar.qml:310, Modules/Editor/FormatToolbar.qml:353",
     "comment": "find bar placeholder | formatting toolbar button | shortcut description | window menu item"
   },
   {
@@ -1028,7 +1034,7 @@
   {
     "term": "Float Formatting Toolbar",
     "context": "Float Formatting Toolbar",
-    "reference": "Modules/MainWindow.qml:1033",
+    "reference": "Modules/MainWindow.qml:1032",
     "comment": "window menu item that separates the formatting toolbar into a floating bar"
   },
   {
@@ -1100,7 +1106,7 @@
   {
     "term": "Formatting Toolbar",
     "context": "Formatting Toolbar",
-    "reference": "Modules/MainWindow.qml:1025, Modules/SettingsView.qml:173, Modules/SettingsView.qml:1168",
+    "reference": "Modules/MainWindow.qml:1024, Modules/SettingsView.qml:173, Modules/SettingsView.qml:1168",
     "comment": "setting name | window menu item that shows or hides the formatting toolbar"
   },
   {
@@ -1118,7 +1124,7 @@
   {
     "term": "Full Screen",
     "context": "Full Screen",
-    "reference": "Modules/MainWindow.qml:1057, Modules/MainWindow.qml:1157",
+    "reference": "Modules/MainWindow.qml:1056, Modules/MainWindow.qml:1156",
     "comment": "window menu item"
   },
   {
@@ -1142,19 +1148,19 @@
   {
     "term": "Go",
     "context": "Go",
-    "reference": "Modules/MainWindow.qml:186",
+    "reference": "Modules/MainWindow.qml:185",
     "comment": "button that moves the cursor to a line"
   },
   {
     "term": "Go to Line",
     "context": "Go to Line",
-    "reference": "Modules/MainWindow.qml:188",
+    "reference": "Modules/MainWindow.qml:187",
     "comment": "dialog title"
   },
   {
     "term": "Go to Line…",
     "context": "Go to Line…",
-    "reference": "Modules/MainWindow.qml:979",
+    "reference": "Modules/MainWindow.qml:978",
     "comment": "window menu item"
   },
   {
@@ -1202,7 +1208,7 @@
   {
     "term": "Heading",
     "context": "Heading",
-    "reference": "Modules/ActionBar.qml:272, Modules/ActionBar.qml:476, Modules/Editor/EditorPane.qml:92, Modules/Settings/HighlightPage.qml:69",
+    "reference": "Modules/ActionBar.qml:272, Modules/ActionBar.qml:476, Modules/Settings/HighlightPage.qml:69, Modules/Editor/EditorPane.qml:92",
     "comment": "formatting toolbar button | syntax role"
   },
   {
@@ -1406,13 +1412,13 @@
   {
     "term": "Italic",
     "context": "Italic",
-    "reference": "Modules/ActionBar.qml:247, Modules/ActionBar.qml:446, Common/Shortcuts.qml:272, Modules/Editor/EditorPane.qml:75",
+    "reference": "Common/Shortcuts.qml:272, Modules/ActionBar.qml:247, Modules/ActionBar.qml:446, Modules/Editor/EditorPane.qml:75",
     "comment": "formatting toolbar button | shortcut description"
   },
   {
     "term": "Join Lines",
     "context": "Join Lines",
-    "reference": "Modules/MainWindow.qml:1295, Modules/Editor/SpellMenu.qml:82",
+    "reference": "Modules/MainWindow.qml:1294, Modules/Editor/SpellMenu.qml:82",
     "comment": "editor context menu action | window menu item"
   },
   {
@@ -1508,7 +1514,7 @@
   {
     "term": "Line or line:column",
     "context": "Line or line:column",
-    "reference": "Modules/MainWindow.qml:187",
+    "reference": "Modules/MainWindow.qml:186",
     "comment": "placeholder of the go to line field"
   },
   {
@@ -1520,13 +1526,13 @@
   {
     "term": "Lines and Case",
     "context": "Lines and Case",
-    "reference": "Modules/MainWindow.qml:926",
+    "reference": "Modules/MainWindow.qml:925",
     "comment": "window menu item opening line and letter case commands"
   },
   {
     "term": "Link",
     "context": "Link",
-    "reference": "Modules/ActionBar.qml:311, Modules/ActionBar.qml:520, Modules/Editor/EditorPane.qml:117, Modules/Settings/HighlightPage.qml:81",
+    "reference": "Modules/ActionBar.qml:311, Modules/ActionBar.qml:520, Modules/Settings/HighlightPage.qml:81, Modules/Editor/EditorPane.qml:117",
     "comment": "formatting toolbar button | syntax role"
   },
   {
@@ -1592,7 +1598,7 @@
   {
     "term": "Markdown View",
     "context": "Markdown View",
-    "reference": "Modules/MainWindow.qml:990, Modules/ActionBar.qml:393",
+    "reference": "Modules/MainWindow.qml:989, Modules/ActionBar.qml:393",
     "comment": "tooltip on the button choosing between the editor and the Markdown preview | window menu item choosing between the editor and the Markdown preview"
   },
   {
@@ -1616,7 +1622,7 @@
   {
     "term": "Menu",
     "context": "Menu",
-    "reference": "Modules/MainWindow.qml:554, Modules/ActionBar.qml:401",
+    "reference": "Modules/MainWindow.qml:553, Modules/ActionBar.qml:401",
     "comment": "tooltip on the window menu button"
   },
   {
@@ -1628,13 +1634,13 @@
   {
     "term": "Minimap",
     "context": "Minimap",
-    "reference": "Modules/MainWindow.qml:1007, Modules/SettingsView.qml:173, Modules/SettingsView.qml:1114",
+    "reference": "Modules/MainWindow.qml:1006, Modules/SettingsView.qml:173, Modules/SettingsView.qml:1114",
     "comment": "setting name | window menu item"
   },
   {
     "term": "Minimize",
     "context": "Minimize",
-    "reference": "Modules/MainWindow.qml:1065",
+    "reference": "Modules/MainWindow.qml:1064",
     "comment": "window menu item"
   },
   {
@@ -1694,13 +1700,13 @@
   {
     "term": "Move Lines Down",
     "context": "Move Lines Down",
-    "reference": "Modules/MainWindow.qml:1279",
+    "reference": "Modules/MainWindow.qml:1278",
     "comment": "window menu item"
   },
   {
     "term": "Move Lines Up",
     "context": "Move Lines Up",
-    "reference": "Modules/MainWindow.qml:1271",
+    "reference": "Modules/MainWindow.qml:1270",
     "comment": "window menu item"
   },
   {
@@ -1766,7 +1772,7 @@
   {
     "term": "New Window",
     "context": "New Window",
-    "reference": "Modules/MainWindow.qml:852",
+    "reference": "Modules/MainWindow.qml:851",
     "comment": "window menu item"
   },
   {
@@ -1832,7 +1838,7 @@
   {
     "term": "No plugins found. Install plugins in %1.",
     "context": "No plugins found. Install plugins in %1.",
-    "reference": "Modules/Plugins/PluginsSettings.qml:50",
+    "reference": "Modules/Plugins/PluginsSettings.qml:63",
     "comment": "plugin settings empty state; %1 is a folder"
   },
   {
@@ -1922,19 +1928,19 @@
   {
     "term": "Open",
     "context": "Open",
-    "reference": "Modules/MainWindow.qml:440, Modules/ActionBar.qml:154, Services/Documents.qml:586",
+    "reference": "Modules/MainWindow.qml:439, Modules/ActionBar.qml:154, Services/Documents.qml:586",
     "comment": "button that opens a file | file chooser title | toolbar button"
   },
   {
     "term": "Open Large File?",
     "context": "Open Large File?",
-    "reference": "Modules/MainWindow.qml:436",
+    "reference": "Modules/MainWindow.qml:435",
     "comment": "dialog title"
   },
   {
     "term": "Open Recent",
     "context": "Open Recent",
-    "reference": "Modules/MainWindow.qml:870",
+    "reference": "Modules/MainWindow.qml:869",
     "comment": "window menu item"
   },
   {
@@ -1964,7 +1970,7 @@
   {
     "term": "Open…",
     "context": "Open…",
-    "reference": "Modules/MainWindow.qml:860",
+    "reference": "Modules/MainWindow.qml:859",
     "comment": "window menu item that opens files"
   },
   {
@@ -2024,7 +2030,7 @@
   {
     "term": "Path copied",
     "context": "Path copied",
-    "reference": "Modules/TabStrip.qml:103, Modules/StatusBar.qml:459",
+    "reference": "Modules/StatusBar.qml:459, Modules/TabStrip.qml:103",
     "comment": "notice after copying a file path"
   },
   {
@@ -2054,7 +2060,7 @@
   {
     "term": "Plugins run with your permissions. Only enable ones you trust.",
     "context": "Plugins run with your permissions. Only enable ones you trust.",
-    "reference": "Modules/Plugins/PluginsSettings.qml:28",
+    "reference": "Modules/Plugins/PluginsSettings.qml:30",
     "comment": "plugin settings intro"
   },
   {
@@ -2072,7 +2078,7 @@
   {
     "term": "Preview",
     "context": "Preview",
-    "reference": "Modules/MainWindow.qml:35",
+    "reference": "Modules/MainWindow.qml:34",
     "comment": "Markdown view showing only the preview"
   },
   {
@@ -2126,7 +2132,7 @@
   {
     "term": "Quit",
     "context": "Quit",
-    "reference": "Modules/MainWindow.qml:1084, Modules/SettingsView.qml:1242",
+    "reference": "Modules/MainWindow.qml:1083, Modules/SettingsView.qml:1242",
     "comment": "close behavior | window menu item"
   },
   {
@@ -2144,19 +2150,19 @@
   {
     "term": "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.",
     "context": "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.",
-    "reference": "Modules/ConflictBanner.qml:29, Modules/PropertiesSheet.qml:155",
+    "reference": "Modules/PropertiesSheet.qml:155, Modules/ConflictBanner.qml:29",
     "comment": "banner message for a file opened read-only because of its encoding"
   },
   {
     "term": "Recent Files",
     "context": "Recent Files",
-    "reference": "Modules/MainWindow.qml:527",
+    "reference": "Modules/MainWindow.qml:526",
     "comment": "tooltip on the recent files button"
   },
   {
     "term": "Recover Unsaved Documents…",
     "context": "Recover Unsaved Documents…",
-    "reference": "Modules/MainWindow.qml:943",
+    "reference": "Modules/MainWindow.qml:942",
     "comment": "window menu item for drafts from closed windows"
   },
   {
@@ -2174,7 +2180,7 @@
   {
     "term": "Redo",
     "context": "Redo",
-    "reference": "Modules/MainWindow.qml:909, Modules/ActionBar.qml:189, Modules/ActionBar.qml:424, Common/Shortcuts.qml:192, Modules/Editor/SpellMenu.qml:207",
+    "reference": "Common/Shortcuts.qml:192, Modules/MainWindow.qml:908, Modules/ActionBar.qml:189, Modules/ActionBar.qml:424, Modules/Editor/SpellMenu.qml:207",
     "comment": "edit menu action | shortcut description | toolbar button | window menu item"
   },
   {
@@ -2204,13 +2210,13 @@
   {
     "term": "Rename",
     "context": "Rename",
-    "reference": "Modules/MainWindow.qml:197",
+    "reference": "Modules/MainWindow.qml:196",
     "comment": "button that renames a document"
   },
   {
     "term": "Rename Document",
     "context": "Rename Document",
-    "reference": "Modules/MainWindow.qml:199",
+    "reference": "Modules/MainWindow.qml:198",
     "comment": "dialog title"
   },
   {
@@ -2228,7 +2234,7 @@
   {
     "term": "Reopen Closed Tab",
     "context": "Reopen Closed Tab",
-    "reference": "Modules/MainWindow.qml:935, Modules/TabStrip.qml:85",
+    "reference": "Modules/MainWindow.qml:934, Modules/TabStrip.qml:85",
     "comment": "tab menu item | window menu item"
   },
   {
@@ -2270,7 +2276,7 @@
   {
     "term": "Replace",
     "context": "Replace",
-    "reference": "Modules/MainWindow.qml:971, Common/Shortcuts.qml:299, Services/Documents.qml:655, Modules/Editor/FindBar.qml:373, Modules/Editor/FindBar.qml:396",
+    "reference": "Common/Shortcuts.qml:299, Modules/MainWindow.qml:970, Services/Documents.qml:655, Modules/Editor/FindBar.qml:373, Modules/Editor/FindBar.qml:396",
     "comment": "button that overwrites an existing file | find bar button | shortcut description | window menu item"
   },
   {
@@ -2306,7 +2312,7 @@
   {
     "term": "Rescan",
     "context": "Rescan",
-    "reference": "Modules/Plugins/PluginsSettings.qml:41",
+    "reference": "Modules/Plugins/PluginsSettings.qml:53",
     "comment": "button that looks for newly installed plugins"
   },
   {
@@ -2318,7 +2324,7 @@
   {
     "term": "Reset All",
     "context": "Reset All",
-    "reference": "Modules/MainWindow.qml:235, Modules/SettingsWindow.qml:44, Modules/Settings/HighlightPage.qml:102",
+    "reference": "Modules/MainWindow.qml:234, Modules/SettingsWindow.qml:44, Modules/Settings/HighlightPage.qml:102",
     "comment": "button that drops every custom syntax color | destructive button that resets every setting to defaults"
   },
   {
@@ -2330,7 +2336,7 @@
   {
     "term": "Reset All Settings?",
     "context": "Reset All Settings?",
-    "reference": "Modules/MainWindow.qml:231, Modules/SettingsWindow.qml:40",
+    "reference": "Modules/MainWindow.qml:230, Modules/SettingsWindow.qml:40",
     "comment": "dialog title confirming resetting every setting to defaults"
   },
   {
@@ -2390,7 +2396,7 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "Modules/MainWindow.qml:427, Modules/MainWindow.qml:878, Modules/ActionBar.qml:161, Common/Shortcuts.qml:72",
+    "reference": "Common/Shortcuts.qml:72, Modules/MainWindow.qml:426, Modules/MainWindow.qml:877, Modules/ActionBar.qml:161",
     "comment": "button that saves a document | shortcut description | toolbar button | window menu item"
   },
   {
@@ -2408,13 +2414,13 @@
   {
     "term": "Save As…",
     "context": "Save As…",
-    "reference": "Modules/MainWindow.qml:887, Modules/ConflictBanner.qml:83, Modules/ConflictBanner.qml:129",
+    "reference": "Modules/MainWindow.qml:886, Modules/ConflictBanner.qml:83, Modules/ConflictBanner.qml:129",
     "comment": "banner button that saves the document under another name | conflict banner button that saves a separate copy | window menu item"
   },
   {
     "term": "Save Changes to %1?",
     "context": "Save Changes to %1?",
-    "reference": "Modules/MainWindow.qml:418",
+    "reference": "Modules/MainWindow.qml:417",
     "comment": "dialog title; %1 is a document name"
   },
   {
@@ -2474,7 +2480,7 @@
   {
     "term": "Scratchpad",
     "context": "Scratchpad",
-    "reference": "Modules/MainWindow.qml:1181",
+    "reference": "Modules/MainWindow.qml:1180",
     "comment": "grab handle menu item that moves the window to the compositor scratchpad"
   },
   {
@@ -2528,7 +2534,7 @@
   {
     "term": "Select Line",
     "context": "Select Line",
-    "reference": "Modules/MainWindow.qml:1287, Modules/Editor/SpellMenu.qml:98",
+    "reference": "Modules/MainWindow.qml:1286, Modules/Editor/SpellMenu.qml:98",
     "comment": "editor context menu action | window menu item"
   },
   {
@@ -2552,7 +2558,7 @@
   {
     "term": "Settings",
     "context": "Settings",
-    "reference": "Modules/MainWindow.qml:1074, Modules/SettingsView.qml:401, Common/Shortcuts.qml:374",
+    "reference": "Common/Shortcuts.qml:374, Modules/MainWindow.qml:1073, Modules/SettingsView.qml:401",
     "comment": "settings page title | shortcut description | window menu item"
   },
   {
@@ -2606,7 +2612,7 @@
   {
     "term": "Side by Side",
     "context": "Side by Side",
-    "reference": "Modules/MainWindow.qml:35, Modules/SettingsView.qml:1161",
+    "reference": "Modules/MainWindow.qml:34, Modules/SettingsView.qml:1161",
     "comment": "Markdown view showing the editor and the preview side by side | markdown preview mode"
   },
   {
@@ -2618,7 +2624,7 @@
   {
     "term": "Simple Mode",
     "context": "Simple Mode",
-    "reference": "Modules/MainWindow.qml:1047",
+    "reference": "Modules/MainWindow.qml:1046",
     "comment": "window menu item"
   },
   {
@@ -2642,7 +2648,7 @@
   {
     "term": "Sort Lines",
     "context": "Sort Lines",
-    "reference": "Modules/MainWindow.qml:1303, Modules/Editor/SpellMenu.qml:90",
+    "reference": "Modules/MainWindow.qml:1302, Modules/Editor/SpellMenu.qml:90",
     "comment": "editor context menu action | window menu item"
   },
   {
@@ -2888,7 +2894,7 @@
   {
     "term": "Title Case",
     "context": "Title Case",
-    "reference": "Modules/MainWindow.qml:1326, Modules/Editor/SpellMenu.qml:116",
+    "reference": "Modules/MainWindow.qml:1325, Modules/Editor/SpellMenu.qml:116",
     "comment": "editor context menu, change case | window menu item that capitalizes each word of the selection"
   },
   {
@@ -2906,7 +2912,7 @@
   {
     "term": "Toolbar",
     "context": "Toolbar",
-    "reference": "Modules/MainWindow.qml:1017, Modules/SettingsView.qml:161, Modules/SettingsView.qml:786",
+    "reference": "Modules/MainWindow.qml:1016, Modules/SettingsView.qml:161, Modules/SettingsView.qml:786",
     "comment": "setting name | window menu item that shows or hides the toolbar under the tabs"
   },
   {
@@ -2936,7 +2942,7 @@
   {
     "term": "Top and Bottom",
     "context": "Top and Bottom",
-    "reference": "Modules/MainWindow.qml:35, Modules/SettingsView.qml:1161",
+    "reference": "Modules/MainWindow.qml:34, Modules/SettingsView.qml:1161",
     "comment": "Markdown view showing the editor above the preview | markdown preview mode"
   },
   {
@@ -2972,7 +2978,7 @@
   {
     "term": "UPPERCASE",
     "context": "UPPERCASE",
-    "reference": "Modules/MainWindow.qml:1312",
+    "reference": "Modules/MainWindow.qml:1311",
     "comment": "window menu item that changes the selection to upper case"
   },
   {
@@ -2984,13 +2990,13 @@
   {
     "term": "Underline",
     "context": "Underline",
-    "reference": "Modules/ActionBar.qml:254, Modules/ActionBar.qml:455, Common/Shortcuts.qml:279, Modules/Editor/EditorPane.qml:81",
+    "reference": "Common/Shortcuts.qml:279, Modules/ActionBar.qml:254, Modules/ActionBar.qml:455, Modules/Editor/EditorPane.qml:81",
     "comment": "formatting toolbar button | shortcut description"
   },
   {
     "term": "Undo",
     "context": "Undo",
-    "reference": "Modules/MainWindow.qml:900, Modules/ActionBar.qml:181, Modules/ActionBar.qml:415, Common/Shortcuts.qml:184, Modules/Editor/SpellMenu.qml:200",
+    "reference": "Common/Shortcuts.qml:184, Modules/MainWindow.qml:899, Modules/ActionBar.qml:181, Modules/ActionBar.qml:415, Modules/Editor/SpellMenu.qml:200",
     "comment": "edit menu action | shortcut description | toolbar button | window menu item"
   },
   {
@@ -3020,7 +3026,7 @@
   {
     "term": "Use a color like #3366cc.",
     "context": "Use a color like #3366cc.",
-    "reference": "Modules/MainWindow.qml:211, Modules/SettingsWindow.qml:31",
+    "reference": "Modules/MainWindow.qml:210, Modules/SettingsWindow.qml:31",
     "comment": "error for a malformed color"
   },
   {
@@ -3110,7 +3116,7 @@
   {
     "term": "Word Wrap",
     "context": "Word Wrap",
-    "reference": "Modules/MainWindow.qml:998, Modules/ActionBar.qml:333, Modules/ActionBar.qml:542, Modules/Editor/FormatToolbar.qml:318",
+    "reference": "Modules/MainWindow.qml:997, Modules/ActionBar.qml:333, Modules/ActionBar.qml:542, Modules/Editor/FormatToolbar.qml:318",
     "comment": "formatting toolbar button | toolbar button | window menu item"
   },
   {
@@ -3122,7 +3128,7 @@
   {
     "term": "You do not have permission to change this file.",
     "context": "You do not have permission to change this file.",
-    "reference": "Modules/ConflictBanner.qml:28, Modules/PropertiesSheet.qml:155",
+    "reference": "Modules/PropertiesSheet.qml:155, Modules/ConflictBanner.qml:28",
     "comment": "banner message for a file the user cannot write"
   },
   {
@@ -3140,7 +3146,7 @@
   {
     "term": "Your changes will be lost if you don't save them.",
     "context": "Your changes will be lost if you don't save them.",
-    "reference": "Modules/MainWindow.qml:419",
+    "reference": "Modules/MainWindow.qml:418",
     "comment": "dialog message when closing a tab with unsaved changes"
   },
   {
@@ -3230,7 +3236,7 @@
   {
     "term": "lowercase",
     "context": "lowercase",
-    "reference": "Modules/MainWindow.qml:1319",
+    "reference": "Modules/MainWindow.qml:1318",
     "comment": "window menu item that changes the selection to lower case"
   },
   {
