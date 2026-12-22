@@ -22,7 +22,6 @@ Singleton {
 
     readonly property int windowMinWidth: 360
     readonly property int windowMinHeight: 320
-    readonly property real settingsSidebarWidth: Style.sidebarWidth
 
     readonly property real cardRadius: Style.cornerRadiusL
     function cardInset(width) {

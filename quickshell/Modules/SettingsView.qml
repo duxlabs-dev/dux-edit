@@ -10,6 +10,7 @@ import qs.Modules.Settings
 import qs.DCommon.Settings
 import qs.Services
 import "../DCommon/Common/StockTheme.js" as StockTheme
+import "../DCommon/Settings/SettingsSearch.js" as SettingsSearch
 import "../Common/SettingsDefaults.js" as Defaults
 
 // Settings view: a sidebar, or a drill-down list when narrow. Hosted inline in MainWindow or inside SettingsWindow.
@@ -29,7 +30,7 @@ Rectangle {
     property real dragOverhang: 0
     readonly property real headerHeight: header.height
     // Under the window buttons the search drops to even room above and below it
-    readonly property real searchDrop: searchField.visible && windowButtonsReserve > 0 ? Style.spacingXS : 0
+    readonly property real searchDrop: wide && windowButtonsReserve > 0 ? Style.spacingXS : 0
 
     // "" is the category list when narrow; wide shows the first category instead.
     property string page: ""
@@ -47,27 +48,7 @@ Rectangle {
     property real pageProgress: 1
     property real slideFrom: 0
     property int activeSlot: 0
-    readonly property bool expressive: SettingsData.interfaceStyle !== "classic"
-    readonly property real sidebarWidth: EditorMetrics.settingsSidebarWidth + (expressive ? Style.avatarSize + Style.spacingM : 0)
     readonly property real inset: EditorMetrics.cardInset(width)
-
-    property string query: ""
-    readonly property string needle: query.trim().toLowerCase()
-    readonly property bool searching: expressive && needle !== ""
-    readonly property var matchCounts: {
-        const counts = {};
-        if (!searching)
-            return counts;
-        for (const entry of pages)
-            counts[entry.id] = 0;
-        for (const entry of searchIndex) {
-            if (!`${entry.label}\n${entry.keywords}`.toLowerCase().includes(needle))
-                continue;
-            counts[entry.page] += 1;
-        }
-        return counts;
-    }
-    readonly property var shownPages: searching ? pages.filter(entry => matchCounts[entry.id] > 0 || entry.title.toLowerCase().includes(needle) || entry.hint.toLowerCase().includes(needle)) : pages
 
     readonly property var pages: [
         {
@@ -194,7 +175,7 @@ Rectangle {
         }
     ].map(group => group.rows.map(row => ({
                     "page": group.page,
-                    "label": row[0],
+                    "title": row[0],
                     "keywords": row[1] ?? ""
                 }))))
 
@@ -202,6 +183,16 @@ Rectangle {
         if (id === shownPage)
             return;
         page = id;
+    }
+
+    function openResult(result, keyboard) {
+        open(result.page);
+        const shown = slotAt(activeSlot).item;
+        const hit = SettingsSearch.collectRows(shown).find(entry => entry.row.title === result.title);
+        if (hit)
+            spotlight.show(hit.row, keyboard);
+        else if (keyboard)
+            spotlight.focusInside(shown);
     }
 
     function slotAt(index) {
@@ -248,7 +239,12 @@ Rectangle {
 
     function focusPage() {
         if (wide) {
-            sidebar.focusCurrent();
+            sidebar.focusSearch();
+            return;
+        }
+        const list = slotAt(activeSlot).item;
+        if (list instanceof PageList) {
+            list.focusSearch();
             return;
         }
         forceActiveFocus();
@@ -279,18 +275,16 @@ Rectangle {
         case "about":
             return aboutPage;
         }
-        return expressive ? navigationPage : categoriesPage;
-    }
-
-    function openFirstMatch() {
-        if (shownPages.length === 0)
-            return;
-        open(shownPages[0].id);
+        return navigationPage;
     }
 
     onWideChanged: {
-        if (motion && wide)
+        if (!wide)
+            return;
+        if (motion)
             sidebarEnter.restart();
+        if (page === "" || !pageArea.activeFocus)
+            sidebar.focusSearch();
     }
 
     function presetLabel(name) {
@@ -356,7 +350,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        height: (root.expressive ? Style.fieldHeightLarge : Style.buttonHeightS) + Style.spacingS * 2
+        height: Style.fieldHeightLarge + Style.spacingS * 2
 
         DWindowDragArea {
             anchors.fill: parent
@@ -364,26 +358,12 @@ Rectangle {
             controls: root.windowControls
         }
 
-        SettingsSearchField {
-            id: searchField
-
-            anchors.left: parent.left
-            anchors.leftMargin: sidebar.anchors.leftMargin
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.verticalCenterOffset: root.searchDrop
-            width: sidebar.width
-            visible: root.expressive && root.wide
-            query: root.query
-            onQueryEdited: text => root.query = text
-            onAccepted: root.openFirstMatch()
-        }
-
         DActionButton {
             id: backButton
 
             anchors.left: parent.left
             // Beside the search field its glyph lines up with the page edge
-            anchors.leftMargin: searchField.visible ? header.pageInset - (buttonSize - iconSize) / 2 : Style.spacingS
+            anchors.leftMargin: root.wide ? header.pageInset - (buttonSize - iconSize) / 2 : Style.spacingS
             anchors.verticalCenter: parent.verticalCenter
             visible: !root.poppedOut || (!root.wide && root.page !== "")
             buttonSize: Style.buttonHeightS
@@ -400,29 +380,37 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: root.pages.find(entry => entry.id === root.shownPage)?.title ?? I18n.tr("Settings", "settings page title")
             color: Style.surfaceText
-            font.pixelSize: root.expressive ? Style.fontSizeXXLarge : Style.fontSizeXLarge
+            font.pixelSize: Style.fontSizeXXLarge
             elide: Text.ElideRight
             horizontalAlignment: Text.AlignLeft
         }
     }
 
-    SettingsSidebar {
+    component PageList: SettingsSidebar {
+        vimKeys: SettingsData.vimKeys
+        groups: [root.pages]
+        currentPage: root.shownPage
+        results: searching ? SettingsSearch.results(query, root.pages, root.searchIndex) : []
+        onPageRequested: id => root.open(id)
+        onResultRequested: (result, keyboard) => root.openResult(result, keyboard)
+    }
+
+    SettingsRowSpotlight {
+        id: spotlight
+    }
+
+    PageList {
         id: sidebar
 
         anchors.left: parent.left
-        anchors.top: host.top
+        anchors.top: parent.top
         anchors.bottom: host.bottom
-        anchors.leftMargin: root.inset
-        width: root.sidebarWidth
+        topInset: Style.spacingS + root.searchDrop
+        width: implicitWidth
         visible: root.wide
         transform: Translate {
             id: sidebarShift
         }
-        expressive: root.expressive
-        pages: root.shownPages
-        matchCounts: root.matchCounts
-        current: root.shownPage
-        onPageSelected: id => root.open(id)
     }
 
     ParallelAnimation {
@@ -453,7 +441,7 @@ Rectangle {
 
         x: root.LayoutMirroring.enabled ? root.inset : root.width - root.inset - width
         y: header.height + Style.spacingXS + root.searchDrop
-        width: Math.max(0, root.width - root.inset * 2 - (root.wide ? sidebar.width + root.inset : 0))
+        width: Math.max(0, root.width - root.inset - (root.wide ? sidebar.width : root.inset))
         height: Math.max(0, root.height - y - root.inset)
         radius: EditorMetrics.cardRadius
         // Light rows are the brightest tier, so the pane keeps the host tone under them
@@ -461,7 +449,7 @@ Rectangle {
         clip: true
 
         // Pages bleed a focus gutter past their bounds, so the padding lives here.
-        Item {
+        FocusScope {
             id: pageArea
 
             anchors.fill: parent
@@ -517,7 +505,7 @@ Rectangle {
         parent: pageArea
         width: pageArea.width
         height: pageArea.height
-        visible: sourceComponent !== null && opacity > 0
+        visible: sourceComponent !== null && (entering || opacity > 0)
         enabled: entering
         z: entering ? 1 : 0
         opacity: entering ? fadeIn : heldOpacity * fadeOut
@@ -529,7 +517,7 @@ Rectangle {
             x: Math.round(slot.slideX * slot.dpr) / slot.dpr
         }
         onLoaded: {
-            if (entering)
+            if (entering && !root.wide)
                 root.focusPage();
         }
     }
@@ -537,42 +525,9 @@ Rectangle {
     Component {
         id: navigationPage
 
-        Item {
-            SettingsSidebar {
-                anchors.fill: parent
-                anchors.topMargin: Style.spacingXS
-                expressive: true
-                showSearch: true
-                query: root.query
-                pages: root.shownPages
-                matchCounts: root.matchCounts
-                onQueryEdited: text => root.query = text
-                onSearchAccepted: root.openFirstMatch()
-                onPageSelected: id => root.open(id)
-            }
-        }
-    }
-
-    Component {
-        id: categoriesPage
-
-        SettingsPage {
-            SettingsCard {
-                Repeater {
-                    model: root.pages
-
-                    SettingsRow {
-                        required property var modelData
-
-                        iconName: modelData.icon
-                        title: modelData.title
-                        subtitle: modelData.hint
-                        clickable: true
-                        showChevron: true
-                        onClicked: root.open(modelData.id)
-                    }
-                }
-            }
+        PageList {
+            topInset: Style.spacingXS
+            sideInset: 0
         }
     }
 
