@@ -1,0 +1,1628 @@
+{
+  "%1 (%2)": {
+    "%1 (%2)": "%1 (%2)"
+  },
+  "%1 (Recovered)": {
+    "%1 (Recovered)": "%1 (Visszaállítva)"
+  },
+  "%1 (U+%2) cannot be written in this encoding.": {
+    "%1 (U+%2) cannot be written in this encoding.": "A(z) %1 (U+%2) nem írható ebben a kódolásban."
+  },
+  "%1 already exists. Replacing it overwrites its contents.": {
+    "%1 already exists. Replacing it overwrites its contents.": "A(z) %1 már létezik. A lecserélése felülírja a tartalmát."
+  },
+  "%1 characters": {
+    "%1 characters": "%1 karakter"
+  },
+  "%1 characters, %2 lines": {
+    "%1 characters, %2 lines": "%1 karakter, %2 sor"
+  },
+  "%1 chars": {
+    "%1 chars": "%1 karakter"
+  },
+  "%1 documents have unsaved changes from an earlier session.": {
+    "%1 documents have unsaved changes from an earlier session.": "A(z) %1 dokumentumban vannak mentetlen változtatások egy korábbi munkamenetből."
+  },
+  "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": {
+    "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": "A(z) %1 dokumentumban vannak mentetlen változtatások. Az ablak bezárása piszkozatként megőrzi őket a főablak Mentetlen dokumentumok visszaállítása funkciójához."
+  },
+  "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": {
+    "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": "A(z) %1 dokumentum rendszergazdaként lett megnyitva, és nincs összeomlás utáni helyreállítása. A kilépés elveti a mentetlen változtatásokat."
+  },
+  "%1 goes back to the version on disk. Your unsaved changes are lost.": {
+    "%1 goes back to the version on disk. Your unsaved changes are lost.": "A(z) %1 visszaáll a lemezen lévő verzióra. A mentetlen változtatások elvesznek."
+  },
+  "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": {
+    "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": "A(z) %1 mentetlen változtatásokat tartalmaz. Az ablak bezárása piszkozatként megőrzi őket a főablak Mentetlen dokumentumok visszaállítása funkciójához."
+  },
+  "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": {
+    "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": "A(z) %1 mérete %2 MB. A nagy fájlok sok memóriát használnak, és kiemelés nélkül nyílnak meg."
+  },
+  "%1 is a binary file.": {
+    "%1 is a binary file.": "A(z) %1 egy bináris fájl."
+  },
+  "%1 is a folder.": {
+    "%1 is a folder.": "A(z) %1 egy mappa."
+  },
+  "%1 is open in another Dux Edit window.": {
+    "%1 is open in another Dux Edit window.": "A(z) %1 meg van nyitva egy másik Dux Szerkesztő-ablakban."
+  },
+  "%1 is too large to open.": {
+    "%1 is too large to open.": "A(z) %1 túl nagy a megnyitáshoz."
+  },
+  "%1 keys": {
+    "%1 keys": "%1 kulcs"
+  },
+  "%1 no longer exists.": {
+    "%1 no longer exists.": "A(z) %1 már nem létezik."
+  },
+  "%1 not found, using %2": {
+    "%1 not found, using %2": "A(z) %1 nem található, %2 használata"
+  },
+  "%1 of %2 characters": {
+    "%1 of %2 characters": "%1 / %2 karakter"
+  },
+  "%1 was deleted from disk.": {
+    "%1 was deleted from disk.": "A(z) %1 törölve lett a lemezről."
+  },
+  "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": {
+    "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": "A(z) %1 rendszergazdaként lett megnyitva, és nincs összeomlás utáni helyreállítása. A kilépés elveti a mentetlen változtatásokat."
+  },
+  "%1 words": {
+    "%1 words": "%1 szó"
+  },
+  "%1/%2": {
+    "%1/%2": "%1/%2"
+  },
+  "%1/%2 chars": {
+    "%1/%2 chars": "%1/%2 kar."
+  },
+  "%1:%2": {
+    "%1:%2": "%1:%2"
+  },
+  "1 document has unsaved changes from an earlier session.": {
+    "1 document has unsaved changes from an earlier session.": "1 dokumentumban vannak mentetlen változtatások egy korábbi munkamenetből."
+  },
+  "1 word": {
+    "1 word": "1 szó"
+  },
+  "50 is the %1 default": {
+    "50 is the %1 default": "Az 50 a %1 alapértelmezett értéke"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "Névjegy"
+  },
+  "Accessibility": {
+    "Accessibility": "Akadálymentesség"
+  },
+  "Action bar under the tabs": {
+    "Action bar under the tabs": "Műveletsor a lapok alatt"
+  },
+  "Add to Dictionary": {
+    "Add to Dictionary": "Hozzáadás a szótárhoz"
+  },
+  "Administrator access is not available inside a sandbox.": {
+    "Administrator access is not available inside a sandbox.": "A rendszergazdai hozzáférés nem érhető el a homokozón belül."
+  },
+  "Administrator access is not available.": {
+    "Administrator access is not available.": "A rendszergazdai hozzáférés nem érhető el."
+  },
+  "Administrator access needs pkexec, which is not installed.": {
+    "Administrator access needs pkexec, which is not installed.": "A rendszergazdai hozzáféréshez a pkexec szükséges, amely nincs telepítve."
+  },
+  "Administrator access needs the installed polkit policy.": {
+    "Administrator access needs the installed polkit policy.": "A rendszergazdai hozzáféréshez a telepített polkit-házirend szükséges."
+  },
+  "Advanced": {
+    "Advanced": "Speciális"
+  },
+  "All preferences and custom colors will be restored to their default values.": {
+    "All preferences and custom colors will be restored to their default values.": "Minden beállítás és egyéni szín visszaáll az alapértelmezett értékére."
+  },
+  "Always": {
+    "Always": "Mindig"
+  },
+  "Amber": {
+    "Amber": "Borostyán"
+  },
+  "Animations": {
+    "Animations": "Animációk"
+  },
+  "Animations, springs and ripples": {
+    "Animations, springs and ripples": "Animációk, rugózások és hullámhatások"
+  },
+  "Appearance": {
+    "Appearance": "Megjelenés"
+  },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": "Az ablak újbóli megnyitásakor lép életbe"
+  },
+  "Apply": {
+    "Apply": "Alkalmaz"
+  },
+  "Attribute": {
+    "Attribute": "Attribútum"
+  },
+  "Auto": {
+    "Auto": "Auto"
+  },
+  "Auto saved": {
+    "Auto saved": "Automatikusan mentve"
+  },
+  "Automatic": {
+    "Automatic": "Automatikus"
+  },
+  "Automatic follows Dux Shell fonts": {
+    "Automatic follows Dux Shell fonts": "Az automatikus a Dux Shell betűtípusait követi"
+  },
+  "Automatic wraps prose and Markdown only": {
+    "Automatic wraps prose and Markdown only": "Az automatikus csak a folyószöveget és a Markdownt tördeli"
+  },
+  "Autosave": {
+    "Autosave": "Automatikus mentés"
+  },
+  "Autosave failed for %1.": {
+    "Autosave failed for %1.": "Az automatikus mentés sikertelen: %1."
+  },
+  "Autosave, session and closing": {
+    "Autosave, session and closing": "Automatikus mentés, munkamenet és bezárás"
+  },
+  "Back": {
+    "Back": "Vissza"
+  },
+  "Background Blur": {
+    "Background Blur": "Háttér elmosása"
+  },
+  "Balanced": {
+    "Balanced": "Kiegyensúlyozott"
+  },
+  "Blue": {
+    "Blue": "Kék"
+  },
+  "Bold": {
+    "Bold": "Félkövér"
+  },
+  "Bottom": {
+    "Bottom": "Lent"
+  },
+  "Browse plugins": {
+    "Browse plugins": "Bővítmények tallózása"
+  },
+  "Built-in": {
+    "Built-in": "Beépített"
+  },
+  "Bulleted list": {
+    "Bulleted list": "Felsorolás"
+  },
+  "Cancel": {
+    "Cancel": "Mégse"
+  },
+  "Cannot Save in %1": {
+    "Cannot Save in %1": "Nem menthető %1 formátumban"
+  },
+  "Cannot load: %1": {
+    "Cannot load: %1": "Nem tölthető be: %1"
+  },
+  "Cannot open %1.": {
+    "Cannot open %1.": "Nem nyitható meg: %1."
+  },
+  "Cannot read %1.": {
+    "Cannot read %1.": "Nem olvasható: %1."
+  },
+  "Cards": {
+    "Cards": "Kártyák"
+  },
+  "Change Case": {
+    "Change Case": "Kis- és nagybetűk módosítása"
+  },
+  "Change Color": {
+    "Change Color": "Szín módosítása"
+  },
+  "Changes and Errors": {
+    "Changes and Errors": "Változtatások és hibák"
+  },
+  "Check Spelling": {
+    "Check Spelling": "Helyesírás-ellenőrzés"
+  },
+  "Check String Literals": {
+    "Check String Literals": "Karakterlánc-literálok ellenőrzése"
+  },
+  "Check quoted strings in code": {
+    "Check quoted strings in code": "Idézőjelben lévő karakterláncok ellenőrzése a kódban"
+  },
+  "Chip": {
+    "Chip": "Címke"
+  },
+  "Classic": {
+    "Classic": "Klasszikus"
+  },
+  "Classic uses uniform corners and simpler controls": {
+    "Classic uses uniform corners and simpler controls": "A klasszikus stílus egységes sarkokat és egyszerűbb vezérlőket használ"
+  },
+  "Clear Recent": {
+    "Clear Recent": "Előzmények törlése"
+  },
+  "Close": {
+    "Close": "Bezárás"
+  },
+  "Close Others": {
+    "Close Others": "Többi bezárása"
+  },
+  "Close Settings": {
+    "Close Settings": "Beállítások bezárása"
+  },
+  "Close Window": {
+    "Close Window": "Ablak bezárása"
+  },
+  "Close Window With Unsaved Changes?": {
+    "Close Window With Unsaved Changes?": "Bezárja az ablakot nem mentett módosításokkal?"
+  },
+  "Close tab": {
+    "Close tab": "Lap bezárása"
+  },
+  "Close to the Right": {
+    "Close to the Right": "Jobbra lévők bezárása"
+  },
+  "Close window": {
+    "Close window": "Ablak bezárása"
+  },
+  "Closing the Window": {
+    "Closing the Window": "Ablak bezárása"
+  },
+  "Code": {
+    "Code": "Kód"
+  },
+  "Color": {
+    "Color": "Szín"
+  },
+  "Color Source": {
+    "Color Source": "Színforrás"
+  },
+  "Color for %1": {
+    "Color for %1": "Szín ehhez: %1"
+  },
+  "Comfortable": {
+    "Comfortable": "Kényelmes"
+  },
+  "Comment": {
+    "Comment": "Megjegyzés"
+  },
+  "Community": {
+    "Community": "Közösség"
+  },
+  "Compact": {
+    "Compact": "Kompakt"
+  },
+  "Compositor Title Bars": {
+    "Compositor Title Bars": "Kompozitor címsorok"
+  },
+  "Connected": {
+    "Connected": "Csatlakoztatva"
+  },
+  "Constant": {
+    "Constant": "Állandó"
+  },
+  "Converts on the next save": {
+    "Converts on the next save": "Átalakítás a következő mentéskor"
+  },
+  "Copy": {
+    "Copy": "Másolás"
+  },
+  "Copy All": {
+    "Copy All": "Összes másolása"
+  },
+  "Copy HTML": {
+    "Copy HTML": "HTML másolása"
+  },
+  "Copy Path": {
+    "Copy Path": "Elérési út másolása"
+  },
+  "Copy tabs and settings from DMS notepad": {
+    "Copy tabs and settings from DMS notepad": "Lapok és beállítások másolása a DMS jegyzettömbből"
+  },
+  "Copy the line": {
+    "Copy the line": "Sor másolása"
+  },
+  "Copy the whole document": {
+    "Copy the whole document": "Teljes dokumentum másolása"
+  },
+  "Copy, delete, change or indent the selection": {
+    "Copy, delete, change or indent the selection": "Kijelölés másolása, törlése, módosítása vagy behúzása"
+  },
+  "Coral": {
+    "Coral": "Korall"
+  },
+  "Core": {
+    "Core": "Alap"
+  },
+  "Corner Rounding": {
+    "Corner Rounding": "Sarkok lekerekítése"
+  },
+  "Could not import DMS notes.": {
+    "Could not import DMS notes.": "Nem sikerült importálni a DMS jegyzeteket."
+  },
+  "Could not move the window to the scratchpad.": {
+    "Could not move the window to the scratchpad.": "Nem sikerült áthelyezni az ablakot a piszkozatterületre."
+  },
+  "Could not save %1.": {
+    "Could not save %1.": "Nem sikerült menteni a következőt: %1."
+  },
+  "Could not save %1. Try again.": {
+    "Could not save %1. Try again.": "Nem sikerült menteni a következőt: %1. Próbálja újra."
+  },
+  "Count Words": {
+    "Count Words": "Szavak számlálása"
+  },
+  "Curves": {
+    "Curves": "Görbék"
+  },
+  "Custom Colors": {
+    "Custom Colors": "Egyéni színek"
+  },
+  "Cut": {
+    "Cut": "Kivágás"
+  },
+  "Cyan": {
+    "Cyan": "Cián"
+  },
+  "Cycle the Markdown preview": {
+    "Cycle the Markdown preview": "Váltás a Markdown előnézetek között"
+  },
+  "DMS Notes": {
+    "DMS Notes": "DMS jegyzetek"
+  },
+  "Dark": {
+    "Dark": "Sötét"
+  },
+  "Default": {
+    "Default": "Alapértelmezett"
+  },
+  "Default view for Markdown files": {
+    "Default view for Markdown files": "Alapértelmezett nézet Markdown fájlokhoz"
+  },
+  "Delete Line": {
+    "Delete Line": "Sor törlése"
+  },
+  "Delete Lines": {
+    "Delete Lines": "Sorok törlése"
+  },
+  "Delete line": {
+    "Delete line": "Sor törlése"
+  },
+  "Delete the character": {
+    "Delete the character": "Karakter törlése"
+  },
+  "Deleted Line": {
+    "Deleted Line": "Törölt sor"
+  },
+  "Dense": {
+    "Dense": "Sűrű"
+  },
+  "Detected: %1": {
+    "Detected: %1": "Észlelve: %1"
+  },
+  "Disabled while Reduce Motion is on": {
+    "Disabled while Reduce Motion is on": "Letiltva, amíg a Mozgás csökkentése be van kapcsolva"
+  },
+  "Discard Changes": {
+    "Discard Changes": "Módosítások elvetése"
+  },
+  "Discard Changes…": {
+    "Discard Changes…": "Módosítások elvetése…"
+  },
+  "Discard Unsaved Changes?": {
+    "Discard Unsaved Changes?": "Elveti a nem mentett módosításokat?"
+  },
+  "Discard and Quit": {
+    "Discard and Quit": "Elvetés és kilépés"
+  },
+  "Dismiss": {
+    "Dismiss": "Bezárás"
+  },
+  "Distance Field": {
+    "Distance Field": "Távolságmező"
+  },
+  "Docs": {
+    "Docs": "Dokumentáció"
+  },
+  "Don't Save": {
+    "Don't Save": "Nincs mentés"
+  },
+  "Duplicate": {
+    "Duplicate": "Megkettőzés"
+  },
+  "Duplicate Line": {
+    "Duplicate Line": "Sor megkettőzése"
+  },
+  "Duplicate line": {
+    "Duplicate line": "Sor megkettőzése"
+  },
+  "Duration": {
+    "Duration": "Időtartam"
+  },
+  "Dux Edit could not complete the request.": {
+    "Dux Edit could not complete the request.": "A Dux Szerkesztő nem tudta teljesíteni a kérést."
+  },
+  "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": {
+    "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": "A Dux Szerkesztő %1 jegyzetet talált a DMS jegyzettömbben. Az importálás lemásolja őket; a DMS megtartja a sajátjait."
+  },
+  "Dux Edit lost the connection to its core.": {
+    "Dux Edit lost the connection to its core.": "A Dux Szerkesztő elvesztette a kapcsolatot a magjával."
+  },
+  "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": {
+    "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": "A Dux Szerkesztő elvesztette a kapcsolatot a magjával. Bezárás előtt másold át máshová a nem mentett munkádat."
+  },
+  "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": {
+    "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": "A Dux Szerkesztő elvesztette a kapcsolatot a magjával. Semmit nem lehet menteni: másold át máshová a nem mentett munkádat, majd indítsd újra az alkalmazást."
+  },
+  "Edit": {
+    "Edit": "Szerkesztés"
+  },
+  "Edit Anyway": {
+    "Edit Anyway": "Szerkesztés mindenképp"
+  },
+  "Editor": {
+    "Editor": "Szerkesztő"
+  },
+  "Editor Settings": {
+    "Editor Settings": "Szerkesztő beállításai"
+  },
+  "Emphasis": {
+    "Emphasis": "Kiemelés"
+  },
+  "Encoding": {
+    "Encoding": "Kódolás"
+  },
+  "Error": {
+    "Error": "Hiba"
+  },
+  "Escape Sequence": {
+    "Escape Sequence": "Feloldószekvencia"
+  },
+  "Every shortcut, searchable": {
+    "Every shortcut, searchable": "Minden gyorsbillentyű, kereshetően"
+  },
+  "Expressive": {
+    "Expressive": "Kifejező"
+  },
+  "Fade scrollable list edges": {
+    "Fade scrollable list edges": "Görgethető lista széleinek elhalványítása"
+  },
+  "Fallback for Auto": {
+    "Fallback for Auto": "Tartalék az automatikushoz"
+  },
+  "Files": {
+    "Files": "Fájlok"
+  },
+  "Find": {
+    "Find": "Keresés"
+  },
+  "Find and Navigate": {
+    "Find and Navigate": "Keresés és navigáció"
+  },
+  "Find button on the floating formatting toolbar": {
+    "Find button on the floating formatting toolbar": "Keresés gomb a lebegő formázó eszköztáron"
+  },
+  "Find next": {
+    "Find next": "Következő találat"
+  },
+  "Find previous": {
+    "Find previous": "Előző találat"
+  },
+  "First or last line, or the line numbered before it": {
+    "First or last line, or the line numbered before it": "Első vagy utolsó sor, vagy az előtte megadott sorszám"
+  },
+  "Float Formatting Toolbar": {
+    "Float Formatting Toolbar": "Lebegő formázó eszköztár"
+  },
+  "Focus Ring": {
+    "Focus Ring": "Fókuszgyűrű"
+  },
+  "Follow %1 colors when available": {
+    "Follow %1 colors when available": "%1 színeinek követése, ha elérhető"
+  },
+  "Follow System": {
+    "Follow System": "Rendszer követése"
+  },
+  "Follows the theme until customized": {
+    "Follows the theme until customized": "A témát követi testreszabásig"
+  },
+  "Font": {
+    "Font": "Betűkészlet"
+  },
+  "Font Family": {
+    "Font Family": "Betűcsalád"
+  },
+  "Font Scale": {
+    "Font Scale": "Betűméretezés"
+  },
+  "Font Size": {
+    "Font Size": "Betűméret"
+  },
+  "Font Weight": {
+    "Font Weight": "Betűvastagság"
+  },
+  "Font, wrapping and Markdown": {
+    "Font, wrapping and Markdown": "Betűtípus, sortörés és Markdown"
+  },
+  "Foreground Layers": {
+    "Foreground Layers": "Előtér rétegek"
+  },
+  "Formatting Toolbar": {
+    "Formatting Toolbar": "Formázó eszköztár"
+  },
+  "Formatting Toolbar in Simple Mode": {
+    "Formatting Toolbar in Simple Mode": "Formázó eszköztár egyszerű módban"
+  },
+  "Formatting buttons for Markdown and drafts": {
+    "Formatting buttons for Markdown and drafts": "Formázógombok Markdownhoz és piszkozatokhoz"
+  },
+  "Full Screen": {
+    "Full Screen": "Teljes képernyő"
+  },
+  "Full screen": {
+    "Full screen": "Teljes képernyő"
+  },
+  "Function": {
+    "Function": "Függvény"
+  },
+  "General": {
+    "General": "Általános"
+  },
+  "Go": {
+    "Go": "Ugrás"
+  },
+  "Go to Line": {
+    "Go to Line": "Ugrás sorhoz"
+  },
+  "Go to Line…": {
+    "Go to Line…": "Ugrás sorhoz…"
+  },
+  "Go to line": {
+    "Go to line": "Ugrás sorhoz"
+  },
+  "Go to tab 1 to 8": {
+    "Go to tab 1 to 8": "Ugrás az 1–8. lapra"
+  },
+  "Go to the first character of the line, then its start": {
+    "Go to the first character of the line, then its start": "Ugrás a sor első karakteréhez, majd az elejére"
+  },
+  "Go to the last tab": {
+    "Go to the last tab": "Ugrás az utolsó lapra"
+  },
+  "Green": {
+    "Green": "Zöld"
+  },
+  "HTML copied": {
+    "HTML copied": "HTML másolva"
+  },
+  "Handle": {
+    "Handle": "Fogantyú"
+  },
+  "Heading": {
+    "Heading": "Címsor"
+  },
+  "Hidden": {
+    "Hidden": "Rejtett"
+  },
+  "Hide": {
+    "Hide": "Elrejtés"
+  },
+  "Hide Formatting Tools": {
+    "Hide Formatting Tools": "Formázó eszközök elrejtése"
+  },
+  "High": {
+    "High": "Magas"
+  },
+  "Highlight Anyway": {
+    "Highlight Anyway": "Kiemelés mindenképp"
+  },
+  "Highlight Current Line": {
+    "Highlight Current Line": "Aktuális sor kiemelése"
+  },
+  "Highlighting": {
+    "Highlighting": "Kiemelés"
+  },
+  "Highlighting off for large files": {
+    "Highlighting off for large files": "Kiemelés kikapcsolva nagy fájloknál"
+  },
+  "Host": {
+    "Host": "Gazdagép"
+  },
+  "INSERT": {
+    "INSERT": "BESZÚRÁS"
+  },
+  "Ignore": {
+    "Ignore": "Mellőzés"
+  },
+  "Image": {
+    "Image": "Kép"
+  },
+  "Import": {
+    "Import": "Importálás"
+  },
+  "Import DMS Notes?": {
+    "Import DMS Notes?": "DMS-jegyzetek importálása?"
+  },
+  "Imported %1 DMS notes.": {
+    "Imported %1 DMS notes.": "%1 DMS-jegyzet importálva."
+  },
+  "In Toolbar": {
+    "In Toolbar": "Az eszköztáron"
+  },
+  "Indent": {
+    "Indent": "Behúzás"
+  },
+  "Indent or unindent the line": {
+    "Indent or unindent the line": "Sor behúzása vagy visszahúzása"
+  },
+  "Inline": {
+    "Inline": "Soron belüli"
+  },
+  "Inline Code": {
+    "Inline Code": "Soron belüli kód"
+  },
+  "Insert Image": {
+    "Insert Image": "Kép beszúrása"
+  },
+  "Insert Spaces": {
+    "Insert Spaces": "Szóközök beszúrása"
+  },
+  "Insert a link": {
+    "Insert a link": "Hivatkozás beszúrása"
+  },
+  "Inserted Line": {
+    "Inserted Line": "Beszúrt sor"
+  },
+  "Install hunspell to check spelling": {
+    "Install hunspell to check spelling": "Telepítse a hunspell-t a helyesírás-ellenőrzéshez"
+  },
+  "Installed plugins and settings": {
+    "Installed plugins and settings": "Telepített bővítmények és beállítások"
+  },
+  "Integrated": {
+    "Integrated": "Integrált"
+  },
+  "Interface": {
+    "Interface": "Felület"
+  },
+  "Interface Density": {
+    "Interface Density": "Felület sűrűsége"
+  },
+  "Interface Font": {
+    "Interface Font": "Felület betűtípusa"
+  },
+  "Interface Style": {
+    "Interface Style": "Felület stílusa"
+  },
+  "Interface text only": {
+    "Interface text only": "Csak a felület szövege"
+  },
+  "Invalid regular expression": {
+    "Invalid regular expression": "Érvénytelen reguláris kifejezés"
+  },
+  "Italic": {
+    "Italic": "Dőlt"
+  },
+  "Join Lines": {
+    "Join Lines": "Sorok egyesítése"
+  },
+  "Join lines": {
+    "Join lines": "Sorok egyesítése"
+  },
+  "Keep Running in Background": {
+    "Keep Running in Background": "Futtatás a háttérben"
+  },
+  "Keep panels solid over a translucent window": {
+    "Keep panels solid over a translucent window": "Panelek átlátszatlanul tartása áttetsző ablak felett"
+  },
+  "Keyboard": {
+    "Keyboard": "Billentyűzet"
+  },
+  "Keyboard Shortcuts": {
+    "Keyboard Shortcuts": "Gyorsbillentyűk"
+  },
+  "Keyword": {
+    "Keyword": "Kulcsszó"
+  },
+  "Language": {
+    "Language": "Nyelv"
+  },
+  "Language Mode": {
+    "Language Mode": "Nyelvi mód"
+  },
+  "Language and what gets checked": {
+    "Language and what gets checked": "Nyelv és az ellenőrzés tárgya"
+  },
+  "Layer Opacity": {
+    "Layer Opacity": "Réteg átlátszatlansága"
+  },
+  "Left": {
+    "Left": "Bal"
+  },
+  "Library": {
+    "Library": "Könyvtár"
+  },
+  "Light": {
+    "Light": "Világos"
+  },
+  "Line Endings": {
+    "Line Endings": "Sorvégek"
+  },
+  "Line Numbers": {
+    "Line Numbers": "Sorszámok"
+  },
+  "Line or line:column": {
+    "Line or line:column": "Sor vagy sor:oszlop"
+  },
+  "Lines": {
+    "Lines": "Sorok"
+  },
+  "Lines and Case": {
+    "Lines and Case": "Sorok és kis-/nagybetűk"
+  },
+  "Link": {
+    "Link": "Hivatkozás"
+  },
+  "Ln %1, Col %2": {
+    "Ln %1, Col %2": "Sor %1, Oszlop %2"
+  },
+  "Location": {
+    "Location": "Hely"
+  },
+  "Long": {
+    "Long": "Hosszú"
+  },
+  "Longer": {
+    "Longer": "Hosszabb"
+  },
+  "Looking up suggestions…": {
+    "Looking up suggestions…": "Javaslatok keresése…"
+  },
+  "Low": {
+    "Low": "Alacsony"
+  },
+  "MIT License": {
+    "MIT License": "MIT licenc"
+  },
+  "Markdown": {
+    "Markdown": "Markdown"
+  },
+  "Markdown Formatting": {
+    "Markdown Formatting": "Markdown formázás"
+  },
+  "Markdown Preview": {
+    "Markdown Preview": "Markdown előnézet"
+  },
+  "Markdown View": {
+    "Markdown View": "Markdown nézet"
+  },
+  "Markup": {
+    "Markup": "Jelölőnyelv"
+  },
+  "Match case": {
+    "Match case": "Kis- és nagybetűk megkülönböztetése"
+  },
+  "Medium": {
+    "Medium": "Közepes"
+  },
+  "Menu": {
+    "Menu": "Menü"
+  },
+  "Method": {
+    "Method": "Metódus"
+  },
+  "Minimap": {
+    "Minimap": "Minitérkép"
+  },
+  "Minimize": {
+    "Minimize": "Kis méret"
+  },
+  "Mixed": {
+    "Mixed": "Vegyes"
+  },
+  "Mode": {
+    "Mode": "Mód"
+  },
+  "Monochrome": {
+    "Monochrome": "Monokróm"
+  },
+  "Monospace Font": {
+    "Monospace Font": "Rögzített szélességű betűtípus"
+  },
+  "More Tools": {
+    "More Tools": "További eszközök"
+  },
+  "More options": {
+    "More options": "További beállítások"
+  },
+  "Motion": {
+    "Motion": "Mozgás"
+  },
+  "Motion, density and focus": {
+    "Motion, density and focus": "Mozgás, sűrűség és fókusz"
+  },
+  "Move Down": {
+    "Move Down": "Mozgatás lefelé"
+  },
+  "Move Lines Down": {
+    "Move Lines Down": "Sorok mozgatása lefelé"
+  },
+  "Move Lines Up": {
+    "Move Lines Up": "Sorok mozgatása felfelé"
+  },
+  "Move Up": {
+    "Move Up": "Mozgatás felfelé"
+  },
+  "Move left, down, up or right": {
+    "Move left, down, up or right": "Mozgás balra, lefelé, felfelé vagy jobbra"
+  },
+  "Move lines down": {
+    "Move lines down": "Sorok mozgatása lefelé"
+  },
+  "Move lines up": {
+    "Move lines up": "Sorok mozgatása felfelé"
+  },
+  "Move tab left": {
+    "Move tab left": "Lap mozgatása balra"
+  },
+  "Move tab right": {
+    "Move tab right": "Lap mozgatása jobbra"
+  },
+  "NORMAL": {
+    "NORMAL": "NORMÁL"
+  },
+  "Native": {
+    "Native": "Natív"
+  },
+  "Nested chip": {
+    "Nested chip": "Beágyazott elem"
+  },
+  "Never": {
+    "Never": "Soha"
+  },
+  "New Window": {
+    "New Window": "Új ablak"
+  },
+  "New document": {
+    "New document": "Új dokumentum"
+  },
+  "New window": {
+    "New window": "Új ablak"
+  },
+  "Next match": {
+    "Next match": "Következő találat"
+  },
+  "Next tab": {
+    "Next tab": "Következő lap"
+  },
+  "Next word, previous word or end of the word": {
+    "Next word, previous word or end of the word": "Következő szó, előző szó vagy a szó vége"
+  },
+  "No DMS notes found.": {
+    "No DMS notes found.": "Nem találhatók DMS-jegyzetek."
+  },
+  "No dictionary for this language": {
+    "No dictionary for this language": "Nincs szótár ehhez a nyelvhez"
+  },
+  "No file chooser is available. Install a desktop portal.": {
+    "No file chooser is available. Install a desktop portal.": "Nem érhető el fájlválasztó. Telepítsen egy asztali portált."
+  },
+  "No matches": {
+    "No matches": "Nincs találat"
+  },
+  "No other unsaved documents were found.": {
+    "No other unsaved documents were found.": "Nem találhatók más mentetlen dokumentumok."
+  },
+  "No plugins found. Install plugins in %1.": {
+    "No plugins found. Install plugins in %1.": "Nem találhatók bővítmények. Telepítsen bővítményeket ide: %1."
+  },
+  "No shortcuts match.": {
+    "No shortcuts match.": "Nincs egyező billentyűparancs."
+  },
+  "No suggestions": {
+    "No suggestions": "Nincsenek javaslatok"
+  },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": "Nincs címsor, bezárás: Ctrl+Q"
+  },
+  "Normal": {
+    "Normal": "Normál"
+  },
+  "Not Now": {
+    "Not Now": "Most nem"
+  },
+  "Not Writable": {
+    "Not Writable": "Nem írható"
+  },
+  "Not supported by your compositor": {
+    "Not supported by your compositor": "A kompozitor nem támogatja"
+  },
+  "Number": {
+    "Number": "Szám"
+  },
+  "Numbered list": {
+    "Numbered list": "Számozott lista"
+  },
+  "OK": {
+    "OK": "OK"
+  },
+  "OVR": {
+    "OVR": "OVR"
+  },
+  "Off": {
+    "Off": "Ki"
+  },
+  "Offline": {
+    "Offline": "Offline"
+  },
+  "Opacity": {
+    "Opacity": "Átlátszatlanság"
+  },
+  "Open": {
+    "Open": "Megnyitás"
+  },
+  "Open Large File?": {
+    "Open Large File?": "Megnyitja a nagy fájlt?"
+  },
+  "Open Recent": {
+    "Open Recent": "Legutóbbi megnyitása"
+  },
+  "Open as Administrator": {
+    "Open as Administrator": "Megnyitás rendszergazdaként"
+  },
+  "Open files": {
+    "Open files": "Fájlok megnyitása"
+  },
+  "Open settings in": {
+    "Open settings in": "Beállítások megnyitása itt:"
+  },
+  "Opened as administrator. This document has no crash recovery.": {
+    "Opened as administrator. This document has no crash recovery.": "Rendszergazdaként megnyitva. Ehhez a dokumentumhoz nincs összeomlás-helyreállítás."
+  },
+  "Open…": {
+    "Open…": "Megnyitás…"
+  },
+  "Operator": {
+    "Operator": "Operátor"
+  },
+  "Orange": {
+    "Orange": "Narancssárga"
+  },
+  "Outline": {
+    "Outline": "Körvonal"
+  },
+  "Outline the keyboard-focused control": {
+    "Outline the keyboard-focused control": "A billentyűzettel fókuszált vezérlő körvonalazása"
+  },
+  "Overwrite": {
+    "Overwrite": "Felülírás"
+  },
+  "Overwrite File?": {
+    "Overwrite File?": "Felülírod a fájlt?"
+  },
+  "Overwrite…": {
+    "Overwrite…": "Felülírás…"
+  },
+  "Paste": {
+    "Paste": "Beillesztés"
+  },
+  "Paste after or before the cursor": {
+    "Paste after or before the cursor": "Beillesztés a kurzor után vagy elé"
+  },
+  "Path copied": {
+    "Path copied": "Útvonal másolva"
+  },
+  "Permission Denied": {
+    "Permission Denied": "Engedély megtagadva"
+  },
+  "Pink": {
+    "Pink": "Rózsaszín"
+  },
+  "Playful": {
+    "Playful": "Játékos"
+  },
+  "Plugins": {
+    "Plugins": "Bővítmények"
+  },
+  "Plugins run with your permissions. Only enable ones you trust.": {
+    "Plugins run with your permissions. Only enable ones you trust.": "A bővítmények a jogosultságaiddal futnak. Csak azokat engedélyezd, amelyekben megbízol."
+  },
+  "Preprocessor": {
+    "Preprocessor": "Előfeldolgozó"
+  },
+  "Preset": {
+    "Preset": "Előbeállítás"
+  },
+  "Preview": {
+    "Preview": "Előnézet"
+  },
+  "Preview Only": {
+    "Preview Only": "Csak előnézet"
+  },
+  "Previous match": {
+    "Previous match": "Előző találat"
+  },
+  "Previous tab": {
+    "Previous tab": "Előző lap"
+  },
+  "Primary": {
+    "Primary": "Elsődleges"
+  },
+  "Properties": {
+    "Properties": "Tulajdonságok"
+  },
+  "Punctuation": {
+    "Punctuation": "Írásjel"
+  },
+  "Purple": {
+    "Purple": "Lila"
+  },
+  "Quality": {
+    "Quality": "Minőség"
+  },
+  "Quit": {
+    "Quit": "Kilépés"
+  },
+  "Quote": {
+    "Quote": "Idézet"
+  },
+  "Read-Only": {
+    "Read-Only": "Csak olvasható"
+  },
+  "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": {
+    "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": "Csak olvasható: a fájl kódolása nem tudja visszaírni néhány bájtját. A szerkesztéshez mentsd UTF-8 formátumban."
+  },
+  "Recent Files": {
+    "Recent Files": "Legutóbbi fájlok"
+  },
+  "Recover Unsaved Documents…": {
+    "Recover Unsaved Documents…": "Mentetlen dokumentumok helyreállítása…"
+  },
+  "Recreate": {
+    "Recreate": "Újralétrehozás"
+  },
+  "Red": {
+    "Red": "Piros"
+  },
+  "Redo": {
+    "Redo": "Újra"
+  },
+  "Reduce Motion": {
+    "Reduce Motion": "Mozgás csökkentése"
+  },
+  "Regular Expression": {
+    "Regular Expression": "Reguláris kifejezés"
+  },
+  "Regular expression": {
+    "Regular expression": "Reguláris kifejezés"
+  },
+  "Reload": {
+    "Reload": "Újratöltés"
+  },
+  "Rename": {
+    "Rename": "Átnevezés"
+  },
+  "Rename Document": {
+    "Rename Document": "Dokumentum átnevezése"
+  },
+  "Rename…": {
+    "Rename…": "Átnevezés…"
+  },
+  "Reopen": {
+    "Reopen": "Újranyitás"
+  },
+  "Reopen Closed Tab": {
+    "Reopen Closed Tab": "Bezárt lap újranyitása"
+  },
+  "Reopen With…": {
+    "Reopen With…": "Újranyitás ezzel…"
+  },
+  "Reopen closed tab": {
+    "Reopen closed tab": "Bezárt lap újranyitása"
+  },
+  "Reopen tabs on start; unsaved work is always kept": {
+    "Reopen tabs on start; unsaved work is always kept": "Lapok újranyitása indításkor; a mentetlen munka mindig megmarad"
+  },
+  "Reopen with Encoding": {
+    "Reopen with Encoding": "Újranyitás kódolással"
+  },
+  "Reopening %1 with another encoding discards your unsaved changes.": {
+    "Reopening %1 with another encoding discards your unsaved changes.": "A(z) %1 újranyitása másik kódolással elveti a mentetlen módosításokat."
+  },
+  "Repeat the next motion or command": {
+    "Repeat the next motion or command": "A következő mozgás vagy parancs megismétlése"
+  },
+  "Replace": {
+    "Replace": "Csere"
+  },
+  "Replace All": {
+    "Replace All": "Összes cseréje"
+  },
+  "Replace File?": {
+    "Replace File?": "Fájl cseréje?"
+  },
+  "Replace with": {
+    "Replace with": "Csere erre"
+  },
+  "Replaced %1 matches": {
+    "Replaced %1 matches": "%1 találat lecserélve"
+  },
+  "Requires opacity below 100%": {
+    "Requires opacity below 100%": "100% alatti átlátszatlanság szükséges"
+  },
+  "Rescan": {
+    "Rescan": "Újraellenőrzés"
+  },
+  "Reset": {
+    "Reset": "Visszaállítás"
+  },
+  "Reset All": {
+    "Reset All": "Összes visszaállítása"
+  },
+  "Reset All Settings": {
+    "Reset All Settings": "Minden beállítás visszaállítása"
+  },
+  "Reset All Settings?": {
+    "Reset All Settings?": "Visszaállítja az összes beállítást?"
+  },
+  "Reset zoom": {
+    "Reset zoom": "Nagyítás visszaállítása"
+  },
+  "Reset…": {
+    "Reset…": "Visszaállítás…"
+  },
+  "Restore": {
+    "Restore": "Helyreállítás"
+  },
+  "Restore Session": {
+    "Restore Session": "Munkamenet helyreállítása"
+  },
+  "Restore Unsaved Documents?": {
+    "Restore Unsaved Documents?": "Helyreállítod a mentetlen dokumentumokat?"
+  },
+  "Revision": {
+    "Revision": "Verzió"
+  },
+  "Right": {
+    "Right": "Jobb"
+  },
+  "Ripple Effects": {
+    "Ripple Effects": "Hullámhatások"
+  },
+  "Runtime": {
+    "Runtime": "Futásidő"
+  },
+  "Save": {
+    "Save": "Mentés"
+  },
+  "Save 2s after edits": {
+    "Save 2s after edits": "Mentés 2 másodperccel a szerkesztés után"
+  },
+  "Save As": {
+    "Save As": "Mentés másként"
+  },
+  "Save As…": {
+    "Save As…": "Mentés másként…"
+  },
+  "Save Changes to %1?": {
+    "Save Changes to %1?": "Mented a(z) %1 módosításait?"
+  },
+  "Save With…": {
+    "Save With…": "Mentés ezzel…"
+  },
+  "Save as": {
+    "Save as": "Mentés másként"
+  },
+  "Save as Administrator": {
+    "Save as Administrator": "Mentés rendszergazdaként"
+  },
+  "Save as UTF-8": {
+    "Save as UTF-8": "Mentés UTF-8-ként"
+  },
+  "Save as UTF-8…": {
+    "Save as UTF-8…": "Mentés UTF-8-ként…"
+  },
+  "Save with Encoding": {
+    "Save with Encoding": "Mentés kódolással"
+  },
+  "Saved": {
+    "Saved": "Mentve"
+  },
+  "Saving your copy of %1 will overwrite the changes made on disk.": {
+    "Saving your copy of %1 will overwrite the changes made on disk.": "A(z) %1 saját példányának mentése felülírja a lemezen végzett módosításokat."
+  },
+  "Saving…": {
+    "Saving…": "Mentés…"
+  },
+  "Scratchpad": {
+    "Scratchpad": "Piszkozat"
+  },
+  "Scroll Shadows": {
+    "Scroll Shadows": "Görgetési árnyékok"
+  },
+  "Scrollbars": {
+    "Scrollbars": "Görgetősávok"
+  },
+  "Scrolling": {
+    "Scrolling": "Görgetés"
+  },
+  "Search Button": {
+    "Search Button": "Keresés gomb"
+  },
+  "Search shortcuts": {
+    "Search shortcuts": "Gyorsbillentyűk keresése"
+  },
+  "Secondary": {
+    "Secondary": "Másodlagos"
+  },
+  "Select All": {
+    "Select All": "Összes kijelölése"
+  },
+  "Select Line": {
+    "Select Line": "Sor kijelölése"
+  },
+  "Select from the cursor; motions extend the selection": {
+    "Select from the cursor; motions extend the selection": "Kijelölés a mutatótól; a mozgások bővítik a kijelölést"
+  },
+  "Select line": {
+    "Select line": "Sor kijelölése"
+  },
+  "Separate window": {
+    "Separate window": "Külön ablak"
+  },
+  "Settings": {
+    "Settings": "Beállítások"
+  },
+  "Short": {
+    "Short": "Rövid"
+  },
+  "Shorter": {
+    "Shorter": "Rövidebb"
+  },
+  "Show Formatting Tools": {
+    "Show Formatting Tools": "Formázási eszközök megjelenítése"
+  },
+  "Show On/Off Indicators": {
+    "Show On/Off Indicators": "Be/Ki jelzők megjelenítése"
+  },
+  "Show Why": {
+    "Show Why": "Ok megjelenítése"
+  },
+  "Show check and X icons on toggles": {
+    "Show check and X icons on toggles": "Pipa és X ikonok megjelenítése a kapcsolókon"
+  },
+  "Show or hide the formatting toolbar": {
+    "Show or hide the formatting toolbar": "A formázási eszköztár megjelenítése vagy elrejtése"
+  },
+  "Show or hide the toolbar": {
+    "Show or hide the toolbar": "Az eszköztár megjelenítése vagy elrejtése"
+  },
+  "Side by Side": {
+    "Side by Side": "Egymás mellett"
+  },
+  "Simple": {
+    "Simple": "Egyszerű"
+  },
+  "Simple Mode": {
+    "Simple Mode": "Egyszerű mód"
+  },
+  "Simple hides status details and single tabs": {
+    "Simple hides status details and single tabs": "Az egyszerű mód elrejti az állapotrészleteket és az egyetlen lapot"
+  },
+  "Smooth": {
+    "Smooth": "Sima"
+  },
+  "Socket": {
+    "Socket": "Socket"
+  },
+  "Sort Lines": {
+    "Sort Lines": "Sorok rendezése"
+  },
+  "Spacious": {
+    "Spacious": "Tágas"
+  },
+  "Spellcheck": {
+    "Spellcheck": "Helyesírás-ellenőrzés"
+  },
+  "Spellcheck Language": {
+    "Spellcheck Language": "Helyesírás-ellenőrzés nyelve"
+  },
+  "Spring": {
+    "Spring": "Rugós"
+  },
+  "Start a new line below or above and type": {
+    "Start a new line below or above and type": "Új sor kezdése lent vagy fent, majd gépelés"
+  },
+  "Start typing…": {
+    "Start typing…": "Kezdjen el gépelni…"
+  },
+  "Start, first character or end of the line": {
+    "Start, first character or end of the line": "A sor eleje, első karaktere vagy vége"
+  },
+  "Status": {
+    "Status": "Állapot"
+  },
+  "Stop typing and switch to normal mode": {
+    "Stop typing and switch to normal mode": "Gépelés leállítása és váltás normál módba"
+  },
+  "Strikethrough": {
+    "Strikethrough": "Áthúzott"
+  },
+  "String": {
+    "String": "Szöveg"
+  },
+  "Strong Emphasis": {
+    "Strong Emphasis": "Erős kiemelés"
+  },
+  "Style": {
+    "Style": "Stílus"
+  },
+  "Style, corners, window and blur": {
+    "Style, corners, window and blur": "Stílus, sarkok, ablak és elmosódás"
+  },
+  "Support %1": {
+    "Support %1": "%1 támogatása"
+  },
+  "Surfaces": {
+    "Surfaces": "Felületek"
+  },
+  "Syntax Highlighting": {
+    "Syntax Highlighting": "Szintaxiskiemelés"
+  },
+  "Syntax highlighting and its colors": {
+    "Syntax highlighting and its colors": "Szintaxiskiemelés és színei"
+  },
+  "System": {
+    "System": "Rendszer"
+  },
+  "System theme unavailable, using dark": {
+    "System theme unavailable, using dark": "A rendszertéma nem érhető el, sötét téma használata"
+  },
+  "Tab Width": {
+    "Tab Width": "Tabulátor szélessége"
+  },
+  "Tabs": {
+    "Tabs": "Lapok"
+  },
+  "Tag": {
+    "Tag": "Címke"
+  },
+  "Tap to play": {
+    "Tap to play": "Koppintson a lejátszáshoz"
+  },
+  "Text": {
+    "Text": "Szöveg"
+  },
+  "Text Rendering": {
+    "Text Rendering": "Szövegmegjelenítés"
+  },
+  "The document has characters this encoding cannot hold.": {
+    "The document has characters this encoding cannot hold.": "A dokumentum olyan karaktereket tartalmaz, amelyeket ez a kódolás nem támogat."
+  },
+  "The editor component's root is not EditorPluginComponent.": {
+    "The editor component's root is not EditorPluginComponent.": "A szerkesztőkomponens gyökere nem EditorPluginComponent."
+  },
+  "The preview is not available": {
+    "The preview is not available": "Az előnézet nem érhető el"
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": "A(z) %1 mentetlen módosításait nem sikerült elmenteni a helyreállításhoz. A kilépés elveti őket."
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": {
+    "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": "A(z) %1 mentetlen módosításait nem sikerült elmenteni a helyreállításhoz. Mentsd a dokumentumot, vagy szabadíts fel lemezterületet."
+  },
+  "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": "%1 dokumentum mentetlen módosításait nem sikerült elmenteni a helyreállításhoz. A kilépés elveti őket."
+  },
+  "Theme": {
+    "Theme": "Téma"
+  },
+  "Theme, surfaces and fonts": {
+    "Theme, surfaces and fonts": "Téma, felületek és betűtípusok"
+  },
+  "Thickness": {
+    "Thickness": "Vastagság"
+  },
+  "This document is too large to preview": {
+    "This document is too large to preview": "Ez a dokumentum túl nagy az előnézethez"
+  },
+  "This file changed on disk.": {
+    "This file changed on disk.": "Ez a fájl megváltozott a lemezen."
+  },
+  "This file mixes line endings": {
+    "This file mixes line endings": "Ez a fájl vegyes sorvégződéseket tartalmaz"
+  },
+  "This file was deleted from disk.": {
+    "This file was deleted from disk.": "Ezt a fájlt törölték a lemezről."
+  },
+  "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": {
+    "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": "Ez a fájl nem érvényes UTF-8, ezért ISO-8859-1 kódolással lett beolvasva. UTF-8-ként való mentéskor minden ékezetes karakter úgy íródik újra, ahogy most látható."
+  },
+  "Title Case": {
+    "Title Case": "Címbetűs"
+  },
+  "Toggle overwrite mode": {
+    "Toggle overwrite mode": "Felülírási mód váltása"
+  },
+  "Toggle word wrap for this document": {
+    "Toggle word wrap for this document": "Sortörés váltása ehhez a dokumentumhoz"
+  },
+  "Toolbar": {
+    "Toolbar": "Eszköztár"
+  },
+  "Toolbar Position": {
+    "Toolbar Position": "Eszköztár pozíciója"
+  },
+  "Toolbar in Simple Mode": {
+    "Toolbar in Simple Mode": "Eszköztár egyszerű módban"
+  },
+  "Tooltip": {
+    "Tooltip": "Eszköztipp"
+  },
+  "Top": {
+    "Top": "Fent"
+  },
+  "Top and Bottom": {
+    "Top and Bottom": "Fent és lent"
+  },
+  "Translucency and Blur": {
+    "Translucency and Blur": "Átlátszóság és elmosódás"
+  },
+  "Type": {
+    "Type": "Típus"
+  },
+  "Type at or after the cursor, or at the line's start or end": {
+    "Type at or after the cursor, or at the line's start or end": "Gépelés a mutatónál vagy utána, illetve a sor elején vagy végén"
+  },
+  "Typography": {
+    "Typography": "Tipográfia"
+  },
+  "UPPER CASE": {
+    "UPPER CASE": "NAGYBETŰS"
+  },
+  "UPPERCASE": {
+    "UPPERCASE": "NAGYBETŰS"
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": "Nem érhető el, amíg a kompozitor címsorai be vannak kapcsolva"
+  },
+  "Underline": {
+    "Underline": "Aláhúzott"
+  },
+  "Undo": {
+    "Undo": "Visszavonás"
+  },
+  "Unindent": {
+    "Unindent": "Behúzás csökkentése"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Mentetlen módosítások"
+  },
+  "Untitled": {
+    "Untitled": "Névtelen"
+  },
+  "Untitled %1": {
+    "Untitled %1": "Névtelen %1"
+  },
+  "Use a color like #3366cc.": {
+    "Use a color like #3366cc.": "Használj egy színt, például: #3366cc."
+  },
+  "Use spaces for Tab": {
+    "Use spaces for Tab": "Szóközök használata tabulátor helyett"
+  },
+  "Use the Theme Color": {
+    "Use the Theme Color": "Témaszín használata"
+  },
+  "Using %1 colors": {
+    "Using %1 colors": "A(z) %1 színeinek használata"
+  },
+  "VISUAL": {
+    "VISUAL": "VIZUÁLIS"
+  },
+  "VISUAL LINE": {
+    "VISUAL LINE": "VIZUÁLIS SOR"
+  },
+  "Variable": {
+    "Variable": "Változó"
+  },
+  "Version": {
+    "Version": "Verzió"
+  },
+  "Version, links and runtime": {
+    "Version, links and runtime": "Verzió, hivatkozások és futtatókörnyezet"
+  },
+  "Very High": {
+    "Very High": "Nagyon magas"
+  },
+  "View": {
+    "View": "Nézet"
+  },
+  "Vim Normal Mode": {
+    "Vim Normal Mode": "Vim normál mód"
+  },
+  "Whole word": {
+    "Whole word": "Teljes szó"
+  },
+  "Window": {
+    "Window": "Ablak"
+  },
+  "Window Layout": {
+    "Window Layout": "Ablakelrendezés"
+  },
+  "Word Wrap": {
+    "Word Wrap": "Sortörés"
+  },
+  "Wrap Lines": {
+    "Wrap Lines": "Sorok tördelése"
+  },
+  "You do not have permission to change this file.": {
+    "You do not have permission to change this file.": "Nincs jogosultságod a fájl módosításához."
+  },
+  "You do not have permission to read %1.": {
+    "You do not have permission to read %1.": "Nincs jogosultságod a(z) %1 olvasásához."
+  },
+  "You do not have permission to save %1.": {
+    "You do not have permission to save %1.": "Nincs jogosultságod a(z) %1 mentéséhez."
+  },
+  "Your changes will be lost if you don't save them.": {
+    "Your changes will be lost if you don't save them.": "A módosításaid elvesznek, ha nem mented őket."
+  },
+  "Zoom in": {
+    "Zoom in": "Nagyítás"
+  },
+  "Zoom out": {
+    "Zoom out": "Kicsinyítés"
+  },
+  "bold text": {
+    "bold text": "félkövér szöveg"
+  },
+  "chat server community": {
+    "chat server community": "csevegőszerver közösség"
+  },
+  "code": {
+    "code": "kód"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "démon csatlakoztatva offline szoftvercsatorna"
+  },
+  "daemon path unix": {
+    "daemon path unix": "démon elérési út unix"
+  },
+  "daemon protocol": {
+    "daemon protocol": "démon protokoll"
+  },
+  "daemon release build": {
+    "daemon release build": "démon kiadási build"
+  },
+  "documentation help manual": {
+    "documentation help manual": "dokumentáció súgó kézikönyv"
+  },
+  "image description": {
+    "image description": "kép leírása"
+  },
+  "italic text": {
+    "italic text": "dőlt szöveg"
+  },
+  "link text": {
+    "link text": "hivatkozás szövege"
+  },
+  "lower case": {
+    "lower case": "kisbetűs"
+  },
+  "lowercase": {
+    "lowercase": "kisbetűs"
+  },
+  "source code repository issues": {
+    "source code repository issues": "forráskód tároló hibák"
+  },
+  "struck text": {
+    "struck text": "áthúzott szöveg"
+  },
+  "underlined text": {
+    "underlined text": "aláhúzott szöveg"
+  }
+}

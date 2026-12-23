@@ -1,0 +1,1628 @@
+{
+  "%1 (%2)": {
+    "%1 (%2)": "%1 (%2)"
+  },
+  "%1 (Recovered)": {
+    "%1 (Recovered)": "%1 (Dipulihkan)"
+  },
+  "%1 (U+%2) cannot be written in this encoding.": {
+    "%1 (U+%2) cannot be written in this encoding.": "%1 (U+%2) tidak bisa ditulis dalam encoding ini."
+  },
+  "%1 already exists. Replacing it overwrites its contents.": {
+    "%1 already exists. Replacing it overwrites its contents.": "%1 sudah ada. Kalau diganti, nanti akan menimpa isinya."
+  },
+  "%1 characters": {
+    "%1 characters": "%1 karakter"
+  },
+  "%1 characters, %2 lines": {
+    "%1 characters, %2 lines": "%1 karakter, %2 baris"
+  },
+  "%1 chars": {
+    "%1 chars": "%1 karakter"
+  },
+  "%1 documents have unsaved changes from an earlier session.": {
+    "%1 documents have unsaved changes from an earlier session.": "Perubahan %1 dokumen belum disimpan dari sesi sebelumnya."
+  },
+  "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": {
+    "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": "Perubahan %1 dokumen belum disimpan. Menutup window ini akan menyimpan isi perubahannya sebagai draf Pemulihan Dokumen yang Tidak Tersimpan di window utama."
+  },
+  "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": {
+    "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": "%1 dokumen dibuka dgn akses administrator dan tidak akan bisa dipulihkan saat nge-crash. Kalau keluar, nanti akan menghapus perubahan yang tidak disimpan."
+  },
+  "%1 goes back to the version on disk. Your unsaved changes are lost.": {
+    "%1 goes back to the version on disk. Your unsaved changes are lost.": "%1 kembali ke versi seperti yang ada di disk. Perubahan yang tidak disimpan akan hilang."
+  },
+  "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": {
+    "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": "Perubahan pada %1 belum disimpan. Menutup window ini akan menyimpan isi perubahannya sebagai draf Pemulihan Dokumen yang Tidak Tersimpan di window utama."
+  },
+  "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": {
+    "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": "%1 berukuran %2 MB. File besar bisa memakai banyak memori dan akan dibuka tanpa penyorotan (highlighting)."
+  },
+  "%1 is a binary file.": {
+    "%1 is a binary file.": "%1 adalah file binary."
+  },
+  "%1 is a folder.": {
+    "%1 is a folder.": "%1 adalah folder."
+  },
+  "%1 is open in another Dux Edit window.": {
+    "%1 is open in another Dux Edit window.": "%1 dibuka di window Dux Edit lain."
+  },
+  "%1 is too large to open.": {
+    "%1 is too large to open.": "%1 kegedean untuk dibuka."
+  },
+  "%1 keys": {
+    "%1 keys": "Tombol %1"
+  },
+  "%1 no longer exists.": {
+    "%1 no longer exists.": "%1 tidak lagi ada."
+  },
+  "%1 not found, using %2": {
+    "%1 not found, using %2": "%1 tidak ditemukan, memakai %2"
+  },
+  "%1 of %2 characters": {
+    "%1 of %2 characters": "%1 dari %2 karakter"
+  },
+  "%1 was deleted from disk.": {
+    "%1 was deleted from disk.": "%1 sudah dihapus dari disk."
+  },
+  "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": {
+    "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": "%1 dibuka dgn akses administrator dan tidak akan bisa dipulihkan saat nge-crash. Kalau keluar, maka akan menghapus perubahan yang tidak disimpan."
+  },
+  "%1 words": {
+    "%1 words": "%1 kata"
+  },
+  "%1/%2": {
+    "%1/%2": "%1/%2"
+  },
+  "%1/%2 chars": {
+    "%1/%2 chars": "%1/%2 karakter"
+  },
+  "%1:%2": {
+    "%1:%2": "%1:%2"
+  },
+  "1 document has unsaved changes from an earlier session.": {
+    "1 document has unsaved changes from an earlier session.": "Perubahan 1 dokumen belum disimpan dari sesi sebelumnya."
+  },
+  "1 word": {
+    "1 word": "1 kata"
+  },
+  "50 is the %1 default": {
+    "50 is the %1 default": "50 adalah bawaan %1"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "Tentang"
+  },
+  "Accessibility": {
+    "Accessibility": "Aksesibilitas"
+  },
+  "Action bar under the tabs": {
+    "Action bar under the tabs": "Action bar berada di bawah tab"
+  },
+  "Add to Dictionary": {
+    "Add to Dictionary": "Tambahkan ke Kamus"
+  },
+  "Administrator access is not available inside a sandbox.": {
+    "Administrator access is not available inside a sandbox.": "Akses administrator tidak tersedia di dalam sandbox."
+  },
+  "Administrator access is not available.": {
+    "Administrator access is not available.": "Akses administrator tidak tersedia."
+  },
+  "Administrator access needs pkexec, which is not installed.": {
+    "Administrator access needs pkexec, which is not installed.": "Akses administrator memerlukan pkexec, sayangnya ini belum diinstal."
+  },
+  "Administrator access needs the installed polkit policy.": {
+    "Administrator access needs the installed polkit policy.": "Akses administrator memerlukan polkit policy yang terinstal."
+  },
+  "Advanced": {
+    "Advanced": "Lanjutan"
+  },
+  "All preferences and custom colors will be restored to their default values.": {
+    "All preferences and custom colors will be restored to their default values.": "Semua preferensi dan warna khusus akan dikembalikan seperti bawaan."
+  },
+  "Always": {
+    "Always": "Selalu"
+  },
+  "Amber": {
+    "Amber": "Amber"
+  },
+  "Animations": {
+    "Animations": "Animasi"
+  },
+  "Animations, springs and ripples": {
+    "Animations, springs and ripples": "Animasi, pegas, dan efek riakan"
+  },
+  "Appearance": {
+    "Appearance": "Penampilan"
+  },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": "Berlaku setelah window-nya dibuka lagi"
+  },
+  "Apply": {
+    "Apply": "Terapkan"
+  },
+  "Attribute": {
+    "Attribute": "Atribut"
+  },
+  "Auto": {
+    "Auto": "Otomatis"
+  },
+  "Auto saved": {
+    "Auto saved": "Tersimpan otomatis"
+  },
+  "Automatic": {
+    "Automatic": "Otomatis"
+  },
+  "Automatic follows Dux Shell fonts": {
+    "Automatic follows Dux Shell fonts": "Pilihan Otomatis akan mengikuti huruf/font dari Shell Dux"
+  },
+  "Automatic wraps prose and Markdown only": {
+    "Automatic wraps prose and Markdown only": "Pilihan Otomatis akan mematahkan ke baris baru untuk prose dan Markdown saja"
+  },
+  "Autosave": {
+    "Autosave": "Simpan otomatis"
+  },
+  "Autosave failed for %1.": {
+    "Autosave failed for %1.": "Penyimpanan otomatis %1 gagal."
+  },
+  "Autosave, session and closing": {
+    "Autosave, session and closing": "Simpan otomatis, sesi, dan penutupan"
+  },
+  "Back": {
+    "Back": "Kembali"
+  },
+  "Background Blur": {
+    "Background Blur": "Blur Background"
+  },
+  "Balanced": {
+    "Balanced": "Imbang"
+  },
+  "Blue": {
+    "Blue": "Biru"
+  },
+  "Bold": {
+    "Bold": "Tebal"
+  },
+  "Bottom": {
+    "Bottom": "Bawah"
+  },
+  "Browse plugins": {
+    "Browse plugins": "Telusuri plugin"
+  },
+  "Built-in": {
+    "Built-in": "Bawaan"
+  },
+  "Bulleted list": {
+    "Bulleted list": "Daftar bulet"
+  },
+  "Cancel": {
+    "Cancel": "Batal"
+  },
+  "Cannot Save in %1": {
+    "Cannot Save in %1": "Tidak bisa disimpan di %1"
+  },
+  "Cannot load: %1": {
+    "Cannot load: %1": "Tidak bisa dimuat: %1"
+  },
+  "Cannot open %1.": {
+    "Cannot open %1.": "Tidak bisa membuka %1."
+  },
+  "Cannot read %1.": {
+    "Cannot read %1.": "Tidak bisa membaca %1."
+  },
+  "Cards": {
+    "Cards": "Card"
+  },
+  "Change Case": {
+    "Change Case": "Ubah Huruf Besar/Kecil"
+  },
+  "Change Color": {
+    "Change Color": "Ubah Warna"
+  },
+  "Changes and Errors": {
+    "Changes and Errors": "Perubahan dan Error"
+  },
+  "Check Spelling": {
+    "Check Spelling": "Periksa Ejaan"
+  },
+  "Check String Literals": {
+    "Check String Literals": "Periksa Literal String"
+  },
+  "Check quoted strings in code": {
+    "Check quoted strings in code": "Periksa string yang diapit tanda kutip di kode"
+  },
+  "Chip": {
+    "Chip": "Chip"
+  },
+  "Classic": {
+    "Classic": "Klasik"
+  },
+  "Classic uses uniform corners and simpler controls": {
+    "Classic uses uniform corners and simpler controls": "Kalau memilih Klasik, sudut-sudutnya akan diseragamkan dan elemen kontrol menjadi sederhana"
+  },
+  "Clear Recent": {
+    "Clear Recent": "Bersihkan Daftar Terkini"
+  },
+  "Close": {
+    "Close": "Tutup"
+  },
+  "Close Others": {
+    "Close Others": "Tutup yang Lainnya"
+  },
+  "Close Settings": {
+    "Close Settings": "Tutup Setelan"
+  },
+  "Close Window": {
+    "Close Window": "Tutup Window"
+  },
+  "Close Window With Unsaved Changes?": {
+    "Close Window With Unsaved Changes?": "Tutup Window dgn Perubahan yg Belum Disimpan?"
+  },
+  "Close tab": {
+    "Close tab": "Tutup tab"
+  },
+  "Close to the Right": {
+    "Close to the Right": "Tutup ke Arah Kanan"
+  },
+  "Close window": {
+    "Close window": "Tutup window"
+  },
+  "Closing the Window": {
+    "Closing the Window": "Menutup Window"
+  },
+  "Code": {
+    "Code": "Kode"
+  },
+  "Color": {
+    "Color": "Warna"
+  },
+  "Color Source": {
+    "Color Source": "Sumber Warna"
+  },
+  "Color for %1": {
+    "Color for %1": "Warna dari %1"
+  },
+  "Comfortable": {
+    "Comfortable": "Nyaman"
+  },
+  "Comment": {
+    "Comment": "Komentar/Comment"
+  },
+  "Community": {
+    "Community": "Komunitas"
+  },
+  "Compact": {
+    "Compact": "Padat"
+  },
+  "Compositor Title Bars": {
+    "Compositor Title Bars": "Title Bar Bawaan Kompositor"
+  },
+  "Connected": {
+    "Connected": "Tersambung"
+  },
+  "Constant": {
+    "Constant": "Konstanta"
+  },
+  "Converts on the next save": {
+    "Converts on the next save": "Konversikan saat nanti disimpan lagi"
+  },
+  "Copy": {
+    "Copy": "Salin"
+  },
+  "Copy All": {
+    "Copy All": "Salin Semua"
+  },
+  "Copy HTML": {
+    "Copy HTML": "Salin HTML"
+  },
+  "Copy Path": {
+    "Copy Path": "Salin Path"
+  },
+  "Copy tabs and settings from DMS notepad": {
+    "Copy tabs and settings from DMS notepad": "Salin tab dan pengaturan dari DMS notepad"
+  },
+  "Copy the line": {
+    "Copy the line": "Salin baris saat ini"
+  },
+  "Copy the whole document": {
+    "Copy the whole document": "Salin keseluruhan dokumen"
+  },
+  "Copy, delete, change or indent the selection": {
+    "Copy, delete, change or indent the selection": "Salin, hapus, ubah, atau beri indent pada bagian yg dipilih"
+  },
+  "Coral": {
+    "Coral": "Koral"
+  },
+  "Core": {
+    "Core": "Inti"
+  },
+  "Corner Rounding": {
+    "Corner Rounding": "Pembulatan Pojokan"
+  },
+  "Could not import DMS notes.": {
+    "Could not import DMS notes.": "Tidak bisa mengimpor DMS catatan."
+  },
+  "Could not move the window to the scratchpad.": {
+    "Could not move the window to the scratchpad.": "Tidak bisa memindahkan window ke scratchpad."
+  },
+  "Could not save %1.": {
+    "Could not save %1.": "Tidak bisa menyimpan %1."
+  },
+  "Could not save %1. Try again.": {
+    "Could not save %1. Try again.": "Tidak bisa menyimpan %1. Coba lagi."
+  },
+  "Count Words": {
+    "Count Words": "Jumlah Kata"
+  },
+  "Curves": {
+    "Curves": "Kurva"
+  },
+  "Custom Colors": {
+    "Custom Colors": "Warna Khusus/Kustom"
+  },
+  "Cut": {
+    "Cut": "Potong"
+  },
+  "Cyan": {
+    "Cyan": "Cyan"
+  },
+  "Cycle the Markdown preview": {
+    "Cycle the Markdown preview": "Ganti-ganti tampilan pratinjau Markdown"
+  },
+  "DMS Notes": {
+    "DMS Notes": "DMS Catatan"
+  },
+  "Dark": {
+    "Dark": "Gelap"
+  },
+  "Default": {
+    "Default": "Bawaan"
+  },
+  "Default view for Markdown files": {
+    "Default view for Markdown files": "Tampilan bawaan untuk file Markdown"
+  },
+  "Delete Line": {
+    "Delete Line": "Hapus Baris"
+  },
+  "Delete Lines": {
+    "Delete Lines": "Hapus Barisan"
+  },
+  "Delete line": {
+    "Delete line": "Hapus baris"
+  },
+  "Delete the character": {
+    "Delete the character": "Hapus karakter"
+  },
+  "Deleted Line": {
+    "Deleted Line": "Baris yang Dihapus"
+  },
+  "Dense": {
+    "Dense": "Mepet"
+  },
+  "Detected: %1": {
+    "Detected: %1": "Terdeteksi: %1"
+  },
+  "Disabled while Reduce Motion is on": {
+    "Disabled while Reduce Motion is on": "DImatikan saat pengaturan Kurangi Perpindahan aktif"
+  },
+  "Discard Changes": {
+    "Discard Changes": "Buang Perubahan"
+  },
+  "Discard Changes…": {
+    "Discard Changes…": "Buang Perubahan…"
+  },
+  "Discard Unsaved Changes?": {
+    "Discard Unsaved Changes?": "Buang Perubahan yang Tidak DIsimpan?"
+  },
+  "Discard and Quit": {
+    "Discard and Quit": "Buang dan Keluar"
+  },
+  "Dismiss": {
+    "Dismiss": "Tutup"
+  },
+  "Distance Field": {
+    "Distance Field": "Medan Jarak"
+  },
+  "Docs": {
+    "Docs": "Dokumen"
+  },
+  "Don't Save": {
+    "Don't Save": "Jangan Simpan"
+  },
+  "Duplicate": {
+    "Duplicate": "Duplikat"
+  },
+  "Duplicate Line": {
+    "Duplicate Line": "Duplikat Baris"
+  },
+  "Duplicate line": {
+    "Duplicate line": "Duplikat Baris"
+  },
+  "Duration": {
+    "Duration": "Durasi"
+  },
+  "Dux Edit could not complete the request.": {
+    "Dux Edit could not complete the request.": "Dux Edit tisak bisa memenuhi permintaan ini."
+  },
+  "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": {
+    "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": "Dux Edit menemukan %1 catatan dari DMS notepad. Proses impor akan menyalin catatannya; dan DMS tetap menyimpan salinannya sendiri."
+  },
+  "Dux Edit lost the connection to its core.": {
+    "Dux Edit lost the connection to its core.": "Dux Edit kehilangan koneksi dengan intinya."
+  },
+  "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": {
+    "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": "Dux Edit kehilangan koneksi dengan intinya. Salinlah tulisanmu yang belum tersimpan ini ke mana saja sebelum menutupnya."
+  },
+  "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": {
+    "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": "Dux Edit kehilangan koneksi dengan intinya. Tidak akan ada yang bisa disimpan: salinlah tulisanmu yang belum tersimpan ini ke mana saja, kemudian tutup & buka lagi aplikasi ini."
+  },
+  "Edit": {
+    "Edit": "Edit"
+  },
+  "Edit Anyway": {
+    "Edit Anyway": "Edit Saja"
+  },
+  "Editor": {
+    "Editor": "Editor"
+  },
+  "Editor Settings": {
+    "Editor Settings": "Pengaturan Editor"
+  },
+  "Emphasis": {
+    "Emphasis": "Tegasan/Empasis"
+  },
+  "Encoding": {
+    "Encoding": "Encoding"
+  },
+  "Error": {
+    "Error": "Error"
+  },
+  "Escape Sequence": {
+    "Escape Sequence": "Urutan Escape"
+  },
+  "Every shortcut, searchable": {
+    "Every shortcut, searchable": "Semua pintasan, dapat dicari"
+  },
+  "Expressive": {
+    "Expressive": "Ekspresif"
+  },
+  "Fade scrollable list edges": {
+    "Fade scrollable list edges": "Buat bagian tepi daftar yang bisa di-scroll jadi meredup"
+  },
+  "Fallback for Auto": {
+    "Fallback for Auto": "Pengganti untuk pilihan Otomatis"
+  },
+  "Files": {
+    "Files": "File"
+  },
+  "Find": {
+    "Find": "Cari"
+  },
+  "Find and Navigate": {
+    "Find and Navigate": "Cari dan Arahkan"
+  },
+  "Find button on the floating formatting toolbar": {
+    "Find button on the floating formatting toolbar": "Tombol pencarian di toolbar pemformatan ngambang"
+  },
+  "Find next": {
+    "Find next": "Cari berikutnya"
+  },
+  "Find previous": {
+    "Find previous": "Cari sebelumnya"
+  },
+  "First or last line, or the line numbered before it": {
+    "First or last line, or the line numbered before it": "Baris pertama atau terakhir, atau ke nomor baris sesuai angka sebelumnya"
+  },
+  "Float Formatting Toolbar": {
+    "Float Formatting Toolbar": "Toolbar Pemformatan Ngambang"
+  },
+  "Focus Ring": {
+    "Focus Ring": "Ring Fokus"
+  },
+  "Follow %1 colors when available": {
+    "Follow %1 colors when available": "Mengikuti warna %1 bila tersedia"
+  },
+  "Follow System": {
+    "Follow System": "Ngikut Sistem"
+  },
+  "Follows the theme until customized": {
+    "Follows the theme until customized": "Mengikuti tema sampai nanti dikustomisasi"
+  },
+  "Font": {
+    "Font": "Font"
+  },
+  "Font Family": {
+    "Font Family": "Famili Huruf"
+  },
+  "Font Scale": {
+    "Font Scale": "Skala Ukuran Huruf"
+  },
+  "Font Size": {
+    "Font Size": "Ukuran Huruf"
+  },
+  "Font Weight": {
+    "Font Weight": "Bobot Huruf"
+  },
+  "Font, wrapping and Markdown": {
+    "Font, wrapping and Markdown": "Font, pematahan baris, dan Markdown"
+  },
+  "Foreground Layers": {
+    "Foreground Layers": "Lapisan Foreground"
+  },
+  "Formatting Toolbar": {
+    "Formatting Toolbar": "Toolbar Pemformatan"
+  },
+  "Formatting Toolbar in Simple Mode": {
+    "Formatting Toolbar in Simple Mode": "Toolbar Pemformatan di Mode Sederhana"
+  },
+  "Formatting buttons for Markdown and drafts": {
+    "Formatting buttons for Markdown and drafts": "Tombol pemformatan untuk Markdown dan draf"
+  },
+  "Full Screen": {
+    "Full Screen": "Layar Penuh"
+  },
+  "Full screen": {
+    "Full screen": "Layar penuh"
+  },
+  "Function": {
+    "Function": "Fungsi"
+  },
+  "General": {
+    "General": "Umum"
+  },
+  "Go": {
+    "Go": "Arahkan"
+  },
+  "Go to Line": {
+    "Go to Line": "Lihat ke Baris"
+  },
+  "Go to Line…": {
+    "Go to Line…": "Lihat ke Baris…"
+  },
+  "Go to line": {
+    "Go to line": "Lihat ke baris"
+  },
+  "Go to tab 1 to 8": {
+    "Go to tab 1 to 8": "Buka tab 1 sampai 8"
+  },
+  "Go to the first character of the line, then its start": {
+    "Go to the first character of the line, then its start": "Arahkan ke karakter pertama baris"
+  },
+  "Go to the last tab": {
+    "Go to the last tab": "Buka tab terakhir"
+  },
+  "Green": {
+    "Green": "Hijau"
+  },
+  "HTML copied": {
+    "HTML copied": "HTML disalin"
+  },
+  "Handle": {
+    "Handle": "Handle"
+  },
+  "Heading": {
+    "Heading": "Penanda Judul"
+  },
+  "Hidden": {
+    "Hidden": "Tersembunyi"
+  },
+  "Hide": {
+    "Hide": "Sembunyikan"
+  },
+  "Hide Formatting Tools": {
+    "Hide Formatting Tools": "Sembunyikan Alat Pemformatan"
+  },
+  "High": {
+    "High": "Tinggi"
+  },
+  "Highlight Anyway": {
+    "Highlight Anyway": "Pakai Sorotan Saja"
+  },
+  "Highlight Current Line": {
+    "Highlight Current Line": "Soroti Baris Saat Ini"
+  },
+  "Highlighting": {
+    "Highlighting": "Penyorotan"
+  },
+  "Highlighting off for large files": {
+    "Highlighting off for large files": "Penyorotan dimatikan untuk file gede"
+  },
+  "Host": {
+    "Host": "Host"
+  },
+  "INSERT": {
+    "INSERT": "SISIP"
+  },
+  "Ignore": {
+    "Ignore": "Abaikan"
+  },
+  "Image": {
+    "Image": "Gambar"
+  },
+  "Import": {
+    "Import": "Impor"
+  },
+  "Import DMS Notes?": {
+    "Import DMS Notes?": "Impor DMS Catatan?"
+  },
+  "Imported %1 DMS notes.": {
+    "Imported %1 DMS notes.": "%1 catatan diimpor dri DMS catatan."
+  },
+  "In Toolbar": {
+    "In Toolbar": "Di dalam Toolbar"
+  },
+  "Indent": {
+    "Indent": "Jorok ke Dalam"
+  },
+  "Indent or unindent the line": {
+    "Indent or unindent the line": "Jorokkan baris ke dalam atau ke luar"
+  },
+  "Inline": {
+    "Inline": "Menyatu"
+  },
+  "Inline Code": {
+    "Inline Code": "Kode Sebaris"
+  },
+  "Insert Image": {
+    "Insert Image": "Masukkan Gambar"
+  },
+  "Insert Spaces": {
+    "Insert Spaces": "Masukkan Spasi"
+  },
+  "Insert a link": {
+    "Insert a link": "Masukkan link"
+  },
+  "Inserted Line": {
+    "Inserted Line": "Baris yang Ditambah"
+  },
+  "Install hunspell to check spelling": {
+    "Install hunspell to check spelling": "Instal hunspell untuk pemeriksaan ejaan"
+  },
+  "Installed plugins and settings": {
+    "Installed plugins and settings": "Plugin yang terinstal dan pengaturannya"
+  },
+  "Integrated": {
+    "Integrated": "Terintegrasi"
+  },
+  "Interface": {
+    "Interface": "Interface"
+  },
+  "Interface Density": {
+    "Interface Density": "Kepadatan Interface"
+  },
+  "Interface Font": {
+    "Interface Font": "Font Interface"
+  },
+  "Interface Style": {
+    "Interface Style": "Gaya Interface"
+  },
+  "Interface text only": {
+    "Interface text only": "Teks untuk interface saja"
+  },
+  "Invalid regular expression": {
+    "Invalid regular expression": "Regular expression tidak sesuai"
+  },
+  "Italic": {
+    "Italic": "Miring"
+  },
+  "Join Lines": {
+    "Join Lines": "Gabungkan Barisan"
+  },
+  "Join lines": {
+    "Join lines": "Gabungkan barisan"
+  },
+  "Keep Running in Background": {
+    "Keep Running in Background": "Tetap Berjalan di Latar Belakang"
+  },
+  "Keep panels solid over a translucent window": {
+    "Keep panels solid over a translucent window": "Buat panel tetap pekat di atas window transparan"
+  },
+  "Keyboard": {
+    "Keyboard": "Keyboard"
+  },
+  "Keyboard Shortcuts": {
+    "Keyboard Shortcuts": "Pintasan Keyboard"
+  },
+  "Keyword": {
+    "Keyword": "Kata Kunci"
+  },
+  "Language": {
+    "Language": "Bahasa"
+  },
+  "Language Mode": {
+    "Language Mode": "Mode Bahasa"
+  },
+  "Language and what gets checked": {
+    "Language and what gets checked": "Bahasa dan isi yang diperiksa"
+  },
+  "Layer Opacity": {
+    "Layer Opacity": "Opasitas Lapisan"
+  },
+  "Left": {
+    "Left": "Kiri"
+  },
+  "Library": {
+    "Library": "Pustaka (Lib)"
+  },
+  "Light": {
+    "Light": "Terang"
+  },
+  "Line Endings": {
+    "Line Endings": "Pengakhir Baris"
+  },
+  "Line Numbers": {
+    "Line Numbers": "Nomor Barisan"
+  },
+  "Line or line:column": {
+    "Line or line:column": "Baris atau baris:kolom"
+  },
+  "Lines": {
+    "Lines": "Barisan"
+  },
+  "Lines and Case": {
+    "Lines and Case": "Barisan dan Huruf Besar/Kecil"
+  },
+  "Link": {
+    "Link": "Link"
+  },
+  "Ln %1, Col %2": {
+    "Ln %1, Col %2": "Bar %1, Kol %2"
+  },
+  "Location": {
+    "Location": "Lokasi"
+  },
+  "Long": {
+    "Long": "Lama"
+  },
+  "Longer": {
+    "Longer": "Lebih Lama"
+  },
+  "Looking up suggestions…": {
+    "Looking up suggestions…": "Sedang nyari saran…"
+  },
+  "Low": {
+    "Low": "Rendah"
+  },
+  "MIT License": {
+    "MIT License": "Lisensi MIT"
+  },
+  "Markdown": {
+    "Markdown": "Markdown"
+  },
+  "Markdown Formatting": {
+    "Markdown Formatting": "Pemformatan Markdown"
+  },
+  "Markdown Preview": {
+    "Markdown Preview": "Pratinjau Markdown"
+  },
+  "Markdown View": {
+    "Markdown View": "Tampilan Markdown"
+  },
+  "Markup": {
+    "Markup": "Markah/Markup"
+  },
+  "Match case": {
+    "Match case": "Cocokkan huruf besar/kecil"
+  },
+  "Medium": {
+    "Medium": "Sedang\n"
+  },
+  "Menu": {
+    "Menu": "Menu"
+  },
+  "Method": {
+    "Method": "Metode"
+  },
+  "Minimap": {
+    "Minimap": "Minimap"
+  },
+  "Minimize": {
+    "Minimize": "Minimize"
+  },
+  "Mixed": {
+    "Mixed": "Tercampur"
+  },
+  "Mode": {
+    "Mode": "Mode"
+  },
+  "Monochrome": {
+    "Monochrome": "Monokrom"
+  },
+  "Monospace Font": {
+    "Monospace Font": "Huruf Monospace"
+  },
+  "More Tools": {
+    "More Tools": "Alat Lainnya"
+  },
+  "More options": {
+    "More options": "Pengaturan lainnya"
+  },
+  "Motion": {
+    "Motion": "Pergerakan"
+  },
+  "Motion, density and focus": {
+    "Motion, density and focus": "Pergerakan, kepadatan, dan fokus"
+  },
+  "Move Down": {
+    "Move Down": "Pindah ke Bawah"
+  },
+  "Move Lines Down": {
+    "Move Lines Down": "Pindah Barisnya ke Bawah"
+  },
+  "Move Lines Up": {
+    "Move Lines Up": "Pindah Barisnya ke Atas"
+  },
+  "Move Up": {
+    "Move Up": "Pindah ke Atas"
+  },
+  "Move left, down, up or right": {
+    "Move left, down, up or right": "Pindah ke kiri, bawah, atas, atau kanan"
+  },
+  "Move lines down": {
+    "Move lines down": "Pindah barisnya ke bawah"
+  },
+  "Move lines up": {
+    "Move lines up": "Pindah barisnya ke atas"
+  },
+  "Move tab left": {
+    "Move tab left": "Pindahkan tab ke kiri"
+  },
+  "Move tab right": {
+    "Move tab right": "Pindahkan tab ke kanan"
+  },
+  "NORMAL": {
+    "NORMAL": "NORMAL"
+  },
+  "Native": {
+    "Native": "Bawaan (Native)"
+  },
+  "Nested chip": {
+    "Nested chip": "Chip dalam chip"
+  },
+  "Never": {
+    "Never": "Jangan"
+  },
+  "New Window": {
+    "New Window": "Window Baru"
+  },
+  "New document": {
+    "New document": "Dokumen baru"
+  },
+  "New window": {
+    "New window": "Window baru"
+  },
+  "Next match": {
+    "Next match": "Pencocokan selanjutnya"
+  },
+  "Next tab": {
+    "Next tab": "Tab selanjutnya"
+  },
+  "Next word, previous word or end of the word": {
+    "Next word, previous word or end of the word": "Kata selanjutnya, kata sebelumnya, atau di akhir kata"
+  },
+  "No DMS notes found.": {
+    "No DMS notes found.": "Tidak ada catatan DMS yg ditemukan."
+  },
+  "No dictionary for this language": {
+    "No dictionary for this language": "Tidak ada kamus untuk bahasa ini"
+  },
+  "No file chooser is available. Install a desktop portal.": {
+    "No file chooser is available. Install a desktop portal.": "Pemilih file tidak tersedia. Silakan instal portal desktop."
+  },
+  "No matches": {
+    "No matches": "Tidak ada yg cocok"
+  },
+  "No other unsaved documents were found.": {
+    "No other unsaved documents were found.": "Tidak ada dokumen tdk tersimpan yang ditemukan."
+  },
+  "No plugins found. Install plugins in %1.": {
+    "No plugins found. Install plugins in %1.": "Plugin tidak ditemukan. Instal saja plugin-nya di %1."
+  },
+  "No shortcuts match.": {
+    "No shortcuts match.": "Tidak ada pintasan yang cocok."
+  },
+  "No suggestions": {
+    "No suggestions": "Tidak ada saran"
+  },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": "Tanpa area judul, tutup dengan Ctrl+Q"
+  },
+  "Normal": {
+    "Normal": "Normal"
+  },
+  "Not Now": {
+    "Not Now": "Tidak Sekarang"
+  },
+  "Not Writable": {
+    "Not Writable": "Tidak Bisa Ditulis"
+  },
+  "Not supported by your compositor": {
+    "Not supported by your compositor": "Tidak didukung oleh kompositormu"
+  },
+  "Number": {
+    "Number": "Angka"
+  },
+  "Numbered list": {
+    "Numbered list": "Daftar bernomor"
+  },
+  "OK": {
+    "OK": "Oke"
+  },
+  "OVR": {
+    "OVR": "TIMPA"
+  },
+  "Off": {
+    "Off": "Mati"
+  },
+  "Offline": {
+    "Offline": "Mati"
+  },
+  "Opacity": {
+    "Opacity": "Opasitas"
+  },
+  "Open": {
+    "Open": "Buka"
+  },
+  "Open Large File?": {
+    "Open Large File?": "Buka File Gede?"
+  },
+  "Open Recent": {
+    "Open Recent": "Buka Daftar Terkini"
+  },
+  "Open as Administrator": {
+    "Open as Administrator": "Buka sebagai Administrator"
+  },
+  "Open files": {
+    "Open files": "Buka file"
+  },
+  "Open settings in": {
+    "Open settings in": "Buka setelan dengan"
+  },
+  "Opened as administrator. This document has no crash recovery.": {
+    "Opened as administrator. This document has no crash recovery.": "Dibuka sebagai administrator. Dokumen ini tidak akan bisa dikembalikan jika nanti nge-crash."
+  },
+  "Open…": {
+    "Open…": "Buka..."
+  },
+  "Operator": {
+    "Operator": "Operator"
+  },
+  "Orange": {
+    "Orange": "Oranye"
+  },
+  "Outline": {
+    "Outline": "Outline"
+  },
+  "Outline the keyboard-focused control": {
+    "Outline the keyboard-focused control": "Beri garis luar ke elemen kontrol yg difokuskan dgn keyboard"
+  },
+  "Overwrite": {
+    "Overwrite": "Timpa"
+  },
+  "Overwrite File?": {
+    "Overwrite File?": "Timpa File?"
+  },
+  "Overwrite…": {
+    "Overwrite…": "Timpa..."
+  },
+  "Paste": {
+    "Paste": "Paste"
+  },
+  "Paste after or before the cursor": {
+    "Paste after or before the cursor": "Paste sesudah atau sebelum kursor"
+  },
+  "Path copied": {
+    "Path copied": "Path disalin"
+  },
+  "Permission Denied": {
+    "Permission Denied": "Izin Akses Ditolak"
+  },
+  "Pink": {
+    "Pink": "Pink"
+  },
+  "Playful": {
+    "Playful": "Lucu-lucuan"
+  },
+  "Plugins": {
+    "Plugins": "Plugin"
+  },
+  "Plugins run with your permissions. Only enable ones you trust.": {
+    "Plugins run with your permissions. Only enable ones you trust.": "Plugin bisa berjalan dengan hak aksesmu. Nyalakan ini hanya jika Anda mempercayainya."
+  },
+  "Preprocessor": {
+    "Preprocessor": "Praprosesor"
+  },
+  "Preset": {
+    "Preset": "Preset"
+  },
+  "Preview": {
+    "Preview": "Pratinjau"
+  },
+  "Preview Only": {
+    "Preview Only": "Pratinjau Saja"
+  },
+  "Previous match": {
+    "Previous match": "Pencocokan sebelumnya"
+  },
+  "Previous tab": {
+    "Previous tab": "Tab sebelumnya"
+  },
+  "Primary": {
+    "Primary": "Primer"
+  },
+  "Properties": {
+    "Properties": "Properti"
+  },
+  "Punctuation": {
+    "Punctuation": "Tanda Baca"
+  },
+  "Purple": {
+    "Purple": "Ungu"
+  },
+  "Quality": {
+    "Quality": "Kualitas"
+  },
+  "Quit": {
+    "Quit": "Keluar"
+  },
+  "Quote": {
+    "Quote": "Kutipan"
+  },
+  "Read-Only": {
+    "Read-Only": "Hanya Boleh Dibaca"
+  },
+  "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": {
+    "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": "Hanya boleh dibaca: Encoding file ini tidak bisa menulis beberapa byte di dalamnya. Simpanlah sebagai UTF-8 untuk mengeditnya."
+  },
+  "Recent Files": {
+    "Recent Files": "File Baru-Baru Ini"
+  },
+  "Recover Unsaved Documents…": {
+    "Recover Unsaved Documents…": "Pulihkan Dokumen yang Tidak Tersimpan…"
+  },
+  "Recreate": {
+    "Recreate": "Buat Lagi"
+  },
+  "Red": {
+    "Red": "Merah"
+  },
+  "Redo": {
+    "Redo": "Ulangi"
+  },
+  "Reduce Motion": {
+    "Reduce Motion": "Kurangi Pergerakan"
+  },
+  "Regular Expression": {
+    "Regular Expression": "Regular Expression (Regex)"
+  },
+  "Regular expression": {
+    "Regular expression": "Regular expression (regex)"
+  },
+  "Reload": {
+    "Reload": "Muat Ulang"
+  },
+  "Rename": {
+    "Rename": "Ganti Nama"
+  },
+  "Rename Document": {
+    "Rename Document": "Ganti Nama Dokumen"
+  },
+  "Rename…": {
+    "Rename…": "Ganti Nama..."
+  },
+  "Reopen": {
+    "Reopen": "Buka Lagi"
+  },
+  "Reopen Closed Tab": {
+    "Reopen Closed Tab": "Buka Lagi Tab yang Tertutup"
+  },
+  "Reopen With…": {
+    "Reopen With…": "Buka Lagi dengan..."
+  },
+  "Reopen closed tab": {
+    "Reopen closed tab": "Buka lagi tab yang tertutup"
+  },
+  "Reopen tabs on start; unsaved work is always kept": {
+    "Reopen tabs on start; unsaved work is always kept": "Buka lagi tab-nya saat aplikasi dibuka; tulisan yg belum tersimpan selalu disimpan"
+  },
+  "Reopen with Encoding": {
+    "Reopen with Encoding": "Buka Lagi dengan Encoding"
+  },
+  "Reopening %1 with another encoding discards your unsaved changes.": {
+    "Reopening %1 with another encoding discards your unsaved changes.": "Membuka %1 lagi dengan encoding lain akan membuang perubahan yang belum tersimpan."
+  },
+  "Repeat the next motion or command": {
+    "Repeat the next motion or command": "Ulangi perpindahan atau perintah selanjutnya"
+  },
+  "Replace": {
+    "Replace": "Ganti"
+  },
+  "Replace All": {
+    "Replace All": "Ganti Semua"
+  },
+  "Replace File?": {
+    "Replace File?": "Ganti File?"
+  },
+  "Replace with": {
+    "Replace with": "Ganti dengan"
+  },
+  "Replaced %1 matches": {
+    "Replaced %1 matches": "%1 kecocokan diganti"
+  },
+  "Requires opacity below 100%": {
+    "Requires opacity below 100%": "Memerlukan opasitas kurang dari 100%"
+  },
+  "Rescan": {
+    "Rescan": "Pindai Lagi"
+  },
+  "Reset": {
+    "Reset": "Reset"
+  },
+  "Reset All": {
+    "Reset All": "Reset Semua"
+  },
+  "Reset All Settings": {
+    "Reset All Settings": "Reset Semua Pengaturan"
+  },
+  "Reset All Settings?": {
+    "Reset All Settings?": "Reset Semua Pengaturan"
+  },
+  "Reset zoom": {
+    "Reset zoom": "Reset pembesaran"
+  },
+  "Reset…": {
+    "Reset…": "Reset…"
+  },
+  "Restore": {
+    "Restore": "Pulihkan"
+  },
+  "Restore Session": {
+    "Restore Session": "Pulihkan Sesi"
+  },
+  "Restore Unsaved Documents?": {
+    "Restore Unsaved Documents?": "Pulihkan Dokumen yang Tidak Tersimpan?"
+  },
+  "Revision": {
+    "Revision": "Revisi"
+  },
+  "Right": {
+    "Right": "Kanan"
+  },
+  "Ripple Effects": {
+    "Ripple Effects": "Efek Riak"
+  },
+  "Runtime": {
+    "Runtime": "Runtime"
+  },
+  "Save": {
+    "Save": "Simpan"
+  },
+  "Save 2s after edits": {
+    "Save 2s after edits": "Simpan 2 dtk setelah diedit"
+  },
+  "Save As": {
+    "Save As": "Simpan Sebagai"
+  },
+  "Save As…": {
+    "Save As…": "Simpan Sebagai..."
+  },
+  "Save Changes to %1?": {
+    "Save Changes to %1?": "Simpan Perubahan ke %1?"
+  },
+  "Save With…": {
+    "Save With…": "Simpan Dengan..."
+  },
+  "Save as": {
+    "Save as": "Simpan sebagai"
+  },
+  "Save as Administrator": {
+    "Save as Administrator": "Simpan dgn Hak Administrator"
+  },
+  "Save as UTF-8": {
+    "Save as UTF-8": "Simpan sebagai UTF-8"
+  },
+  "Save as UTF-8…": {
+    "Save as UTF-8…": "Simpan sebagai UTF-8…"
+  },
+  "Save with Encoding": {
+    "Save with Encoding": "Simpan dengan Enkoding"
+  },
+  "Saved": {
+    "Saved": "Tersimpan"
+  },
+  "Saving your copy of %1 will overwrite the changes made on disk.": {
+    "Saving your copy of %1 will overwrite the changes made on disk.": "Menyimpan salinan %1 akan menimpa perubahan yang terjadi di disk."
+  },
+  "Saving…": {
+    "Saving…": "Menyimpan…"
+  },
+  "Scratchpad": {
+    "Scratchpad": "Scratchpad"
+  },
+  "Scroll Shadows": {
+    "Scroll Shadows": "Bayangan Scroll"
+  },
+  "Scrollbars": {
+    "Scrollbars": "Scrollbar"
+  },
+  "Scrolling": {
+    "Scrolling": "Scrolling"
+  },
+  "Search Button": {
+    "Search Button": "Tombol Pencarian"
+  },
+  "Search shortcuts": {
+    "Search shortcuts": "Cari pintasan"
+  },
+  "Secondary": {
+    "Secondary": "Sekunder"
+  },
+  "Select All": {
+    "Select All": "Pilih Semua"
+  },
+  "Select Line": {
+    "Select Line": "Pilih Baris"
+  },
+  "Select from the cursor; motions extend the selection": {
+    "Select from the cursor; motions extend the selection": "Pilih dari kursor; kalau dipindah akan melebarkan seleksinya"
+  },
+  "Select line": {
+    "Select line": "Pilih baris"
+  },
+  "Separate window": {
+    "Separate window": "Window terpisah"
+  },
+  "Settings": {
+    "Settings": "Setelan"
+  },
+  "Short": {
+    "Short": "Singkat"
+  },
+  "Shorter": {
+    "Shorter": "Lebih Singkat"
+  },
+  "Show Formatting Tools": {
+    "Show Formatting Tools": "Tampilkan Alat Pemformatan"
+  },
+  "Show On/Off Indicators": {
+    "Show On/Off Indicators": "Tampilkan Indikator Nyala/Mati"
+  },
+  "Show Why": {
+    "Show Why": "Tampilkan Alasan"
+  },
+  "Show check and X icons on toggles": {
+    "Show check and X icons on toggles": "Tampilkan ikon centang dan X pada saklar"
+  },
+  "Show or hide the formatting toolbar": {
+    "Show or hide the formatting toolbar": "Munculkan atau hilangkan toolbar pemformatan"
+  },
+  "Show or hide the toolbar": {
+    "Show or hide the toolbar": "Munculkan atau hilangkan toolbar"
+  },
+  "Side by Side": {
+    "Side by Side": "Samping-Sampingan"
+  },
+  "Simple": {
+    "Simple": "Sederhana"
+  },
+  "Simple Mode": {
+    "Simple Mode": "Mode Sederhana"
+  },
+  "Simple hides status details and single tabs": {
+    "Simple hides status details and single tabs": "Mode sederhana akan menyembunyikan ringkasan status dan tab yang cuma satu"
+  },
+  "Smooth": {
+    "Smooth": "Halus"
+  },
+  "Socket": {
+    "Socket": "Soket"
+  },
+  "Sort Lines": {
+    "Sort Lines": "Sortir/Urutkan Baris"
+  },
+  "Spacious": {
+    "Spacious": "Lega"
+  },
+  "Spellcheck": {
+    "Spellcheck": "Pemeriksaan Ejaan"
+  },
+  "Spellcheck Language": {
+    "Spellcheck Language": "Bahasa utk Pemeriksaan Ejaan"
+  },
+  "Spring": {
+    "Spring": "Pegas"
+  },
+  "Start a new line below or above and type": {
+    "Start a new line below or above and type": "Buat baris baru di bawah atau diatas, lalu mengetik"
+  },
+  "Start typing…": {
+    "Start typing…": "Mulailah mengetik…"
+  },
+  "Start, first character or end of the line": {
+    "Start, first character or end of the line": "Awal, karakter pertama, atau akhir baris"
+  },
+  "Status": {
+    "Status": "Status"
+  },
+  "Stop typing and switch to normal mode": {
+    "Stop typing and switch to normal mode": "Berhenti mengetik dan ganti ke mode Normal"
+  },
+  "Strikethrough": {
+    "Strikethrough": "Coret"
+  },
+  "String": {
+    "String": "String"
+  },
+  "Strong Emphasis": {
+    "Strong Emphasis": "Penegasan/Empasis Kuat"
+  },
+  "Style": {
+    "Style": "Style"
+  },
+  "Style, corners, window and blur": {
+    "Style, corners, window and blur": "Style, pojokan, window, dan blur"
+  },
+  "Support %1": {
+    "Support %1": "Kasih Dukungan utk %1"
+  },
+  "Surfaces": {
+    "Surfaces": "Permukaan"
+  },
+  "Syntax Highlighting": {
+    "Syntax Highlighting": "Penyorotan Sintaks"
+  },
+  "Syntax highlighting and its colors": {
+    "Syntax highlighting and its colors": "Penyorotan sintaks dan warnanya"
+  },
+  "System": {
+    "System": "Sistem"
+  },
+  "System theme unavailable, using dark": {
+    "System theme unavailable, using dark": "Tema sistem tidak tersedia, memakai tema gelap"
+  },
+  "Tab Width": {
+    "Tab Width": "Lebar Tab"
+  },
+  "Tabs": {
+    "Tabs": "Tab"
+  },
+  "Tag": {
+    "Tag": "Tag"
+  },
+  "Tap to play": {
+    "Tap to play": "Tap untuk memainkan"
+  },
+  "Text": {
+    "Text": "Teks"
+  },
+  "Text Rendering": {
+    "Text Rendering": "Rendering Teks"
+  },
+  "The document has characters this encoding cannot hold.": {
+    "The document has characters this encoding cannot hold.": "Dokumen ini memiliki karakter yang tidak bisa disimpan dengan encoding ini."
+  },
+  "The editor component's root is not EditorPluginComponent.": {
+    "The editor component's root is not EditorPluginComponent.": "Root komponen editornya bukan EditorPluginComponent."
+  },
+  "The preview is not available": {
+    "The preview is not available": "Pratinjau tidak tersedia"
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": "Perubahan yang belum tersimpan di %1 tidak bisa disimpan untuk pemulihan. Kalau keluar, perubahannya akan dibuang."
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": {
+    "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": "Perubahan yang belum tersimpan di %1 tidak bisa disimpan untuk pemulihan. Simpanlah dokumen ini, atau legakan sedikit ruang penyimpanan."
+  },
+  "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": "Perubahan yang belum tersimpan di %1 dokumen tidak bisa disimpan untuk pemulihan. Kalau keluar, perubahannya akan dibuang."
+  },
+  "Theme": {
+    "Theme": "Tema"
+  },
+  "Theme, surfaces and fonts": {
+    "Theme, surfaces and fonts": "Tema, permukaan, dan huruf"
+  },
+  "Thickness": {
+    "Thickness": "Ketebalan"
+  },
+  "This document is too large to preview": {
+    "This document is too large to preview": "Dokumen ini kegedean untuk diperlihatkan"
+  },
+  "This file changed on disk.": {
+    "This file changed on disk.": "File ini sempat diubah di disk."
+  },
+  "This file mixes line endings": {
+    "This file mixes line endings": "File ini mempunyai penanda akhir baris bercampur-campur"
+  },
+  "This file was deleted from disk.": {
+    "This file was deleted from disk.": "File ini sudah dihapus dari disk."
+  },
+  "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": {
+    "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": "File ini tidak memakai UTF-8 yang sesuai dan terbaca sebagai ISO-8859-1. Kalau disimpan sebagai UTF-8, aksen karakternya akan ditulis lagi seperti yang ditampilkan ini."
+  },
+  "Title Case": {
+    "Title Case": "Kapitalisasi Judul"
+  },
+  "Toggle overwrite mode": {
+    "Toggle overwrite mode": "Nyalakan/matikan mode timpa teks (overwrite)"
+  },
+  "Toggle word wrap for this document": {
+    "Toggle word wrap for this document": "Patahkan baris atau biarkan memanjang untuk dokumen ini"
+  },
+  "Toolbar": {
+    "Toolbar": "Toolbar"
+  },
+  "Toolbar Position": {
+    "Toolbar Position": "Posisi Toolbar"
+  },
+  "Toolbar in Simple Mode": {
+    "Toolbar in Simple Mode": "Toolbar di Mode Sederhana"
+  },
+  "Tooltip": {
+    "Tooltip": "Tooltip"
+  },
+  "Top": {
+    "Top": "Atas"
+  },
+  "Top and Bottom": {
+    "Top and Bottom": "Atas dan Bawah"
+  },
+  "Translucency and Blur": {
+    "Translucency and Blur": "Ketembuspandangan dan Blur"
+  },
+  "Type": {
+    "Type": "Tipe"
+  },
+  "Type at or after the cursor, or at the line's start or end": {
+    "Type at or after the cursor, or at the line's start or end": "Ketik di kursor, setelah kursor, atau di awal/akhir baris"
+  },
+  "Typography": {
+    "Typography": "Tipografi"
+  },
+  "UPPER CASE": {
+    "UPPER CASE": "HURUF BESAR"
+  },
+  "UPPERCASE": {
+    "UPPERCASE": "HURUF BESAR"
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": "Tidak tersedia saat title bar bawaan kompositor dinyalakan"
+  },
+  "Underline": {
+    "Underline": "Garis Bawah"
+  },
+  "Undo": {
+    "Undo": "Urungkan"
+  },
+  "Unindent": {
+    "Unindent": "Jorokkan ke Luar"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Perubahan yg blm disimpan"
+  },
+  "Untitled": {
+    "Untitled": "Tanpa Judul"
+  },
+  "Untitled %1": {
+    "Untitled %1": "Tanpa Judul %1"
+  },
+  "Use a color like #3366cc.": {
+    "Use a color like #3366cc.": "Gunakanlah warna seperti #3366cc."
+  },
+  "Use spaces for Tab": {
+    "Use spaces for Tab": "Pakai spasi untuk Tab"
+  },
+  "Use the Theme Color": {
+    "Use the Theme Color": "Gunakan Warna Tema"
+  },
+  "Using %1 colors": {
+    "Using %1 colors": "Memakai warna %1"
+  },
+  "VISUAL": {
+    "VISUAL": "VISUAL"
+  },
+  "VISUAL LINE": {
+    "VISUAL LINE": "VISUAL LINE"
+  },
+  "Variable": {
+    "Variable": "Variabel"
+  },
+  "Version": {
+    "Version": "Versi"
+  },
+  "Version, links and runtime": {
+    "Version, links and runtime": "Versi, link, dan runtime"
+  },
+  "Very High": {
+    "Very High": "Sangat Tinggi"
+  },
+  "View": {
+    "View": "Tampilan"
+  },
+  "Vim Normal Mode": {
+    "Vim Normal Mode": "Vim Mode Normal"
+  },
+  "Whole word": {
+    "Whole word": "Semua kata"
+  },
+  "Window": {
+    "Window": "Window"
+  },
+  "Window Layout": {
+    "Window Layout": "Tata Letak Window"
+  },
+  "Word Wrap": {
+    "Word Wrap": "Pematahan Kata"
+  },
+  "Wrap Lines": {
+    "Wrap Lines": "Patahkan Baris"
+  },
+  "You do not have permission to change this file.": {
+    "You do not have permission to change this file.": "Anda tidak punya izin untuk mengubah file ini."
+  },
+  "You do not have permission to read %1.": {
+    "You do not have permission to read %1.": "Anda tidak punya izin untuk membaca %1."
+  },
+  "You do not have permission to save %1.": {
+    "You do not have permission to save %1.": "Anda tidak punya izin untuk menyimpan %1."
+  },
+  "Your changes will be lost if you don't save them.": {
+    "Your changes will be lost if you don't save them.": "Perubahanmu akan hilang jika Anda tidak menyimpannya."
+  },
+  "Zoom in": {
+    "Zoom in": "Besarkan"
+  },
+  "Zoom out": {
+    "Zoom out": "Kecilkan"
+  },
+  "bold text": {
+    "bold text": "teks tebal"
+  },
+  "chat server community": {
+    "chat server community": "chat server community peladen percakapan komunitas"
+  },
+  "code": {
+    "code": "kode"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "daemon connected offline socket tersambung soket mati"
+  },
+  "daemon path unix": {
+    "daemon path unix": "daemon path unix jalur"
+  },
+  "daemon protocol": {
+    "daemon protocol": "daemon protocol protokol"
+  },
+  "daemon release build": {
+    "daemon release build": "daemon release build"
+  },
+  "documentation help manual": {
+    "documentation help manual": "documentation help manual dokumentasi bantuan panduan"
+  },
+  "image description": {
+    "image description": "deskripsi gambar"
+  },
+  "italic text": {
+    "italic text": "teks miring"
+  },
+  "link text": {
+    "link text": "teks link"
+  },
+  "lower case": {
+    "lower case": "huruf kecil"
+  },
+  "lowercase": {
+    "lowercase": "huruf kecil"
+  },
+  "source code repository issues": {
+    "source code repository issues": "source code repository issues kode sumber repositori isu"
+  },
+  "struck text": {
+    "struck text": "teks bercoret"
+  },
+  "underlined text": {
+    "underlined text": "teks bergaris bawah"
+  }
+}

@@ -24,7 +24,17 @@ EN_JSON_REL = EN_JSON.relative_to(REPO_ROOT).as_posix()
 API_TOKEN_ENV = "POEDITOR_API_TOKEN"
 PROJECT_ID_ENV = "DEDIT_POEDITOR_PROJECT_ID"
 
-LANGUAGES = {}
+LANGUAGES = {
+    "nl": "nl.json",
+    "de": "de.json",
+    "hu": "hu.json",
+    "id": "id.json",
+    "ja": "ja.json",
+    "pt-br": "pt.json",
+    "es": "es.json",
+    "tr": "tr.json",
+    "uk": "uk.json",
+}
 
 
 def error(msg):

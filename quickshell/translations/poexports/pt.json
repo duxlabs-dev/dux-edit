@@ -1,0 +1,1628 @@
+{
+  "%1 (%2)": {
+    "%1 (%2)": "%1 (%2)"
+  },
+  "%1 (Recovered)": {
+    "%1 (Recovered)": "%1 (recuperado)"
+  },
+  "%1 (U+%2) cannot be written in this encoding.": {
+    "%1 (U+%2) cannot be written in this encoding.": "%1 (U+%2) não pode ser gravado nesta codificação."
+  },
+  "%1 already exists. Replacing it overwrites its contents.": {
+    "%1 already exists. Replacing it overwrites its contents.": "%1 já existe. Substituí-lo sobrescreve o conteúdo."
+  },
+  "%1 characters": {
+    "%1 characters": "%1 caracteres"
+  },
+  "%1 characters, %2 lines": {
+    "%1 characters, %2 lines": "%1 caracteres, %2 linhas"
+  },
+  "%1 chars": {
+    "%1 chars": "%1 car."
+  },
+  "%1 documents have unsaved changes from an earlier session.": {
+    "%1 documents have unsaved changes from an earlier session.": "%1 documentos têm alterações não salvas de uma sessão anterior."
+  },
+  "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": {
+    "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": "%1 documentos têm alterações não salvas. Fechar esta janela os mantém como rascunhos em Recuperar documentos não salvos, na janela principal."
+  },
+  "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": {
+    "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": "%1 documentos foram abertos como administrador e não têm recuperação após falhas. Sair descarta as alterações não salvas deles."
+  },
+  "%1 goes back to the version on disk. Your unsaved changes are lost.": {
+    "%1 goes back to the version on disk. Your unsaved changes are lost.": "%1 volta à versão salva no disco. Suas alterações não salvas serão perdidas."
+  },
+  "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": {
+    "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": "%1 tem alterações não salvas. Fechar esta janela as mantém como rascunho em Recuperar documentos não salvos, na janela principal."
+  },
+  "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": {
+    "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": "%1 tem %2 MB. Arquivos grandes usam muita memória e abrem sem realce de sintaxe."
+  },
+  "%1 is a binary file.": {
+    "%1 is a binary file.": "%1 é um arquivo binário."
+  },
+  "%1 is a folder.": {
+    "%1 is a folder.": "%1 é uma pasta."
+  },
+  "%1 is open in another Dux Edit window.": {
+    "%1 is open in another Dux Edit window.": "%1 está aberto em outra janela do Dux Edit."
+  },
+  "%1 is too large to open.": {
+    "%1 is too large to open.": "%1 é grande demais para abrir."
+  },
+  "%1 keys": {
+    "%1 keys": "Teclas do %1"
+  },
+  "%1 no longer exists.": {
+    "%1 no longer exists.": "%1 não existe mais."
+  },
+  "%1 not found, using %2": {
+    "%1 not found, using %2": "%1 não encontrado, usando %2"
+  },
+  "%1 of %2 characters": {
+    "%1 of %2 characters": "%1 de %2 caracteres"
+  },
+  "%1 was deleted from disk.": {
+    "%1 was deleted from disk.": "%1 foi excluído do disco."
+  },
+  "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": {
+    "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": "%1 foi aberto como administrador e não tem recuperação após falhas. Sair descarta as alterações não salvas dele."
+  },
+  "%1 words": {
+    "%1 words": "%1 palavras"
+  },
+  "%1/%2": {
+    "%1/%2": "%1/%2"
+  },
+  "%1/%2 chars": {
+    "%1/%2 chars": "%1/%2 car."
+  },
+  "%1:%2": {
+    "%1:%2": "%1:%2"
+  },
+  "1 document has unsaved changes from an earlier session.": {
+    "1 document has unsaved changes from an earlier session.": "1 documento tem alterações não salvas de uma sessão anterior."
+  },
+  "1 word": {
+    "1 word": "1 palavra"
+  },
+  "50 is the %1 default": {
+    "50 is the %1 default": "50 é o padrão do %1"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "Sobre"
+  },
+  "Accessibility": {
+    "Accessibility": "Acessibilidade"
+  },
+  "Action bar under the tabs": {
+    "Action bar under the tabs": "Barra de ações abaixo das abas"
+  },
+  "Add to Dictionary": {
+    "Add to Dictionary": "Adicionar ao dicionário"
+  },
+  "Administrator access is not available inside a sandbox.": {
+    "Administrator access is not available inside a sandbox.": "O acesso de administrador não está disponível dentro de um sandbox."
+  },
+  "Administrator access is not available.": {
+    "Administrator access is not available.": "O acesso de administrador não está disponível."
+  },
+  "Administrator access needs pkexec, which is not installed.": {
+    "Administrator access needs pkexec, which is not installed.": "O acesso de administrador precisa do pkexec, que não está instalado."
+  },
+  "Administrator access needs the installed polkit policy.": {
+    "Administrator access needs the installed polkit policy.": "O acesso de administrador precisa da política do polkit instalada."
+  },
+  "Advanced": {
+    "Advanced": "Avançado"
+  },
+  "All preferences and custom colors will be restored to their default values.": {
+    "All preferences and custom colors will be restored to their default values.": "Todas as preferências e cores personalizadas serão restauradas para os valores padrão."
+  },
+  "Always": {
+    "Always": "Sempre"
+  },
+  "Amber": {
+    "Amber": "Âmbar"
+  },
+  "Animations": {
+    "Animations": "Animações"
+  },
+  "Animations, springs and ripples": {
+    "Animations, springs and ripples": "Animações, molas e ondulações"
+  },
+  "Appearance": {
+    "Appearance": "Aparência"
+  },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": "Aplica-se quando a janela for reaberta"
+  },
+  "Apply": {
+    "Apply": "Aplicar"
+  },
+  "Attribute": {
+    "Attribute": "Atributo"
+  },
+  "Auto": {
+    "Auto": "Automático"
+  },
+  "Auto saved": {
+    "Auto saved": "Salvo automaticamente"
+  },
+  "Automatic": {
+    "Automatic": "Automático"
+  },
+  "Automatic follows Dux Shell fonts": {
+    "Automatic follows Dux Shell fonts": "Automático segue as fontes do Dux Shell"
+  },
+  "Automatic wraps prose and Markdown only": {
+    "Automatic wraps prose and Markdown only": "Automático quebra apenas prosa e Markdown"
+  },
+  "Autosave": {
+    "Autosave": "Salvamento automático"
+  },
+  "Autosave failed for %1.": {
+    "Autosave failed for %1.": "Falha no salvamento automático de %1."
+  },
+  "Autosave, session and closing": {
+    "Autosave, session and closing": "Salvamento automático, sessão e fechamento"
+  },
+  "Back": {
+    "Back": "Voltar"
+  },
+  "Background Blur": {
+    "Background Blur": "Desfoque de fundo"
+  },
+  "Balanced": {
+    "Balanced": "Equilibrado"
+  },
+  "Blue": {
+    "Blue": "Azul"
+  },
+  "Bold": {
+    "Bold": "Negrito"
+  },
+  "Bottom": {
+    "Bottom": "Inferior"
+  },
+  "Browse plugins": {
+    "Browse plugins": "Procurar plugins"
+  },
+  "Built-in": {
+    "Built-in": "Integrado"
+  },
+  "Bulleted list": {
+    "Bulleted list": "Lista com marcadores"
+  },
+  "Cancel": {
+    "Cancel": "Cancelar"
+  },
+  "Cannot Save in %1": {
+    "Cannot Save in %1": "Não é possível salvar em %1"
+  },
+  "Cannot load: %1": {
+    "Cannot load: %1": "Não é possível carregar: %1"
+  },
+  "Cannot open %1.": {
+    "Cannot open %1.": "Não é possível abrir %1."
+  },
+  "Cannot read %1.": {
+    "Cannot read %1.": "Não é possível ler %1."
+  },
+  "Cards": {
+    "Cards": "Cartões"
+  },
+  "Change Case": {
+    "Change Case": "Alterar maiúsculas/minúsculas"
+  },
+  "Change Color": {
+    "Change Color": "Alterar cor"
+  },
+  "Changes and Errors": {
+    "Changes and Errors": "Alterações e erros"
+  },
+  "Check Spelling": {
+    "Check Spelling": "Verificar ortografia"
+  },
+  "Check String Literals": {
+    "Check String Literals": "Verificar literais de string"
+  },
+  "Check quoted strings in code": {
+    "Check quoted strings in code": "Verificar strings entre aspas no código"
+  },
+  "Chip": {
+    "Chip": "Chip"
+  },
+  "Classic": {
+    "Classic": "Clássico"
+  },
+  "Classic uses uniform corners and simpler controls": {
+    "Classic uses uniform corners and simpler controls": "Clássico usa cantos uniformes e controles mais simples"
+  },
+  "Clear Recent": {
+    "Clear Recent": "Limpar recentes"
+  },
+  "Close": {
+    "Close": "Fechar"
+  },
+  "Close Others": {
+    "Close Others": "Fechar as outras"
+  },
+  "Close Settings": {
+    "Close Settings": "Fechar configurações"
+  },
+  "Close Window": {
+    "Close Window": "Fechar janela"
+  },
+  "Close Window With Unsaved Changes?": {
+    "Close Window With Unsaved Changes?": "Fechar janela com alterações não salvas?"
+  },
+  "Close tab": {
+    "Close tab": "Fechar aba"
+  },
+  "Close to the Right": {
+    "Close to the Right": "Fechar abas à direita"
+  },
+  "Close window": {
+    "Close window": "Fechar janela"
+  },
+  "Closing the Window": {
+    "Closing the Window": "Ao fechar a janela"
+  },
+  "Code": {
+    "Code": "Código"
+  },
+  "Color": {
+    "Color": "Cor"
+  },
+  "Color Source": {
+    "Color Source": "Fonte das cores"
+  },
+  "Color for %1": {
+    "Color for %1": "Cor de %1"
+  },
+  "Comfortable": {
+    "Comfortable": "Confortável"
+  },
+  "Comment": {
+    "Comment": "Comentário"
+  },
+  "Community": {
+    "Community": "Comunidade"
+  },
+  "Compact": {
+    "Compact": "Compacto"
+  },
+  "Compositor Title Bars": {
+    "Compositor Title Bars": "Barras de título do compositor"
+  },
+  "Connected": {
+    "Connected": "Conectado"
+  },
+  "Constant": {
+    "Constant": "Constante"
+  },
+  "Converts on the next save": {
+    "Converts on the next save": "Converte no próximo salvamento"
+  },
+  "Copy": {
+    "Copy": "Copiar"
+  },
+  "Copy All": {
+    "Copy All": "Copiar tudo"
+  },
+  "Copy HTML": {
+    "Copy HTML": "Copiar HTML"
+  },
+  "Copy Path": {
+    "Copy Path": "Copiar caminho"
+  },
+  "Copy tabs and settings from DMS notepad": {
+    "Copy tabs and settings from DMS notepad": "Copiar abas e configurações do bloco de notas do DMS"
+  },
+  "Copy the line": {
+    "Copy the line": "Copiar a linha"
+  },
+  "Copy the whole document": {
+    "Copy the whole document": "Copiar o documento inteiro"
+  },
+  "Copy, delete, change or indent the selection": {
+    "Copy, delete, change or indent the selection": "Copiar, excluir, alterar ou recuar a seleção"
+  },
+  "Coral": {
+    "Coral": "Coral"
+  },
+  "Core": {
+    "Core": "Núcleo"
+  },
+  "Corner Rounding": {
+    "Corner Rounding": "Arredondamento dos cantos"
+  },
+  "Could not import DMS notes.": {
+    "Could not import DMS notes.": "Não foi possível importar as notas do DMS."
+  },
+  "Could not move the window to the scratchpad.": {
+    "Could not move the window to the scratchpad.": "Não foi possível mover a janela para o scratchpad."
+  },
+  "Could not save %1.": {
+    "Could not save %1.": "Não foi possível salvar %1."
+  },
+  "Could not save %1. Try again.": {
+    "Could not save %1. Try again.": "Não foi possível salvar %1. Tente novamente."
+  },
+  "Count Words": {
+    "Count Words": "Contar palavras"
+  },
+  "Curves": {
+    "Curves": "Curvas"
+  },
+  "Custom Colors": {
+    "Custom Colors": "Cores personalizadas"
+  },
+  "Cut": {
+    "Cut": "Recortar"
+  },
+  "Cyan": {
+    "Cyan": "Ciano"
+  },
+  "Cycle the Markdown preview": {
+    "Cycle the Markdown preview": "Alternar a pré-visualização do Markdown"
+  },
+  "DMS Notes": {
+    "DMS Notes": "Notas do DMS"
+  },
+  "Dark": {
+    "Dark": "Escuro"
+  },
+  "Default": {
+    "Default": "Padrão"
+  },
+  "Default view for Markdown files": {
+    "Default view for Markdown files": "Visualização padrão para arquivos Markdown"
+  },
+  "Delete Line": {
+    "Delete Line": "Excluir linha"
+  },
+  "Delete Lines": {
+    "Delete Lines": "Excluir linhas"
+  },
+  "Delete line": {
+    "Delete line": "Excluir linha"
+  },
+  "Delete the character": {
+    "Delete the character": "Excluir o caractere"
+  },
+  "Deleted Line": {
+    "Deleted Line": "Linha excluída"
+  },
+  "Dense": {
+    "Dense": "Denso"
+  },
+  "Detected: %1": {
+    "Detected: %1": "Detectado: %1"
+  },
+  "Disabled while Reduce Motion is on": {
+    "Disabled while Reduce Motion is on": "Desativado enquanto Reduzir movimento estiver ativado"
+  },
+  "Discard Changes": {
+    "Discard Changes": "Descartar alterações"
+  },
+  "Discard Changes…": {
+    "Discard Changes…": "Descartar alterações…"
+  },
+  "Discard Unsaved Changes?": {
+    "Discard Unsaved Changes?": "Descartar alterações não salvas?"
+  },
+  "Discard and Quit": {
+    "Discard and Quit": "Descartar e sair"
+  },
+  "Dismiss": {
+    "Dismiss": "Descartar"
+  },
+  "Distance Field": {
+    "Distance Field": "Campo de distância"
+  },
+  "Docs": {
+    "Docs": "Documentação"
+  },
+  "Don't Save": {
+    "Don't Save": "Não salvar"
+  },
+  "Duplicate": {
+    "Duplicate": "Duplicar"
+  },
+  "Duplicate Line": {
+    "Duplicate Line": "Duplicar linha"
+  },
+  "Duplicate line": {
+    "Duplicate line": "Duplicar linha"
+  },
+  "Duration": {
+    "Duration": "Duração"
+  },
+  "Dux Edit could not complete the request.": {
+    "Dux Edit could not complete the request.": "O Dux Edit não conseguiu concluir a solicitação."
+  },
+  "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": {
+    "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": "O Dux Edit encontrou %1 notas do bloco de notas do DMS. Importar cria cópias; o DMS mantém as dele."
+  },
+  "Dux Edit lost the connection to its core.": {
+    "Dux Edit lost the connection to its core.": "O Dux Edit perdeu a conexão com o núcleo."
+  },
+  "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": {
+    "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": "O Dux Edit perdeu a conexão com o núcleo. Copie seu trabalho não salvo para outro lugar antes de fechar."
+  },
+  "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": {
+    "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": "O Dux Edit perdeu a conexão com o núcleo. Nada pode ser salvo: copie seu trabalho não salvo para outro lugar e reinicie o app."
+  },
+  "Edit": {
+    "Edit": "Editar"
+  },
+  "Edit Anyway": {
+    "Edit Anyway": "Editar mesmo assim"
+  },
+  "Editor": {
+    "Editor": "Editor"
+  },
+  "Editor Settings": {
+    "Editor Settings": "Configurações do editor"
+  },
+  "Emphasis": {
+    "Emphasis": "Ênfase"
+  },
+  "Encoding": {
+    "Encoding": "Codificação"
+  },
+  "Error": {
+    "Error": "Erro"
+  },
+  "Escape Sequence": {
+    "Escape Sequence": "Sequência de escape"
+  },
+  "Every shortcut, searchable": {
+    "Every shortcut, searchable": "Todos os atalhos, pesquisáveis"
+  },
+  "Expressive": {
+    "Expressive": "Expressivo"
+  },
+  "Fade scrollable list edges": {
+    "Fade scrollable list edges": "Esmaecer as bordas de listas roláveis"
+  },
+  "Fallback for Auto": {
+    "Fallback for Auto": "Alternativa para Automático"
+  },
+  "Files": {
+    "Files": "Arquivos"
+  },
+  "Find": {
+    "Find": "Localizar"
+  },
+  "Find and Navigate": {
+    "Find and Navigate": "Localizar e navegar"
+  },
+  "Find button on the floating formatting toolbar": {
+    "Find button on the floating formatting toolbar": "Botão Localizar na barra de formatação flutuante"
+  },
+  "Find next": {
+    "Find next": "Localizar próximo"
+  },
+  "Find previous": {
+    "Find previous": "Localizar anterior"
+  },
+  "First or last line, or the line numbered before it": {
+    "First or last line, or the line numbered before it": "Primeira ou última linha, ou a linha com o número digitado antes"
+  },
+  "Float Formatting Toolbar": {
+    "Float Formatting Toolbar": "Barra de formatação flutuante"
+  },
+  "Focus Ring": {
+    "Focus Ring": "Anel de foco"
+  },
+  "Follow %1 colors when available": {
+    "Follow %1 colors when available": "Seguir as cores do %1 quando disponíveis"
+  },
+  "Follow System": {
+    "Follow System": "Seguir o sistema"
+  },
+  "Follows the theme until customized": {
+    "Follows the theme until customized": "Segue o tema até ser personalizado"
+  },
+  "Font": {
+    "Font": "Fonte"
+  },
+  "Font Family": {
+    "Font Family": "Família da fonte"
+  },
+  "Font Scale": {
+    "Font Scale": "Escala da fonte"
+  },
+  "Font Size": {
+    "Font Size": "Tamanho da fonte"
+  },
+  "Font Weight": {
+    "Font Weight": "Peso da fonte"
+  },
+  "Font, wrapping and Markdown": {
+    "Font, wrapping and Markdown": "Fonte, quebra de linha e Markdown"
+  },
+  "Foreground Layers": {
+    "Foreground Layers": "Camadas de primeiro plano"
+  },
+  "Formatting Toolbar": {
+    "Formatting Toolbar": "Barra de formatação"
+  },
+  "Formatting Toolbar in Simple Mode": {
+    "Formatting Toolbar in Simple Mode": "Barra de formatação no modo simples"
+  },
+  "Formatting buttons for Markdown and drafts": {
+    "Formatting buttons for Markdown and drafts": "Botões de formatação para Markdown e rascunhos"
+  },
+  "Full Screen": {
+    "Full Screen": "Tela cheia"
+  },
+  "Full screen": {
+    "Full screen": "Tela cheia"
+  },
+  "Function": {
+    "Function": "Função"
+  },
+  "General": {
+    "General": "Geral"
+  },
+  "Go": {
+    "Go": "Ir"
+  },
+  "Go to Line": {
+    "Go to Line": "Ir para a linha"
+  },
+  "Go to Line…": {
+    "Go to Line…": "Ir para a linha…"
+  },
+  "Go to line": {
+    "Go to line": "Ir para a linha"
+  },
+  "Go to tab 1 to 8": {
+    "Go to tab 1 to 8": "Ir para a aba 1 a 8"
+  },
+  "Go to the first character of the line, then its start": {
+    "Go to the first character of the line, then its start": "Ir para o primeiro caractere da linha e depois para o início"
+  },
+  "Go to the last tab": {
+    "Go to the last tab": "Ir para a última aba"
+  },
+  "Green": {
+    "Green": "Verde"
+  },
+  "HTML copied": {
+    "HTML copied": "HTML copiado"
+  },
+  "Handle": {
+    "Handle": "Alça"
+  },
+  "Heading": {
+    "Heading": "Título"
+  },
+  "Hidden": {
+    "Hidden": "Oculto"
+  },
+  "Hide": {
+    "Hide": "Ocultar"
+  },
+  "Hide Formatting Tools": {
+    "Hide Formatting Tools": "Ocultar ferramentas de formatação"
+  },
+  "High": {
+    "High": "Alto"
+  },
+  "Highlight Anyway": {
+    "Highlight Anyway": "Realçar mesmo assim"
+  },
+  "Highlight Current Line": {
+    "Highlight Current Line": "Destacar linha atual"
+  },
+  "Highlighting": {
+    "Highlighting": "Realce de sintaxe"
+  },
+  "Highlighting off for large files": {
+    "Highlighting off for large files": "Realce desativado para arquivos grandes"
+  },
+  "Host": {
+    "Host": "Host"
+  },
+  "INSERT": {
+    "INSERT": "INSERIR"
+  },
+  "Ignore": {
+    "Ignore": "Ignorar"
+  },
+  "Image": {
+    "Image": "Imagem"
+  },
+  "Import": {
+    "Import": "Importar"
+  },
+  "Import DMS Notes?": {
+    "Import DMS Notes?": "Importar notas do DMS?"
+  },
+  "Imported %1 DMS notes.": {
+    "Imported %1 DMS notes.": "%1 notas do DMS importadas."
+  },
+  "In Toolbar": {
+    "In Toolbar": "Na barra de ferramentas"
+  },
+  "Indent": {
+    "Indent": "Aumentar recuo"
+  },
+  "Indent or unindent the line": {
+    "Indent or unindent the line": "Aumentar ou diminuir o recuo da linha"
+  },
+  "Inline": {
+    "Inline": "Em linha"
+  },
+  "Inline Code": {
+    "Inline Code": "Código em linha"
+  },
+  "Insert Image": {
+    "Insert Image": "Inserir imagem"
+  },
+  "Insert Spaces": {
+    "Insert Spaces": "Inserir espaços"
+  },
+  "Insert a link": {
+    "Insert a link": "Inserir um link"
+  },
+  "Inserted Line": {
+    "Inserted Line": "Linha inserida"
+  },
+  "Install hunspell to check spelling": {
+    "Install hunspell to check spelling": "Instale o hunspell para verificar a ortografia"
+  },
+  "Installed plugins and settings": {
+    "Installed plugins and settings": "Plugins instalados e configurações"
+  },
+  "Integrated": {
+    "Integrated": "Integrado"
+  },
+  "Interface": {
+    "Interface": "Interface"
+  },
+  "Interface Density": {
+    "Interface Density": "Densidade da interface"
+  },
+  "Interface Font": {
+    "Interface Font": "Fonte da interface"
+  },
+  "Interface Style": {
+    "Interface Style": "Estilo da interface"
+  },
+  "Interface text only": {
+    "Interface text only": "Apenas o texto da interface"
+  },
+  "Invalid regular expression": {
+    "Invalid regular expression": "Expressão regular inválida"
+  },
+  "Italic": {
+    "Italic": "Itálico"
+  },
+  "Join Lines": {
+    "Join Lines": "Unir linhas"
+  },
+  "Join lines": {
+    "Join lines": "Unir linhas"
+  },
+  "Keep Running in Background": {
+    "Keep Running in Background": "Continuar em segundo plano"
+  },
+  "Keep panels solid over a translucent window": {
+    "Keep panels solid over a translucent window": "Manter painéis sólidos sobre uma janela translúcida"
+  },
+  "Keyboard": {
+    "Keyboard": "Teclado"
+  },
+  "Keyboard Shortcuts": {
+    "Keyboard Shortcuts": "Atalhos de teclado"
+  },
+  "Keyword": {
+    "Keyword": "Palavra-chave"
+  },
+  "Language": {
+    "Language": "Idioma"
+  },
+  "Language Mode": {
+    "Language Mode": "Modo de linguagem"
+  },
+  "Language and what gets checked": {
+    "Language and what gets checked": "Idioma e o que é verificado"
+  },
+  "Layer Opacity": {
+    "Layer Opacity": "Opacidade das camadas"
+  },
+  "Left": {
+    "Left": "Esquerda"
+  },
+  "Library": {
+    "Library": "Biblioteca"
+  },
+  "Light": {
+    "Light": "Claro"
+  },
+  "Line Endings": {
+    "Line Endings": "Fim de linha"
+  },
+  "Line Numbers": {
+    "Line Numbers": "Números de linha"
+  },
+  "Line or line:column": {
+    "Line or line:column": "Linha ou linha:coluna"
+  },
+  "Lines": {
+    "Lines": "Linhas"
+  },
+  "Lines and Case": {
+    "Lines and Case": "Linhas e maiúsculas"
+  },
+  "Link": {
+    "Link": "Link"
+  },
+  "Ln %1, Col %2": {
+    "Ln %1, Col %2": "Ln %1, Col %2"
+  },
+  "Location": {
+    "Location": "Local"
+  },
+  "Long": {
+    "Long": "Longo"
+  },
+  "Longer": {
+    "Longer": "Mais longo"
+  },
+  "Looking up suggestions…": {
+    "Looking up suggestions…": "Buscando sugestões…"
+  },
+  "Low": {
+    "Low": "Baixo"
+  },
+  "MIT License": {
+    "MIT License": "Licença MIT"
+  },
+  "Markdown": {
+    "Markdown": "Markdown"
+  },
+  "Markdown Formatting": {
+    "Markdown Formatting": "Formatação Markdown"
+  },
+  "Markdown Preview": {
+    "Markdown Preview": "Pré-visualização de Markdown"
+  },
+  "Markdown View": {
+    "Markdown View": "Visualização de Markdown"
+  },
+  "Markup": {
+    "Markup": "Marcação"
+  },
+  "Match case": {
+    "Match case": "Diferenciar maiúsculas e minúsculas"
+  },
+  "Medium": {
+    "Medium": "Médio"
+  },
+  "Menu": {
+    "Menu": "Menu"
+  },
+  "Method": {
+    "Method": "Método"
+  },
+  "Minimap": {
+    "Minimap": "Minimapa"
+  },
+  "Minimize": {
+    "Minimize": "Minimizar"
+  },
+  "Mixed": {
+    "Mixed": "Misto"
+  },
+  "Mode": {
+    "Mode": "Modo"
+  },
+  "Monochrome": {
+    "Monochrome": "Monocromático"
+  },
+  "Monospace Font": {
+    "Monospace Font": "Fonte monoespaçada"
+  },
+  "More Tools": {
+    "More Tools": "Mais ferramentas"
+  },
+  "More options": {
+    "More options": "Mais opções"
+  },
+  "Motion": {
+    "Motion": "Movimento"
+  },
+  "Motion, density and focus": {
+    "Motion, density and focus": "Movimento, densidade e foco"
+  },
+  "Move Down": {
+    "Move Down": "Mover para baixo"
+  },
+  "Move Lines Down": {
+    "Move Lines Down": "Mover linhas para baixo"
+  },
+  "Move Lines Up": {
+    "Move Lines Up": "Mover linhas para cima"
+  },
+  "Move Up": {
+    "Move Up": "Mover para cima"
+  },
+  "Move left, down, up or right": {
+    "Move left, down, up or right": "Mover para a esquerda, para baixo, para cima ou para a direita"
+  },
+  "Move lines down": {
+    "Move lines down": "Mover linhas para baixo"
+  },
+  "Move lines up": {
+    "Move lines up": "Mover linhas para cima"
+  },
+  "Move tab left": {
+    "Move tab left": "Mover aba para a esquerda"
+  },
+  "Move tab right": {
+    "Move tab right": "Mover aba para a direita"
+  },
+  "NORMAL": {
+    "NORMAL": "NORMAL"
+  },
+  "Native": {
+    "Native": "Nativo"
+  },
+  "Nested chip": {
+    "Nested chip": "Chip aninhado"
+  },
+  "Never": {
+    "Never": "Nunca"
+  },
+  "New Window": {
+    "New Window": "Nova janela"
+  },
+  "New document": {
+    "New document": "Novo documento"
+  },
+  "New window": {
+    "New window": "Nova janela"
+  },
+  "Next match": {
+    "Next match": "Próxima correspondência"
+  },
+  "Next tab": {
+    "Next tab": "Próxima aba"
+  },
+  "Next word, previous word or end of the word": {
+    "Next word, previous word or end of the word": "Próxima palavra, palavra anterior ou fim da palavra"
+  },
+  "No DMS notes found.": {
+    "No DMS notes found.": "Nenhuma nota do DMS encontrada."
+  },
+  "No dictionary for this language": {
+    "No dictionary for this language": "Nenhum dicionário para este idioma"
+  },
+  "No file chooser is available. Install a desktop portal.": {
+    "No file chooser is available. Install a desktop portal.": "Nenhum seletor de arquivos disponível. Instale um portal de desktop."
+  },
+  "No matches": {
+    "No matches": "Nenhuma correspondência"
+  },
+  "No other unsaved documents were found.": {
+    "No other unsaved documents were found.": "Nenhum outro documento não salvo foi encontrado."
+  },
+  "No plugins found. Install plugins in %1.": {
+    "No plugins found. Install plugins in %1.": "Nenhum plugin encontrado. Instale plugins em %1."
+  },
+  "No shortcuts match.": {
+    "No shortcuts match.": "Nenhum atalho corresponde."
+  },
+  "No suggestions": {
+    "No suggestions": "Nenhuma sugestão"
+  },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": "Sem área de título, feche com Ctrl+Q"
+  },
+  "Normal": {
+    "Normal": "Normal"
+  },
+  "Not Now": {
+    "Not Now": "Agora não"
+  },
+  "Not Writable": {
+    "Not Writable": "Sem permissão de escrita"
+  },
+  "Not supported by your compositor": {
+    "Not supported by your compositor": "Não suportado pelo seu compositor"
+  },
+  "Number": {
+    "Number": "Número"
+  },
+  "Numbered list": {
+    "Numbered list": "Lista numerada"
+  },
+  "OK": {
+    "OK": "OK"
+  },
+  "OVR": {
+    "OVR": "SOB"
+  },
+  "Off": {
+    "Off": "Desligado"
+  },
+  "Offline": {
+    "Offline": "Offline"
+  },
+  "Opacity": {
+    "Opacity": "Opacidade"
+  },
+  "Open": {
+    "Open": "Abrir"
+  },
+  "Open Large File?": {
+    "Open Large File?": "Abrir arquivo grande?"
+  },
+  "Open Recent": {
+    "Open Recent": "Abrir recente"
+  },
+  "Open as Administrator": {
+    "Open as Administrator": "Abrir como administrador"
+  },
+  "Open files": {
+    "Open files": "Abrir arquivos"
+  },
+  "Open settings in": {
+    "Open settings in": "Abrir configurações em"
+  },
+  "Opened as administrator. This document has no crash recovery.": {
+    "Opened as administrator. This document has no crash recovery.": "Aberto como administrador. Este documento não tem recuperação de falhas."
+  },
+  "Open…": {
+    "Open…": "Abrir…"
+  },
+  "Operator": {
+    "Operator": "Operador"
+  },
+  "Orange": {
+    "Orange": "Laranja"
+  },
+  "Outline": {
+    "Outline": "Contorno"
+  },
+  "Outline the keyboard-focused control": {
+    "Outline the keyboard-focused control": "Contornar o controle com foco do teclado"
+  },
+  "Overwrite": {
+    "Overwrite": "Sobrescrever"
+  },
+  "Overwrite File?": {
+    "Overwrite File?": "Sobrescrever arquivo?"
+  },
+  "Overwrite…": {
+    "Overwrite…": "Sobrescrever…"
+  },
+  "Paste": {
+    "Paste": "Colar"
+  },
+  "Paste after or before the cursor": {
+    "Paste after or before the cursor": "Colar depois ou antes do cursor"
+  },
+  "Path copied": {
+    "Path copied": "Caminho copiado"
+  },
+  "Permission Denied": {
+    "Permission Denied": "Permissão negada"
+  },
+  "Pink": {
+    "Pink": "Rosa"
+  },
+  "Playful": {
+    "Playful": "Divertido"
+  },
+  "Plugins": {
+    "Plugins": "Plugins"
+  },
+  "Plugins run with your permissions. Only enable ones you trust.": {
+    "Plugins run with your permissions. Only enable ones you trust.": "Os plugins são executados com as suas permissões. Ative apenas os confiáveis."
+  },
+  "Preprocessor": {
+    "Preprocessor": "Pré-processador"
+  },
+  "Preset": {
+    "Preset": "Predefinição"
+  },
+  "Preview": {
+    "Preview": "Pré-visualização"
+  },
+  "Preview Only": {
+    "Preview Only": "Somente pré-visualização"
+  },
+  "Previous match": {
+    "Previous match": "Correspondência anterior"
+  },
+  "Previous tab": {
+    "Previous tab": "Aba anterior"
+  },
+  "Primary": {
+    "Primary": "Primário"
+  },
+  "Properties": {
+    "Properties": "Propriedades"
+  },
+  "Punctuation": {
+    "Punctuation": "Pontuação"
+  },
+  "Purple": {
+    "Purple": "Roxo"
+  },
+  "Quality": {
+    "Quality": "Qualidade"
+  },
+  "Quit": {
+    "Quit": "Sair"
+  },
+  "Quote": {
+    "Quote": "Citação"
+  },
+  "Read-Only": {
+    "Read-Only": "Somente leitura"
+  },
+  "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": {
+    "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": "Somente leitura: a codificação deste arquivo não consegue regravar alguns dos seus bytes. Salve-o como UTF-8 para editá-lo."
+  },
+  "Recent Files": {
+    "Recent Files": "Arquivos recentes"
+  },
+  "Recover Unsaved Documents…": {
+    "Recover Unsaved Documents…": "Recuperar documentos não salvos…"
+  },
+  "Recreate": {
+    "Recreate": "Recriar"
+  },
+  "Red": {
+    "Red": "Vermelho"
+  },
+  "Redo": {
+    "Redo": "Refazer"
+  },
+  "Reduce Motion": {
+    "Reduce Motion": "Reduzir movimento"
+  },
+  "Regular Expression": {
+    "Regular Expression": "Expressão regular"
+  },
+  "Regular expression": {
+    "Regular expression": "Expressão regular"
+  },
+  "Reload": {
+    "Reload": "Recarregar"
+  },
+  "Rename": {
+    "Rename": "Renomear"
+  },
+  "Rename Document": {
+    "Rename Document": "Renomear documento"
+  },
+  "Rename…": {
+    "Rename…": "Renomear…"
+  },
+  "Reopen": {
+    "Reopen": "Reabrir"
+  },
+  "Reopen Closed Tab": {
+    "Reopen Closed Tab": "Reabrir aba fechada"
+  },
+  "Reopen With…": {
+    "Reopen With…": "Reabrir com…"
+  },
+  "Reopen closed tab": {
+    "Reopen closed tab": "Reabrir aba fechada"
+  },
+  "Reopen tabs on start; unsaved work is always kept": {
+    "Reopen tabs on start; unsaved work is always kept": "Reabrir abas ao iniciar; trabalho não salvo é sempre mantido"
+  },
+  "Reopen with Encoding": {
+    "Reopen with Encoding": "Reabrir com codificação"
+  },
+  "Reopening %1 with another encoding discards your unsaved changes.": {
+    "Reopening %1 with another encoding discards your unsaved changes.": "Reabrir %1 com outra codificação descarta suas alterações não salvas."
+  },
+  "Repeat the next motion or command": {
+    "Repeat the next motion or command": "Repetir o próximo movimento ou comando"
+  },
+  "Replace": {
+    "Replace": "Substituir"
+  },
+  "Replace All": {
+    "Replace All": "Substituir tudo"
+  },
+  "Replace File?": {
+    "Replace File?": "Substituir arquivo?"
+  },
+  "Replace with": {
+    "Replace with": "Substituir por"
+  },
+  "Replaced %1 matches": {
+    "Replaced %1 matches": "%1 correspondências substituídas"
+  },
+  "Requires opacity below 100%": {
+    "Requires opacity below 100%": "Requer opacidade abaixo de 100%"
+  },
+  "Rescan": {
+    "Rescan": "Verificar novamente"
+  },
+  "Reset": {
+    "Reset": "Redefinir"
+  },
+  "Reset All": {
+    "Reset All": "Redefinir tudo"
+  },
+  "Reset All Settings": {
+    "Reset All Settings": "Redefinir todas as configurações"
+  },
+  "Reset All Settings?": {
+    "Reset All Settings?": "Redefinir todas as configurações?"
+  },
+  "Reset zoom": {
+    "Reset zoom": "Redefinir zoom"
+  },
+  "Reset…": {
+    "Reset…": "Redefinir…"
+  },
+  "Restore": {
+    "Restore": "Restaurar"
+  },
+  "Restore Session": {
+    "Restore Session": "Restaurar sessão"
+  },
+  "Restore Unsaved Documents?": {
+    "Restore Unsaved Documents?": "Restaurar documentos não salvos?"
+  },
+  "Revision": {
+    "Revision": "Revisão"
+  },
+  "Right": {
+    "Right": "Direita"
+  },
+  "Ripple Effects": {
+    "Ripple Effects": "Efeitos de ondulação"
+  },
+  "Runtime": {
+    "Runtime": "Runtime"
+  },
+  "Save": {
+    "Save": "Salvar"
+  },
+  "Save 2s after edits": {
+    "Save 2s after edits": "Salvar 2s após as edições"
+  },
+  "Save As": {
+    "Save As": "Salvar como"
+  },
+  "Save As…": {
+    "Save As…": "Salvar como…"
+  },
+  "Save Changes to %1?": {
+    "Save Changes to %1?": "Salvar as alterações em %1?"
+  },
+  "Save With…": {
+    "Save With…": "Salvar com…"
+  },
+  "Save as": {
+    "Save as": "Salvar como"
+  },
+  "Save as Administrator": {
+    "Save as Administrator": "Salvar como administrador"
+  },
+  "Save as UTF-8": {
+    "Save as UTF-8": "Salvar como UTF-8"
+  },
+  "Save as UTF-8…": {
+    "Save as UTF-8…": "Salvar como UTF-8…"
+  },
+  "Save with Encoding": {
+    "Save with Encoding": "Salvar com codificação"
+  },
+  "Saved": {
+    "Saved": "Salvo"
+  },
+  "Saving your copy of %1 will overwrite the changes made on disk.": {
+    "Saving your copy of %1 will overwrite the changes made on disk.": "Salvar sua cópia de %1 sobrescreverá as alterações feitas no disco."
+  },
+  "Saving…": {
+    "Saving…": "Salvando…"
+  },
+  "Scratchpad": {
+    "Scratchpad": "Scratchpad"
+  },
+  "Scroll Shadows": {
+    "Scroll Shadows": "Sombras de rolagem"
+  },
+  "Scrollbars": {
+    "Scrollbars": "Barras de rolagem"
+  },
+  "Scrolling": {
+    "Scrolling": "Rolagem"
+  },
+  "Search Button": {
+    "Search Button": "Botão de pesquisa"
+  },
+  "Search shortcuts": {
+    "Search shortcuts": "Pesquisar atalhos"
+  },
+  "Secondary": {
+    "Secondary": "Secundário"
+  },
+  "Select All": {
+    "Select All": "Selecionar tudo"
+  },
+  "Select Line": {
+    "Select Line": "Selecionar linha"
+  },
+  "Select from the cursor; motions extend the selection": {
+    "Select from the cursor; motions extend the selection": "Selecionar a partir do cursor; movimentos estendem a seleção"
+  },
+  "Select line": {
+    "Select line": "Selecionar linha"
+  },
+  "Separate window": {
+    "Separate window": "Janela separada"
+  },
+  "Settings": {
+    "Settings": "Configurações"
+  },
+  "Short": {
+    "Short": "Curto"
+  },
+  "Shorter": {
+    "Shorter": "Mais curto"
+  },
+  "Show Formatting Tools": {
+    "Show Formatting Tools": "Mostrar ferramentas de formatação"
+  },
+  "Show On/Off Indicators": {
+    "Show On/Off Indicators": "Mostrar indicadores de ligado/desligado"
+  },
+  "Show Why": {
+    "Show Why": "Mostrar motivo"
+  },
+  "Show check and X icons on toggles": {
+    "Show check and X icons on toggles": "Mostrar ícones de visto e X nos interruptores"
+  },
+  "Show or hide the formatting toolbar": {
+    "Show or hide the formatting toolbar": "Mostrar ou ocultar a barra de formatação"
+  },
+  "Show or hide the toolbar": {
+    "Show or hide the toolbar": "Mostrar ou ocultar a barra de ferramentas"
+  },
+  "Side by Side": {
+    "Side by Side": "Lado a lado"
+  },
+  "Simple": {
+    "Simple": "Simples"
+  },
+  "Simple Mode": {
+    "Simple Mode": "Modo simples"
+  },
+  "Simple hides status details and single tabs": {
+    "Simple hides status details and single tabs": "O modo simples oculta detalhes de status e abas únicas"
+  },
+  "Smooth": {
+    "Smooth": "Suave"
+  },
+  "Socket": {
+    "Socket": "Socket"
+  },
+  "Sort Lines": {
+    "Sort Lines": "Ordenar linhas"
+  },
+  "Spacious": {
+    "Spacious": "Espaçoso"
+  },
+  "Spellcheck": {
+    "Spellcheck": "Verificação ortográfica"
+  },
+  "Spellcheck Language": {
+    "Spellcheck Language": "Idioma da verificação ortográfica"
+  },
+  "Spring": {
+    "Spring": "Mola"
+  },
+  "Start a new line below or above and type": {
+    "Start a new line below or above and type": "Iniciar uma nova linha abaixo ou acima e digitar"
+  },
+  "Start typing…": {
+    "Start typing…": "Comece a digitar…"
+  },
+  "Start, first character or end of the line": {
+    "Start, first character or end of the line": "Início, primeiro caractere ou fim da linha"
+  },
+  "Status": {
+    "Status": "Status"
+  },
+  "Stop typing and switch to normal mode": {
+    "Stop typing and switch to normal mode": "Parar de digitar e mudar para o modo normal"
+  },
+  "Strikethrough": {
+    "Strikethrough": "Tachado"
+  },
+  "String": {
+    "String": "String"
+  },
+  "Strong Emphasis": {
+    "Strong Emphasis": "Ênfase forte"
+  },
+  "Style": {
+    "Style": "Estilo"
+  },
+  "Style, corners, window and blur": {
+    "Style, corners, window and blur": "Estilo, cantos, janela e desfoque"
+  },
+  "Support %1": {
+    "Support %1": "Apoiar a %1"
+  },
+  "Surfaces": {
+    "Surfaces": "Superfícies"
+  },
+  "Syntax Highlighting": {
+    "Syntax Highlighting": "Realce de sintaxe"
+  },
+  "Syntax highlighting and its colors": {
+    "Syntax highlighting and its colors": "Realce de sintaxe e suas cores"
+  },
+  "System": {
+    "System": "Sistema"
+  },
+  "System theme unavailable, using dark": {
+    "System theme unavailable, using dark": "Tema do sistema indisponível, usando escuro"
+  },
+  "Tab Width": {
+    "Tab Width": "Largura da tabulação"
+  },
+  "Tabs": {
+    "Tabs": "Abas"
+  },
+  "Tag": {
+    "Tag": "Tag"
+  },
+  "Tap to play": {
+    "Tap to play": "Toque para reproduzir"
+  },
+  "Text": {
+    "Text": "Texto"
+  },
+  "Text Rendering": {
+    "Text Rendering": "Renderização de texto"
+  },
+  "The document has characters this encoding cannot hold.": {
+    "The document has characters this encoding cannot hold.": "O documento tem caracteres que esta codificação não comporta."
+  },
+  "The editor component's root is not EditorPluginComponent.": {
+    "The editor component's root is not EditorPluginComponent.": "A raiz do componente do editor não é EditorPluginComponent."
+  },
+  "The preview is not available": {
+    "The preview is not available": "A pré-visualização não está disponível"
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": "Não foi possível guardar as alterações não salvas em %1 para recuperação. Sair as descarta."
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": {
+    "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": "Não foi possível guardar as alterações não salvas em %1 para recuperação. Salve o documento ou libere espaço em disco."
+  },
+  "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": "Não foi possível guardar as alterações não salvas em %1 documentos para recuperação. Sair as descarta."
+  },
+  "Theme": {
+    "Theme": "Tema"
+  },
+  "Theme, surfaces and fonts": {
+    "Theme, surfaces and fonts": "Tema, superfícies e fontes"
+  },
+  "Thickness": {
+    "Thickness": "Espessura"
+  },
+  "This document is too large to preview": {
+    "This document is too large to preview": "Este documento é grande demais para pré-visualizar"
+  },
+  "This file changed on disk.": {
+    "This file changed on disk.": "Este arquivo mudou no disco."
+  },
+  "This file mixes line endings": {
+    "This file mixes line endings": "Este arquivo mistura finais de linha"
+  },
+  "This file was deleted from disk.": {
+    "This file was deleted from disk.": "Este arquivo foi excluído do disco."
+  },
+  "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": {
+    "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": "Este arquivo não era UTF-8 válido e foi lido como ISO-8859-1. Salvar como UTF-8 regrava cada caractere acentuado como é exibido agora."
+  },
+  "Title Case": {
+    "Title Case": "Iniciais Maiúsculas"
+  },
+  "Toggle overwrite mode": {
+    "Toggle overwrite mode": "Alternar modo de sobrescrita"
+  },
+  "Toggle word wrap for this document": {
+    "Toggle word wrap for this document": "Alternar quebra de linha neste documento"
+  },
+  "Toolbar": {
+    "Toolbar": "Barra de ferramentas"
+  },
+  "Toolbar Position": {
+    "Toolbar Position": "Posição da barra de ferramentas"
+  },
+  "Toolbar in Simple Mode": {
+    "Toolbar in Simple Mode": "Barra de ferramentas no modo simples"
+  },
+  "Tooltip": {
+    "Tooltip": "Dica de ferramenta"
+  },
+  "Top": {
+    "Top": "Superior"
+  },
+  "Top and Bottom": {
+    "Top and Bottom": "Em cima e embaixo"
+  },
+  "Translucency and Blur": {
+    "Translucency and Blur": "Translucidez e desfoque"
+  },
+  "Type": {
+    "Type": "Tipo"
+  },
+  "Type at or after the cursor, or at the line's start or end": {
+    "Type at or after the cursor, or at the line's start or end": "Digitar no cursor ou depois dele, ou no início ou fim da linha"
+  },
+  "Typography": {
+    "Typography": "Tipografia"
+  },
+  "UPPER CASE": {
+    "UPPER CASE": "MAIÚSCULAS"
+  },
+  "UPPERCASE": {
+    "UPPERCASE": "MAIÚSCULAS"
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": "Indisponível com as barras de título do compositor ativadas"
+  },
+  "Underline": {
+    "Underline": "Sublinhado"
+  },
+  "Undo": {
+    "Undo": "Desfazer"
+  },
+  "Unindent": {
+    "Unindent": "Remover recuo"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Alterações não salvas"
+  },
+  "Untitled": {
+    "Untitled": "Sem título"
+  },
+  "Untitled %1": {
+    "Untitled %1": "Sem título %1"
+  },
+  "Use a color like #3366cc.": {
+    "Use a color like #3366cc.": "Use uma cor como #3366cc."
+  },
+  "Use spaces for Tab": {
+    "Use spaces for Tab": "Usar espaços para Tab"
+  },
+  "Use the Theme Color": {
+    "Use the Theme Color": "Usar a cor do tema"
+  },
+  "Using %1 colors": {
+    "Using %1 colors": "Usando cores do %1"
+  },
+  "VISUAL": {
+    "VISUAL": "VISUAL"
+  },
+  "VISUAL LINE": {
+    "VISUAL LINE": "VISUAL LINHA"
+  },
+  "Variable": {
+    "Variable": "Variável"
+  },
+  "Version": {
+    "Version": "Versão"
+  },
+  "Version, links and runtime": {
+    "Version, links and runtime": "Versão, links e runtime"
+  },
+  "Very High": {
+    "Very High": "Muito alto"
+  },
+  "View": {
+    "View": "Visualização"
+  },
+  "Vim Normal Mode": {
+    "Vim Normal Mode": "Modo normal do Vim"
+  },
+  "Whole word": {
+    "Whole word": "Palavra inteira"
+  },
+  "Window": {
+    "Window": "Janela"
+  },
+  "Window Layout": {
+    "Window Layout": "Layout da janela"
+  },
+  "Word Wrap": {
+    "Word Wrap": "Quebra de linha"
+  },
+  "Wrap Lines": {
+    "Wrap Lines": "Quebrar linhas"
+  },
+  "You do not have permission to change this file.": {
+    "You do not have permission to change this file.": "Você não tem permissão para alterar este arquivo."
+  },
+  "You do not have permission to read %1.": {
+    "You do not have permission to read %1.": "Você não tem permissão para ler %1."
+  },
+  "You do not have permission to save %1.": {
+    "You do not have permission to save %1.": "Você não tem permissão para salvar %1."
+  },
+  "Your changes will be lost if you don't save them.": {
+    "Your changes will be lost if you don't save them.": "Suas alterações serão perdidas se você não as salvar."
+  },
+  "Zoom in": {
+    "Zoom in": "Aumentar zoom"
+  },
+  "Zoom out": {
+    "Zoom out": "Diminuir zoom"
+  },
+  "bold text": {
+    "bold text": "texto em negrito"
+  },
+  "chat server community": {
+    "chat server community": "chat servidor comunidade discord fórum"
+  },
+  "code": {
+    "code": "código"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "daemon conectado offline desconectado socket"
+  },
+  "daemon path unix": {
+    "daemon path unix": "daemon caminho unix"
+  },
+  "daemon protocol": {
+    "daemon protocol": "daemon protocolo"
+  },
+  "daemon release build": {
+    "daemon release build": "daemon versão lançamento build compilação"
+  },
+  "documentation help manual": {
+    "documentation help manual": "documentação ajuda manual"
+  },
+  "image description": {
+    "image description": "descrição da imagem"
+  },
+  "italic text": {
+    "italic text": "texto em itálico"
+  },
+  "link text": {
+    "link text": "texto do link"
+  },
+  "lower case": {
+    "lower case": "minúsculas"
+  },
+  "lowercase": {
+    "lowercase": "minúsculas"
+  },
+  "source code repository issues": {
+    "source code repository issues": "código-fonte repositório issues problemas"
+  },
+  "struck text": {
+    "struck text": "texto tachado"
+  },
+  "underlined text": {
+    "underlined text": "texto sublinhado"
+  }
+}

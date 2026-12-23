@@ -1,0 +1,1628 @@
+{
+  "%1 (%2)": {
+    "%1 (%2)": "%1 (%2)"
+  },
+  "%1 (Recovered)": {
+    "%1 (Recovered)": "%1（復元済み）"
+  },
+  "%1 (U+%2) cannot be written in this encoding.": {
+    "%1 (U+%2) cannot be written in this encoding.": "%1 (U+%2) はこのエンコーディングでは保存できません。"
+  },
+  "%1 already exists. Replacing it overwrites its contents.": {
+    "%1 already exists. Replacing it overwrites its contents.": "%1 は既に存在します。置換すると内容が上書きされます。"
+  },
+  "%1 characters": {
+    "%1 characters": "%1 文字"
+  },
+  "%1 characters, %2 lines": {
+    "%1 characters, %2 lines": "%1 文字、%2 行"
+  },
+  "%1 chars": {
+    "%1 chars": "%1 文字"
+  },
+  "%1 documents have unsaved changes from an earlier session.": {
+    "%1 documents have unsaved changes from an earlier session.": "前回のセッションから未保存の変更が残っている文書が %1 件あります。"
+  },
+  "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": {
+    "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": "%1 件の文書に未保存の変更があります。このウィンドウを閉じても下書きとして保持され、メインウィンドウの「未保存の文書を復元…」から復元できます。"
+  },
+  "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": {
+    "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": "%1 件の文書は管理者権限で開かれており、クラッシュ時の復元に対応していません。終了すると未保存の変更は破棄されます。"
+  },
+  "%1 goes back to the version on disk. Your unsaved changes are lost.": {
+    "%1 goes back to the version on disk. Your unsaved changes are lost.": "%1 をディスク上の内容に戻します。未保存の変更は失われます。"
+  },
+  "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": {
+    "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": "%1 に未保存の変更があります。このウィンドウを閉じても下書きとして保持され、メインウィンドウの「未保存の文書を復元…」から復元できます。"
+  },
+  "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": {
+    "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": "%1 の大きさは %2 MB です。大きなファイルはメモリを多く使用するため、構文の強調表示を無効にして開きます。"
+  },
+  "%1 is a binary file.": {
+    "%1 is a binary file.": "%1 はバイナリファイルです。"
+  },
+  "%1 is a folder.": {
+    "%1 is a folder.": "%1 はフォルダーです。"
+  },
+  "%1 is open in another Dux Edit window.": {
+    "%1 is open in another Dux Edit window.": "%1 は別の Dux Edit ウィンドウで開かれています。"
+  },
+  "%1 is too large to open.": {
+    "%1 is too large to open.": "%1 は大きすぎるため開けません。"
+  },
+  "%1 keys": {
+    "%1 keys": "%1 キーバインド"
+  },
+  "%1 no longer exists.": {
+    "%1 no longer exists.": "%1 は存在しなくなりました。"
+  },
+  "%1 not found, using %2": {
+    "%1 not found, using %2": "%1 が見つからないため、%2 を使用しています"
+  },
+  "%1 of %2 characters": {
+    "%1 of %2 characters": "%2 文字中 %1 文字"
+  },
+  "%1 was deleted from disk.": {
+    "%1 was deleted from disk.": "%1 はディスクから削除されました。"
+  },
+  "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": {
+    "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": "%1 は管理者権限で開かれており、クラッシュ時の復元に対応していません。終了すると未保存の変更は破棄されます。"
+  },
+  "%1 words": {
+    "%1 words": "%1 単語"
+  },
+  "%1/%2": {
+    "%1/%2": "%1/%2"
+  },
+  "%1/%2 chars": {
+    "%1/%2 chars": "%1/%2 文字"
+  },
+  "%1:%2": {
+    "%1:%2": "%1:%2"
+  },
+  "1 document has unsaved changes from an earlier session.": {
+    "1 document has unsaved changes from an earlier session.": "前回のセッションから未保存の変更が残っている文書が 1 件あります。"
+  },
+  "1 word": {
+    "1 word": "1 単語"
+  },
+  "50 is the %1 default": {
+    "50 is the %1 default": "%1 の既定値は 50"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "アプリについて"
+  },
+  "Accessibility": {
+    "Accessibility": "アクセシビリティ"
+  },
+  "Action bar under the tabs": {
+    "Action bar under the tabs": "タブの下にあるツールバー"
+  },
+  "Add to Dictionary": {
+    "Add to Dictionary": "辞書に追加"
+  },
+  "Administrator access is not available inside a sandbox.": {
+    "Administrator access is not available inside a sandbox.": "サンドボックス内では管理者権限を使用できません。"
+  },
+  "Administrator access is not available.": {
+    "Administrator access is not available.": "管理者権限を使用できません。"
+  },
+  "Administrator access needs pkexec, which is not installed.": {
+    "Administrator access needs pkexec, which is not installed.": "管理者権限の使用に必要な pkexec がインストールされていません。"
+  },
+  "Administrator access needs the installed polkit policy.": {
+    "Administrator access needs the installed polkit policy.": "管理者権限を使用するには polkit ポリシーのインストールが必要です。"
+  },
+  "Advanced": {
+    "Advanced": "詳細"
+  },
+  "All preferences and custom colors will be restored to their default values.": {
+    "All preferences and custom colors will be restored to their default values.": "すべての設定とカスタムカラーが既定値に戻ります。"
+  },
+  "Always": {
+    "Always": "常に折り返す"
+  },
+  "Amber": {
+    "Amber": "アンバー"
+  },
+  "Animations": {
+    "Animations": "アニメーション"
+  },
+  "Animations, springs and ripples": {
+    "Animations, springs and ripples": "アニメーション、弾み、波紋"
+  },
+  "Appearance": {
+    "Appearance": "外観"
+  },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": "ウィンドウを開き直すと適用されます"
+  },
+  "Apply": {
+    "Apply": "適用"
+  },
+  "Attribute": {
+    "Attribute": "属性"
+  },
+  "Auto": {
+    "Auto": "自動"
+  },
+  "Auto saved": {
+    "Auto saved": "自動保存済み"
+  },
+  "Automatic": {
+    "Automatic": "自動"
+  },
+  "Automatic follows Dux Shell fonts": {
+    "Automatic follows Dux Shell fonts": "「自動」は Dux Shell のフォント設定に従います"
+  },
+  "Automatic wraps prose and Markdown only": {
+    "Automatic wraps prose and Markdown only": "「自動」は一般の文章と Markdown のみ折り返します"
+  },
+  "Autosave": {
+    "Autosave": "自動保存"
+  },
+  "Autosave failed for %1.": {
+    "Autosave failed for %1.": "%1 の自動保存に失敗しました。"
+  },
+  "Autosave, session and closing": {
+    "Autosave, session and closing": "自動保存、セッション、終了時の動作"
+  },
+  "Back": {
+    "Back": "戻る"
+  },
+  "Background Blur": {
+    "Background Blur": "背景のぼかし"
+  },
+  "Balanced": {
+    "Balanced": "標準"
+  },
+  "Blue": {
+    "Blue": "ブルー"
+  },
+  "Bold": {
+    "Bold": "太字"
+  },
+  "Bottom": {
+    "Bottom": "下"
+  },
+  "Browse plugins": {
+    "Browse plugins": "プラグインを探す"
+  },
+  "Built-in": {
+    "Built-in": "内蔵"
+  },
+  "Bulleted list": {
+    "Bulleted list": "箇条書き"
+  },
+  "Cancel": {
+    "Cancel": "キャンセル"
+  },
+  "Cannot Save in %1": {
+    "Cannot Save in %1": "%1 で保存できません"
+  },
+  "Cannot load: %1": {
+    "Cannot load: %1": "読み込めません：%1"
+  },
+  "Cannot open %1.": {
+    "Cannot open %1.": "%1 を開けません。"
+  },
+  "Cannot read %1.": {
+    "Cannot read %1.": "%1 を読み込めません。"
+  },
+  "Cards": {
+    "Cards": "カード"
+  },
+  "Change Case": {
+    "Change Case": "大文字・小文字の変換"
+  },
+  "Change Color": {
+    "Change Color": "色を変更"
+  },
+  "Changes and Errors": {
+    "Changes and Errors": "変更箇所とエラー"
+  },
+  "Check Spelling": {
+    "Check Spelling": "スペルチェック"
+  },
+  "Check String Literals": {
+    "Check String Literals": "文字列リテラルのチェック"
+  },
+  "Check quoted strings in code": {
+    "Check quoted strings in code": "コード内の引用符で囲まれた文字列をチェックします"
+  },
+  "Chip": {
+    "Chip": "チップ"
+  },
+  "Classic": {
+    "Classic": "クラシック"
+  },
+  "Classic uses uniform corners and simpler controls": {
+    "Classic uses uniform corners and simpler controls": "「クラシック」では角の丸みが均一になり、操作部品がシンプルになります"
+  },
+  "Clear Recent": {
+    "Clear Recent": "履歴を消去"
+  },
+  "Close": {
+    "Close": "閉じる"
+  },
+  "Close Others": {
+    "Close Others": "他のタブを閉じる"
+  },
+  "Close Settings": {
+    "Close Settings": "設定を閉じる"
+  },
+  "Close Window": {
+    "Close Window": "ウィンドウを閉じる"
+  },
+  "Close Window With Unsaved Changes?": {
+    "Close Window With Unsaved Changes?": "未保存の変更があります。ウィンドウを閉じますか？"
+  },
+  "Close tab": {
+    "Close tab": "タブを閉じる"
+  },
+  "Close to the Right": {
+    "Close to the Right": "右側のタブを閉じる"
+  },
+  "Close window": {
+    "Close window": "ウィンドウを閉じる"
+  },
+  "Closing the Window": {
+    "Closing the Window": "ウィンドウを閉じるとき"
+  },
+  "Code": {
+    "Code": "コード"
+  },
+  "Color": {
+    "Color": "色"
+  },
+  "Color Source": {
+    "Color Source": "配色の取得元"
+  },
+  "Color for %1": {
+    "Color for %1": "%1 の色"
+  },
+  "Comfortable": {
+    "Comfortable": "ゆったり"
+  },
+  "Comment": {
+    "Comment": "コメント"
+  },
+  "Community": {
+    "Community": "コミュニティ"
+  },
+  "Compact": {
+    "Compact": "コンパクト"
+  },
+  "Compositor Title Bars": {
+    "Compositor Title Bars": "コンポジターのタイトルバー"
+  },
+  "Connected": {
+    "Connected": "接続済み"
+  },
+  "Constant": {
+    "Constant": "定数"
+  },
+  "Converts on the next save": {
+    "Converts on the next save": "次回の保存時に変換されます"
+  },
+  "Copy": {
+    "Copy": "コピー"
+  },
+  "Copy All": {
+    "Copy All": "すべてコピー"
+  },
+  "Copy HTML": {
+    "Copy HTML": "HTML をコピー"
+  },
+  "Copy Path": {
+    "Copy Path": "パスをコピー"
+  },
+  "Copy tabs and settings from DMS notepad": {
+    "Copy tabs and settings from DMS notepad": "DMS メモ帳からタブと設定をコピーします"
+  },
+  "Copy the line": {
+    "Copy the line": "行をコピー"
+  },
+  "Copy the whole document": {
+    "Copy the whole document": "文書全体をコピー"
+  },
+  "Copy, delete, change or indent the selection": {
+    "Copy, delete, change or indent the selection": "選択範囲のコピー、削除、変更、インデント"
+  },
+  "Coral": {
+    "Coral": "コーラル"
+  },
+  "Core": {
+    "Core": "コア"
+  },
+  "Corner Rounding": {
+    "Corner Rounding": "角の丸み"
+  },
+  "Could not import DMS notes.": {
+    "Could not import DMS notes.": "DMS のメモをインポートできませんでした。"
+  },
+  "Could not move the window to the scratchpad.": {
+    "Could not move the window to the scratchpad.": "ウィンドウをスクラッチパッドに移動できませんでした。"
+  },
+  "Could not save %1.": {
+    "Could not save %1.": "%1 を保存できませんでした。"
+  },
+  "Could not save %1. Try again.": {
+    "Could not save %1. Try again.": "%1 を保存できませんでした。もう一度お試しください。"
+  },
+  "Count Words": {
+    "Count Words": "単語数を数える"
+  },
+  "Curves": {
+    "Curves": "曲線"
+  },
+  "Custom Colors": {
+    "Custom Colors": "カスタムカラー"
+  },
+  "Cut": {
+    "Cut": "切り取り"
+  },
+  "Cyan": {
+    "Cyan": "シアン"
+  },
+  "Cycle the Markdown preview": {
+    "Cycle the Markdown preview": "Markdown プレビューの表示を切り替える"
+  },
+  "DMS Notes": {
+    "DMS Notes": "DMS のメモ"
+  },
+  "Dark": {
+    "Dark": "ダーク"
+  },
+  "Default": {
+    "Default": "既定"
+  },
+  "Default view for Markdown files": {
+    "Default view for Markdown files": "Markdown ファイルの既定の表示方法"
+  },
+  "Delete Line": {
+    "Delete Line": "行を削除"
+  },
+  "Delete Lines": {
+    "Delete Lines": "行を削除"
+  },
+  "Delete line": {
+    "Delete line": "行を削除"
+  },
+  "Delete the character": {
+    "Delete the character": "文字を削除"
+  },
+  "Deleted Line": {
+    "Deleted Line": "削除された行"
+  },
+  "Dense": {
+    "Dense": "高密度"
+  },
+  "Detected: %1": {
+    "Detected: %1": "検出結果：%1"
+  },
+  "Disabled while Reduce Motion is on": {
+    "Disabled while Reduce Motion is on": "「動きを減らす」が有効な間は使用できません"
+  },
+  "Discard Changes": {
+    "Discard Changes": "変更を破棄"
+  },
+  "Discard Changes…": {
+    "Discard Changes…": "変更を破棄…"
+  },
+  "Discard Unsaved Changes?": {
+    "Discard Unsaved Changes?": "未保存の変更を破棄しますか？"
+  },
+  "Discard and Quit": {
+    "Discard and Quit": "破棄して終了"
+  },
+  "Dismiss": {
+    "Dismiss": "通知を閉じる"
+  },
+  "Distance Field": {
+    "Distance Field": "ディスタンスフィールド"
+  },
+  "Docs": {
+    "Docs": "ドキュメント"
+  },
+  "Don't Save": {
+    "Don't Save": "保存しない"
+  },
+  "Duplicate": {
+    "Duplicate": "複製"
+  },
+  "Duplicate Line": {
+    "Duplicate Line": "行を複製"
+  },
+  "Duplicate line": {
+    "Duplicate line": "行を複製"
+  },
+  "Duration": {
+    "Duration": "アニメーション時間"
+  },
+  "Dux Edit could not complete the request.": {
+    "Dux Edit could not complete the request.": "Dux Edit は要求を処理できませんでした。"
+  },
+  "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": {
+    "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": "Dux Edit は DMS メモ帳のメモを %1 件検出しました。インポートではメモがコピーされ、DMS 側にも残ります。"
+  },
+  "Dux Edit lost the connection to its core.": {
+    "Dux Edit lost the connection to its core.": "Dux Edit のコアとの接続が切断されました。"
+  },
+  "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": {
+    "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": "Dux Edit のコアとの接続が切断されました。閉じる前に未保存の内容を別の場所にコピーしてください。"
+  },
+  "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": {
+    "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": "Dux Edit のコアとの接続が切断されました。保存できないため、未保存の内容を別の場所にコピーしてからアプリを再起動してください。"
+  },
+  "Edit": {
+    "Edit": "編集"
+  },
+  "Edit Anyway": {
+    "Edit Anyway": "そのまま編集"
+  },
+  "Editor": {
+    "Editor": "エディター"
+  },
+  "Editor Settings": {
+    "Editor Settings": "エディター設定"
+  },
+  "Emphasis": {
+    "Emphasis": "強調"
+  },
+  "Encoding": {
+    "Encoding": "エンコーディング"
+  },
+  "Error": {
+    "Error": "エラー"
+  },
+  "Escape Sequence": {
+    "Escape Sequence": "エスケープシーケンス"
+  },
+  "Every shortcut, searchable": {
+    "Every shortcut, searchable": "すべてのショートカットを検索できます"
+  },
+  "Expressive": {
+    "Expressive": "エクスプレッシブ"
+  },
+  "Fade scrollable list edges": {
+    "Fade scrollable list edges": "スクロール可能なリストの端をフェード表示します"
+  },
+  "Fallback for Auto": {
+    "Fallback for Auto": "自動で配色を取得できない場合に使用するプリセット"
+  },
+  "Files": {
+    "Files": "ファイル"
+  },
+  "Find": {
+    "Find": "検索"
+  },
+  "Find and Navigate": {
+    "Find and Navigate": "検索と移動"
+  },
+  "Find button on the floating formatting toolbar": {
+    "Find button on the floating formatting toolbar": "フローティング書式ツールバーに検索ボタンを表示します"
+  },
+  "Find next": {
+    "Find next": "次を検索"
+  },
+  "Find previous": {
+    "Find previous": "前を検索"
+  },
+  "First or last line, or the line numbered before it": {
+    "First or last line, or the line numbered before it": "先頭行・末尾行、または先に指定した行番号へ移動"
+  },
+  "Float Formatting Toolbar": {
+    "Float Formatting Toolbar": "書式ツールバーをフローティング表示にする"
+  },
+  "Focus Ring": {
+    "Focus Ring": "フォーカスリング"
+  },
+  "Follow %1 colors when available": {
+    "Follow %1 colors when available": "%1 の配色を利用できる場合はそれに従います"
+  },
+  "Follow System": {
+    "Follow System": "システムに従う"
+  },
+  "Follows the theme until customized": {
+    "Follows the theme until customized": "カスタマイズするまではテーマに従います"
+  },
+  "Font": {
+    "Font": "フォント"
+  },
+  "Font Family": {
+    "Font Family": "フォントファミリー"
+  },
+  "Font Scale": {
+    "Font Scale": "フォントの拡大率"
+  },
+  "Font Size": {
+    "Font Size": "フォントサイズ"
+  },
+  "Font Weight": {
+    "Font Weight": "フォントの太さ"
+  },
+  "Font, wrapping and Markdown": {
+    "Font, wrapping and Markdown": "フォント、折り返し、Markdown"
+  },
+  "Foreground Layers": {
+    "Foreground Layers": "前景レイヤー"
+  },
+  "Formatting Toolbar": {
+    "Formatting Toolbar": "書式ツールバー"
+  },
+  "Formatting Toolbar in Simple Mode": {
+    "Formatting Toolbar in Simple Mode": "シンプルモードの書式ツールバー"
+  },
+  "Formatting buttons for Markdown and drafts": {
+    "Formatting buttons for Markdown and drafts": "Markdown や下書きの書式設定ボタン"
+  },
+  "Full Screen": {
+    "Full Screen": "全画面表示"
+  },
+  "Full screen": {
+    "Full screen": "全画面表示"
+  },
+  "Function": {
+    "Function": "関数"
+  },
+  "General": {
+    "General": "一般"
+  },
+  "Go": {
+    "Go": "移動"
+  },
+  "Go to Line": {
+    "Go to Line": "行へ移動"
+  },
+  "Go to Line…": {
+    "Go to Line…": "行へ移動…"
+  },
+  "Go to line": {
+    "Go to line": "行へ移動"
+  },
+  "Go to tab 1 to 8": {
+    "Go to tab 1 to 8": "1 ～ 8 番目のタブへ移動"
+  },
+  "Go to the first character of the line, then its start": {
+    "Go to the first character of the line, then its start": "行の最初の空白以外の文字へ移動し、次に行頭へ移動"
+  },
+  "Go to the last tab": {
+    "Go to the last tab": "最後のタブへ移動"
+  },
+  "Green": {
+    "Green": "グリーン"
+  },
+  "HTML copied": {
+    "HTML copied": "HTML をコピーしました"
+  },
+  "Handle": {
+    "Handle": "ハンドル"
+  },
+  "Heading": {
+    "Heading": "見出し"
+  },
+  "Hidden": {
+    "Hidden": "非表示"
+  },
+  "Hide": {
+    "Hide": "非表示"
+  },
+  "Hide Formatting Tools": {
+    "Hide Formatting Tools": "書式ツールを隠す"
+  },
+  "High": {
+    "High": "高"
+  },
+  "Highlight Anyway": {
+    "Highlight Anyway": "強調表示を有効にする"
+  },
+  "Highlight Current Line": {
+    "Highlight Current Line": "現在の行を強調表示"
+  },
+  "Highlighting": {
+    "Highlighting": "強調表示"
+  },
+  "Highlighting off for large files": {
+    "Highlighting off for large files": "大きなファイルのため強調表示は無効です"
+  },
+  "Host": {
+    "Host": "ウィンドウ背景"
+  },
+  "INSERT": {
+    "INSERT": "INSERT"
+  },
+  "Ignore": {
+    "Ignore": "無視"
+  },
+  "Image": {
+    "Image": "画像"
+  },
+  "Import": {
+    "Import": "インポート"
+  },
+  "Import DMS Notes?": {
+    "Import DMS Notes?": "DMS のメモをインポートしますか？"
+  },
+  "Imported %1 DMS notes.": {
+    "Imported %1 DMS notes.": "DMS のメモを %1 件インポートしました。"
+  },
+  "In Toolbar": {
+    "In Toolbar": "ツールバー内"
+  },
+  "Indent": {
+    "Indent": "インデントを増やす"
+  },
+  "Indent or unindent the line": {
+    "Indent or unindent the line": "行のインデントを増減"
+  },
+  "Inline": {
+    "Inline": "ウィンドウ内"
+  },
+  "Inline Code": {
+    "Inline Code": "インラインコード"
+  },
+  "Insert Image": {
+    "Insert Image": "画像を挿入"
+  },
+  "Insert Spaces": {
+    "Insert Spaces": "スペースを挿入"
+  },
+  "Insert a link": {
+    "Insert a link": "リンクを挿入"
+  },
+  "Inserted Line": {
+    "Inserted Line": "追加された行"
+  },
+  "Install hunspell to check spelling": {
+    "Install hunspell to check spelling": "スペルチェックには hunspell のインストールが必要です"
+  },
+  "Installed plugins and settings": {
+    "Installed plugins and settings": "インストール済みのプラグインと設定"
+  },
+  "Integrated": {
+    "Integrated": "一体型"
+  },
+  "Interface": {
+    "Interface": "インターフェース"
+  },
+  "Interface Density": {
+    "Interface Density": "表示密度"
+  },
+  "Interface Font": {
+    "Interface Font": "インターフェースのフォント"
+  },
+  "Interface Style": {
+    "Interface Style": "インターフェースのスタイル"
+  },
+  "Interface text only": {
+    "Interface text only": "インターフェースのテキストにのみ適用されます"
+  },
+  "Invalid regular expression": {
+    "Invalid regular expression": "無効な正規表現"
+  },
+  "Italic": {
+    "Italic": "斜体"
+  },
+  "Join Lines": {
+    "Join Lines": "行を結合"
+  },
+  "Join lines": {
+    "Join lines": "行を結合"
+  },
+  "Keep Running in Background": {
+    "Keep Running in Background": "バックグラウンドで実行を続ける"
+  },
+  "Keep panels solid over a translucent window": {
+    "Keep panels solid over a translucent window": "半透明のウィンドウ上でもパネルを不透明に保ちます"
+  },
+  "Keyboard": {
+    "Keyboard": "キーボード"
+  },
+  "Keyboard Shortcuts": {
+    "Keyboard Shortcuts": "キーボードショートカット"
+  },
+  "Keyword": {
+    "Keyword": "キーワード"
+  },
+  "Language": {
+    "Language": "言語"
+  },
+  "Language Mode": {
+    "Language Mode": "言語モード"
+  },
+  "Language and what gets checked": {
+    "Language and what gets checked": "言語とチェック対象"
+  },
+  "Layer Opacity": {
+    "Layer Opacity": "レイヤーの不透明度"
+  },
+  "Left": {
+    "Left": "左"
+  },
+  "Library": {
+    "Library": "ライブラリ"
+  },
+  "Light": {
+    "Light": "ライト"
+  },
+  "Line Endings": {
+    "Line Endings": "改行コード"
+  },
+  "Line Numbers": {
+    "Line Numbers": "行番号"
+  },
+  "Line or line:column": {
+    "Line or line:column": "行番号 または 行番号:列番号"
+  },
+  "Lines": {
+    "Lines": "行"
+  },
+  "Lines and Case": {
+    "Lines and Case": "行と大文字・小文字の操作"
+  },
+  "Link": {
+    "Link": "リンク"
+  },
+  "Ln %1, Col %2": {
+    "Ln %1, Col %2": "%1 行、%2 列"
+  },
+  "Location": {
+    "Location": "場所"
+  },
+  "Long": {
+    "Long": "長い"
+  },
+  "Longer": {
+    "Longer": "より長い"
+  },
+  "Looking up suggestions…": {
+    "Looking up suggestions…": "候補を検索中…"
+  },
+  "Low": {
+    "Low": "低"
+  },
+  "MIT License": {
+    "MIT License": "MIT ライセンス"
+  },
+  "Markdown": {
+    "Markdown": "Markdown"
+  },
+  "Markdown Formatting": {
+    "Markdown Formatting": "Markdown の書式設定"
+  },
+  "Markdown Preview": {
+    "Markdown Preview": "Markdown プレビュー"
+  },
+  "Markdown View": {
+    "Markdown View": "Markdown の表示"
+  },
+  "Markup": {
+    "Markup": "マークアップ"
+  },
+  "Match case": {
+    "Match case": "大文字と小文字を区別"
+  },
+  "Medium": {
+    "Medium": "標準"
+  },
+  "Menu": {
+    "Menu": "メニュー"
+  },
+  "Method": {
+    "Method": "描画方式"
+  },
+  "Minimap": {
+    "Minimap": "ミニマップ"
+  },
+  "Minimize": {
+    "Minimize": "最小化"
+  },
+  "Mixed": {
+    "Mixed": "混在"
+  },
+  "Mode": {
+    "Mode": "モード"
+  },
+  "Monochrome": {
+    "Monochrome": "モノクロ"
+  },
+  "Monospace Font": {
+    "Monospace Font": "等幅フォント"
+  },
+  "More Tools": {
+    "More Tools": "その他のツール"
+  },
+  "More options": {
+    "More options": "その他のオプション"
+  },
+  "Motion": {
+    "Motion": "動き"
+  },
+  "Motion, density and focus": {
+    "Motion, density and focus": "動き、表示密度、フォーカス"
+  },
+  "Move Down": {
+    "Move Down": "下へ移動"
+  },
+  "Move Lines Down": {
+    "Move Lines Down": "行を下へ移動"
+  },
+  "Move Lines Up": {
+    "Move Lines Up": "行を上へ移動"
+  },
+  "Move Up": {
+    "Move Up": "上へ移動"
+  },
+  "Move left, down, up or right": {
+    "Move left, down, up or right": "左、下、上、右に移動"
+  },
+  "Move lines down": {
+    "Move lines down": "行を下へ移動"
+  },
+  "Move lines up": {
+    "Move lines up": "行を上へ移動"
+  },
+  "Move tab left": {
+    "Move tab left": "タブを左へ移動"
+  },
+  "Move tab right": {
+    "Move tab right": "タブを右へ移動"
+  },
+  "NORMAL": {
+    "NORMAL": "NORMAL"
+  },
+  "Native": {
+    "Native": "ネイティブ"
+  },
+  "Nested chip": {
+    "Nested chip": "入れ子のチップ"
+  },
+  "Never": {
+    "Never": "折り返さない"
+  },
+  "New Window": {
+    "New Window": "新しいウィンドウ"
+  },
+  "New document": {
+    "New document": "新しい文書"
+  },
+  "New window": {
+    "New window": "新しいウィンドウ"
+  },
+  "Next match": {
+    "Next match": "次の一致項目"
+  },
+  "Next tab": {
+    "Next tab": "次のタブ"
+  },
+  "Next word, previous word or end of the word": {
+    "Next word, previous word or end of the word": "次の単語、前の単語、単語の末尾に移動"
+  },
+  "No DMS notes found.": {
+    "No DMS notes found.": "DMS のメモが見つかりませんでした。"
+  },
+  "No dictionary for this language": {
+    "No dictionary for this language": "この言語の辞書がありません"
+  },
+  "No file chooser is available. Install a desktop portal.": {
+    "No file chooser is available. Install a desktop portal.": "ファイル選択ダイアログを利用できません。デスクトップポータルをインストールしてください。"
+  },
+  "No matches": {
+    "No matches": "一致する項目がありません"
+  },
+  "No other unsaved documents were found.": {
+    "No other unsaved documents were found.": "ほかに未保存の文書は見つかりませんでした。"
+  },
+  "No plugins found. Install plugins in %1.": {
+    "No plugins found. Install plugins in %1.": "プラグインが見つかりません。%1 にプラグインをインストールしてください。"
+  },
+  "No shortcuts match.": {
+    "No shortcuts match.": "一致するショートカットがありません。"
+  },
+  "No suggestions": {
+    "No suggestions": "候補がありません"
+  },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": "タイトル領域を表示しません。Ctrl+Q で閉じられます"
+  },
+  "Normal": {
+    "Normal": "標準"
+  },
+  "Not Now": {
+    "Not Now": "今はしない"
+  },
+  "Not Writable": {
+    "Not Writable": "書き込み不可"
+  },
+  "Not supported by your compositor": {
+    "Not supported by your compositor": "お使いのコンポジターではサポートされていません"
+  },
+  "Number": {
+    "Number": "数値"
+  },
+  "Numbered list": {
+    "Numbered list": "番号付きリスト"
+  },
+  "OK": {
+    "OK": "OK"
+  },
+  "OVR": {
+    "OVR": "OVR"
+  },
+  "Off": {
+    "Off": "オフ"
+  },
+  "Offline": {
+    "Offline": "オフライン"
+  },
+  "Opacity": {
+    "Opacity": "不透明度"
+  },
+  "Open": {
+    "Open": "開く"
+  },
+  "Open Large File?": {
+    "Open Large File?": "大きなファイルを開きますか？"
+  },
+  "Open Recent": {
+    "Open Recent": "最近使用したファイルを開く"
+  },
+  "Open as Administrator": {
+    "Open as Administrator": "管理者権限で開く"
+  },
+  "Open files": {
+    "Open files": "ファイルを開く"
+  },
+  "Open settings in": {
+    "Open settings in": "設定を開く場所"
+  },
+  "Opened as administrator. This document has no crash recovery.": {
+    "Opened as administrator. This document has no crash recovery.": "管理者権限で開きました。この文書はクラッシュ時の復元に対応していません。"
+  },
+  "Open…": {
+    "Open…": "開く…"
+  },
+  "Operator": {
+    "Operator": "演算子"
+  },
+  "Orange": {
+    "Orange": "オレンジ"
+  },
+  "Outline": {
+    "Outline": "アウトライン"
+  },
+  "Outline the keyboard-focused control": {
+    "Outline the keyboard-focused control": "キーボードでフォーカスされた操作部品を枠で囲みます"
+  },
+  "Overwrite": {
+    "Overwrite": "上書き"
+  },
+  "Overwrite File?": {
+    "Overwrite File?": "ファイルを上書きしますか？"
+  },
+  "Overwrite…": {
+    "Overwrite…": "上書き…"
+  },
+  "Paste": {
+    "Paste": "貼り付け"
+  },
+  "Paste after or before the cursor": {
+    "Paste after or before the cursor": "カーソルの後ろまたは前に貼り付け"
+  },
+  "Path copied": {
+    "Path copied": "パスをコピーしました"
+  },
+  "Permission Denied": {
+    "Permission Denied": "アクセス権限がありません"
+  },
+  "Pink": {
+    "Pink": "ピンク"
+  },
+  "Playful": {
+    "Playful": "弾みが大きい"
+  },
+  "Plugins": {
+    "Plugins": "プラグイン"
+  },
+  "Plugins run with your permissions. Only enable ones you trust.": {
+    "Plugins run with your permissions. Only enable ones you trust.": "プラグインはユーザーと同じ権限で実行されます。信頼できるものだけを有効にしてください。"
+  },
+  "Preprocessor": {
+    "Preprocessor": "プリプロセッサー"
+  },
+  "Preset": {
+    "Preset": "プリセット"
+  },
+  "Preview": {
+    "Preview": "プレビュー"
+  },
+  "Preview Only": {
+    "Preview Only": "プレビューのみ"
+  },
+  "Previous match": {
+    "Previous match": "前の一致項目"
+  },
+  "Previous tab": {
+    "Previous tab": "前のタブ"
+  },
+  "Primary": {
+    "Primary": "プライマリ"
+  },
+  "Properties": {
+    "Properties": "プロパティ"
+  },
+  "Punctuation": {
+    "Punctuation": "区切り記号"
+  },
+  "Purple": {
+    "Purple": "パープル"
+  },
+  "Quality": {
+    "Quality": "描画品質"
+  },
+  "Quit": {
+    "Quit": "終了"
+  },
+  "Quote": {
+    "Quote": "引用"
+  },
+  "Read-Only": {
+    "Read-Only": "読み取り専用"
+  },
+  "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": {
+    "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": "読み取り専用：このファイルのエンコーディングでは一部のバイトを元の状態で保存できません。編集するには UTF-8 で保存してください。"
+  },
+  "Recent Files": {
+    "Recent Files": "最近使用したファイル"
+  },
+  "Recover Unsaved Documents…": {
+    "Recover Unsaved Documents…": "未保存の文書を復元…"
+  },
+  "Recreate": {
+    "Recreate": "再作成"
+  },
+  "Red": {
+    "Red": "レッド"
+  },
+  "Redo": {
+    "Redo": "やり直す"
+  },
+  "Reduce Motion": {
+    "Reduce Motion": "動きを減らす"
+  },
+  "Regular Expression": {
+    "Regular Expression": "正規表現"
+  },
+  "Regular expression": {
+    "Regular expression": "正規表現"
+  },
+  "Reload": {
+    "Reload": "再読み込み"
+  },
+  "Rename": {
+    "Rename": "名前を変更"
+  },
+  "Rename Document": {
+    "Rename Document": "文書名を変更"
+  },
+  "Rename…": {
+    "Rename…": "名前を変更…"
+  },
+  "Reopen": {
+    "Reopen": "開き直す"
+  },
+  "Reopen Closed Tab": {
+    "Reopen Closed Tab": "閉じたタブを開き直す"
+  },
+  "Reopen With…": {
+    "Reopen With…": "エンコーディングを指定して開き直す…"
+  },
+  "Reopen closed tab": {
+    "Reopen closed tab": "閉じたタブを開き直す"
+  },
+  "Reopen tabs on start; unsaved work is always kept": {
+    "Reopen tabs on start; unsaved work is always kept": "起動時にタブを復元します。未保存の内容は常に保持されます"
+  },
+  "Reopen with Encoding": {
+    "Reopen with Encoding": "エンコーディングを指定して開き直す"
+  },
+  "Reopening %1 with another encoding discards your unsaved changes.": {
+    "Reopening %1 with another encoding discards your unsaved changes.": "%1 を別のエンコーディングで開き直すと、未保存の変更は破棄されます。"
+  },
+  "Repeat the next motion or command": {
+    "Repeat the next motion or command": "次の移動操作やコマンドを指定回数だけ繰り返す"
+  },
+  "Replace": {
+    "Replace": "置換"
+  },
+  "Replace All": {
+    "Replace All": "すべて置換"
+  },
+  "Replace File?": {
+    "Replace File?": "ファイルを置換しますか？"
+  },
+  "Replace with": {
+    "Replace with": "置換後の文字列"
+  },
+  "Replaced %1 matches": {
+    "Replaced %1 matches": "%1 件を置換しました"
+  },
+  "Requires opacity below 100%": {
+    "Requires opacity below 100%": "不透明度を 100% 未満にする必要があります"
+  },
+  "Rescan": {
+    "Rescan": "再スキャン"
+  },
+  "Reset": {
+    "Reset": "リセット"
+  },
+  "Reset All": {
+    "Reset All": "すべてリセット"
+  },
+  "Reset All Settings": {
+    "Reset All Settings": "すべての設定をリセット"
+  },
+  "Reset All Settings?": {
+    "Reset All Settings?": "すべての設定をリセットしますか？"
+  },
+  "Reset zoom": {
+    "Reset zoom": "ズームをリセット"
+  },
+  "Reset…": {
+    "Reset…": "リセット…"
+  },
+  "Restore": {
+    "Restore": "復元"
+  },
+  "Restore Session": {
+    "Restore Session": "セッションを復元"
+  },
+  "Restore Unsaved Documents?": {
+    "Restore Unsaved Documents?": "未保存の文書を復元しますか？"
+  },
+  "Revision": {
+    "Revision": "リビジョン"
+  },
+  "Right": {
+    "Right": "右"
+  },
+  "Ripple Effects": {
+    "Ripple Effects": "波紋エフェクト"
+  },
+  "Runtime": {
+    "Runtime": "ランタイム"
+  },
+  "Save": {
+    "Save": "保存"
+  },
+  "Save 2s after edits": {
+    "Save 2s after edits": "編集から 2 秒後に保存します"
+  },
+  "Save As": {
+    "Save As": "名前を付けて保存"
+  },
+  "Save As…": {
+    "Save As…": "名前を付けて保存…"
+  },
+  "Save Changes to %1?": {
+    "Save Changes to %1?": "%1 の変更を保存しますか？"
+  },
+  "Save With…": {
+    "Save With…": "エンコーディングを指定して保存…"
+  },
+  "Save as": {
+    "Save as": "名前を付けて保存"
+  },
+  "Save as Administrator": {
+    "Save as Administrator": "管理者権限で保存"
+  },
+  "Save as UTF-8": {
+    "Save as UTF-8": "UTF-8 で保存"
+  },
+  "Save as UTF-8…": {
+    "Save as UTF-8…": "UTF-8 で保存…"
+  },
+  "Save with Encoding": {
+    "Save with Encoding": "エンコーディングを指定して保存"
+  },
+  "Saved": {
+    "Saved": "保存済み"
+  },
+  "Saving your copy of %1 will overwrite the changes made on disk.": {
+    "Saving your copy of %1 will overwrite the changes made on disk.": "現在の %1 を保存すると、ディスク上の変更が上書きされます。"
+  },
+  "Saving…": {
+    "Saving…": "保存中…"
+  },
+  "Scratchpad": {
+    "Scratchpad": "スクラッチパッド"
+  },
+  "Scroll Shadows": {
+    "Scroll Shadows": "スクロール時の影"
+  },
+  "Scrollbars": {
+    "Scrollbars": "スクロールバー"
+  },
+  "Scrolling": {
+    "Scrolling": "スクロール"
+  },
+  "Search Button": {
+    "Search Button": "検索ボタン"
+  },
+  "Search shortcuts": {
+    "Search shortcuts": "ショートカットを検索"
+  },
+  "Secondary": {
+    "Secondary": "セカンダリ"
+  },
+  "Select All": {
+    "Select All": "すべて選択"
+  },
+  "Select Line": {
+    "Select Line": "行を選択"
+  },
+  "Select from the cursor; motions extend the selection": {
+    "Select from the cursor; motions extend the selection": "カーソル位置から選択し、移動操作で選択範囲を調整"
+  },
+  "Select line": {
+    "Select line": "行を選択"
+  },
+  "Separate window": {
+    "Separate window": "別ウィンドウ"
+  },
+  "Settings": {
+    "Settings": "設定"
+  },
+  "Short": {
+    "Short": "短い"
+  },
+  "Shorter": {
+    "Shorter": "より短い"
+  },
+  "Show Formatting Tools": {
+    "Show Formatting Tools": "書式ツールを表示"
+  },
+  "Show On/Off Indicators": {
+    "Show On/Off Indicators": "オン・オフのアイコンを表示"
+  },
+  "Show Why": {
+    "Show Why": "理由を表示"
+  },
+  "Show check and X icons on toggles": {
+    "Show check and X icons on toggles": "切り替えスイッチにチェックマークと × 印を表示します"
+  },
+  "Show or hide the formatting toolbar": {
+    "Show or hide the formatting toolbar": "書式ツールバーの表示を切り替える"
+  },
+  "Show or hide the toolbar": {
+    "Show or hide the toolbar": "ツールバーの表示を切り替える"
+  },
+  "Side by Side": {
+    "Side by Side": "左右に並べる"
+  },
+  "Simple": {
+    "Simple": "シンプル"
+  },
+  "Simple Mode": {
+    "Simple Mode": "シンプルモード"
+  },
+  "Simple hides status details and single tabs": {
+    "Simple hides status details and single tabs": "シンプルモードでは詳細なステータスと、タブが 1 つだけの場合のタブ表示を省略します"
+  },
+  "Smooth": {
+    "Smooth": "なめらか"
+  },
+  "Socket": {
+    "Socket": "ソケット"
+  },
+  "Sort Lines": {
+    "Sort Lines": "行を並べ替え"
+  },
+  "Spacious": {
+    "Spacious": "広々"
+  },
+  "Spellcheck": {
+    "Spellcheck": "スペルチェック"
+  },
+  "Spellcheck Language": {
+    "Spellcheck Language": "スペルチェックの言語"
+  },
+  "Spring": {
+    "Spring": "弾み具合"
+  },
+  "Start a new line below or above and type": {
+    "Start a new line below or above and type": "下または上に新しい行を挿入して入力"
+  },
+  "Start typing…": {
+    "Start typing…": "入力を開始…"
+  },
+  "Start, first character or end of the line": {
+    "Start, first character or end of the line": "行頭、行の最初の空白以外の文字、行末に移動"
+  },
+  "Status": {
+    "Status": "状態"
+  },
+  "Stop typing and switch to normal mode": {
+    "Stop typing and switch to normal mode": "入力を終了してノーマルモードに切り替える"
+  },
+  "Strikethrough": {
+    "Strikethrough": "取り消し線"
+  },
+  "String": {
+    "String": "文字列"
+  },
+  "Strong Emphasis": {
+    "Strong Emphasis": "強い強調"
+  },
+  "Style": {
+    "Style": "スタイル"
+  },
+  "Style, corners, window and blur": {
+    "Style, corners, window and blur": "スタイル、角の丸み、ウィンドウ、ぼかし"
+  },
+  "Support %1": {
+    "Support %1": "%1 を支援"
+  },
+  "Surfaces": {
+    "Surfaces": "背景色"
+  },
+  "Syntax Highlighting": {
+    "Syntax Highlighting": "構文の強調表示"
+  },
+  "Syntax highlighting and its colors": {
+    "Syntax highlighting and its colors": "構文の強調表示と配色"
+  },
+  "System": {
+    "System": "システム"
+  },
+  "System theme unavailable, using dark": {
+    "System theme unavailable, using dark": "システムテーマを利用できないため、ダークテーマを使用しています"
+  },
+  "Tab Width": {
+    "Tab Width": "タブ幅"
+  },
+  "Tabs": {
+    "Tabs": "タブ"
+  },
+  "Tag": {
+    "Tag": "タグ"
+  },
+  "Tap to play": {
+    "Tap to play": "タップして再生"
+  },
+  "Text": {
+    "Text": "テキスト"
+  },
+  "Text Rendering": {
+    "Text Rendering": "テキストの描画"
+  },
+  "The document has characters this encoding cannot hold.": {
+    "The document has characters this encoding cannot hold.": "この文書には現在のエンコーディングで表現できない文字が含まれています。"
+  },
+  "The editor component's root is not EditorPluginComponent.": {
+    "The editor component's root is not EditorPluginComponent.": "エディターコンポーネントのルートが EditorPluginComponent ではありません。"
+  },
+  "The preview is not available": {
+    "The preview is not available": "プレビューを利用できません"
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": "%1 の未保存の変更を復元用に記録できませんでした。終了すると変更は破棄されます。"
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": {
+    "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": "%1 の未保存の変更を復元用に記録できませんでした。文書を保存するか、ディスクの空き容量を確保してください。"
+  },
+  "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": "%1 件の文書の未保存の変更を復元用に記録できませんでした。終了すると変更は破棄されます。"
+  },
+  "Theme": {
+    "Theme": "テーマ"
+  },
+  "Theme, surfaces and fonts": {
+    "Theme, surfaces and fonts": "テーマ、背景色、フォント"
+  },
+  "Thickness": {
+    "Thickness": "太さ"
+  },
+  "This document is too large to preview": {
+    "This document is too large to preview": "文書が大きすぎるためプレビューできません"
+  },
+  "This file changed on disk.": {
+    "This file changed on disk.": "ディスク上でこのファイルが変更されました。"
+  },
+  "This file mixes line endings": {
+    "This file mixes line endings": "このファイルには複数の改行コードが混在しています"
+  },
+  "This file was deleted from disk.": {
+    "This file was deleted from disk.": "このファイルはディスクから削除されました。"
+  },
+  "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": {
+    "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": "このファイルは有効な UTF-8 ではなかったため、ISO-8859-1 として読み込まれました。UTF-8 で保存すると、アクセント付きの文字はすべて現在表示されている文字のまま書き換えられます。"
+  },
+  "Title Case": {
+    "Title Case": "各単語の先頭を大文字にする"
+  },
+  "Toggle overwrite mode": {
+    "Toggle overwrite mode": "上書きモードを切り替える"
+  },
+  "Toggle word wrap for this document": {
+    "Toggle word wrap for this document": "この文書の折り返しを切り替える"
+  },
+  "Toolbar": {
+    "Toolbar": "ツールバー"
+  },
+  "Toolbar Position": {
+    "Toolbar Position": "ツールバーの位置"
+  },
+  "Toolbar in Simple Mode": {
+    "Toolbar in Simple Mode": "シンプルモードのツールバー"
+  },
+  "Tooltip": {
+    "Tooltip": "ツールチップ"
+  },
+  "Top": {
+    "Top": "上"
+  },
+  "Top and Bottom": {
+    "Top and Bottom": "上下に並べる"
+  },
+  "Translucency and Blur": {
+    "Translucency and Blur": "半透明とぼかし"
+  },
+  "Type": {
+    "Type": "型"
+  },
+  "Type at or after the cursor, or at the line's start or end": {
+    "Type at or after the cursor, or at the line's start or end": "カーソル位置または直後、行頭または行末から入力"
+  },
+  "Typography": {
+    "Typography": "タイポグラフィ"
+  },
+  "UPPER CASE": {
+    "UPPER CASE": "大文字に変換"
+  },
+  "UPPERCASE": {
+    "UPPERCASE": "大文字に変換"
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": "コンポジターのタイトルバーが有効な間は使用できません"
+  },
+  "Underline": {
+    "Underline": "下線"
+  },
+  "Undo": {
+    "Undo": "元に戻す"
+  },
+  "Unindent": {
+    "Unindent": "インデントを減らす"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "未保存の変更"
+  },
+  "Untitled": {
+    "Untitled": "無題"
+  },
+  "Untitled %1": {
+    "Untitled %1": "無題 %1"
+  },
+  "Use a color like #3366cc.": {
+    "Use a color like #3366cc.": "#3366cc のような形式で色を指定してください。"
+  },
+  "Use spaces for Tab": {
+    "Use spaces for Tab": "Tab キーでスペースを挿入します"
+  },
+  "Use the Theme Color": {
+    "Use the Theme Color": "テーマの色を使用"
+  },
+  "Using %1 colors": {
+    "Using %1 colors": "%1 の配色を使用しています"
+  },
+  "VISUAL": {
+    "VISUAL": "VISUAL"
+  },
+  "VISUAL LINE": {
+    "VISUAL LINE": "VISUAL LINE"
+  },
+  "Variable": {
+    "Variable": "変数"
+  },
+  "Version": {
+    "Version": "バージョン"
+  },
+  "Version, links and runtime": {
+    "Version, links and runtime": "バージョン、リンク、ランタイム"
+  },
+  "Very High": {
+    "Very High": "最高"
+  },
+  "View": {
+    "View": "表示"
+  },
+  "Vim Normal Mode": {
+    "Vim Normal Mode": "Vim ノーマルモード"
+  },
+  "Whole word": {
+    "Whole word": "単語単位で検索"
+  },
+  "Window": {
+    "Window": "ウィンドウ"
+  },
+  "Window Layout": {
+    "Window Layout": "ウィンドウレイアウト"
+  },
+  "Word Wrap": {
+    "Word Wrap": "行の折り返し"
+  },
+  "Wrap Lines": {
+    "Wrap Lines": "行を折り返す"
+  },
+  "You do not have permission to change this file.": {
+    "You do not have permission to change this file.": "このファイルを変更する権限がありません。"
+  },
+  "You do not have permission to read %1.": {
+    "You do not have permission to read %1.": "%1 を読み込む権限がありません。"
+  },
+  "You do not have permission to save %1.": {
+    "You do not have permission to save %1.": "%1 を保存する権限がありません。"
+  },
+  "Your changes will be lost if you don't save them.": {
+    "Your changes will be lost if you don't save them.": "保存しないと変更は失われます。"
+  },
+  "Zoom in": {
+    "Zoom in": "拡大"
+  },
+  "Zoom out": {
+    "Zoom out": "縮小"
+  },
+  "bold text": {
+    "bold text": "太字のテキスト"
+  },
+  "chat server community": {
+    "chat server community": "chat server community チャット サーバー コミュニティ 交流 Discord"
+  },
+  "code": {
+    "code": "コード"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "daemon connected offline socket デーモン 接続 オフライン ソケット 接続状態"
+  },
+  "daemon path unix": {
+    "daemon path unix": "daemon path unix デーモン パス Unix ソケット"
+  },
+  "daemon protocol": {
+    "daemon protocol": "daemon protocol デーモン プロトコル 通信 API"
+  },
+  "daemon release build": {
+    "daemon release build": "daemon release build デーモン リリース ビルド バージョン"
+  },
+  "documentation help manual": {
+    "documentation help manual": "documentation help manual ドキュメント ヘルプ マニュアル 説明書 使い方"
+  },
+  "image description": {
+    "image description": "画像の説明"
+  },
+  "italic text": {
+    "italic text": "斜体のテキスト"
+  },
+  "link text": {
+    "link text": "リンクテキスト"
+  },
+  "lower case": {
+    "lower case": "小文字に変換"
+  },
+  "lowercase": {
+    "lowercase": "小文字に変換"
+  },
+  "source code repository issues": {
+    "source code repository issues": "source code repository issues ソースコード リポジトリ Issue 課題 不具合 GitHub"
+  },
+  "struck text": {
+    "struck text": "取り消し線付きのテキスト"
+  },
+  "underlined text": {
+    "underlined text": "下線付きのテキスト"
+  }
+}

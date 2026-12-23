@@ -1,0 +1,1628 @@
+{
+  "%1 (%2)": {
+    "%1 (%2)": "%1 (%2)"
+  },
+  "%1 (Recovered)": {
+    "%1 (Recovered)": "%1 (Kurtarıldı)"
+  },
+  "%1 (U+%2) cannot be written in this encoding.": {
+    "%1 (U+%2) cannot be written in this encoding.": "%1 (U+%2) bu kodlamada yazılamaz."
+  },
+  "%1 already exists. Replacing it overwrites its contents.": {
+    "%1 already exists. Replacing it overwrites its contents.": "%1 zaten var. Değiştirirseniz içeriğinin üzerine yazılır."
+  },
+  "%1 characters": {
+    "%1 characters": "%1 karakter"
+  },
+  "%1 characters, %2 lines": {
+    "%1 characters, %2 lines": "%1 karakter, %2 satır"
+  },
+  "%1 chars": {
+    "%1 chars": "%1 karakter"
+  },
+  "%1 documents have unsaved changes from an earlier session.": {
+    "%1 documents have unsaved changes from an earlier session.": "%1 belgede önceki oturumdan kaydedilmemiş değişiklik var."
+  },
+  "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": {
+    "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": "%1 belgede kaydedilmemiş değişiklik var. Bu pencereyi kapatmak, bunları ana penceredeki Kaydedilmemiş Belgeleri Kurtar özelliği için taslak olarak saklar."
+  },
+  "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": {
+    "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": "%1 belge yönetici olarak açıldı ve çökme kurtarması yok. Çıkmak kaydedilmemiş değişiklikleri siler."
+  },
+  "%1 goes back to the version on disk. Your unsaved changes are lost.": {
+    "%1 goes back to the version on disk. Your unsaved changes are lost.": "%1 dosyası diskteki sürümüne döner. Kaydedilmemiş değişiklikleriniz kaybolur."
+  },
+  "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": {
+    "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": "%1 belgesinde kaydedilmemiş değişiklik var. Bu pencereyi kapatmak, bunu ana penceredeki Kaydedilmemiş Belgeleri Kurtar özelliği için taslak olarak saklar."
+  },
+  "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": {
+    "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": "%1 boyutu %2 MB. Büyük dosyalar çok bellek kullanır ve sözdizimi vurgulama olmadan açılır."
+  },
+  "%1 is a binary file.": {
+    "%1 is a binary file.": "%1 ikili bir dosyadır."
+  },
+  "%1 is a folder.": {
+    "%1 is a folder.": "%1 bir klasördür."
+  },
+  "%1 is open in another Dux Edit window.": {
+    "%1 is open in another Dux Edit window.": "%1 başka bir Dux Edit penceresinde açık."
+  },
+  "%1 is too large to open.": {
+    "%1 is too large to open.": "%1 açılamayacak kadar büyük."
+  },
+  "%1 keys": {
+    "%1 keys": "%1 tuş"
+  },
+  "%1 no longer exists.": {
+    "%1 no longer exists.": "%1 artık mevcut değil."
+  },
+  "%1 not found, using %2": {
+    "%1 not found, using %2": "%1 bulunamadı, %2 kullanılıyor"
+  },
+  "%1 of %2 characters": {
+    "%1 of %2 characters": "%1 / %2 karakter"
+  },
+  "%1 was deleted from disk.": {
+    "%1 was deleted from disk.": "%1 diskten silindi."
+  },
+  "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": {
+    "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": "%1 yönetici olarak açıldı ve çökme kurtarması yok. Çıkmak kaydedilmemiş değişiklikleri siler."
+  },
+  "%1 words": {
+    "%1 words": "%1 sözcük"
+  },
+  "%1/%2": {
+    "%1/%2": "%1/%2"
+  },
+  "%1/%2 chars": {
+    "%1/%2 chars": "%1/%2 karakter"
+  },
+  "%1:%2": {
+    "%1:%2": "%1:%2"
+  },
+  "1 document has unsaved changes from an earlier session.": {
+    "1 document has unsaved changes from an earlier session.": "1 belgede önceki oturumdan kaydedilmemiş değişiklik var."
+  },
+  "1 word": {
+    "1 word": "1 sözcük"
+  },
+  "50 is the %1 default": {
+    "50 is the %1 default": "%1 varsayılanı 50"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "Hakkında"
+  },
+  "Accessibility": {
+    "Accessibility": "Erişilebilirlik"
+  },
+  "Action bar under the tabs": {
+    "Action bar under the tabs": "Sekmelerin altındaki işlem çubuğu"
+  },
+  "Add to Dictionary": {
+    "Add to Dictionary": "Sözlüğe Ekle"
+  },
+  "Administrator access is not available inside a sandbox.": {
+    "Administrator access is not available inside a sandbox.": "Yönetici erişimi yalıtılmış ortamda (sandbox) kullanılamaz."
+  },
+  "Administrator access is not available.": {
+    "Administrator access is not available.": "Yönetici erişimi kullanılamıyor."
+  },
+  "Administrator access needs pkexec, which is not installed.": {
+    "Administrator access needs pkexec, which is not installed.": "Yönetici erişimi pkexec gerektirir, ancak kurulu değil."
+  },
+  "Administrator access needs the installed polkit policy.": {
+    "Administrator access needs the installed polkit policy.": "Yönetici erişimi kurulu polkit ilkesini gerektirir."
+  },
+  "Advanced": {
+    "Advanced": "Gelişmiş"
+  },
+  "All preferences and custom colors will be restored to their default values.": {
+    "All preferences and custom colors will be restored to their default values.": "Tüm tercihler ve özel renkler varsayılan değerlerine geri yüklenecek."
+  },
+  "Always": {
+    "Always": "Her Zaman"
+  },
+  "Amber": {
+    "Amber": "Kehribar"
+  },
+  "Animations": {
+    "Animations": "Animasyonlar"
+  },
+  "Animations, springs and ripples": {
+    "Animations, springs and ripples": "Animasyonlar, yaylar ve dalgalanmalar"
+  },
+  "Appearance": {
+    "Appearance": "Görünüm"
+  },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": "Pencere yeniden açıldığında uygulanır"
+  },
+  "Apply": {
+    "Apply": "Uygula"
+  },
+  "Attribute": {
+    "Attribute": "Öznitelik"
+  },
+  "Auto": {
+    "Auto": "Oto"
+  },
+  "Auto saved": {
+    "Auto saved": "Otomatik kaydedildi"
+  },
+  "Automatic": {
+    "Automatic": "Otomatik"
+  },
+  "Automatic follows Dux Shell fonts": {
+    "Automatic follows Dux Shell fonts": "Otomatik ayar Dux Shell yazı tiplerini izler"
+  },
+  "Automatic wraps prose and Markdown only": {
+    "Automatic wraps prose and Markdown only": "Otomatik ayar yalnız düz metin ve Markdown'ı kaydırır"
+  },
+  "Autosave": {
+    "Autosave": "Otomatik Kaydet"
+  },
+  "Autosave failed for %1.": {
+    "Autosave failed for %1.": "%1 için otomatik kaydetme başarısız oldu."
+  },
+  "Autosave, session and closing": {
+    "Autosave, session and closing": "Otomatik kaydetme, oturum ve kapatma"
+  },
+  "Back": {
+    "Back": "Geri"
+  },
+  "Background Blur": {
+    "Background Blur": "Arka Plan Bulanıklığı"
+  },
+  "Balanced": {
+    "Balanced": "Dengeli"
+  },
+  "Blue": {
+    "Blue": "Mavi"
+  },
+  "Bold": {
+    "Bold": "Kalın"
+  },
+  "Bottom": {
+    "Bottom": "Alt"
+  },
+  "Browse plugins": {
+    "Browse plugins": "Eklentilere göz at"
+  },
+  "Built-in": {
+    "Built-in": "Yerleşik"
+  },
+  "Bulleted list": {
+    "Bulleted list": "Madde işaretli liste"
+  },
+  "Cancel": {
+    "Cancel": "İptal"
+  },
+  "Cannot Save in %1": {
+    "Cannot Save in %1": "%1 Kodlamasında Kaydedilemiyor"
+  },
+  "Cannot load: %1": {
+    "Cannot load: %1": "Yüklenemiyor: %1"
+  },
+  "Cannot open %1.": {
+    "Cannot open %1.": "%1 açılamıyor."
+  },
+  "Cannot read %1.": {
+    "Cannot read %1.": "%1 okunamıyor."
+  },
+  "Cards": {
+    "Cards": "Kartlar"
+  },
+  "Change Case": {
+    "Change Case": "Büyük/Küçük Harf Değiştir"
+  },
+  "Change Color": {
+    "Change Color": "Rengi Değiştir"
+  },
+  "Changes and Errors": {
+    "Changes and Errors": "Değişiklikler ve Hatalar"
+  },
+  "Check Spelling": {
+    "Check Spelling": "Yazım Denetimi Yap"
+  },
+  "Check String Literals": {
+    "Check String Literals": "Dize Değişmezlerini Denetle"
+  },
+  "Check quoted strings in code": {
+    "Check quoted strings in code": "Koddaki tırnak içindeki dizeleri denetle"
+  },
+  "Chip": {
+    "Chip": "Çip"
+  },
+  "Classic": {
+    "Classic": "Klasik"
+  },
+  "Classic uses uniform corners and simpler controls": {
+    "Classic uses uniform corners and simpler controls": "Klasik stil tek tip köşeler ve daha sade denetimler kullanır"
+  },
+  "Clear Recent": {
+    "Clear Recent": "Son Kullanılanları Temizle"
+  },
+  "Close": {
+    "Close": "Kapat"
+  },
+  "Close Others": {
+    "Close Others": "Diğerlerini Kapat"
+  },
+  "Close Settings": {
+    "Close Settings": "Ayarları Kapat"
+  },
+  "Close Window": {
+    "Close Window": "Pencereyi Kapat"
+  },
+  "Close Window With Unsaved Changes?": {
+    "Close Window With Unsaved Changes?": "Kaydedilmemiş Değişikliklerle Pencere Kapatılsın mı?"
+  },
+  "Close tab": {
+    "Close tab": "Sekmeyi kapat"
+  },
+  "Close to the Right": {
+    "Close to the Right": "Sağdakileri Kapat"
+  },
+  "Close window": {
+    "Close window": "Pencereyi kapat"
+  },
+  "Closing the Window": {
+    "Closing the Window": "Pencere Kapatılırken"
+  },
+  "Code": {
+    "Code": "Kod"
+  },
+  "Color": {
+    "Color": "Renk"
+  },
+  "Color Source": {
+    "Color Source": "Renk Kaynağı"
+  },
+  "Color for %1": {
+    "Color for %1": "%1 için renk"
+  },
+  "Comfortable": {
+    "Comfortable": "Rahat"
+  },
+  "Comment": {
+    "Comment": "Yorum"
+  },
+  "Community": {
+    "Community": "Topluluk"
+  },
+  "Compact": {
+    "Compact": "Kompakt"
+  },
+  "Compositor Title Bars": {
+    "Compositor Title Bars": "Kompozitör Başlık Çubukları"
+  },
+  "Connected": {
+    "Connected": "Bağlı"
+  },
+  "Constant": {
+    "Constant": "Sabit"
+  },
+  "Converts on the next save": {
+    "Converts on the next save": "Bir sonraki kaydetmede dönüştürülür"
+  },
+  "Copy": {
+    "Copy": "Kopyala"
+  },
+  "Copy All": {
+    "Copy All": "Tümünü Kopyala"
+  },
+  "Copy HTML": {
+    "Copy HTML": "HTML'i Kopyala"
+  },
+  "Copy Path": {
+    "Copy Path": "Yolu Kopyala"
+  },
+  "Copy tabs and settings from DMS notepad": {
+    "Copy tabs and settings from DMS notepad": "Sekmeleri ve ayarları DMS not defterinden kopyala"
+  },
+  "Copy the line": {
+    "Copy the line": "Satırı kopyala"
+  },
+  "Copy the whole document": {
+    "Copy the whole document": "Tüm belgeyi kopyala"
+  },
+  "Copy, delete, change or indent the selection": {
+    "Copy, delete, change or indent the selection": "Seçimi kopyala, sil, değiştir veya girintile"
+  },
+  "Coral": {
+    "Coral": "Mercan"
+  },
+  "Core": {
+    "Core": "Çekirdek"
+  },
+  "Corner Rounding": {
+    "Corner Rounding": "Köşe Yuvarlama"
+  },
+  "Could not import DMS notes.": {
+    "Could not import DMS notes.": "DMS notları içe aktarılamadı."
+  },
+  "Could not move the window to the scratchpad.": {
+    "Could not move the window to the scratchpad.": "Pencere karalama alanına taşınamadı."
+  },
+  "Could not save %1.": {
+    "Could not save %1.": "%1 kaydedilemedi."
+  },
+  "Could not save %1. Try again.": {
+    "Could not save %1. Try again.": "%1 kaydedilemedi. Tekrar deneyin."
+  },
+  "Count Words": {
+    "Count Words": "Sözcükleri Say"
+  },
+  "Curves": {
+    "Curves": "Eğriler"
+  },
+  "Custom Colors": {
+    "Custom Colors": "Özel Renkler"
+  },
+  "Cut": {
+    "Cut": "Kes"
+  },
+  "Cyan": {
+    "Cyan": "Camgöbeği"
+  },
+  "Cycle the Markdown preview": {
+    "Cycle the Markdown preview": "Markdown önizlemesini değiştir"
+  },
+  "DMS Notes": {
+    "DMS Notes": "DMS Notları"
+  },
+  "Dark": {
+    "Dark": "Koyu"
+  },
+  "Default": {
+    "Default": "Varsayılan"
+  },
+  "Default view for Markdown files": {
+    "Default view for Markdown files": "Markdown dosyaları için varsayılan görünüm"
+  },
+  "Delete Line": {
+    "Delete Line": "Satırı Sil"
+  },
+  "Delete Lines": {
+    "Delete Lines": "Satırları Sil"
+  },
+  "Delete line": {
+    "Delete line": "Satırı sil"
+  },
+  "Delete the character": {
+    "Delete the character": "Karakteri sil"
+  },
+  "Deleted Line": {
+    "Deleted Line": "Silinen Satır"
+  },
+  "Dense": {
+    "Dense": "Yoğun"
+  },
+  "Detected: %1": {
+    "Detected: %1": "Algılanan: %1"
+  },
+  "Disabled while Reduce Motion is on": {
+    "Disabled while Reduce Motion is on": "Hareketi Azalt açıkken devre dışı"
+  },
+  "Discard Changes": {
+    "Discard Changes": "Değişiklikleri At"
+  },
+  "Discard Changes…": {
+    "Discard Changes…": "Değişiklikleri At…"
+  },
+  "Discard Unsaved Changes?": {
+    "Discard Unsaved Changes?": "Kaydedilmemiş Değişiklikler Atılsın mı?"
+  },
+  "Discard and Quit": {
+    "Discard and Quit": "At ve Çık"
+  },
+  "Dismiss": {
+    "Dismiss": "Reddet"
+  },
+  "Distance Field": {
+    "Distance Field": "Uzaklık Alanı"
+  },
+  "Docs": {
+    "Docs": "Belgeler"
+  },
+  "Don't Save": {
+    "Don't Save": "Kaydetme"
+  },
+  "Duplicate": {
+    "Duplicate": "Çoğalt"
+  },
+  "Duplicate Line": {
+    "Duplicate Line": "Satırı Çoğalt"
+  },
+  "Duplicate line": {
+    "Duplicate line": "Satırı çoğalt"
+  },
+  "Duration": {
+    "Duration": "Süre"
+  },
+  "Dux Edit could not complete the request.": {
+    "Dux Edit could not complete the request.": "Dux Edit isteği tamamlayamadı."
+  },
+  "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": {
+    "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": "Dux Edit, DMS not defterinden %1 not buldu. İçe aktarma bu notları kopyalar; DMS kendi kopyalarını korur."
+  },
+  "Dux Edit lost the connection to its core.": {
+    "Dux Edit lost the connection to its core.": "Dux Edit çekirdeğiyle bağlantısını kaybetti."
+  },
+  "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": {
+    "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": "Dux Edit çekirdeğiyle bağlantısını kaybetti. Kapatmadan önce kaydedilmemiş çalışmanızı başka bir yere kopyalayın."
+  },
+  "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": {
+    "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": "Dux Edit çekirdeğiyle bağlantısını kaybetti. Hiçbir şey kaydedilemez: kaydedilmemiş çalışmanızı başka bir yere kopyalayın, ardından uygulamayı yeniden başlatın."
+  },
+  "Edit": {
+    "Edit": "Düzen"
+  },
+  "Edit Anyway": {
+    "Edit Anyway": "Yine de Düzenle"
+  },
+  "Editor": {
+    "Editor": "Düzenleyici"
+  },
+  "Editor Settings": {
+    "Editor Settings": "Düzenleyici Ayarları"
+  },
+  "Emphasis": {
+    "Emphasis": "Vurgu"
+  },
+  "Encoding": {
+    "Encoding": "Kodlama"
+  },
+  "Error": {
+    "Error": "Hata"
+  },
+  "Escape Sequence": {
+    "Escape Sequence": "Kaçış Dizisi"
+  },
+  "Every shortcut, searchable": {
+    "Every shortcut, searchable": "Tüm kısayollar, aranabilir"
+  },
+  "Expressive": {
+    "Expressive": "İfade Dolu"
+  },
+  "Fade scrollable list edges": {
+    "Fade scrollable list edges": "Kaydırılabilir liste kenarlarını soldur"
+  },
+  "Fallback for Auto": {
+    "Fallback for Auto": "Oto için yedek"
+  },
+  "Files": {
+    "Files": "Dosyalar"
+  },
+  "Find": {
+    "Find": "Bul"
+  },
+  "Find and Navigate": {
+    "Find and Navigate": "Bul ve Gezin"
+  },
+  "Find button on the floating formatting toolbar": {
+    "Find button on the floating formatting toolbar": "Kayan biçimlendirme araç çubuğundaki bul düğmesi"
+  },
+  "Find next": {
+    "Find next": "Sonrakini bul"
+  },
+  "Find previous": {
+    "Find previous": "Öncekini bul"
+  },
+  "First or last line, or the line numbered before it": {
+    "First or last line, or the line numbered before it": "İlk veya son satır ya da öncesinde numarası girilen satır"
+  },
+  "Float Formatting Toolbar": {
+    "Float Formatting Toolbar": "Biçimlendirme Araç Çubuğunu Yüzdür"
+  },
+  "Focus Ring": {
+    "Focus Ring": "Odak Halkası"
+  },
+  "Follow %1 colors when available": {
+    "Follow %1 colors when available": "Uygun olduğunda %1 renklerini izle"
+  },
+  "Follow System": {
+    "Follow System": "Sistemi İzle"
+  },
+  "Follows the theme until customized": {
+    "Follows the theme until customized": "Özelleştirilene kadar temayı izler"
+  },
+  "Font": {
+    "Font": "Yazı Tipi"
+  },
+  "Font Family": {
+    "Font Family": "Yazı Tipi Ailesi"
+  },
+  "Font Scale": {
+    "Font Scale": "Yazı Tipi Ölçeği"
+  },
+  "Font Size": {
+    "Font Size": "Yazı Tipi Boyutu"
+  },
+  "Font Weight": {
+    "Font Weight": "Yazı Tipi Kalınlığı"
+  },
+  "Font, wrapping and Markdown": {
+    "Font, wrapping and Markdown": "Yazı tipi, satır kaydırma ve Markdown"
+  },
+  "Foreground Layers": {
+    "Foreground Layers": "Ön Plan Katmanları"
+  },
+  "Formatting Toolbar": {
+    "Formatting Toolbar": "Biçimlendirme Araç Çubuğu"
+  },
+  "Formatting Toolbar in Simple Mode": {
+    "Formatting Toolbar in Simple Mode": "Basit Modda Biçimlendirme Araç Çubuğu"
+  },
+  "Formatting buttons for Markdown and drafts": {
+    "Formatting buttons for Markdown and drafts": "Markdown ve taslaklar için biçimlendirme düğmeleri"
+  },
+  "Full Screen": {
+    "Full Screen": "Tam Ekran"
+  },
+  "Full screen": {
+    "Full screen": "Tam ekran"
+  },
+  "Function": {
+    "Function": "İşlev"
+  },
+  "General": {
+    "General": "Genel"
+  },
+  "Go": {
+    "Go": "Git"
+  },
+  "Go to Line": {
+    "Go to Line": "Satıra Git"
+  },
+  "Go to Line…": {
+    "Go to Line…": "Satıra Git…"
+  },
+  "Go to line": {
+    "Go to line": "Satıra git"
+  },
+  "Go to tab 1 to 8": {
+    "Go to tab 1 to 8": "1 ile 8 arası sekmeye git"
+  },
+  "Go to the first character of the line, then its start": {
+    "Go to the first character of the line, then its start": "Satırın ilk karakterine, ardından başına git"
+  },
+  "Go to the last tab": {
+    "Go to the last tab": "Son sekmeye git"
+  },
+  "Green": {
+    "Green": "Yeşil"
+  },
+  "HTML copied": {
+    "HTML copied": "HTML kopyalandı"
+  },
+  "Handle": {
+    "Handle": "Tutamak"
+  },
+  "Heading": {
+    "Heading": "Başlık"
+  },
+  "Hidden": {
+    "Hidden": "Gizli"
+  },
+  "Hide": {
+    "Hide": "Gizle"
+  },
+  "Hide Formatting Tools": {
+    "Hide Formatting Tools": "Biçimlendirme Araçlarını Gizle"
+  },
+  "High": {
+    "High": "Yüksek"
+  },
+  "Highlight Anyway": {
+    "Highlight Anyway": "Yine de Vurgula"
+  },
+  "Highlight Current Line": {
+    "Highlight Current Line": "Geçerli Satırı Vurgula"
+  },
+  "Highlighting": {
+    "Highlighting": "Vurgulama"
+  },
+  "Highlighting off for large files": {
+    "Highlighting off for large files": "Büyük dosyalarda vurgulama kapalı"
+  },
+  "Host": {
+    "Host": "Host"
+  },
+  "INSERT": {
+    "INSERT": "INSERT"
+  },
+  "Ignore": {
+    "Ignore": "Yoksay"
+  },
+  "Image": {
+    "Image": "Resim"
+  },
+  "Import": {
+    "Import": "İçe Aktar"
+  },
+  "Import DMS Notes?": {
+    "Import DMS Notes?": "DMS Notları İçe Aktarılsın mı?"
+  },
+  "Imported %1 DMS notes.": {
+    "Imported %1 DMS notes.": "%1 DMS notu içe aktarıldı."
+  },
+  "In Toolbar": {
+    "In Toolbar": "Araç Çubuğunda"
+  },
+  "Indent": {
+    "Indent": "Girintile"
+  },
+  "Indent or unindent the line": {
+    "Indent or unindent the line": "Satırı girintile veya girintiyi azalt"
+  },
+  "Inline": {
+    "Inline": "Satır İçi"
+  },
+  "Inline Code": {
+    "Inline Code": "Satır İçi Kod"
+  },
+  "Insert Image": {
+    "Insert Image": "Resim Ekle"
+  },
+  "Insert Spaces": {
+    "Insert Spaces": "Boşluk Ekle"
+  },
+  "Insert a link": {
+    "Insert a link": "Bağlantı ekle"
+  },
+  "Inserted Line": {
+    "Inserted Line": "Eklenen Satır"
+  },
+  "Install hunspell to check spelling": {
+    "Install hunspell to check spelling": "Yazım denetimi için hunspell kurun"
+  },
+  "Installed plugins and settings": {
+    "Installed plugins and settings": "Kurulu eklentiler ve ayarlar"
+  },
+  "Integrated": {
+    "Integrated": "Tümleşik"
+  },
+  "Interface": {
+    "Interface": "Arayüz"
+  },
+  "Interface Density": {
+    "Interface Density": "Arayüz Yoğunluğu"
+  },
+  "Interface Font": {
+    "Interface Font": "Arayüz Yazı Tipi"
+  },
+  "Interface Style": {
+    "Interface Style": "Arayüz Stili"
+  },
+  "Interface text only": {
+    "Interface text only": "Yalnız arayüz metni"
+  },
+  "Invalid regular expression": {
+    "Invalid regular expression": "Geçersiz düzenli ifade"
+  },
+  "Italic": {
+    "Italic": "Eğik"
+  },
+  "Join Lines": {
+    "Join Lines": "Satırları Birleştir"
+  },
+  "Join lines": {
+    "Join lines": "Satırları birleştir"
+  },
+  "Keep Running in Background": {
+    "Keep Running in Background": "Arka Planda Çalışmaya Devam Et"
+  },
+  "Keep panels solid over a translucent window": {
+    "Keep panels solid over a translucent window": "Yarı saydam pencerede panelleri opak tut"
+  },
+  "Keyboard": {
+    "Keyboard": "Klavye"
+  },
+  "Keyboard Shortcuts": {
+    "Keyboard Shortcuts": "Klavye Kısayolları"
+  },
+  "Keyword": {
+    "Keyword": "Anahtar Sözcük"
+  },
+  "Language": {
+    "Language": "Dil"
+  },
+  "Language Mode": {
+    "Language Mode": "Dil Modu"
+  },
+  "Language and what gets checked": {
+    "Language and what gets checked": "Dil ve denetlenecek ögeler"
+  },
+  "Layer Opacity": {
+    "Layer Opacity": "Katman Opaklığı"
+  },
+  "Left": {
+    "Left": "Sol"
+  },
+  "Library": {
+    "Library": "Kitaplık"
+  },
+  "Light": {
+    "Light": "Açık"
+  },
+  "Line Endings": {
+    "Line Endings": "Satır Sonları"
+  },
+  "Line Numbers": {
+    "Line Numbers": "Satır Numaraları"
+  },
+  "Line or line:column": {
+    "Line or line:column": "Satır veya satır:sütun"
+  },
+  "Lines": {
+    "Lines": "Satırlar"
+  },
+  "Lines and Case": {
+    "Lines and Case": "Satırlar ve Harf Düzeni"
+  },
+  "Link": {
+    "Link": "Bağlantı"
+  },
+  "Ln %1, Col %2": {
+    "Ln %1, Col %2": "Satır %1, Sütun %2"
+  },
+  "Location": {
+    "Location": "Konum"
+  },
+  "Long": {
+    "Long": "Uzun"
+  },
+  "Longer": {
+    "Longer": "Daha Uzun"
+  },
+  "Looking up suggestions…": {
+    "Looking up suggestions…": "Öneriler aranıyor…"
+  },
+  "Low": {
+    "Low": "Düşük"
+  },
+  "MIT License": {
+    "MIT License": "MIT Lisansı"
+  },
+  "Markdown": {
+    "Markdown": "Markdown"
+  },
+  "Markdown Formatting": {
+    "Markdown Formatting": "Markdown Biçimlendirme"
+  },
+  "Markdown Preview": {
+    "Markdown Preview": "Markdown Önizleme"
+  },
+  "Markdown View": {
+    "Markdown View": "Markdown Görünümü"
+  },
+  "Markup": {
+    "Markup": "İşaretleme"
+  },
+  "Match case": {
+    "Match case": "Büyük/küçük harf eşleştir"
+  },
+  "Medium": {
+    "Medium": "Orta"
+  },
+  "Menu": {
+    "Menu": "Menü"
+  },
+  "Method": {
+    "Method": "Yöntem"
+  },
+  "Minimap": {
+    "Minimap": "Mini Harita"
+  },
+  "Minimize": {
+    "Minimize": "Küçült"
+  },
+  "Mixed": {
+    "Mixed": "Karma"
+  },
+  "Mode": {
+    "Mode": "Mod"
+  },
+  "Monochrome": {
+    "Monochrome": "Monokrom"
+  },
+  "Monospace Font": {
+    "Monospace Font": "Eş Aralıklı Yazı Tipi"
+  },
+  "More Tools": {
+    "More Tools": "Daha Fazla Araç"
+  },
+  "More options": {
+    "More options": "Daha fazla seçenek"
+  },
+  "Motion": {
+    "Motion": "Hareket"
+  },
+  "Motion, density and focus": {
+    "Motion, density and focus": "Hareket, yoğunluk ve odak"
+  },
+  "Move Down": {
+    "Move Down": "Aşağı Taşı"
+  },
+  "Move Lines Down": {
+    "Move Lines Down": "Satırları Aşağı Taşı"
+  },
+  "Move Lines Up": {
+    "Move Lines Up": "Satırları Yukarı Taşı"
+  },
+  "Move Up": {
+    "Move Up": "Yukarı Taşı"
+  },
+  "Move left, down, up or right": {
+    "Move left, down, up or right": "Sola, aşağı, yukarı veya sağa git"
+  },
+  "Move lines down": {
+    "Move lines down": "Satırları aşağı taşı"
+  },
+  "Move lines up": {
+    "Move lines up": "Satırları yukarı taşı"
+  },
+  "Move tab left": {
+    "Move tab left": "Sekmeyi sola taşı"
+  },
+  "Move tab right": {
+    "Move tab right": "Sekmeyi sağa taşı"
+  },
+  "NORMAL": {
+    "NORMAL": "NORMAL"
+  },
+  "Native": {
+    "Native": "Yerel"
+  },
+  "Nested chip": {
+    "Nested chip": "İç içe çip"
+  },
+  "Never": {
+    "Never": "Hiçbir Zaman"
+  },
+  "New Window": {
+    "New Window": "Yeni Pencere"
+  },
+  "New document": {
+    "New document": "Yeni belge"
+  },
+  "New window": {
+    "New window": "Yeni pencere"
+  },
+  "Next match": {
+    "Next match": "Sonraki eşleşme"
+  },
+  "Next tab": {
+    "Next tab": "Sonraki sekme"
+  },
+  "Next word, previous word or end of the word": {
+    "Next word, previous word or end of the word": "Sonraki sözcük, önceki sözcük veya sözcük sonu"
+  },
+  "No DMS notes found.": {
+    "No DMS notes found.": "DMS notu bulunamadı."
+  },
+  "No dictionary for this language": {
+    "No dictionary for this language": "Bu dil için sözlük yok"
+  },
+  "No file chooser is available. Install a desktop portal.": {
+    "No file chooser is available. Install a desktop portal.": "Dosya seçici kullanılamıyor. Bir masaüstü portalı kurun."
+  },
+  "No matches": {
+    "No matches": "Eşleşme yok"
+  },
+  "No other unsaved documents were found.": {
+    "No other unsaved documents were found.": "Başka kaydedilmemiş belge bulunamadı."
+  },
+  "No plugins found. Install plugins in %1.": {
+    "No plugins found. Install plugins in %1.": "Eklenti bulunamadı. Eklentileri %1 konumuna kurun."
+  },
+  "No shortcuts match.": {
+    "No shortcuts match.": "Eşleşen kısayol yok."
+  },
+  "No suggestions": {
+    "No suggestions": "Öneri yok"
+  },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": "Başlık alanı yok, Ctrl+Q ile kapatılır"
+  },
+  "Normal": {
+    "Normal": "Normal"
+  },
+  "Not Now": {
+    "Not Now": "Şimdi Değil"
+  },
+  "Not Writable": {
+    "Not Writable": "Yazılamaz"
+  },
+  "Not supported by your compositor": {
+    "Not supported by your compositor": "Kompozitörünüz tarafından desteklenmiyor"
+  },
+  "Number": {
+    "Number": "Sayı"
+  },
+  "Numbered list": {
+    "Numbered list": "Numaralı liste"
+  },
+  "OK": {
+    "OK": "Tamam"
+  },
+  "OVR": {
+    "OVR": "OVR"
+  },
+  "Off": {
+    "Off": "Kapalı"
+  },
+  "Offline": {
+    "Offline": "Çevrimdışı"
+  },
+  "Opacity": {
+    "Opacity": "Opaklık"
+  },
+  "Open": {
+    "Open": "Aç"
+  },
+  "Open Large File?": {
+    "Open Large File?": "Büyük Dosya Açılsın mı?"
+  },
+  "Open Recent": {
+    "Open Recent": "Son Kullanılanları Aç"
+  },
+  "Open as Administrator": {
+    "Open as Administrator": "Yönetici Olarak Aç"
+  },
+  "Open files": {
+    "Open files": "Dosyaları aç"
+  },
+  "Open settings in": {
+    "Open settings in": "Ayarları açma konumu"
+  },
+  "Opened as administrator. This document has no crash recovery.": {
+    "Opened as administrator. This document has no crash recovery.": "Yönetici olarak açıldı. Bu belgede çökme kurtarması yok."
+  },
+  "Open…": {
+    "Open…": "Aç…"
+  },
+  "Operator": {
+    "Operator": "İşleç"
+  },
+  "Orange": {
+    "Orange": "Turuncu"
+  },
+  "Outline": {
+    "Outline": "Dış Çizgi"
+  },
+  "Outline the keyboard-focused control": {
+    "Outline the keyboard-focused control": "Klavye odağındaki denetimi çerçevele"
+  },
+  "Overwrite": {
+    "Overwrite": "Üzerine Yaz"
+  },
+  "Overwrite File?": {
+    "Overwrite File?": "Dosyanın Üzerine Yazılsın mı?"
+  },
+  "Overwrite…": {
+    "Overwrite…": "Üzerine Yaz…"
+  },
+  "Paste": {
+    "Paste": "Yapıştır"
+  },
+  "Paste after or before the cursor": {
+    "Paste after or before the cursor": "İmlecin sonrasına veya öncesine yapıştır"
+  },
+  "Path copied": {
+    "Path copied": "Yol kopyalandı"
+  },
+  "Permission Denied": {
+    "Permission Denied": "İzin Reddedildi"
+  },
+  "Pink": {
+    "Pink": "Pembe"
+  },
+  "Playful": {
+    "Playful": "Canlı"
+  },
+  "Plugins": {
+    "Plugins": "Eklentiler"
+  },
+  "Plugins run with your permissions. Only enable ones you trust.": {
+    "Plugins run with your permissions. Only enable ones you trust.": "Eklentiler sizin izinlerinizle çalışır. Yalnız güvendiklerinizi etkinleştirin."
+  },
+  "Preprocessor": {
+    "Preprocessor": "Ön İşlemci"
+  },
+  "Preset": {
+    "Preset": "Hazır Ayar"
+  },
+  "Preview": {
+    "Preview": "Önizleme"
+  },
+  "Preview Only": {
+    "Preview Only": "Yalnız Önizleme"
+  },
+  "Previous match": {
+    "Previous match": "Önceki eşleşme"
+  },
+  "Previous tab": {
+    "Previous tab": "Önceki sekme"
+  },
+  "Primary": {
+    "Primary": "Birincil"
+  },
+  "Properties": {
+    "Properties": "Özellikler"
+  },
+  "Punctuation": {
+    "Punctuation": "Noktalama"
+  },
+  "Purple": {
+    "Purple": "Mor"
+  },
+  "Quality": {
+    "Quality": "Kalite"
+  },
+  "Quit": {
+    "Quit": "Çık"
+  },
+  "Quote": {
+    "Quote": "Alıntı"
+  },
+  "Read-Only": {
+    "Read-Only": "Salt Okunur"
+  },
+  "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": {
+    "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": "Salt okunur: bu dosyanın kodlaması bazı baytları geri yazamıyor. Düzenlemek için UTF-8 olarak kaydedin."
+  },
+  "Recent Files": {
+    "Recent Files": "Son Kullanılan Dosyalar"
+  },
+  "Recover Unsaved Documents…": {
+    "Recover Unsaved Documents…": "Kaydedilmemiş Belgeleri Kurtar…"
+  },
+  "Recreate": {
+    "Recreate": "Yeniden Oluştur"
+  },
+  "Red": {
+    "Red": "Kırmızı"
+  },
+  "Redo": {
+    "Redo": "Yinele"
+  },
+  "Reduce Motion": {
+    "Reduce Motion": "Hareketi Azalt"
+  },
+  "Regular Expression": {
+    "Regular Expression": "Düzenli İfade"
+  },
+  "Regular expression": {
+    "Regular expression": "Düzenli ifade"
+  },
+  "Reload": {
+    "Reload": "Yeniden Yükle"
+  },
+  "Rename": {
+    "Rename": "Yeniden Adlandır"
+  },
+  "Rename Document": {
+    "Rename Document": "Belgeyi Yeniden Adlandır"
+  },
+  "Rename…": {
+    "Rename…": "Yeniden Adlandır…"
+  },
+  "Reopen": {
+    "Reopen": "Yeniden Aç"
+  },
+  "Reopen Closed Tab": {
+    "Reopen Closed Tab": "Kapatılan Sekmeyi Yeniden Aç"
+  },
+  "Reopen With…": {
+    "Reopen With…": "Şununla Yeniden Aç…"
+  },
+  "Reopen closed tab": {
+    "Reopen closed tab": "Kapatılan sekmeyi yeniden aç"
+  },
+  "Reopen tabs on start; unsaved work is always kept": {
+    "Reopen tabs on start; unsaved work is always kept": "Başlangıçta sekmeleri yeniden aç; kaydedilmemiş çalışma her zaman korunur"
+  },
+  "Reopen with Encoding": {
+    "Reopen with Encoding": "Kodlamayla Yeniden Aç"
+  },
+  "Reopening %1 with another encoding discards your unsaved changes.": {
+    "Reopening %1 with another encoding discards your unsaved changes.": "%1 dosyasını başka bir kodlamayla yeniden açmak kaydedilmemiş değişikliklerinizi siler."
+  },
+  "Repeat the next motion or command": {
+    "Repeat the next motion or command": "Sonraki hareketi veya komutu yinele"
+  },
+  "Replace": {
+    "Replace": "Değiştir"
+  },
+  "Replace All": {
+    "Replace All": "Tümünü Değiştir"
+  },
+  "Replace File?": {
+    "Replace File?": "Dosya Değiştirilsin mi?"
+  },
+  "Replace with": {
+    "Replace with": "Şununla değiştir"
+  },
+  "Replaced %1 matches": {
+    "Replaced %1 matches": "%1 eşleşme değiştirildi"
+  },
+  "Requires opacity below 100%": {
+    "Requires opacity below 100%": "%100'ün altında opaklık gerektirir"
+  },
+  "Rescan": {
+    "Rescan": "Yeniden Tara"
+  },
+  "Reset": {
+    "Reset": "Sıfırla"
+  },
+  "Reset All": {
+    "Reset All": "Tümünü Sıfırla"
+  },
+  "Reset All Settings": {
+    "Reset All Settings": "Tüm Ayarları Sıfırla"
+  },
+  "Reset All Settings?": {
+    "Reset All Settings?": "Tüm Ayarlar Sıfırlansın mı?"
+  },
+  "Reset zoom": {
+    "Reset zoom": "Yakınlaştırmayı sıfırla"
+  },
+  "Reset…": {
+    "Reset…": "Sıfırla…"
+  },
+  "Restore": {
+    "Restore": "Geri Yükle"
+  },
+  "Restore Session": {
+    "Restore Session": "Oturumu Geri Yükle"
+  },
+  "Restore Unsaved Documents?": {
+    "Restore Unsaved Documents?": "Kaydedilmemiş Belgeler Geri Yüklensin mi?"
+  },
+  "Revision": {
+    "Revision": "Revizyon"
+  },
+  "Right": {
+    "Right": "Sağ"
+  },
+  "Ripple Effects": {
+    "Ripple Effects": "Dalgalanma Efektleri"
+  },
+  "Runtime": {
+    "Runtime": "Çalışma Zamanı"
+  },
+  "Save": {
+    "Save": "Kaydet"
+  },
+  "Save 2s after edits": {
+    "Save 2s after edits": "Düzenlemeden 2 sn sonra kaydet"
+  },
+  "Save As": {
+    "Save As": "Farklı Kaydet"
+  },
+  "Save As…": {
+    "Save As…": "Farklı Kaydet…"
+  },
+  "Save Changes to %1?": {
+    "Save Changes to %1?": "%1 için Değişiklikler Kaydedilsin mi?"
+  },
+  "Save With…": {
+    "Save With…": "Şununla Kaydet…"
+  },
+  "Save as": {
+    "Save as": "Farklı kaydet"
+  },
+  "Save as Administrator": {
+    "Save as Administrator": "Yönetici Olarak Kaydet"
+  },
+  "Save as UTF-8": {
+    "Save as UTF-8": "UTF-8 Olarak Kaydet"
+  },
+  "Save as UTF-8…": {
+    "Save as UTF-8…": "UTF-8 Olarak Kaydet…"
+  },
+  "Save with Encoding": {
+    "Save with Encoding": "Kodlamayla Kaydet"
+  },
+  "Saved": {
+    "Saved": "Kaydedildi"
+  },
+  "Saving your copy of %1 will overwrite the changes made on disk.": {
+    "Saving your copy of %1 will overwrite the changes made on disk.": "%1 kopyanızı kaydetmek diskte yapılan değişikliklerin üzerine yazacak."
+  },
+  "Saving…": {
+    "Saving…": "Kaydediliyor…"
+  },
+  "Scratchpad": {
+    "Scratchpad": "Karalama Alanı"
+  },
+  "Scroll Shadows": {
+    "Scroll Shadows": "Kaydırma Gölgeleri"
+  },
+  "Scrollbars": {
+    "Scrollbars": "Kaydırma Çubukları"
+  },
+  "Scrolling": {
+    "Scrolling": "Kaydırma"
+  },
+  "Search Button": {
+    "Search Button": "Arama Düğmesi"
+  },
+  "Search shortcuts": {
+    "Search shortcuts": "Kısayollarda ara"
+  },
+  "Secondary": {
+    "Secondary": "İkincil"
+  },
+  "Select All": {
+    "Select All": "Tümünü Seç"
+  },
+  "Select Line": {
+    "Select Line": "Satırı Seç"
+  },
+  "Select from the cursor; motions extend the selection": {
+    "Select from the cursor; motions extend the selection": "İmleçten başlayarak seç; hareketler seçimi genişletir"
+  },
+  "Select line": {
+    "Select line": "Satırı seç"
+  },
+  "Separate window": {
+    "Separate window": "Ayrı pencere"
+  },
+  "Settings": {
+    "Settings": "Ayarlar"
+  },
+  "Short": {
+    "Short": "Kısa"
+  },
+  "Shorter": {
+    "Shorter": "Daha Kısa"
+  },
+  "Show Formatting Tools": {
+    "Show Formatting Tools": "Biçimlendirme Araçlarını Göster"
+  },
+  "Show On/Off Indicators": {
+    "Show On/Off Indicators": "Açık/Kapalı Göstergelerini Göster"
+  },
+  "Show Why": {
+    "Show Why": "Nedenini Göster"
+  },
+  "Show check and X icons on toggles": {
+    "Show check and X icons on toggles": "Anahtarlarda onay ve X simgelerini göster"
+  },
+  "Show or hide the formatting toolbar": {
+    "Show or hide the formatting toolbar": "Biçimlendirme araç çubuğunu göster veya gizle"
+  },
+  "Show or hide the toolbar": {
+    "Show or hide the toolbar": "Araç çubuğunu göster veya gizle"
+  },
+  "Side by Side": {
+    "Side by Side": "Yan Yana"
+  },
+  "Simple": {
+    "Simple": "Basit"
+  },
+  "Simple Mode": {
+    "Simple Mode": "Basit Mod"
+  },
+  "Simple hides status details and single tabs": {
+    "Simple hides status details and single tabs": "Basit mod durum ayrıntılarını ve tek sekmeyi gizler"
+  },
+  "Smooth": {
+    "Smooth": "Yumuşak"
+  },
+  "Socket": {
+    "Socket": "Soket"
+  },
+  "Sort Lines": {
+    "Sort Lines": "Satırları Sırala"
+  },
+  "Spacious": {
+    "Spacious": "Geniş"
+  },
+  "Spellcheck": {
+    "Spellcheck": "Yazım Denetimi"
+  },
+  "Spellcheck Language": {
+    "Spellcheck Language": "Yazım Denetimi Dili"
+  },
+  "Spring": {
+    "Spring": "Yay"
+  },
+  "Start a new line below or above and type": {
+    "Start a new line below or above and type": "Aşağıda veya yukarıda yeni satır başlat ve yaz"
+  },
+  "Start typing…": {
+    "Start typing…": "Yazmaya başlayın…"
+  },
+  "Start, first character or end of the line": {
+    "Start, first character or end of the line": "Satırın başı, ilk karakteri veya sonu"
+  },
+  "Status": {
+    "Status": "Durum"
+  },
+  "Stop typing and switch to normal mode": {
+    "Stop typing and switch to normal mode": "Yazmayı bırak ve normal moda geç"
+  },
+  "Strikethrough": {
+    "Strikethrough": "Üstü Çizili"
+  },
+  "String": {
+    "String": "Dize"
+  },
+  "Strong Emphasis": {
+    "Strong Emphasis": "Güçlü Vurgu"
+  },
+  "Style": {
+    "Style": "Stil"
+  },
+  "Style, corners, window and blur": {
+    "Style, corners, window and blur": "Stil, köşeler, pencere ve bulanıklık"
+  },
+  "Support %1": {
+    "Support %1": "%1 Projesini Destekle"
+  },
+  "Surfaces": {
+    "Surfaces": "Yüzeyler"
+  },
+  "Syntax Highlighting": {
+    "Syntax Highlighting": "Sözdizimi Vurgulama"
+  },
+  "Syntax highlighting and its colors": {
+    "Syntax highlighting and its colors": "Sözdizimi vurgulama ve renkleri"
+  },
+  "System": {
+    "System": "Sistem"
+  },
+  "System theme unavailable, using dark": {
+    "System theme unavailable, using dark": "Sistem teması kullanılamıyor, koyu tema kullanılıyor"
+  },
+  "Tab Width": {
+    "Tab Width": "Sekme Genişliği"
+  },
+  "Tabs": {
+    "Tabs": "Sekmeler"
+  },
+  "Tag": {
+    "Tag": "Etiket"
+  },
+  "Tap to play": {
+    "Tap to play": "Oynatmak için dokunun"
+  },
+  "Text": {
+    "Text": "Metin"
+  },
+  "Text Rendering": {
+    "Text Rendering": "Metin İşleme"
+  },
+  "The document has characters this encoding cannot hold.": {
+    "The document has characters this encoding cannot hold.": "Belge bu kodlamanın desteklemediği karakterler içeriyor."
+  },
+  "The editor component's root is not EditorPluginComponent.": {
+    "The editor component's root is not EditorPluginComponent.": "Düzenleyici bileşeninin kökü EditorPluginComponent değil."
+  },
+  "The preview is not available": {
+    "The preview is not available": "Önizleme kullanılamıyor"
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": "%1 belgesindeki kaydedilmemiş değişiklikler kurtarma için saklanamadı. Çıkmak bunları siler."
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": {
+    "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": "%1 belgesindeki kaydedilmemiş değişiklikler kurtarma için saklanamadı. Belgeyi kaydedin veya biraz disk alanı açın."
+  },
+  "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": "%1 belgedeki kaydedilmemiş değişiklikler kurtarma için saklanamadı. Çıkmak bunları siler."
+  },
+  "Theme": {
+    "Theme": "Tema"
+  },
+  "Theme, surfaces and fonts": {
+    "Theme, surfaces and fonts": "Tema, yüzeyler ve yazı tipleri"
+  },
+  "Thickness": {
+    "Thickness": "Kalınlık"
+  },
+  "This document is too large to preview": {
+    "This document is too large to preview": "Bu belge önizleme için çok büyük"
+  },
+  "This file changed on disk.": {
+    "This file changed on disk.": "Bu dosya diskte değişti."
+  },
+  "This file mixes line endings": {
+    "This file mixes line endings": "Bu dosya karışık satır sonları içeriyor"
+  },
+  "This file was deleted from disk.": {
+    "This file was deleted from disk.": "Bu dosya diskten silindi."
+  },
+  "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": {
+    "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": "Bu dosya geçerli bir UTF-8 değildi ve ISO-8859-1 olarak okundu. UTF-8 olarak kaydetmek, şu an gösterilen her aksanlı karakteri yeniden yazar."
+  },
+  "Title Case": {
+    "Title Case": "Başlık Düzeni"
+  },
+  "Toggle overwrite mode": {
+    "Toggle overwrite mode": "Üzerine yazma modunu aç/kapat"
+  },
+  "Toggle word wrap for this document": {
+    "Toggle word wrap for this document": "Bu belge için sözcük kaydırmayı aç/kapat"
+  },
+  "Toolbar": {
+    "Toolbar": "Araç Çubuğu"
+  },
+  "Toolbar Position": {
+    "Toolbar Position": "Araç Çubuğu Konumu"
+  },
+  "Toolbar in Simple Mode": {
+    "Toolbar in Simple Mode": "Basit Modda Araç Çubuğu"
+  },
+  "Tooltip": {
+    "Tooltip": "Araç İpucu"
+  },
+  "Top": {
+    "Top": "Üst"
+  },
+  "Top and Bottom": {
+    "Top and Bottom": "Üst ve Alt"
+  },
+  "Translucency and Blur": {
+    "Translucency and Blur": "Yarı Saydamlık ve Bulanıklık"
+  },
+  "Type": {
+    "Type": "Tür"
+  },
+  "Type at or after the cursor, or at the line's start or end": {
+    "Type at or after the cursor, or at the line's start or end": "İmleçte, imleçten sonra ya da satırın başında veya sonunda yaz"
+  },
+  "Typography": {
+    "Typography": "Tipografi"
+  },
+  "UPPER CASE": {
+    "UPPER CASE": "BÜYÜK HARF"
+  },
+  "UPPERCASE": {
+    "UPPERCASE": "BÜYÜK HARF"
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": "Kompozitör başlık çubukları açıkken kullanılamaz"
+  },
+  "Underline": {
+    "Underline": "Altı Çizili"
+  },
+  "Undo": {
+    "Undo": "Geri Al"
+  },
+  "Unindent": {
+    "Unindent": "Girintiyi Azalt"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Kaydedilmemiş değişiklikler"
+  },
+  "Untitled": {
+    "Untitled": "Başlıksız"
+  },
+  "Untitled %1": {
+    "Untitled %1": "Başlıksız %1"
+  },
+  "Use a color like #3366cc.": {
+    "Use a color like #3366cc.": "#3366cc gibi bir renk girin."
+  },
+  "Use spaces for Tab": {
+    "Use spaces for Tab": "Tab için boşluk kullan"
+  },
+  "Use the Theme Color": {
+    "Use the Theme Color": "Tema Rengini Kullan"
+  },
+  "Using %1 colors": {
+    "Using %1 colors": "%1 renkleri kullanılıyor"
+  },
+  "VISUAL": {
+    "VISUAL": "VISUAL"
+  },
+  "VISUAL LINE": {
+    "VISUAL LINE": "VISUAL LINE"
+  },
+  "Variable": {
+    "Variable": "Değişken"
+  },
+  "Version": {
+    "Version": "Sürüm"
+  },
+  "Version, links and runtime": {
+    "Version, links and runtime": "Sürüm, bağlantılar ve çalışma zamanı"
+  },
+  "Very High": {
+    "Very High": "Çok Yüksek"
+  },
+  "View": {
+    "View": "Görünüm"
+  },
+  "Vim Normal Mode": {
+    "Vim Normal Mode": "Vim Normal Modu"
+  },
+  "Whole word": {
+    "Whole word": "Tam sözcük"
+  },
+  "Window": {
+    "Window": "Pencere"
+  },
+  "Window Layout": {
+    "Window Layout": "Pencere Düzeni"
+  },
+  "Word Wrap": {
+    "Word Wrap": "Sözcük Kaydırma"
+  },
+  "Wrap Lines": {
+    "Wrap Lines": "Satırları Kaydır"
+  },
+  "You do not have permission to change this file.": {
+    "You do not have permission to change this file.": "Bu dosyayı değiştirme izniniz yok."
+  },
+  "You do not have permission to read %1.": {
+    "You do not have permission to read %1.": "%1 dosyasını okuma izniniz yok."
+  },
+  "You do not have permission to save %1.": {
+    "You do not have permission to save %1.": "%1 dosyasını kaydetme izniniz yok."
+  },
+  "Your changes will be lost if you don't save them.": {
+    "Your changes will be lost if you don't save them.": "Kaydetmezseniz değişiklikleriniz kaybolacak."
+  },
+  "Zoom in": {
+    "Zoom in": "Yakınlaştır"
+  },
+  "Zoom out": {
+    "Zoom out": "Uzaklaştır"
+  },
+  "bold text": {
+    "bold text": "kalın metin"
+  },
+  "chat server community": {
+    "chat server community": "sohbet sunucu topluluk"
+  },
+  "code": {
+    "code": "kod"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "daemon servis bağlı çevrimdışı soket"
+  },
+  "daemon path unix": {
+    "daemon path unix": "daemon yol unix"
+  },
+  "daemon protocol": {
+    "daemon protocol": "daemon protokol"
+  },
+  "daemon release build": {
+    "daemon release build": "daemon sürüm derleme"
+  },
+  "documentation help manual": {
+    "documentation help manual": "belgelendirme yardım kılavuz"
+  },
+  "image description": {
+    "image description": "resim açıklaması"
+  },
+  "italic text": {
+    "italic text": "eğik metin"
+  },
+  "link text": {
+    "link text": "bağlantı metni"
+  },
+  "lower case": {
+    "lower case": "küçük harf"
+  },
+  "lowercase": {
+    "lowercase": "küçük harf"
+  },
+  "source code repository issues": {
+    "source code repository issues": "kaynak kodu depo sorunlar"
+  },
+  "struck text": {
+    "struck text": "üstü çizili metin"
+  },
+  "underlined text": {
+    "underlined text": "altı çizili metin"
+  }
+}
