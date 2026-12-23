@@ -1,0 +1,1628 @@
+{
+  "%1 (%2)": {
+    "%1 (%2)": "%1 (%2)"
+  },
+  "%1 (Recovered)": {
+    "%1 (Recovered)": "%1 (hersteld)"
+  },
+  "%1 (U+%2) cannot be written in this encoding.": {
+    "%1 (U+%2) cannot be written in this encoding.": "%1 (U+%2) kan niet in deze codering worden geschreven."
+  },
+  "%1 already exists. Replacing it overwrites its contents.": {
+    "%1 already exists. Replacing it overwrites its contents.": "%1 bestaat al. Bij vervangen wordt de inhoud overschreven."
+  },
+  "%1 characters": {
+    "%1 characters": "%1 tekens"
+  },
+  "%1 characters, %2 lines": {
+    "%1 characters, %2 lines": "%1 tekens, %2 regels"
+  },
+  "%1 chars": {
+    "%1 chars": "%1 tkns"
+  },
+  "%1 documents have unsaved changes from an earlier session.": {
+    "%1 documents have unsaved changes from an earlier session.": "%1 documenten hebben niet-opgeslagen wijzigingen uit een eerdere sessie."
+  },
+  "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": {
+    "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": "%1 documenten hebben niet-opgeslagen wijzigingen. Als je dit venster sluit, blijven ze bewaard als concepten voor Niet-opgeslagen documenten herstellen in het hoofdvenster."
+  },
+  "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": {
+    "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": "%1 documenten zijn als beheerder geopend en hebben geen crashherstel. Bij afsluiten gaan hun niet-opgeslagen wijzigingen verloren."
+  },
+  "%1 goes back to the version on disk. Your unsaved changes are lost.": {
+    "%1 goes back to the version on disk. Your unsaved changes are lost.": "%1 wordt teruggezet naar de versie op schijf. Je niet-opgeslagen wijzigingen gaan verloren."
+  },
+  "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": {
+    "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": "%1 heeft niet-opgeslagen wijzigingen. Als je dit venster sluit, blijven ze bewaard als concept voor Niet-opgeslagen documenten herstellen in het hoofdvenster."
+  },
+  "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": {
+    "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": "%1 is %2 MB. Grote bestanden gebruiken veel geheugen en worden zonder markering geopend."
+  },
+  "%1 is a binary file.": {
+    "%1 is a binary file.": "%1 is een binair bestand."
+  },
+  "%1 is a folder.": {
+    "%1 is a folder.": "%1 is een map."
+  },
+  "%1 is open in another Dux Edit window.": {
+    "%1 is open in another Dux Edit window.": "%1 is geopend in een ander venster van Dux Edit."
+  },
+  "%1 is too large to open.": {
+    "%1 is too large to open.": "%1 is te groot om te openen."
+  },
+  "%1 keys": {
+    "%1 keys": "%1-toetsen"
+  },
+  "%1 no longer exists.": {
+    "%1 no longer exists.": "%1 bestaat niet meer."
+  },
+  "%1 not found, using %2": {
+    "%1 not found, using %2": "%1 niet gevonden, %2 wordt gebruikt"
+  },
+  "%1 of %2 characters": {
+    "%1 of %2 characters": "%1 van %2 tekens"
+  },
+  "%1 was deleted from disk.": {
+    "%1 was deleted from disk.": "%1 is van de schijf verwijderd."
+  },
+  "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": {
+    "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": "%1 is als beheerder geopend en heeft geen crashherstel. Bij afsluiten gaan de niet-opgeslagen wijzigingen verloren."
+  },
+  "%1 words": {
+    "%1 words": "%1 woorden"
+  },
+  "%1/%2": {
+    "%1/%2": "%1/%2"
+  },
+  "%1/%2 chars": {
+    "%1/%2 chars": "%1/%2 tkns"
+  },
+  "%1:%2": {
+    "%1:%2": "%1:%2"
+  },
+  "1 document has unsaved changes from an earlier session.": {
+    "1 document has unsaved changes from an earlier session.": "1 document heeft niet-opgeslagen wijzigingen uit een eerdere sessie."
+  },
+  "1 word": {
+    "1 word": "1 woord"
+  },
+  "50 is the %1 default": {
+    "50 is the %1 default": "50 is de standaardwaarde van %1"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "Over"
+  },
+  "Accessibility": {
+    "Accessibility": "Toegankelijkheid"
+  },
+  "Action bar under the tabs": {
+    "Action bar under the tabs": "Actiebalk onder de tabbladen"
+  },
+  "Add to Dictionary": {
+    "Add to Dictionary": "Toevoegen aan woordenboek"
+  },
+  "Administrator access is not available inside a sandbox.": {
+    "Administrator access is not available inside a sandbox.": "Beheerderstoegang is niet beschikbaar binnen een sandbox."
+  },
+  "Administrator access is not available.": {
+    "Administrator access is not available.": "Beheerderstoegang is niet beschikbaar."
+  },
+  "Administrator access needs pkexec, which is not installed.": {
+    "Administrator access needs pkexec, which is not installed.": "Voor beheerderstoegang is pkexec nodig, maar dat is niet geïnstalleerd."
+  },
+  "Administrator access needs the installed polkit policy.": {
+    "Administrator access needs the installed polkit policy.": "Voor beheerderstoegang moet het polkit-beleid geïnstalleerd zijn."
+  },
+  "Advanced": {
+    "Advanced": "Geavanceerd"
+  },
+  "All preferences and custom colors will be restored to their default values.": {
+    "All preferences and custom colors will be restored to their default values.": "Alle voorkeuren en aangepaste kleuren worden teruggezet naar hun standaardwaarden."
+  },
+  "Always": {
+    "Always": "Altijd"
+  },
+  "Amber": {
+    "Amber": "Amber"
+  },
+  "Animations": {
+    "Animations": "Animaties"
+  },
+  "Animations, springs and ripples": {
+    "Animations, springs and ripples": "Animaties, veer- en rimpeleffecten"
+  },
+  "Appearance": {
+    "Appearance": "Uiterlijk"
+  },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": "Wordt toegepast zodra het venster opnieuw wordt geopend"
+  },
+  "Apply": {
+    "Apply": "Toepassen"
+  },
+  "Attribute": {
+    "Attribute": "Attribuut"
+  },
+  "Auto": {
+    "Auto": "Auto"
+  },
+  "Auto saved": {
+    "Auto saved": "Automatisch opgeslagen"
+  },
+  "Automatic": {
+    "Automatic": "Automatisch"
+  },
+  "Automatic follows Dux Shell fonts": {
+    "Automatic follows Dux Shell fonts": "Automatisch volgt de lettertypen van Dux Shell"
+  },
+  "Automatic wraps prose and Markdown only": {
+    "Automatic wraps prose and Markdown only": "Automatisch breekt alleen regels af in lopende tekst en Markdown"
+  },
+  "Autosave": {
+    "Autosave": "Automatisch opslaan"
+  },
+  "Autosave failed for %1.": {
+    "Autosave failed for %1.": "Automatisch opslaan van %1 is mislukt."
+  },
+  "Autosave, session and closing": {
+    "Autosave, session and closing": "Automatisch opslaan, sessie en sluiten"
+  },
+  "Back": {
+    "Back": "Terug"
+  },
+  "Background Blur": {
+    "Background Blur": "Achtergrondvervaging"
+  },
+  "Balanced": {
+    "Balanced": "Gebalanceerd"
+  },
+  "Blue": {
+    "Blue": "Blauw"
+  },
+  "Bold": {
+    "Bold": "Vet"
+  },
+  "Bottom": {
+    "Bottom": "Onder"
+  },
+  "Browse plugins": {
+    "Browse plugins": "Door plug-ins bladeren"
+  },
+  "Built-in": {
+    "Built-in": "Ingebouwd"
+  },
+  "Bulleted list": {
+    "Bulleted list": "Opsommingslijst"
+  },
+  "Cancel": {
+    "Cancel": "Annuleren"
+  },
+  "Cannot Save in %1": {
+    "Cannot Save in %1": "Kan niet opslaan in %1"
+  },
+  "Cannot load: %1": {
+    "Cannot load: %1": "Kan niet laden: %1"
+  },
+  "Cannot open %1.": {
+    "Cannot open %1.": "Kan %1 niet openen."
+  },
+  "Cannot read %1.": {
+    "Cannot read %1.": "Kan %1 niet lezen."
+  },
+  "Cards": {
+    "Cards": "Kaarten"
+  },
+  "Change Case": {
+    "Change Case": "Hoofdlettergebruik wijzigen"
+  },
+  "Change Color": {
+    "Change Color": "Kleur wijzigen"
+  },
+  "Changes and Errors": {
+    "Changes and Errors": "Wijzigingen en fouten"
+  },
+  "Check Spelling": {
+    "Check Spelling": "Spelling controleren"
+  },
+  "Check String Literals": {
+    "Check String Literals": "Letterlijke tekenreeksen controleren"
+  },
+  "Check quoted strings in code": {
+    "Check quoted strings in code": "Tekenreeksen tussen aanhalingstekens in code controleren"
+  },
+  "Chip": {
+    "Chip": "Chip"
+  },
+  "Classic": {
+    "Classic": "Klassiek"
+  },
+  "Classic uses uniform corners and simpler controls": {
+    "Classic uses uniform corners and simpler controls": "Klassiek gebruikt uniforme hoeken en eenvoudigere bedieningselementen"
+  },
+  "Clear Recent": {
+    "Clear Recent": "Recente bestanden wissen"
+  },
+  "Close": {
+    "Close": "Sluiten"
+  },
+  "Close Others": {
+    "Close Others": "Overige sluiten"
+  },
+  "Close Settings": {
+    "Close Settings": "Instellingen sluiten"
+  },
+  "Close Window": {
+    "Close Window": "Venster sluiten"
+  },
+  "Close Window With Unsaved Changes?": {
+    "Close Window With Unsaved Changes?": "Venster met niet-opgeslagen wijzigingen sluiten?"
+  },
+  "Close tab": {
+    "Close tab": "Tabblad sluiten"
+  },
+  "Close to the Right": {
+    "Close to the Right": "Rechts hiervan sluiten"
+  },
+  "Close window": {
+    "Close window": "Venster sluiten"
+  },
+  "Closing the Window": {
+    "Closing the Window": "Venster sluiten"
+  },
+  "Code": {
+    "Code": "Code"
+  },
+  "Color": {
+    "Color": "Kleur"
+  },
+  "Color Source": {
+    "Color Source": "Kleurbron"
+  },
+  "Color for %1": {
+    "Color for %1": "Kleur voor %1"
+  },
+  "Comfortable": {
+    "Comfortable": "Ruim"
+  },
+  "Comment": {
+    "Comment": "Opmerking"
+  },
+  "Community": {
+    "Community": "Gemeenschap"
+  },
+  "Compact": {
+    "Compact": "Compact"
+  },
+  "Compositor Title Bars": {
+    "Compositor Title Bars": "Titelbalken van compositor"
+  },
+  "Connected": {
+    "Connected": "Verbonden"
+  },
+  "Constant": {
+    "Constant": "Constante"
+  },
+  "Converts on the next save": {
+    "Converts on the next save": "Wordt bij de volgende keer opslaan geconverteerd"
+  },
+  "Copy": {
+    "Copy": "Kopiëren"
+  },
+  "Copy All": {
+    "Copy All": "Alles kopiëren"
+  },
+  "Copy HTML": {
+    "Copy HTML": "HTML kopiëren"
+  },
+  "Copy Path": {
+    "Copy Path": "Pad kopiëren"
+  },
+  "Copy tabs and settings from DMS notepad": {
+    "Copy tabs and settings from DMS notepad": "Tabbladen en instellingen uit DMS-notepad kopiëren"
+  },
+  "Copy the line": {
+    "Copy the line": "De regel kopiëren"
+  },
+  "Copy the whole document": {
+    "Copy the whole document": "Het hele document kopiëren"
+  },
+  "Copy, delete, change or indent the selection": {
+    "Copy, delete, change or indent the selection": "De selectie kopiëren, verwijderen, wijzigen of laten inspringen"
+  },
+  "Coral": {
+    "Coral": "Koraal"
+  },
+  "Core": {
+    "Core": "Kern"
+  },
+  "Corner Rounding": {
+    "Corner Rounding": "Hoekafronding"
+  },
+  "Could not import DMS notes.": {
+    "Could not import DMS notes.": "Kan DMS-notities niet importeren."
+  },
+  "Could not move the window to the scratchpad.": {
+    "Could not move the window to the scratchpad.": "Kan het venster niet naar het kladblok verplaatsen."
+  },
+  "Could not save %1.": {
+    "Could not save %1.": "Kan %1 niet opslaan."
+  },
+  "Could not save %1. Try again.": {
+    "Could not save %1. Try again.": "Kan %1 niet opslaan. Probeer het opnieuw."
+  },
+  "Count Words": {
+    "Count Words": "Woorden tellen"
+  },
+  "Curves": {
+    "Curves": "Krommen"
+  },
+  "Custom Colors": {
+    "Custom Colors": "Aangepaste kleuren"
+  },
+  "Cut": {
+    "Cut": "Knippen"
+  },
+  "Cyan": {
+    "Cyan": "Cyaan"
+  },
+  "Cycle the Markdown preview": {
+    "Cycle the Markdown preview": "Markdown-voorbeeld wisselen"
+  },
+  "DMS Notes": {
+    "DMS Notes": "DMS-notities"
+  },
+  "Dark": {
+    "Dark": "Donker"
+  },
+  "Default": {
+    "Default": "Standaard"
+  },
+  "Default view for Markdown files": {
+    "Default view for Markdown files": "Standaardweergave voor Markdown-bestanden"
+  },
+  "Delete Line": {
+    "Delete Line": "Regel verwijderen"
+  },
+  "Delete Lines": {
+    "Delete Lines": "Regels verwijderen"
+  },
+  "Delete line": {
+    "Delete line": "Regel verwijderen"
+  },
+  "Delete the character": {
+    "Delete the character": "Het teken verwijderen"
+  },
+  "Deleted Line": {
+    "Deleted Line": "Verwijderde regel"
+  },
+  "Dense": {
+    "Dense": "Compact"
+  },
+  "Detected: %1": {
+    "Detected: %1": "Gedetecteerd: %1"
+  },
+  "Disabled while Reduce Motion is on": {
+    "Disabled while Reduce Motion is on": "Uitgeschakeld zolang Beweging verminderen aanstaat"
+  },
+  "Discard Changes": {
+    "Discard Changes": "Wijzigingen verwerpen"
+  },
+  "Discard Changes…": {
+    "Discard Changes…": "Wijzigingen verwerpen…"
+  },
+  "Discard Unsaved Changes?": {
+    "Discard Unsaved Changes?": "Niet-opgeslagen wijzigingen verwerpen?"
+  },
+  "Discard and Quit": {
+    "Discard and Quit": "Verwerpen en afsluiten"
+  },
+  "Dismiss": {
+    "Dismiss": "Sluiten"
+  },
+  "Distance Field": {
+    "Distance Field": "Afstandsveld"
+  },
+  "Docs": {
+    "Docs": "Documentatie"
+  },
+  "Don't Save": {
+    "Don't Save": "Niet opslaan"
+  },
+  "Duplicate": {
+    "Duplicate": "Dupliceren"
+  },
+  "Duplicate Line": {
+    "Duplicate Line": "Regel dupliceren"
+  },
+  "Duplicate line": {
+    "Duplicate line": "Regel dupliceren"
+  },
+  "Duration": {
+    "Duration": "Duur"
+  },
+  "Dux Edit could not complete the request.": {
+    "Dux Edit could not complete the request.": "Dux Edit kon het verzoek niet voltooien."
+  },
+  "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": {
+    "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": "Dux Edit heeft %1 notities uit het DMS-kladblok gevonden. Bij het importeren worden ze gekopieerd; DMS behoudt de eigen notities."
+  },
+  "Dux Edit lost the connection to its core.": {
+    "Dux Edit lost the connection to its core.": "Dux Edit heeft de verbinding met de kern verloren."
+  },
+  "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": {
+    "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": "Dux Edit heeft de verbinding met de kern verloren. Kopieer je niet-opgeslagen werk naar een andere plek voordat je afsluit."
+  },
+  "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": {
+    "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": "Dux Edit heeft de verbinding met de kern verloren. Er kan niets worden opgeslagen: kopieer je niet-opgeslagen werk naar een andere plek en herstart daarna de app."
+  },
+  "Edit": {
+    "Edit": "Bewerken"
+  },
+  "Edit Anyway": {
+    "Edit Anyway": "Toch bewerken"
+  },
+  "Editor": {
+    "Editor": "Editor"
+  },
+  "Editor Settings": {
+    "Editor Settings": "Editorinstellingen"
+  },
+  "Emphasis": {
+    "Emphasis": "Nadruk"
+  },
+  "Encoding": {
+    "Encoding": "Codering"
+  },
+  "Error": {
+    "Error": "Fout"
+  },
+  "Escape Sequence": {
+    "Escape Sequence": "Escapereeks"
+  },
+  "Every shortcut, searchable": {
+    "Every shortcut, searchable": "Alle sneltoetsen, doorzoekbaar"
+  },
+  "Expressive": {
+    "Expressive": "Expressief"
+  },
+  "Fade scrollable list edges": {
+    "Fade scrollable list edges": "Randen van schuifbare lijsten vervagen"
+  },
+  "Fallback for Auto": {
+    "Fallback for Auto": "Terugvaloptie voor Automatisch"
+  },
+  "Files": {
+    "Files": "Bestanden"
+  },
+  "Find": {
+    "Find": "Zoeken"
+  },
+  "Find and Navigate": {
+    "Find and Navigate": "Zoeken en navigeren"
+  },
+  "Find button on the floating formatting toolbar": {
+    "Find button on the floating formatting toolbar": "Zoekknop op de zwevende opmaakwerkbalk"
+  },
+  "Find next": {
+    "Find next": "Volgende zoeken"
+  },
+  "Find previous": {
+    "Find previous": "Vorige zoeken"
+  },
+  "First or last line, or the line numbered before it": {
+    "First or last line, or the line numbered before it": "Eerste of laatste regel, of de regel met het ervoor getypte nummer"
+  },
+  "Float Formatting Toolbar": {
+    "Float Formatting Toolbar": "Opmaakwerkbalk laten zweven"
+  },
+  "Focus Ring": {
+    "Focus Ring": "Focusring"
+  },
+  "Follow %1 colors when available": {
+    "Follow %1 colors when available": "Kleuren van %1 volgen indien beschikbaar"
+  },
+  "Follow System": {
+    "Follow System": "Systeem volgen"
+  },
+  "Follows the theme until customized": {
+    "Follows the theme until customized": "Volgt het thema tot je dit aanpast"
+  },
+  "Font": {
+    "Font": "Lettertype"
+  },
+  "Font Family": {
+    "Font Family": "Lettertypefamilie"
+  },
+  "Font Scale": {
+    "Font Scale": "Letterschaal"
+  },
+  "Font Size": {
+    "Font Size": "Lettergrootte"
+  },
+  "Font Weight": {
+    "Font Weight": "Letterdikte"
+  },
+  "Font, wrapping and Markdown": {
+    "Font, wrapping and Markdown": "Lettertype, regelafbreking en Markdown"
+  },
+  "Foreground Layers": {
+    "Foreground Layers": "Voorgrondlagen"
+  },
+  "Formatting Toolbar": {
+    "Formatting Toolbar": "Opmaakwerkbalk"
+  },
+  "Formatting Toolbar in Simple Mode": {
+    "Formatting Toolbar in Simple Mode": "Opmaakwerkbalk in eenvoudige modus"
+  },
+  "Formatting buttons for Markdown and drafts": {
+    "Formatting buttons for Markdown and drafts": "Opmaakknoppen voor Markdown en concepten"
+  },
+  "Full Screen": {
+    "Full Screen": "Volledig scherm"
+  },
+  "Full screen": {
+    "Full screen": "Volledig scherm"
+  },
+  "Function": {
+    "Function": "Functie"
+  },
+  "General": {
+    "General": "Algemeen"
+  },
+  "Go": {
+    "Go": "Ga"
+  },
+  "Go to Line": {
+    "Go to Line": "Ga naar regel"
+  },
+  "Go to Line…": {
+    "Go to Line…": "Ga naar regel…"
+  },
+  "Go to line": {
+    "Go to line": "Ga naar regel"
+  },
+  "Go to tab 1 to 8": {
+    "Go to tab 1 to 8": "Ga naar tabblad 1 t/m 8"
+  },
+  "Go to the first character of the line, then its start": {
+    "Go to the first character of the line, then its start": "Ga naar het eerste teken van de regel, daarna naar het begin ervan"
+  },
+  "Go to the last tab": {
+    "Go to the last tab": "Ga naar het laatste tabblad"
+  },
+  "Green": {
+    "Green": "Groen"
+  },
+  "HTML copied": {
+    "HTML copied": "HTML gekopieerd"
+  },
+  "Handle": {
+    "Handle": "Greep"
+  },
+  "Heading": {
+    "Heading": "Kop"
+  },
+  "Hidden": {
+    "Hidden": "Verborgen"
+  },
+  "Hide": {
+    "Hide": "Verbergen"
+  },
+  "Hide Formatting Tools": {
+    "Hide Formatting Tools": "Opmaakhulpmiddelen verbergen"
+  },
+  "High": {
+    "High": "Hoog"
+  },
+  "Highlight Anyway": {
+    "Highlight Anyway": "Toch markeren"
+  },
+  "Highlight Current Line": {
+    "Highlight Current Line": "Huidige regel markeren"
+  },
+  "Highlighting": {
+    "Highlighting": "Markering"
+  },
+  "Highlighting off for large files": {
+    "Highlighting off for large files": "Markering uit voor grote bestanden"
+  },
+  "Host": {
+    "Host": "Host"
+  },
+  "INSERT": {
+    "INSERT": "INVOEGEN"
+  },
+  "Ignore": {
+    "Ignore": "Negeren"
+  },
+  "Image": {
+    "Image": "Afbeelding"
+  },
+  "Import": {
+    "Import": "Importeren"
+  },
+  "Import DMS Notes?": {
+    "Import DMS Notes?": "DMS-notities importeren?"
+  },
+  "Imported %1 DMS notes.": {
+    "Imported %1 DMS notes.": "%1 DMS-notities geïmporteerd."
+  },
+  "In Toolbar": {
+    "In Toolbar": "In werkbalk"
+  },
+  "Indent": {
+    "Indent": "Inspringen"
+  },
+  "Indent or unindent the line": {
+    "Indent or unindent the line": "De regel laten inspringen of inspringing verkleinen"
+  },
+  "Inline": {
+    "Inline": "In venster"
+  },
+  "Inline Code": {
+    "Inline Code": "Inline-code"
+  },
+  "Insert Image": {
+    "Insert Image": "Afbeelding invoegen"
+  },
+  "Insert Spaces": {
+    "Insert Spaces": "Spaties invoegen"
+  },
+  "Insert a link": {
+    "Insert a link": "Een koppeling invoegen"
+  },
+  "Inserted Line": {
+    "Inserted Line": "Ingevoegde regel"
+  },
+  "Install hunspell to check spelling": {
+    "Install hunspell to check spelling": "Installeer hunspell om de spelling te controleren"
+  },
+  "Installed plugins and settings": {
+    "Installed plugins and settings": "Geïnstalleerde plug-ins en instellingen"
+  },
+  "Integrated": {
+    "Integrated": "Geïntegreerd"
+  },
+  "Interface": {
+    "Interface": "Interface"
+  },
+  "Interface Density": {
+    "Interface Density": "Interfacedichtheid"
+  },
+  "Interface Font": {
+    "Interface Font": "Interfacelettertype"
+  },
+  "Interface Style": {
+    "Interface Style": "Interfacestijl"
+  },
+  "Interface text only": {
+    "Interface text only": "Alleen interfacetekst"
+  },
+  "Invalid regular expression": {
+    "Invalid regular expression": "Ongeldige reguliere expressie"
+  },
+  "Italic": {
+    "Italic": "Cursief"
+  },
+  "Join Lines": {
+    "Join Lines": "Regels samenvoegen"
+  },
+  "Join lines": {
+    "Join lines": "Regels samenvoegen"
+  },
+  "Keep Running in Background": {
+    "Keep Running in Background": "Op achtergrond actief houden"
+  },
+  "Keep panels solid over a translucent window": {
+    "Keep panels solid over a translucent window": "Panelen ondoorzichtig houden op een doorschijnend venster"
+  },
+  "Keyboard": {
+    "Keyboard": "Toetsenbord"
+  },
+  "Keyboard Shortcuts": {
+    "Keyboard Shortcuts": "Sneltoetsen"
+  },
+  "Keyword": {
+    "Keyword": "Sleutelwoord"
+  },
+  "Language": {
+    "Language": "Taal"
+  },
+  "Language Mode": {
+    "Language Mode": "Taalmodus"
+  },
+  "Language and what gets checked": {
+    "Language and what gets checked": "Taal en wat er wordt gecontroleerd"
+  },
+  "Layer Opacity": {
+    "Layer Opacity": "Laagdekking"
+  },
+  "Left": {
+    "Left": "Links"
+  },
+  "Library": {
+    "Library": "Bibliotheek"
+  },
+  "Light": {
+    "Light": "Licht"
+  },
+  "Line Endings": {
+    "Line Endings": "Regeleinden"
+  },
+  "Line Numbers": {
+    "Line Numbers": "Regelnummers"
+  },
+  "Line or line:column": {
+    "Line or line:column": "Regel of regel:kolom"
+  },
+  "Lines": {
+    "Lines": "Regels"
+  },
+  "Lines and Case": {
+    "Lines and Case": "Regels en hoofdlettergebruik"
+  },
+  "Link": {
+    "Link": "Koppeling"
+  },
+  "Ln %1, Col %2": {
+    "Ln %1, Col %2": "Rg %1, Kol %2"
+  },
+  "Location": {
+    "Location": "Locatie"
+  },
+  "Long": {
+    "Long": "Lang"
+  },
+  "Longer": {
+    "Longer": "Langer"
+  },
+  "Looking up suggestions…": {
+    "Looking up suggestions…": "Suggesties opzoeken…"
+  },
+  "Low": {
+    "Low": "Laag"
+  },
+  "MIT License": {
+    "MIT License": "MIT-licentie"
+  },
+  "Markdown": {
+    "Markdown": "Markdown"
+  },
+  "Markdown Formatting": {
+    "Markdown Formatting": "Markdown-opmaak"
+  },
+  "Markdown Preview": {
+    "Markdown Preview": "Markdown-voorbeeld"
+  },
+  "Markdown View": {
+    "Markdown View": "Markdown-weergave"
+  },
+  "Markup": {
+    "Markup": "Opmaak"
+  },
+  "Match case": {
+    "Match case": "Hoofdlettergevoelig"
+  },
+  "Medium": {
+    "Medium": "Gemiddeld"
+  },
+  "Menu": {
+    "Menu": "Menu"
+  },
+  "Method": {
+    "Method": "Methode"
+  },
+  "Minimap": {
+    "Minimap": "Minikaart"
+  },
+  "Minimize": {
+    "Minimize": "Minimaliseren"
+  },
+  "Mixed": {
+    "Mixed": "Gemengd"
+  },
+  "Mode": {
+    "Mode": "Modus"
+  },
+  "Monochrome": {
+    "Monochrome": "Monochroom"
+  },
+  "Monospace Font": {
+    "Monospace Font": "Lettertype met vaste breedte"
+  },
+  "More Tools": {
+    "More Tools": "Meer gereedschappen"
+  },
+  "More options": {
+    "More options": "Meer opties"
+  },
+  "Motion": {
+    "Motion": "Beweging"
+  },
+  "Motion, density and focus": {
+    "Motion, density and focus": "Beweging, dichtheid en focus"
+  },
+  "Move Down": {
+    "Move Down": "Omlaag verplaatsen"
+  },
+  "Move Lines Down": {
+    "Move Lines Down": "Regels omlaag verplaatsen"
+  },
+  "Move Lines Up": {
+    "Move Lines Up": "Regels omhoog verplaatsen"
+  },
+  "Move Up": {
+    "Move Up": "Omhoog verplaatsen"
+  },
+  "Move left, down, up or right": {
+    "Move left, down, up or right": "Naar links, omlaag, omhoog of naar rechts gaan"
+  },
+  "Move lines down": {
+    "Move lines down": "Regels omlaag verplaatsen"
+  },
+  "Move lines up": {
+    "Move lines up": "Regels omhoog verplaatsen"
+  },
+  "Move tab left": {
+    "Move tab left": "Tabblad naar links verplaatsen"
+  },
+  "Move tab right": {
+    "Move tab right": "Tabblad naar rechts verplaatsen"
+  },
+  "NORMAL": {
+    "NORMAL": "NORMAAL"
+  },
+  "Native": {
+    "Native": "Systeemeigen"
+  },
+  "Nested chip": {
+    "Nested chip": "Geneste chip"
+  },
+  "Never": {
+    "Never": "Nooit"
+  },
+  "New Window": {
+    "New Window": "Nieuw venster"
+  },
+  "New document": {
+    "New document": "Nieuw document"
+  },
+  "New window": {
+    "New window": "Nieuw venster"
+  },
+  "Next match": {
+    "Next match": "Volgende overeenkomst"
+  },
+  "Next tab": {
+    "Next tab": "Volgend tabblad"
+  },
+  "Next word, previous word or end of the word": {
+    "Next word, previous word or end of the word": "Volgend woord, vorig woord of einde van het woord"
+  },
+  "No DMS notes found.": {
+    "No DMS notes found.": "Geen DMS-notities gevonden."
+  },
+  "No dictionary for this language": {
+    "No dictionary for this language": "Geen woordenboek voor deze taal"
+  },
+  "No file chooser is available. Install a desktop portal.": {
+    "No file chooser is available. Install a desktop portal.": "Er is geen bestandskiezer beschikbaar. Installeer een desktopportaal."
+  },
+  "No matches": {
+    "No matches": "Geen overeenkomsten"
+  },
+  "No other unsaved documents were found.": {
+    "No other unsaved documents were found.": "Er zijn geen andere niet-opgeslagen documenten gevonden."
+  },
+  "No plugins found. Install plugins in %1.": {
+    "No plugins found. Install plugins in %1.": "Geen plug-ins gevonden. Installeer plug-ins in %1."
+  },
+  "No shortcuts match.": {
+    "No shortcuts match.": "Geen overeenkomende sneltoetsen."
+  },
+  "No suggestions": {
+    "No suggestions": "Geen suggesties"
+  },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": "Geen titelgebied, sluiten met Ctrl+Q"
+  },
+  "Normal": {
+    "Normal": "Normaal"
+  },
+  "Not Now": {
+    "Not Now": "Niet nu"
+  },
+  "Not Writable": {
+    "Not Writable": "Niet schrijfbaar"
+  },
+  "Not supported by your compositor": {
+    "Not supported by your compositor": "Niet ondersteund door je compositor"
+  },
+  "Number": {
+    "Number": "Getal"
+  },
+  "Numbered list": {
+    "Numbered list": "Genummerde lijst"
+  },
+  "OK": {
+    "OK": "Oké"
+  },
+  "OVR": {
+    "OVR": "OVR"
+  },
+  "Off": {
+    "Off": "Uit"
+  },
+  "Offline": {
+    "Offline": "Offline"
+  },
+  "Opacity": {
+    "Opacity": "Dekking"
+  },
+  "Open": {
+    "Open": "Openen"
+  },
+  "Open Large File?": {
+    "Open Large File?": "Groot bestand openen?"
+  },
+  "Open Recent": {
+    "Open Recent": "Recent openen"
+  },
+  "Open as Administrator": {
+    "Open as Administrator": "Openen als beheerder"
+  },
+  "Open files": {
+    "Open files": "Bestanden openen"
+  },
+  "Open settings in": {
+    "Open settings in": "Instellingen openen in"
+  },
+  "Opened as administrator. This document has no crash recovery.": {
+    "Opened as administrator. This document has no crash recovery.": "Geopend als beheerder. Dit document heeft geen crashherstel."
+  },
+  "Open…": {
+    "Open…": "Openen…"
+  },
+  "Operator": {
+    "Operator": "Operator"
+  },
+  "Orange": {
+    "Orange": "Oranje"
+  },
+  "Outline": {
+    "Outline": "Omlijning"
+  },
+  "Outline the keyboard-focused control": {
+    "Outline the keyboard-focused control": "Het besturingselement met toetsenbordfocus omlijnen"
+  },
+  "Overwrite": {
+    "Overwrite": "Overschrijven"
+  },
+  "Overwrite File?": {
+    "Overwrite File?": "Bestand overschrijven?"
+  },
+  "Overwrite…": {
+    "Overwrite…": "Overschrijven…"
+  },
+  "Paste": {
+    "Paste": "Plakken"
+  },
+  "Paste after or before the cursor": {
+    "Paste after or before the cursor": "Na of voor de cursor plakken"
+  },
+  "Path copied": {
+    "Path copied": "Pad gekopieerd"
+  },
+  "Permission Denied": {
+    "Permission Denied": "Toegang geweigerd"
+  },
+  "Pink": {
+    "Pink": "Roze"
+  },
+  "Playful": {
+    "Playful": "Speels"
+  },
+  "Plugins": {
+    "Plugins": "Plug-ins"
+  },
+  "Plugins run with your permissions. Only enable ones you trust.": {
+    "Plugins run with your permissions. Only enable ones you trust.": "Plug-ins werken met jouw rechten. Schakel alleen plug-ins in die je vertrouwt."
+  },
+  "Preprocessor": {
+    "Preprocessor": "Preprocessor"
+  },
+  "Preset": {
+    "Preset": "Voorinstelling"
+  },
+  "Preview": {
+    "Preview": "Voorbeeld"
+  },
+  "Preview Only": {
+    "Preview Only": "Alleen voorbeeld"
+  },
+  "Previous match": {
+    "Previous match": "Vorige overeenkomst"
+  },
+  "Previous tab": {
+    "Previous tab": "Vorig tabblad"
+  },
+  "Primary": {
+    "Primary": "Primair"
+  },
+  "Properties": {
+    "Properties": "Eigenschappen"
+  },
+  "Punctuation": {
+    "Punctuation": "Interpunctie"
+  },
+  "Purple": {
+    "Purple": "Paars"
+  },
+  "Quality": {
+    "Quality": "Kwaliteit"
+  },
+  "Quit": {
+    "Quit": "Afsluiten"
+  },
+  "Quote": {
+    "Quote": "Citaat"
+  },
+  "Read-Only": {
+    "Read-Only": "Alleen-lezen"
+  },
+  "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": {
+    "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": "Alleen-lezen: de codering van dit bestand kan sommige bytes niet terugschrijven. Sla het op als UTF-8 om het te bewerken."
+  },
+  "Recent Files": {
+    "Recent Files": "Recente bestanden"
+  },
+  "Recover Unsaved Documents…": {
+    "Recover Unsaved Documents…": "Niet-opgeslagen documenten herstellen…"
+  },
+  "Recreate": {
+    "Recreate": "Opnieuw aanmaken"
+  },
+  "Red": {
+    "Red": "Rood"
+  },
+  "Redo": {
+    "Redo": "Opnieuw"
+  },
+  "Reduce Motion": {
+    "Reduce Motion": "Beweging verminderen"
+  },
+  "Regular Expression": {
+    "Regular Expression": "Reguliere expressie"
+  },
+  "Regular expression": {
+    "Regular expression": "Reguliere expressie"
+  },
+  "Reload": {
+    "Reload": "Herladen"
+  },
+  "Rename": {
+    "Rename": "Hernoemen"
+  },
+  "Rename Document": {
+    "Rename Document": "Document hernoemen"
+  },
+  "Rename…": {
+    "Rename…": "Hernoemen…"
+  },
+  "Reopen": {
+    "Reopen": "Heropenen"
+  },
+  "Reopen Closed Tab": {
+    "Reopen Closed Tab": "Gesloten tabblad heropenen"
+  },
+  "Reopen With…": {
+    "Reopen With…": "Heropenen met…"
+  },
+  "Reopen closed tab": {
+    "Reopen closed tab": "Gesloten tabblad heropenen"
+  },
+  "Reopen tabs on start; unsaved work is always kept": {
+    "Reopen tabs on start; unsaved work is always kept": "Tabbladen heropenen bij het starten; niet-opgeslagen werk blijft altijd bewaard"
+  },
+  "Reopen with Encoding": {
+    "Reopen with Encoding": "Heropenen met codering"
+  },
+  "Reopening %1 with another encoding discards your unsaved changes.": {
+    "Reopening %1 with another encoding discards your unsaved changes.": "Als je %1 heropent met een andere codering, gaan je niet-opgeslagen wijzigingen verloren."
+  },
+  "Repeat the next motion or command": {
+    "Repeat the next motion or command": "De volgende beweging of opdracht herhalen"
+  },
+  "Replace": {
+    "Replace": "Vervangen"
+  },
+  "Replace All": {
+    "Replace All": "Alles vervangen"
+  },
+  "Replace File?": {
+    "Replace File?": "Bestand vervangen?"
+  },
+  "Replace with": {
+    "Replace with": "Vervangen door"
+  },
+  "Replaced %1 matches": {
+    "Replaced %1 matches": "%1 overeenkomsten vervangen"
+  },
+  "Requires opacity below 100%": {
+    "Requires opacity below 100%": "Vereist een dekking lager dan 100%"
+  },
+  "Rescan": {
+    "Rescan": "Opnieuw scannen"
+  },
+  "Reset": {
+    "Reset": "Herstellen"
+  },
+  "Reset All": {
+    "Reset All": "Alles herstellen"
+  },
+  "Reset All Settings": {
+    "Reset All Settings": "Alle instellingen herstellen"
+  },
+  "Reset All Settings?": {
+    "Reset All Settings?": "Alle instellingen herstellen?"
+  },
+  "Reset zoom": {
+    "Reset zoom": "Zoomniveau herstellen"
+  },
+  "Reset…": {
+    "Reset…": "Herstellen…"
+  },
+  "Restore": {
+    "Restore": "Terugzetten"
+  },
+  "Restore Session": {
+    "Restore Session": "Sessie herstellen"
+  },
+  "Restore Unsaved Documents?": {
+    "Restore Unsaved Documents?": "Niet-opgeslagen documenten terugzetten?"
+  },
+  "Revision": {
+    "Revision": "Revisie"
+  },
+  "Right": {
+    "Right": "Rechts"
+  },
+  "Ripple Effects": {
+    "Ripple Effects": "Rimpeleffecten"
+  },
+  "Runtime": {
+    "Runtime": "Runtime"
+  },
+  "Save": {
+    "Save": "Opslaan"
+  },
+  "Save 2s after edits": {
+    "Save 2s after edits": "2 s na bewerkingen opslaan"
+  },
+  "Save As": {
+    "Save As": "Opslaan als"
+  },
+  "Save As…": {
+    "Save As…": "Opslaan als…"
+  },
+  "Save Changes to %1?": {
+    "Save Changes to %1?": "Wijzigingen in %1 opslaan?"
+  },
+  "Save With…": {
+    "Save With…": "Opslaan met…"
+  },
+  "Save as": {
+    "Save as": "Opslaan als"
+  },
+  "Save as Administrator": {
+    "Save as Administrator": "Opslaan als beheerder"
+  },
+  "Save as UTF-8": {
+    "Save as UTF-8": "Opslaan als UTF-8"
+  },
+  "Save as UTF-8…": {
+    "Save as UTF-8…": "Opslaan als UTF-8…"
+  },
+  "Save with Encoding": {
+    "Save with Encoding": "Opslaan met codering"
+  },
+  "Saved": {
+    "Saved": "Opgeslagen"
+  },
+  "Saving your copy of %1 will overwrite the changes made on disk.": {
+    "Saving your copy of %1 will overwrite the changes made on disk.": "Als je jouw kopie van %1 opslaat, worden de wijzigingen op de schijf overschreven."
+  },
+  "Saving…": {
+    "Saving…": "Opslaan…"
+  },
+  "Scratchpad": {
+    "Scratchpad": "Kladblok"
+  },
+  "Scroll Shadows": {
+    "Scroll Shadows": "Schuifschaduwen"
+  },
+  "Scrollbars": {
+    "Scrollbars": "Schuifbalken"
+  },
+  "Scrolling": {
+    "Scrolling": "Schuiven"
+  },
+  "Search Button": {
+    "Search Button": "Zoekknop"
+  },
+  "Search shortcuts": {
+    "Search shortcuts": "Sneltoetsen zoeken"
+  },
+  "Secondary": {
+    "Secondary": "Secundair"
+  },
+  "Select All": {
+    "Select All": "Alles selecteren"
+  },
+  "Select Line": {
+    "Select Line": "Regel selecteren"
+  },
+  "Select from the cursor; motions extend the selection": {
+    "Select from the cursor; motions extend the selection": "Selecteren vanaf de cursor; bewegingen breiden de selectie uit"
+  },
+  "Select line": {
+    "Select line": "Regel selecteren"
+  },
+  "Separate window": {
+    "Separate window": "Apart venster"
+  },
+  "Settings": {
+    "Settings": "Instellingen"
+  },
+  "Short": {
+    "Short": "Kort"
+  },
+  "Shorter": {
+    "Shorter": "Korter"
+  },
+  "Show Formatting Tools": {
+    "Show Formatting Tools": "Opmaakgereedschap tonen"
+  },
+  "Show On/Off Indicators": {
+    "Show On/Off Indicators": "Aan/uit-indicatoren tonen"
+  },
+  "Show Why": {
+    "Show Why": "Reden tonen"
+  },
+  "Show check and X icons on toggles": {
+    "Show check and X icons on toggles": "Vinkjes en kruisjes op schakelaars tonen"
+  },
+  "Show or hide the formatting toolbar": {
+    "Show or hide the formatting toolbar": "Opmaakwerkbalk tonen of verbergen"
+  },
+  "Show or hide the toolbar": {
+    "Show or hide the toolbar": "Werkbalk tonen of verbergen"
+  },
+  "Side by Side": {
+    "Side by Side": "Naast elkaar"
+  },
+  "Simple": {
+    "Simple": "Eenvoudig"
+  },
+  "Simple Mode": {
+    "Simple Mode": "Eenvoudige modus"
+  },
+  "Simple hides status details and single tabs": {
+    "Simple hides status details and single tabs": "Eenvoudig verbergt statusdetails en enkele tabbladen"
+  },
+  "Smooth": {
+    "Smooth": "Vloeiend"
+  },
+  "Socket": {
+    "Socket": "Socket"
+  },
+  "Sort Lines": {
+    "Sort Lines": "Regels sorteren"
+  },
+  "Spacious": {
+    "Spacious": "Ruim"
+  },
+  "Spellcheck": {
+    "Spellcheck": "Spellingcontrole"
+  },
+  "Spellcheck Language": {
+    "Spellcheck Language": "Taal voor spellingcontrole"
+  },
+  "Spring": {
+    "Spring": "Vering"
+  },
+  "Start a new line below or above and type": {
+    "Start a new line below or above and type": "Een nieuwe regel eronder of erboven beginnen en typen"
+  },
+  "Start typing…": {
+    "Start typing…": "Begin met typen…"
+  },
+  "Start, first character or end of the line": {
+    "Start, first character or end of the line": "Begin, eerste teken of einde van de regel"
+  },
+  "Status": {
+    "Status": "Status"
+  },
+  "Stop typing and switch to normal mode": {
+    "Stop typing and switch to normal mode": "Stoppen met typen en naar de normale modus gaan"
+  },
+  "Strikethrough": {
+    "Strikethrough": "Doorhalen"
+  },
+  "String": {
+    "String": "Tekenreeks"
+  },
+  "Strong Emphasis": {
+    "Strong Emphasis": "Sterke nadruk"
+  },
+  "Style": {
+    "Style": "Stijl"
+  },
+  "Style, corners, window and blur": {
+    "Style, corners, window and blur": "Stijl, hoeken, venster en vervaging"
+  },
+  "Support %1": {
+    "Support %1": "%1 steunen"
+  },
+  "Surfaces": {
+    "Surfaces": "Oppervlakken"
+  },
+  "Syntax Highlighting": {
+    "Syntax Highlighting": "Syntaxiskleuring"
+  },
+  "Syntax highlighting and its colors": {
+    "Syntax highlighting and its colors": "Syntaxiskleuring en de bijbehorende kleuren"
+  },
+  "System": {
+    "System": "Systeem"
+  },
+  "System theme unavailable, using dark": {
+    "System theme unavailable, using dark": "Systeemthema niet beschikbaar, donker wordt gebruikt"
+  },
+  "Tab Width": {
+    "Tab Width": "Tabbreedte"
+  },
+  "Tabs": {
+    "Tabs": "Tabbladen"
+  },
+  "Tag": {
+    "Tag": "Tag"
+  },
+  "Tap to play": {
+    "Tap to play": "Tik om af te spelen"
+  },
+  "Text": {
+    "Text": "Tekst"
+  },
+  "Text Rendering": {
+    "Text Rendering": "Tekstweergave"
+  },
+  "The document has characters this encoding cannot hold.": {
+    "The document has characters this encoding cannot hold.": "Het document bevat tekens die niet in deze codering kunnen worden opgeslagen."
+  },
+  "The editor component's root is not EditorPluginComponent.": {
+    "The editor component's root is not EditorPluginComponent.": "Het hoofdelement van de editorcomponent is geen EditorPluginComponent."
+  },
+  "The preview is not available": {
+    "The preview is not available": "Het voorbeeld is niet beschikbaar"
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": "De niet-opgeslagen wijzigingen in %1 konden niet worden bewaard voor herstel. Bij afsluiten gaan ze verloren."
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": {
+    "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": "De niet-opgeslagen wijzigingen in %1 konden niet worden bewaard voor herstel. Sla het document op of maak schijfruimte vrij."
+  },
+  "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": "De niet-opgeslagen wijzigingen in %1 documenten konden niet worden bewaard voor herstel. Bij afsluiten gaan ze verloren."
+  },
+  "Theme": {
+    "Theme": "Thema"
+  },
+  "Theme, surfaces and fonts": {
+    "Theme, surfaces and fonts": "Thema, oppervlakken en lettertypen"
+  },
+  "Thickness": {
+    "Thickness": "Dikte"
+  },
+  "This document is too large to preview": {
+    "This document is too large to preview": "Dit document is te groot voor een voorbeeld"
+  },
+  "This file changed on disk.": {
+    "This file changed on disk.": "Dit bestand is gewijzigd op de schijf."
+  },
+  "This file mixes line endings": {
+    "This file mixes line endings": "Dit bestand bevat verschillende regeleinden"
+  },
+  "This file was deleted from disk.": {
+    "This file was deleted from disk.": "Dit bestand is van de schijf verwijderd."
+  },
+  "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": {
+    "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": "Dit bestand was geen geldige UTF-8 en is gelezen als ISO-8859-1. Bij opslaan als UTF-8 wordt elk teken met accent herschreven zoals het nu wordt weergegeven."
+  },
+  "Title Case": {
+    "Title Case": "Elk Woord Met Hoofdletter"
+  },
+  "Toggle overwrite mode": {
+    "Toggle overwrite mode": "Overschrijfmodus in-/uitschakelen"
+  },
+  "Toggle word wrap for this document": {
+    "Toggle word wrap for this document": "Regelterugloop voor dit document in-/uitschakelen"
+  },
+  "Toolbar": {
+    "Toolbar": "Werkbalk"
+  },
+  "Toolbar Position": {
+    "Toolbar Position": "Werkbalkpositie"
+  },
+  "Toolbar in Simple Mode": {
+    "Toolbar in Simple Mode": "Werkbalk in eenvoudige modus"
+  },
+  "Tooltip": {
+    "Tooltip": "Hulpballon"
+  },
+  "Top": {
+    "Top": "Boven"
+  },
+  "Top and Bottom": {
+    "Top and Bottom": "Boven en onder"
+  },
+  "Translucency and Blur": {
+    "Translucency and Blur": "Doorschijnendheid en vervaging"
+  },
+  "Type": {
+    "Type": "Type"
+  },
+  "Type at or after the cursor, or at the line's start or end": {
+    "Type at or after the cursor, or at the line's start or end": "Typen op of na de cursor, of aan het begin of einde van de regel"
+  },
+  "Typography": {
+    "Typography": "Typografie"
+  },
+  "UPPER CASE": {
+    "UPPER CASE": "HOOFDLETTERS"
+  },
+  "UPPERCASE": {
+    "UPPERCASE": "HOOFDLETTERS"
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": "Niet beschikbaar zolang titelbalken van de compositor zijn ingeschakeld"
+  },
+  "Underline": {
+    "Underline": "Onderstrepen"
+  },
+  "Undo": {
+    "Undo": "Ongedaan maken"
+  },
+  "Unindent": {
+    "Unindent": "Inspringing verkleinen"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Niet-opgeslagen wijzigingen"
+  },
+  "Untitled": {
+    "Untitled": "Naamloos"
+  },
+  "Untitled %1": {
+    "Untitled %1": "Naamloos %1"
+  },
+  "Use a color like #3366cc.": {
+    "Use a color like #3366cc.": "Gebruik een kleur zoals #3366cc."
+  },
+  "Use spaces for Tab": {
+    "Use spaces for Tab": "Spaties gebruiken voor Tab"
+  },
+  "Use the Theme Color": {
+    "Use the Theme Color": "Themakleur gebruiken"
+  },
+  "Using %1 colors": {
+    "Using %1 colors": "Kleuren van %1 in gebruik"
+  },
+  "VISUAL": {
+    "VISUAL": "VISUEEL"
+  },
+  "VISUAL LINE": {
+    "VISUAL LINE": "VISUELE REGEL"
+  },
+  "Variable": {
+    "Variable": "Variabele"
+  },
+  "Version": {
+    "Version": "Versie"
+  },
+  "Version, links and runtime": {
+    "Version, links and runtime": "Versie, links en runtime"
+  },
+  "Very High": {
+    "Very High": "Zeer hoog"
+  },
+  "View": {
+    "View": "Weergave"
+  },
+  "Vim Normal Mode": {
+    "Vim Normal Mode": "Vim-normaalmodus"
+  },
+  "Whole word": {
+    "Whole word": "Heel woord"
+  },
+  "Window": {
+    "Window": "Venster"
+  },
+  "Window Layout": {
+    "Window Layout": "Vensterindeling"
+  },
+  "Word Wrap": {
+    "Word Wrap": "Regelterugloop"
+  },
+  "Wrap Lines": {
+    "Wrap Lines": "Regels afbreken"
+  },
+  "You do not have permission to change this file.": {
+    "You do not have permission to change this file.": "Je hebt geen rechten om dit bestand te wijzigen."
+  },
+  "You do not have permission to read %1.": {
+    "You do not have permission to read %1.": "Je hebt geen rechten om %1 te lezen."
+  },
+  "You do not have permission to save %1.": {
+    "You do not have permission to save %1.": "Je hebt geen rechten om %1 op te slaan."
+  },
+  "Your changes will be lost if you don't save them.": {
+    "Your changes will be lost if you don't save them.": "Je wijzigingen gaan verloren als je ze niet opslaat."
+  },
+  "Zoom in": {
+    "Zoom in": "Inzoomen"
+  },
+  "Zoom out": {
+    "Zoom out": "Uitzoomen"
+  },
+  "bold text": {
+    "bold text": "vette tekst"
+  },
+  "chat server community": {
+    "chat server community": "chat server community gemeenschap chatten discord"
+  },
+  "code": {
+    "code": "code"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "daemon verbonden offline socket verbinding achtergronddienst"
+  },
+  "daemon path unix": {
+    "daemon path unix": "daemon pad unix locatie socket achtergronddienst"
+  },
+  "daemon protocol": {
+    "daemon protocol": "daemon protocol achtergronddienst"
+  },
+  "daemon release build": {
+    "daemon release build": "daemon release build versie uitgave achtergronddienst"
+  },
+  "documentation help manual": {
+    "documentation help manual": "documentatie hulp help handleiding"
+  },
+  "image description": {
+    "image description": "beschrijving van afbeelding"
+  },
+  "italic text": {
+    "italic text": "cursieve tekst"
+  },
+  "link text": {
+    "link text": "linktekst"
+  },
+  "lower case": {
+    "lower case": "kleine letters"
+  },
+  "lowercase": {
+    "lowercase": "kleine letters"
+  },
+  "source code repository issues": {
+    "source code repository issues": "broncode code repository issues problemen bugs"
+  },
+  "struck text": {
+    "struck text": "doorgehaalde tekst"
+  },
+  "underlined text": {
+    "underlined text": "onderstreepte tekst"
+  }
+}
