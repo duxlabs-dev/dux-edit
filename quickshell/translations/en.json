@@ -104,7 +104,7 @@
   {
     "term": "%1 keys",
     "context": "%1 keys",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:193, Modules/Settings/VimKeysToggle.qml:7",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:174, Modules/Settings/VimKeysToggle.qml:7",
     "comment": "toggle label for vim style navigation, %1 is Vim"
   },
   {
@@ -116,7 +116,7 @@
   {
     "term": "%1 not found, using %2",
     "context": "%1 not found, using %2",
-    "reference": "Modules/SettingsView.qml:613",
+    "reference": "Modules/SettingsView.qml:568",
     "comment": "auto color source status, %1 is Dux Shell, %2 is a preset name"
   },
   {
@@ -176,7 +176,7 @@
   {
     "term": "50 is the %1 default",
     "context": "50 is the %1 default",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:746",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:701",
     "comment": "corner rounding description, %1 is Material"
   },
   {
@@ -188,19 +188,19 @@
   {
     "term": "About",
     "context": "About",
-    "reference": "Modules/SettingsView.qml:147",
+    "reference": "Modules/SettingsView.qml:128",
     "comment": "settings sidebar tab label"
   },
   {
     "term": "Accessibility",
     "context": "Accessibility",
-    "reference": "Modules/SettingsView.qml:98",
+    "reference": "Modules/SettingsView.qml:79",
     "comment": "settings category"
   },
   {
     "term": "Action bar under the tabs",
     "context": "Action bar under the tabs",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:788",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:743",
     "comment": "setting description"
   },
   {
@@ -236,7 +236,7 @@
   {
     "term": "Advanced",
     "context": "Advanced",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:738",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:693",
     "comment": "view mode"
   },
   {
@@ -248,37 +248,37 @@
   {
     "term": "Always",
     "context": "Always",
-    "reference": "Modules/SettingsView.qml:1124",
+    "reference": "Modules/SettingsView.qml:1079",
     "comment": "wrap mode"
   },
   {
     "term": "Amber",
     "context": "Amber",
-    "reference": "Modules/SettingsView.qml:313",
+    "reference": "Modules/SettingsView.qml:307",
     "comment": "color palette name"
   },
   {
     "term": "Animations",
     "context": "Animations",
-    "reference": "Modules/SettingsView.qml:856",
+    "reference": "Modules/SettingsView.qml:811",
     "comment": "settings section"
   },
   {
     "term": "Animations, springs and ripples",
     "context": "Animations, springs and ripples",
-    "reference": "Modules/SettingsView.qml:92",
+    "reference": "Modules/SettingsView.qml:73",
     "comment": "settings category description"
   },
   {
     "term": "Appearance",
     "context": "Appearance",
-    "reference": "Modules/SettingsView.qml:77",
+    "reference": "Modules/SettingsView.qml:58",
     "comment": "settings category"
   },
   {
     "term": "Applies once the window is reopened",
     "context": "Applies once the window is reopened",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:780",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:735",
     "comment": "compositor title bars setting description"
   },
   {
@@ -296,7 +296,7 @@
   {
     "term": "Auto",
     "context": "Auto",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:157, Modules/SettingsView.qml:590, Modules/SettingsView.qml:600, Modules/PropertiesSheet.qml:107, Modules/PropertiesSheet.qml:123",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:138, Modules/SettingsView.qml:545, Modules/SettingsView.qml:555, Modules/PropertiesSheet.qml:107, Modules/PropertiesSheet.qml:123",
     "comment": "color source | language picker entry that detects the language | spellcheck language entry that follows the system locale | theme mode"
   },
   {
@@ -308,25 +308,25 @@
   {
     "term": "Automatic",
     "context": "Automatic",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:660, Modules/SettingsView.qml:1124",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:615, Modules/SettingsView.qml:1079",
     "comment": "interface font source | wrap mode"
   },
   {
     "term": "Automatic follows Dux Shell fonts",
     "context": "Automatic follows Dux Shell fonts",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:659",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:614",
     "comment": "setting description"
   },
   {
     "term": "Automatic wraps prose and Markdown only",
     "context": "Automatic wraps prose and Markdown only",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1123",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1078",
     "comment": "setting description"
   },
   {
     "term": "Autosave",
     "context": "Autosave",
-    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1224",
+    "reference": "Modules/SettingsView.qml:158, Modules/SettingsView.qml:1179",
     "comment": "setting name"
   },
   {
@@ -338,31 +338,31 @@
   {
     "term": "Autosave, session and closing",
     "context": "Autosave, session and closing",
-    "reference": "Modules/SettingsView.qml:113",
+    "reference": "Modules/SettingsView.qml:94",
     "comment": "settings category description"
   },
   {
     "term": "Back",
     "context": "Back",
-    "reference": "Modules/SettingsView.qml:391",
+    "reference": "Modules/SettingsView.qml:371",
     "comment": "tooltip on the button leaving a settings page"
   },
   {
     "term": "Background Blur",
     "context": "Background Blur",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:835, Modules/SettingsView.qml:844",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:790, Modules/SettingsView.qml:799",
     "comment": "setting name"
   },
   {
     "term": "Balanced",
     "context": "Balanced",
-    "reference": "Modules/SettingsView.qml:165, Modules/SettingsView.qml:952",
+    "reference": "Modules/SettingsView.qml:146, Modules/SettingsView.qml:907",
     "comment": "spring bounce"
   },
   {
     "term": "Blue",
     "context": "Blue",
-    "reference": "Modules/SettingsView.qml:301",
+    "reference": "Modules/SettingsView.qml:295",
     "comment": "color palette name"
   },
   {
@@ -374,7 +374,7 @@
   {
     "term": "Bottom",
     "context": "Bottom",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1186, Modules/Editor/FormatToolbar.qml:43",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1141, Modules/Editor/FormatToolbar.qml:43",
     "comment": "formatting toolbar placement menu item | formatting toolbar position"
   },
   {
@@ -386,7 +386,7 @@
   {
     "term": "Built-in",
     "context": "Built-in",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:660",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:615",
     "comment": "interface font source"
   },
   {
@@ -428,7 +428,7 @@
   {
     "term": "Cards",
     "context": "Cards",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:329",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:323",
     "comment": "surface role"
   },
   {
@@ -452,37 +452,37 @@
   {
     "term": "Check Spelling",
     "context": "Check Spelling",
-    "reference": "Modules/SettingsView.qml:185, Modules/SettingsView.qml:1282",
+    "reference": "Modules/SettingsView.qml:166, Modules/SettingsView.qml:1237",
     "comment": "setting name"
   },
   {
     "term": "Check String Literals",
     "context": "Check String Literals",
-    "reference": "Modules/SettingsView.qml:185, Modules/SettingsView.qml:1301",
+    "reference": "Modules/SettingsView.qml:166, Modules/SettingsView.qml:1256",
     "comment": "setting name"
   },
   {
     "term": "Check quoted strings in code",
     "context": "Check quoted strings in code",
-    "reference": "Modules/SettingsView.qml:185, Modules/SettingsView.qml:1303",
+    "reference": "Modules/SettingsView.qml:166, Modules/SettingsView.qml:1258",
     "comment": "setting description"
   },
   {
     "term": "Chip",
     "context": "Chip",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:333",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:327",
     "comment": "surface role"
   },
   {
     "term": "Classic",
     "context": "Classic",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:728",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:683",
     "comment": "interface style option"
   },
   {
     "term": "Classic uses uniform corners and simpler controls",
     "context": "Classic uses uniform corners and simpler controls",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:727",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:682",
     "comment": "interface style setting description"
   },
   {
@@ -506,7 +506,7 @@
   {
     "term": "Close Settings",
     "context": "Close Settings",
-    "reference": "Modules/SettingsView.qml:391",
+    "reference": "Modules/SettingsView.qml:371",
     "comment": "tooltip on the button leaving settings"
   },
   {
@@ -542,7 +542,7 @@
   {
     "term": "Closing the Window",
     "context": "Closing the Window",
-    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1240",
+    "reference": "Modules/SettingsView.qml:158, Modules/SettingsView.qml:1195",
     "comment": "setting name"
   },
   {
@@ -554,13 +554,13 @@
   {
     "term": "Color",
     "context": "Color",
-    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1026",
+    "reference": "Modules/SettingsView.qml:150, Modules/SettingsView.qml:981",
     "comment": "focus ring color setting name"
   },
   {
     "term": "Color Source",
     "context": "Color Source",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:597",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:552",
     "comment": "setting name"
   },
   {
@@ -572,7 +572,7 @@
   {
     "term": "Comfortable",
     "context": "Comfortable",
-    "reference": "Modules/SettingsView.qml:986",
+    "reference": "Modules/SettingsView.qml:941",
     "comment": "interface density"
   },
   {
@@ -590,13 +590,13 @@
   {
     "term": "Compact",
     "context": "Compact",
-    "reference": "Modules/SettingsView.qml:986",
+    "reference": "Modules/SettingsView.qml:941",
     "comment": "interface density"
   },
   {
     "term": "Compositor Title Bars",
     "context": "Compositor Title Bars",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:778",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:733",
     "comment": "setting name; on lets the compositor decorate the window instead of the editor"
   },
   {
@@ -644,7 +644,7 @@
   {
     "term": "Copy tabs and settings from DMS notepad",
     "context": "Copy tabs and settings from DMS notepad",
-    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1254",
+    "reference": "Modules/SettingsView.qml:158, Modules/SettingsView.qml:1209",
     "comment": "setting description"
   },
   {
@@ -668,7 +668,7 @@
   {
     "term": "Coral",
     "context": "Coral",
-    "reference": "Modules/SettingsView.qml:315",
+    "reference": "Modules/SettingsView.qml:309",
     "comment": "color palette name"
   },
   {
@@ -680,7 +680,7 @@
   {
     "term": "Corner Rounding",
     "context": "Corner Rounding",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:745",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:700",
     "comment": "setting name"
   },
   {
@@ -716,13 +716,13 @@
   {
     "term": "Curves",
     "context": "Curves",
-    "reference": "Modules/SettingsView.qml:696",
+    "reference": "Modules/SettingsView.qml:651",
     "comment": "text rendering method"
   },
   {
     "term": "Custom Colors",
     "context": "Custom Colors",
-    "reference": "Modules/SettingsView.qml:181, Modules/Settings/HighlightPage.qml:97",
+    "reference": "Modules/SettingsView.qml:162, Modules/Settings/HighlightPage.qml:97",
     "comment": "setting name"
   },
   {
@@ -734,7 +734,7 @@
   {
     "term": "Cyan",
     "context": "Cyan",
-    "reference": "Modules/SettingsView.qml:309",
+    "reference": "Modules/SettingsView.qml:303",
     "comment": "color palette name"
   },
   {
@@ -746,25 +746,25 @@
   {
     "term": "DMS Notes",
     "context": "DMS Notes",
-    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1253",
+    "reference": "Modules/SettingsView.qml:158, Modules/SettingsView.qml:1208",
     "comment": "setting name"
   },
   {
     "term": "Dark",
     "context": "Dark",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:590",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:545",
     "comment": "theme mode"
   },
   {
     "term": "Default",
     "context": "Default",
-    "reference": "Modules/SettingsView.qml:706, Modules/SettingsView.qml:1079",
+    "reference": "Modules/SettingsView.qml:661, Modules/SettingsView.qml:1034",
     "comment": "font family entry that follows the theme | text rendering quality"
   },
   {
     "term": "Default view for Markdown files",
     "context": "Default view for Markdown files",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1160",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1115",
     "comment": "setting description"
   },
   {
@@ -800,7 +800,7 @@
   {
     "term": "Dense",
     "context": "Dense",
-    "reference": "Modules/SettingsView.qml:986",
+    "reference": "Modules/SettingsView.qml:941",
     "comment": "interface density"
   },
   {
@@ -812,7 +812,7 @@
   {
     "term": "Disabled while Reduce Motion is on",
     "context": "Disabled while Reduce Motion is on",
-    "reference": "Modules/SettingsView.qml:860",
+    "reference": "Modules/SettingsView.qml:815",
     "comment": "motion settings note when reduce motion is active"
   },
   {
@@ -848,13 +848,13 @@
   {
     "term": "Distance Field",
     "context": "Distance Field",
-    "reference": "Modules/SettingsView.qml:696",
+    "reference": "Modules/SettingsView.qml:651",
     "comment": "text rendering method"
   },
   {
     "term": "Docs",
     "context": "Docs",
-    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:61",
+    "reference": "Modules/SettingsView.qml:170, Modules/Settings/AboutPage.qml:61",
     "comment": "about page resource button"
   },
   {
@@ -884,7 +884,7 @@
   {
     "term": "Duration",
     "context": "Duration",
-    "reference": "Modules/SettingsView.qml:165, Modules/SettingsView.qml:940",
+    "reference": "Modules/SettingsView.qml:146, Modules/SettingsView.qml:895",
     "comment": "animation duration setting name"
   },
   {
@@ -932,7 +932,7 @@
   {
     "term": "Editor",
     "context": "Editor",
-    "reference": "Modules/MainWindow.qml:368, Modules/SettingsView.qml:105, Modules/Settings/AboutPage.qml:47",
+    "reference": "Modules/MainWindow.qml:368, Modules/SettingsView.qml:86, Modules/Settings/AboutPage.qml:47",
     "comment": "main window title | settings category"
   },
   {
@@ -968,31 +968,31 @@
   {
     "term": "Every shortcut, searchable",
     "context": "Every shortcut, searchable",
-    "reference": "Modules/SettingsView.qml:141",
+    "reference": "Modules/SettingsView.qml:122",
     "comment": "settings category description"
   },
   {
     "term": "Expressive",
     "context": "Expressive",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:728",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:683",
     "comment": "interface style option"
   },
   {
     "term": "Fade scrollable list edges",
     "context": "Fade scrollable list edges",
-    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1049",
+    "reference": "Modules/SettingsView.qml:150, Modules/SettingsView.qml:1004",
     "comment": "setting description"
   },
   {
     "term": "Fallback for Auto",
     "context": "Fallback for Auto",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:619",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:574",
     "comment": "setting description"
   },
   {
     "term": "Files",
     "context": "Files",
-    "reference": "Common/Shortcuts.qml:14, Modules/SettingsView.qml:112",
+    "reference": "Common/Shortcuts.qml:14, Modules/SettingsView.qml:93",
     "comment": "settings category | shortcut group"
   },
   {
@@ -1010,7 +1010,7 @@
   {
     "term": "Find button on the floating formatting toolbar",
     "context": "Find button on the floating formatting toolbar",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1195",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1150",
     "comment": "setting description"
   },
   {
@@ -1040,85 +1040,85 @@
   {
     "term": "Focus Ring",
     "context": "Focus Ring",
-    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1002, Modules/SettingsView.qml:1005",
+    "reference": "Modules/SettingsView.qml:150, Modules/SettingsView.qml:957, Modules/SettingsView.qml:960",
     "comment": "setting name | settings section"
   },
   {
     "term": "Follow %1 colors when available",
     "context": "Follow %1 colors when available",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:599",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:554",
     "comment": "color source description, %1 is Dux Shell"
   },
   {
     "term": "Follow System",
     "context": "Follow System",
-    "reference": "Modules/SettingsView.qml:1294",
+    "reference": "Modules/SettingsView.qml:1249",
     "comment": "spellcheck language"
   },
   {
     "term": "Follows the theme until customized",
     "context": "Follows the theme until customized",
-    "reference": "Modules/SettingsView.qml:181, Modules/Settings/HighlightPage.qml:98",
+    "reference": "Modules/SettingsView.qml:162, Modules/Settings/HighlightPage.qml:98",
     "comment": "setting description"
   },
   {
     "term": "Font",
     "context": "Font",
-    "reference": "Modules/SettingsView.qml:1066",
+    "reference": "Modules/SettingsView.qml:1021",
     "comment": "settings section"
   },
   {
     "term": "Font Family",
     "context": "Font Family",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1076",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1031",
     "comment": "setting name"
   },
   {
     "term": "Font Scale",
     "context": "Font Scale",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:679",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:634",
     "comment": "setting name"
   },
   {
     "term": "Font Size",
     "context": "Font Size",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1086",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1041",
     "comment": "setting name"
   },
   {
     "term": "Font Weight",
     "context": "Font Weight",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:668",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:623",
     "comment": "setting name"
   },
   {
     "term": "Font, wrapping and Markdown",
     "context": "Font, wrapping and Markdown",
-    "reference": "Modules/SettingsView.qml:106",
+    "reference": "Modules/SettingsView.qml:87",
     "comment": "settings category description"
   },
   {
     "term": "Foreground Layers",
     "context": "Foreground Layers",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:815",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:770",
     "comment": "setting name"
   },
   {
     "term": "Formatting Toolbar",
     "context": "Formatting Toolbar",
-    "reference": "Modules/MainWindow.qml:1024, Modules/SettingsView.qml:173, Modules/SettingsView.qml:1168",
+    "reference": "Modules/MainWindow.qml:1024, Modules/SettingsView.qml:154, Modules/SettingsView.qml:1123",
     "comment": "setting name | window menu item that shows or hides the formatting toolbar"
   },
   {
     "term": "Formatting Toolbar in Simple Mode",
     "context": "Formatting Toolbar in Simple Mode",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1176",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1131",
     "comment": "setting name"
   },
   {
     "term": "Formatting buttons for Markdown and drafts",
     "context": "Formatting buttons for Markdown and drafts",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1170",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1125",
     "comment": "setting description"
   },
   {
@@ -1142,7 +1142,7 @@
   {
     "term": "General",
     "context": "General",
-    "reference": "Modules/SettingsView.qml:974",
+    "reference": "Modules/SettingsView.qml:929",
     "comment": "settings section"
   },
   {
@@ -1190,7 +1190,7 @@
   {
     "term": "Green",
     "context": "Green",
-    "reference": "Modules/SettingsView.qml:303",
+    "reference": "Modules/SettingsView.qml:297",
     "comment": "color palette name"
   },
   {
@@ -1202,7 +1202,7 @@
   {
     "term": "Handle",
     "context": "Handle",
-    "reference": "Modules/SettingsView.qml:161",
+    "reference": "Modules/SettingsView.qml:142",
     "comment": "window layout: a thin drag handle replaces the title row"
   },
   {
@@ -1214,7 +1214,7 @@
   {
     "term": "Hidden",
     "context": "Hidden",
-    "reference": "Modules/SettingsView.qml:161",
+    "reference": "Modules/SettingsView.qml:142",
     "comment": "window layout: no title area at all"
   },
   {
@@ -1232,7 +1232,7 @@
   {
     "term": "High",
     "context": "High",
-    "reference": "Modules/SettingsView.qml:706",
+    "reference": "Modules/SettingsView.qml:661",
     "comment": "text rendering quality"
   },
   {
@@ -1244,13 +1244,13 @@
   {
     "term": "Highlight Current Line",
     "context": "Highlight Current Line",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1106",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1061",
     "comment": "setting name"
   },
   {
     "term": "Highlighting",
     "context": "Highlighting",
-    "reference": "Modules/SettingsView.qml:119",
+    "reference": "Modules/SettingsView.qml:100",
     "comment": "settings category"
   },
   {
@@ -1262,7 +1262,7 @@
   {
     "term": "Host",
     "context": "Host",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:325",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:319",
     "comment": "surface role"
   },
   {
@@ -1286,7 +1286,7 @@
   {
     "term": "Import",
     "context": "Import",
-    "reference": "Modules/SettingsView.qml:1250, Modules/SettingsView.qml:1257, Services/Documents.qml:1097",
+    "reference": "Modules/SettingsView.qml:1205, Modules/SettingsView.qml:1212, Services/Documents.qml:1097",
     "comment": "button that imports DMS notes | settings section"
   },
   {
@@ -1304,7 +1304,7 @@
   {
     "term": "In Toolbar",
     "context": "In Toolbar",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1186, Modules/Editor/FormatToolbar.qml:33",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1141, Modules/Editor/FormatToolbar.qml:33",
     "comment": "formatting toolbar placement menu item | formatting toolbar position"
   },
   {
@@ -1322,7 +1322,7 @@
   {
     "term": "Inline",
     "context": "Inline",
-    "reference": "Modules/SettingsView.qml:161",
+    "reference": "Modules/SettingsView.qml:142",
     "comment": "settings location option showing settings inside the app window"
   },
   {
@@ -1340,7 +1340,7 @@
   {
     "term": "Insert Spaces",
     "context": "Insert Spaces",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1140",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1095",
     "comment": "setting name"
   },
   {
@@ -1358,49 +1358,49 @@
   {
     "term": "Install hunspell to check spelling",
     "context": "Install hunspell to check spelling",
-    "reference": "Modules/SettingsView.qml:1284",
+    "reference": "Modules/SettingsView.qml:1239",
     "comment": "setting description"
   },
   {
     "term": "Installed plugins and settings",
     "context": "Installed plugins and settings",
-    "reference": "Modules/SettingsView.qml:134",
+    "reference": "Modules/SettingsView.qml:115",
     "comment": "settings category description"
   },
   {
     "term": "Integrated",
     "context": "Integrated",
-    "reference": "Modules/SettingsView.qml:161",
+    "reference": "Modules/SettingsView.qml:142",
     "comment": "window layout: window buttons sit in the top row"
   },
   {
     "term": "Interface",
     "context": "Interface",
-    "reference": "Modules/SettingsView.qml:722",
+    "reference": "Modules/SettingsView.qml:677",
     "comment": "settings section"
   },
   {
     "term": "Interface Density",
     "context": "Interface Density",
-    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:984",
+    "reference": "Modules/SettingsView.qml:150, Modules/SettingsView.qml:939",
     "comment": "setting name"
   },
   {
     "term": "Interface Font",
     "context": "Interface Font",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:657",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:612",
     "comment": "setting name"
   },
   {
     "term": "Interface Style",
     "context": "Interface Style",
-    "reference": "Modules/SettingsView.qml:84",
+    "reference": "Modules/SettingsView.qml:65",
     "comment": "settings category"
   },
   {
     "term": "Interface text only",
     "context": "Interface text only",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:695",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:650",
     "comment": "setting description"
   },
   {
@@ -1430,25 +1430,25 @@
   {
     "term": "Keep Running in Background",
     "context": "Keep Running in Background",
-    "reference": "Modules/SettingsView.qml:1242",
+    "reference": "Modules/SettingsView.qml:1197",
     "comment": "close behavior"
   },
   {
     "term": "Keep panels solid over a translucent window",
     "context": "Keep panels solid over a translucent window",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:817",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:772",
     "comment": "setting description"
   },
   {
     "term": "Keyboard",
     "context": "Keyboard",
-    "reference": "Modules/SettingsView.qml:1149",
+    "reference": "Modules/SettingsView.qml:1104",
     "comment": "settings section"
   },
   {
     "term": "Keyboard Shortcuts",
     "context": "Keyboard Shortcuts",
-    "reference": "Modules/SettingsView.qml:140",
+    "reference": "Modules/SettingsView.qml:121",
     "comment": "settings category"
   },
   {
@@ -1460,7 +1460,7 @@
   {
     "term": "Language",
     "context": "Language",
-    "reference": "Modules/SettingsView.qml:185, Modules/SettingsView.qml:1290",
+    "reference": "Modules/SettingsView.qml:166, Modules/SettingsView.qml:1245",
     "comment": "setting name"
   },
   {
@@ -1472,19 +1472,19 @@
   {
     "term": "Language and what gets checked",
     "context": "Language and what gets checked",
-    "reference": "Modules/SettingsView.qml:127",
+    "reference": "Modules/SettingsView.qml:108",
     "comment": "settings category description"
   },
   {
     "term": "Layer Opacity",
     "context": "Layer Opacity",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:823",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:778",
     "comment": "foreground layer opacity setting name"
   },
   {
     "term": "Left",
     "context": "Left",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1186, Modules/Editor/FormatToolbar.qml:48",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1141, Modules/Editor/FormatToolbar.qml:48",
     "comment": "formatting toolbar placement menu item | formatting toolbar position"
   },
   {
@@ -1496,7 +1496,7 @@
   {
     "term": "Light",
     "context": "Light",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:590",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:545",
     "comment": "theme mode"
   },
   {
@@ -1508,7 +1508,7 @@
   {
     "term": "Line Numbers",
     "context": "Line Numbers",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1099",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1054",
     "comment": "setting name"
   },
   {
@@ -1550,13 +1550,13 @@
   {
     "term": "Long",
     "context": "Long",
-    "reference": "Modules/SettingsView.qml:942",
+    "reference": "Modules/SettingsView.qml:897",
     "comment": "animation duration option"
   },
   {
     "term": "Longer",
     "context": "Longer",
-    "reference": "Modules/SettingsView.qml:942",
+    "reference": "Modules/SettingsView.qml:897",
     "comment": "animation duration option"
   },
   {
@@ -1568,7 +1568,7 @@
   {
     "term": "Low",
     "context": "Low",
-    "reference": "Modules/SettingsView.qml:706",
+    "reference": "Modules/SettingsView.qml:661",
     "comment": "text rendering quality"
   },
   {
@@ -1580,7 +1580,7 @@
   {
     "term": "Markdown",
     "context": "Markdown",
-    "reference": "Modules/SettingsView.qml:1155",
+    "reference": "Modules/SettingsView.qml:1110",
     "comment": "settings section"
   },
   {
@@ -1592,7 +1592,7 @@
   {
     "term": "Markdown Preview",
     "context": "Markdown Preview",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1158",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1113",
     "comment": "setting name"
   },
   {
@@ -1616,7 +1616,7 @@
   {
     "term": "Medium",
     "context": "Medium",
-    "reference": "Modules/SettingsView.qml:942",
+    "reference": "Modules/SettingsView.qml:897",
     "comment": "animation duration option"
   },
   {
@@ -1628,13 +1628,13 @@
   {
     "term": "Method",
     "context": "Method",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:693",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:648",
     "comment": "text rendering setting name"
   },
   {
     "term": "Minimap",
     "context": "Minimap",
-    "reference": "Modules/MainWindow.qml:1006, Modules/SettingsView.qml:173, Modules/SettingsView.qml:1114",
+    "reference": "Modules/MainWindow.qml:1006, Modules/SettingsView.qml:154, Modules/SettingsView.qml:1069",
     "comment": "setting name | window menu item"
   },
   {
@@ -1652,19 +1652,19 @@
   {
     "term": "Mode",
     "context": "Mode",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:735",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:690",
     "comment": "setting name"
   },
   {
     "term": "Monochrome",
     "context": "Monochrome",
-    "reference": "Modules/SettingsView.qml:317",
+    "reference": "Modules/SettingsView.qml:311",
     "comment": "color palette name"
   },
   {
     "term": "Monospace Font",
     "context": "Monospace Font",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1069",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1024",
     "comment": "setting name"
   },
   {
@@ -1682,13 +1682,13 @@
   {
     "term": "Motion",
     "context": "Motion",
-    "reference": "Modules/SettingsView.qml:91",
+    "reference": "Modules/SettingsView.qml:72",
     "comment": "settings category"
   },
   {
     "term": "Motion, density and focus",
     "context": "Motion, density and focus",
-    "reference": "Modules/SettingsView.qml:99",
+    "reference": "Modules/SettingsView.qml:80",
     "comment": "settings category description"
   },
   {
@@ -1754,19 +1754,19 @@
   {
     "term": "Native",
     "context": "Native",
-    "reference": "Modules/SettingsView.qml:696",
+    "reference": "Modules/SettingsView.qml:651",
     "comment": "text rendering method"
   },
   {
     "term": "Nested chip",
     "context": "Nested chip",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:337",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:331",
     "comment": "surface role"
   },
   {
     "term": "Never",
     "context": "Never",
-    "reference": "Modules/SettingsView.qml:1124",
+    "reference": "Modules/SettingsView.qml:1079",
     "comment": "wrap mode"
   },
   {
@@ -1814,7 +1814,7 @@
   {
     "term": "No dictionary for this language",
     "context": "No dictionary for this language",
-    "reference": "Modules/SettingsView.qml:1284",
+    "reference": "Modules/SettingsView.qml:1239",
     "comment": "setting description"
   },
   {
@@ -1856,13 +1856,13 @@
   {
     "term": "No title area, close with Ctrl+Q",
     "context": "No title area, close with Ctrl+Q",
-    "reference": "Modules/SettingsView.qml:771",
+    "reference": "Modules/SettingsView.qml:726",
     "comment": "window layout description; Ctrl+Q closes the window"
   },
   {
     "term": "Normal",
     "context": "Normal",
-    "reference": "Modules/SettingsView.qml:706",
+    "reference": "Modules/SettingsView.qml:661",
     "comment": "text rendering quality"
   },
   {
@@ -1880,7 +1880,7 @@
   {
     "term": "Not supported by your compositor",
     "context": "Not supported by your compositor",
-    "reference": "Modules/SettingsView.qml:845",
+    "reference": "Modules/SettingsView.qml:800",
     "comment": "hint shown instead of the background blur toggle"
   },
   {
@@ -1910,7 +1910,7 @@
   {
     "term": "Off",
     "context": "Off",
-    "reference": "Modules/SettingsView.qml:942, Modules/SettingsView.qml:1161",
+    "reference": "Modules/SettingsView.qml:897, Modules/SettingsView.qml:1116",
     "comment": "animation duration option | markdown preview mode"
   },
   {
@@ -1922,7 +1922,7 @@
   {
     "term": "Opacity",
     "context": "Opacity",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:805",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:760",
     "comment": "window opacity setting name"
   },
   {
@@ -1958,7 +1958,7 @@
   {
     "term": "Open settings in",
     "context": "Open settings in",
-    "reference": "Modules/SettingsView.qml:161",
+    "reference": "Modules/SettingsView.qml:142",
     "comment": "setting label choosing whether settings open inside the app window or in their own window"
   },
   {
@@ -1982,19 +1982,19 @@
   {
     "term": "Orange",
     "context": "Orange",
-    "reference": "Modules/SettingsView.qml:305",
+    "reference": "Modules/SettingsView.qml:299",
     "comment": "color palette name"
   },
   {
     "term": "Outline",
     "context": "Outline",
-    "reference": "Modules/SettingsView.qml:1029",
+    "reference": "Modules/SettingsView.qml:984",
     "comment": "focus ring color"
   },
   {
     "term": "Outline the keyboard-focused control",
     "context": "Outline the keyboard-focused control",
-    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1007",
+    "reference": "Modules/SettingsView.qml:150, Modules/SettingsView.qml:962",
     "comment": "setting description"
   },
   {
@@ -2042,19 +2042,19 @@
   {
     "term": "Pink",
     "context": "Pink",
-    "reference": "Modules/SettingsView.qml:311",
+    "reference": "Modules/SettingsView.qml:305",
     "comment": "color palette name"
   },
   {
     "term": "Playful",
     "context": "Playful",
-    "reference": "Modules/SettingsView.qml:165, Modules/SettingsView.qml:952",
+    "reference": "Modules/SettingsView.qml:146, Modules/SettingsView.qml:907",
     "comment": "spring bounce"
   },
   {
     "term": "Plugins",
     "context": "Plugins",
-    "reference": "Modules/SettingsView.qml:133, Modules/Settings/ShortcutsPage.qml:25",
+    "reference": "Modules/SettingsView.qml:114, Modules/Settings/ShortcutsPage.qml:25",
     "comment": "settings category | shortcut group"
   },
   {
@@ -2072,7 +2072,7 @@
   {
     "term": "Preset",
     "context": "Preset",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:157, Modules/SettingsView.qml:600, Modules/SettingsView.qml:617",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:138, Modules/SettingsView.qml:555, Modules/SettingsView.qml:572",
     "comment": "color source | setting name"
   },
   {
@@ -2084,7 +2084,7 @@
   {
     "term": "Preview Only",
     "context": "Preview Only",
-    "reference": "Modules/SettingsView.qml:1161",
+    "reference": "Modules/SettingsView.qml:1116",
     "comment": "markdown preview mode"
   },
   {
@@ -2102,7 +2102,7 @@
   {
     "term": "Primary",
     "context": "Primary",
-    "reference": "Modules/SettingsView.qml:1029",
+    "reference": "Modules/SettingsView.qml:984",
     "comment": "focus ring color"
   },
   {
@@ -2120,19 +2120,19 @@
   {
     "term": "Purple",
     "context": "Purple",
-    "reference": "Modules/SettingsView.qml:299",
+    "reference": "Modules/SettingsView.qml:293",
     "comment": "color palette name"
   },
   {
     "term": "Quality",
     "context": "Quality",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:703",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:658",
     "comment": "text rendering setting name"
   },
   {
     "term": "Quit",
     "context": "Quit",
-    "reference": "Modules/MainWindow.qml:1083, Modules/SettingsView.qml:1242",
+    "reference": "Modules/MainWindow.qml:1083, Modules/SettingsView.qml:1197",
     "comment": "close behavior | window menu item"
   },
   {
@@ -2174,7 +2174,7 @@
   {
     "term": "Red",
     "context": "Red",
-    "reference": "Modules/SettingsView.qml:307",
+    "reference": "Modules/SettingsView.qml:301",
     "comment": "color palette name"
   },
   {
@@ -2186,7 +2186,7 @@
   {
     "term": "Reduce Motion",
     "context": "Reduce Motion",
-    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:977",
+    "reference": "Modules/SettingsView.qml:150, Modules/SettingsView.qml:932",
     "comment": "setting name"
   },
   {
@@ -2252,7 +2252,7 @@
   {
     "term": "Reopen tabs on start; unsaved work is always kept",
     "context": "Reopen tabs on start; unsaved work is always kept",
-    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1234",
+    "reference": "Modules/SettingsView.qml:158, Modules/SettingsView.qml:1189",
     "comment": "setting description"
   },
   {
@@ -2306,7 +2306,7 @@
   {
     "term": "Requires opacity below 100%",
     "context": "Requires opacity below 100%",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:837",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:792",
     "comment": "setting description"
   },
   {
@@ -2318,7 +2318,7 @@
   {
     "term": "Reset",
     "context": "Reset",
-    "reference": "Modules/SettingsView.qml:1203",
+    "reference": "Modules/SettingsView.qml:1158",
     "comment": "settings section"
   },
   {
@@ -2330,7 +2330,7 @@
   {
     "term": "Reset All Settings",
     "context": "Reset All Settings",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1206",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1161",
     "comment": "setting name"
   },
   {
@@ -2348,7 +2348,7 @@
   {
     "term": "Reset…",
     "context": "Reset…",
-    "reference": "Modules/SettingsView.qml:1209",
+    "reference": "Modules/SettingsView.qml:1164",
     "comment": "button that resets every setting to defaults"
   },
   {
@@ -2360,7 +2360,7 @@
   {
     "term": "Restore Session",
     "context": "Restore Session",
-    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1232",
+    "reference": "Modules/SettingsView.qml:158, Modules/SettingsView.qml:1187",
     "comment": "setting name"
   },
   {
@@ -2378,13 +2378,13 @@
   {
     "term": "Right",
     "context": "Right",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1186, Modules/Editor/FormatToolbar.qml:53",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1141, Modules/Editor/FormatToolbar.qml:53",
     "comment": "formatting toolbar placement menu item | formatting toolbar position"
   },
   {
     "term": "Ripple Effects",
     "context": "Ripple Effects",
-    "reference": "Modules/SettingsView.qml:165, Modules/SettingsView.qml:960",
+    "reference": "Modules/SettingsView.qml:146, Modules/SettingsView.qml:915",
     "comment": "setting name"
   },
   {
@@ -2402,7 +2402,7 @@
   {
     "term": "Save 2s after edits",
     "context": "Save 2s after edits",
-    "reference": "Modules/SettingsView.qml:177, Modules/SettingsView.qml:1226",
+    "reference": "Modules/SettingsView.qml:158, Modules/SettingsView.qml:1181",
     "comment": "setting description"
   },
   {
@@ -2486,32 +2486,26 @@
   {
     "term": "Scroll Shadows",
     "context": "Scroll Shadows",
-    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1047",
+    "reference": "Modules/SettingsView.qml:150, Modules/SettingsView.qml:1002",
     "comment": "setting name"
   },
   {
     "term": "Scrollbars",
     "context": "Scrollbars",
-    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1040",
+    "reference": "Modules/SettingsView.qml:150, Modules/SettingsView.qml:995",
     "comment": "setting name"
   },
   {
     "term": "Scrolling",
     "context": "Scrolling",
-    "reference": "Modules/SettingsView.qml:1037",
+    "reference": "Modules/SettingsView.qml:992",
     "comment": "settings section"
   },
   {
     "term": "Search Button",
     "context": "Search Button",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1193, Modules/Editor/FormatToolbar.qml:382",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1148, Modules/Editor/FormatToolbar.qml:382",
     "comment": "formatting toolbar menu item that shows or hides the find button | setting name"
-  },
-  {
-    "term": "Search settings",
-    "context": "Search settings",
-    "reference": "Modules/Settings/SettingsSearchField.qml:13",
-    "comment": "placeholder in the settings search field"
   },
   {
     "term": "Search shortcuts",
@@ -2522,7 +2516,7 @@
   {
     "term": "Secondary",
     "context": "Secondary",
-    "reference": "Modules/SettingsView.qml:1029",
+    "reference": "Modules/SettingsView.qml:984",
     "comment": "focus ring color"
   },
   {
@@ -2552,25 +2546,25 @@
   {
     "term": "Separate window",
     "context": "Separate window",
-    "reference": "Modules/SettingsView.qml:161",
+    "reference": "Modules/SettingsView.qml:142",
     "comment": "settings location option opening settings in their own window"
   },
   {
     "term": "Settings",
     "context": "Settings",
-    "reference": "Common/Shortcuts.qml:374, Modules/MainWindow.qml:1073, Modules/SettingsView.qml:401",
+    "reference": "Common/Shortcuts.qml:374, Modules/MainWindow.qml:1073, Modules/SettingsView.qml:381",
     "comment": "settings page title | shortcut description | window menu item"
   },
   {
     "term": "Short",
     "context": "Short",
-    "reference": "Modules/SettingsView.qml:942",
+    "reference": "Modules/SettingsView.qml:897",
     "comment": "animation duration option"
   },
   {
     "term": "Shorter",
     "context": "Shorter",
-    "reference": "Modules/SettingsView.qml:942",
+    "reference": "Modules/SettingsView.qml:897",
     "comment": "animation duration option"
   },
   {
@@ -2582,7 +2576,7 @@
   {
     "term": "Show On/Off Indicators",
     "context": "Show On/Off Indicators",
-    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:993",
+    "reference": "Modules/SettingsView.qml:150, Modules/SettingsView.qml:948",
     "comment": "accessibility setting name"
   },
   {
@@ -2594,7 +2588,7 @@
   {
     "term": "Show check and X icons on toggles",
     "context": "Show check and X icons on toggles",
-    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:995",
+    "reference": "Modules/SettingsView.qml:150, Modules/SettingsView.qml:950",
     "comment": "accessibility setting description"
   },
   {
@@ -2612,13 +2606,13 @@
   {
     "term": "Side by Side",
     "context": "Side by Side",
-    "reference": "Modules/MainWindow.qml:34, Modules/SettingsView.qml:1161",
+    "reference": "Modules/MainWindow.qml:34, Modules/SettingsView.qml:1116",
     "comment": "Markdown view showing the editor and the preview side by side | markdown preview mode"
   },
   {
     "term": "Simple",
     "context": "Simple",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:738",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:693",
     "comment": "view mode"
   },
   {
@@ -2630,19 +2624,19 @@
   {
     "term": "Simple hides status details and single tabs",
     "context": "Simple hides status details and single tabs",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:737",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:692",
     "comment": "setting description"
   },
   {
     "term": "Smooth",
     "context": "Smooth",
-    "reference": "Modules/SettingsView.qml:165, Modules/SettingsView.qml:952",
+    "reference": "Modules/SettingsView.qml:146, Modules/SettingsView.qml:907",
     "comment": "spring bounce"
   },
   {
     "term": "Socket",
     "context": "Socket",
-    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:139",
+    "reference": "Modules/SettingsView.qml:170, Modules/Settings/AboutPage.qml:139",
     "comment": "about page daemon socket row label"
   },
   {
@@ -2654,13 +2648,13 @@
   {
     "term": "Spacious",
     "context": "Spacious",
-    "reference": "Modules/SettingsView.qml:986",
+    "reference": "Modules/SettingsView.qml:941",
     "comment": "interface density"
   },
   {
     "term": "Spellcheck",
     "context": "Spellcheck",
-    "reference": "Modules/SettingsView.qml:126",
+    "reference": "Modules/SettingsView.qml:107",
     "comment": "settings category"
   },
   {
@@ -2672,7 +2666,7 @@
   {
     "term": "Spring",
     "context": "Spring",
-    "reference": "Modules/SettingsView.qml:165, Modules/SettingsView.qml:950",
+    "reference": "Modules/SettingsView.qml:146, Modules/SettingsView.qml:905",
     "comment": "spring bounce setting name"
   },
   {
@@ -2726,13 +2720,13 @@
   {
     "term": "Style",
     "context": "Style",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:725",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:680",
     "comment": "interface style setting name"
   },
   {
     "term": "Style, corners, window and blur",
     "context": "Style, corners, window and blur",
-    "reference": "Modules/SettingsView.qml:85",
+    "reference": "Modules/SettingsView.qml:66",
     "comment": "settings category description"
   },
   {
@@ -2744,37 +2738,37 @@
   {
     "term": "Surfaces",
     "context": "Surfaces",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:628",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:583",
     "comment": "settings section"
   },
   {
     "term": "Syntax Highlighting",
     "context": "Syntax Highlighting",
-    "reference": "Modules/SettingsView.qml:181, Modules/Settings/HighlightPage.qml:90",
+    "reference": "Modules/SettingsView.qml:162, Modules/Settings/HighlightPage.qml:90",
     "comment": "setting name"
   },
   {
     "term": "Syntax highlighting and its colors",
     "context": "Syntax highlighting and its colors",
-    "reference": "Modules/SettingsView.qml:120",
+    "reference": "Modules/SettingsView.qml:101",
     "comment": "settings category description"
   },
   {
     "term": "System",
     "context": "System",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:660",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:615",
     "comment": "interface font source"
   },
   {
     "term": "System theme unavailable, using dark",
     "context": "System theme unavailable, using dark",
-    "reference": "Modules/SettingsView.qml:589",
+    "reference": "Modules/SettingsView.qml:544",
     "comment": "theme mode setting description"
   },
   {
     "term": "Tab Width",
     "context": "Tab Width",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1131",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1086",
     "comment": "setting name"
   },
   {
@@ -2792,19 +2786,19 @@
   {
     "term": "Tap to play",
     "context": "Tap to play",
-    "reference": "Modules/SettingsView.qml:901",
+    "reference": "Modules/SettingsView.qml:856",
     "comment": "motion spring preview prompt"
   },
   {
     "term": "Text",
     "context": "Text",
-    "reference": "Modules/SettingsView.qml:1029, Modules/SettingsView.qml:1096, Modules/Settings/HighlightPage.qml:37",
+    "reference": "Modules/SettingsView.qml:984, Modules/SettingsView.qml:1051, Modules/Settings/HighlightPage.qml:37",
     "comment": "focus ring color | settings section | syntax role"
   },
   {
     "term": "Text Rendering",
     "context": "Text Rendering",
-    "reference": "Modules/SettingsView.qml:690",
+    "reference": "Modules/SettingsView.qml:645",
     "comment": "settings section"
   },
   {
@@ -2846,19 +2840,19 @@
   {
     "term": "Theme",
     "context": "Theme",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:584, Modules/SettingsView.qml:587",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:539, Modules/SettingsView.qml:542",
     "comment": "setting name | settings section"
   },
   {
     "term": "Theme, surfaces and fonts",
     "context": "Theme, surfaces and fonts",
-    "reference": "Modules/SettingsView.qml:78",
+    "reference": "Modules/SettingsView.qml:59",
     "comment": "settings category description"
   },
   {
     "term": "Thickness",
     "context": "Thickness",
-    "reference": "Modules/SettingsView.qml:169, Modules/SettingsView.qml:1013",
+    "reference": "Modules/SettingsView.qml:150, Modules/SettingsView.qml:968",
     "comment": "focus ring thickness setting name"
   },
   {
@@ -2912,43 +2906,43 @@
   {
     "term": "Toolbar",
     "context": "Toolbar",
-    "reference": "Modules/MainWindow.qml:1016, Modules/SettingsView.qml:161, Modules/SettingsView.qml:786",
+    "reference": "Modules/MainWindow.qml:1016, Modules/SettingsView.qml:142, Modules/SettingsView.qml:741",
     "comment": "setting name | window menu item that shows or hides the toolbar under the tabs"
   },
   {
     "term": "Toolbar Position",
     "context": "Toolbar Position",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1183",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1138",
     "comment": "setting name"
   },
   {
     "term": "Toolbar in Simple Mode",
     "context": "Toolbar in Simple Mode",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:794",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:749",
     "comment": "setting name"
   },
   {
     "term": "Tooltip",
     "context": "Tooltip",
-    "reference": "Modules/SettingsView.qml:157, Modules/SettingsView.qml:341",
+    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:335",
     "comment": "surface role"
   },
   {
     "term": "Top",
     "context": "Top",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1186, Modules/Editor/FormatToolbar.qml:38",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1141, Modules/Editor/FormatToolbar.qml:38",
     "comment": "formatting toolbar placement menu item | formatting toolbar position"
   },
   {
     "term": "Top and Bottom",
     "context": "Top and Bottom",
-    "reference": "Modules/MainWindow.qml:34, Modules/SettingsView.qml:1161",
+    "reference": "Modules/MainWindow.qml:34, Modules/SettingsView.qml:1116",
     "comment": "Markdown view showing the editor above the preview | markdown preview mode"
   },
   {
     "term": "Translucency and Blur",
     "context": "Translucency and Blur",
-    "reference": "Modules/SettingsView.qml:802",
+    "reference": "Modules/SettingsView.qml:757",
     "comment": "settings section"
   },
   {
@@ -2966,7 +2960,7 @@
   {
     "term": "Typography",
     "context": "Typography",
-    "reference": "Modules/SettingsView.qml:654",
+    "reference": "Modules/SettingsView.qml:609",
     "comment": "settings section"
   },
   {
@@ -2984,7 +2978,7 @@
   {
     "term": "Unavailable while compositor title bars are on",
     "context": "Unavailable while compositor title bars are on",
-    "reference": "Modules/SettingsView.qml:766",
+    "reference": "Modules/SettingsView.qml:721",
     "comment": "window layout setting, disabled reason"
   },
   {
@@ -3032,7 +3026,7 @@
   {
     "term": "Use spaces for Tab",
     "context": "Use spaces for Tab",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1142",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1097",
     "comment": "setting description"
   },
   {
@@ -3044,7 +3038,7 @@
   {
     "term": "Using %1 colors",
     "context": "Using %1 colors",
-    "reference": "Modules/SettingsView.qml:613",
+    "reference": "Modules/SettingsView.qml:568",
     "comment": "auto color source status, %1 is Dux Shell"
   },
   {
@@ -3068,19 +3062,19 @@
   {
     "term": "Version",
     "context": "Version",
-    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:120",
+    "reference": "Modules/SettingsView.qml:170, Modules/Settings/AboutPage.qml:120",
     "comment": "about page daemon version column label"
   },
   {
     "term": "Version, links and runtime",
     "context": "Version, links and runtime",
-    "reference": "Modules/SettingsView.qml:148",
+    "reference": "Modules/SettingsView.qml:129",
     "comment": "settings category description"
   },
   {
     "term": "Very High",
     "context": "Very High",
-    "reference": "Modules/SettingsView.qml:706",
+    "reference": "Modules/SettingsView.qml:661",
     "comment": "text rendering quality"
   },
   {
@@ -3104,13 +3098,13 @@
   {
     "term": "Window",
     "context": "Window",
-    "reference": "Modules/SettingsView.qml:756",
+    "reference": "Modules/SettingsView.qml:711",
     "comment": "settings section"
   },
   {
     "term": "Window Layout",
     "context": "Window Layout",
-    "reference": "Modules/SettingsView.qml:161, Modules/SettingsView.qml:764",
+    "reference": "Modules/SettingsView.qml:142, Modules/SettingsView.qml:719",
     "comment": "setting name"
   },
   {
@@ -3122,7 +3116,7 @@
   {
     "term": "Wrap Lines",
     "context": "Wrap Lines",
-    "reference": "Modules/SettingsView.qml:173, Modules/SettingsView.qml:1121",
+    "reference": "Modules/SettingsView.qml:154, Modules/SettingsView.qml:1076",
     "comment": "setting name"
   },
   {
@@ -3170,7 +3164,7 @@
   {
     "term": "chat server community",
     "context": "chat server community",
-    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:82",
+    "reference": "Modules/SettingsView.qml:170, Modules/Settings/AboutPage.qml:82",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
@@ -3188,7 +3182,7 @@
   {
     "term": "daemon path unix",
     "context": "daemon path unix",
-    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:140",
+    "reference": "Modules/SettingsView.qml:170, Modules/Settings/AboutPage.qml:140",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
@@ -3200,13 +3194,13 @@
   {
     "term": "daemon release build",
     "context": "daemon release build",
-    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:121",
+    "reference": "Modules/SettingsView.qml:170, Modules/Settings/AboutPage.qml:121",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "documentation help manual",
     "context": "documentation help manual",
-    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:62",
+    "reference": "Modules/SettingsView.qml:170, Modules/Settings/AboutPage.qml:62",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
@@ -3242,7 +3236,7 @@
   {
     "term": "source code repository issues",
     "context": "source code repository issues",
-    "reference": "Modules/SettingsView.qml:189, Modules/Settings/AboutPage.qml:70",
+    "reference": "Modules/SettingsView.qml:170, Modules/Settings/AboutPage.qml:70",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {

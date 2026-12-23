@@ -1,0 +1,1628 @@
+{
+  "%1 (%2)": {
+    "%1 (%2)": "%1 (%2)"
+  },
+  "%1 (Recovered)": {
+    "%1 (Recovered)": "%1 (Відновлено)"
+  },
+  "%1 (U+%2) cannot be written in this encoding.": {
+    "%1 (U+%2) cannot be written in this encoding.": "%1 (U+%2) не може бути записано в цьому кодуванні"
+  },
+  "%1 already exists. Replacing it overwrites its contents.": {
+    "%1 already exists. Replacing it overwrites its contents.": "%1 вже існує. Заміна перезапише його вміст"
+  },
+  "%1 characters": {
+    "%1 characters": "%1 символів"
+  },
+  "%1 characters, %2 lines": {
+    "%1 characters, %2 lines": "%1 символів, %2 рядків"
+  },
+  "%1 chars": {
+    "%1 chars": "%1 симв."
+  },
+  "%1 documents have unsaved changes from an earlier session.": {
+    "%1 documents have unsaved changes from an earlier session.": "%1 документів мають незаписані зміни з попереднього сеансу"
+  },
+  "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": {
+    "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": "%1 документів мають незаписані зміни. Закриття цього вікна збереже їх як чернетки для «Відновити незаписані документи» в головному вікні"
+  },
+  "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": {
+    "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": "%1 документів було відкрито від імені адміністратора і не мають відновлення після збою. Вихід скасує їхні незаписані зміни"
+  },
+  "%1 goes back to the version on disk. Your unsaved changes are lost.": {
+    "%1 goes back to the version on disk. Your unsaved changes are lost.": "%1 повертається до версії на диску. Ваші незаписані зміни будуть втрачені"
+  },
+  "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": {
+    "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": "%1 має незаписані зміни. Закриття цього вікна збереже їх як чернетку для «Відновити незаписані документи» в головному вікні"
+  },
+  "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": {
+    "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": "%1 має розмір %2 МБ. Великі файли споживають багато пам'яті та відкриваються без підсвічування"
+  },
+  "%1 is a binary file.": {
+    "%1 is a binary file.": "%1 — це бінарний файл"
+  },
+  "%1 is a folder.": {
+    "%1 is a folder.": "%1 — це тека"
+  },
+  "%1 is open in another Dux Edit window.": {
+    "%1 is open in another Dux Edit window.": "%1 відкрито в іншому вікні Dux Edit"
+  },
+  "%1 is too large to open.": {
+    "%1 is too large to open.": "%1 занадто великий, щоб його відкрити"
+  },
+  "%1 keys": {
+    "%1 keys": "%1 ключів"
+  },
+  "%1 no longer exists.": {
+    "%1 no longer exists.": "%1 більше не існує"
+  },
+  "%1 not found, using %2": {
+    "%1 not found, using %2": "%1 не знайдено, використовується %2"
+  },
+  "%1 of %2 characters": {
+    "%1 of %2 characters": "%1 з %2 символів"
+  },
+  "%1 was deleted from disk.": {
+    "%1 was deleted from disk.": "%1 було видалено з диска"
+  },
+  "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": {
+    "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": "%1 було відкрито від імені адміністратора і не має відновлення після збою. Вихід скасує його незаписані зміни"
+  },
+  "%1 words": {
+    "%1 words": "%1 слів"
+  },
+  "%1/%2": {
+    "%1/%2": "%1/%2"
+  },
+  "%1/%2 chars": {
+    "%1/%2 chars": "%1/%2 симв."
+  },
+  "%1:%2": {
+    "%1:%2": "%1:%2"
+  },
+  "1 document has unsaved changes from an earlier session.": {
+    "1 document has unsaved changes from an earlier session.": "1 документ має незаписані зміни з попереднього сеансу"
+  },
+  "1 word": {
+    "1 word": "1 слово"
+  },
+  "50 is the %1 default": {
+    "50 is the %1 default": "50 — це типове для %1"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "Про програму"
+  },
+  "Accessibility": {
+    "Accessibility": "Доступність"
+  },
+  "Action bar under the tabs": {
+    "Action bar under the tabs": "Панель дій під вкладками"
+  },
+  "Add to Dictionary": {
+    "Add to Dictionary": "Додати до словника"
+  },
+  "Administrator access is not available inside a sandbox.": {
+    "Administrator access is not available inside a sandbox.": "Доступ адміністратора недоступний у пісочниці"
+  },
+  "Administrator access is not available.": {
+    "Administrator access is not available.": "Доступ адміністратора недоступний"
+  },
+  "Administrator access needs pkexec, which is not installed.": {
+    "Administrator access needs pkexec, which is not installed.": "Для доступу адміністратора потрібен pkexec, який не встановлено"
+  },
+  "Administrator access needs the installed polkit policy.": {
+    "Administrator access needs the installed polkit policy.": "Для доступу адміністратора потрібна встановлена політика polkit"
+  },
+  "Advanced": {
+    "Advanced": "Додатково"
+  },
+  "All preferences and custom colors will be restored to their default values.": {
+    "All preferences and custom colors will be restored to their default values.": "Усі налаштування та користувацькі кольори будуть скинуті до типових значень"
+  },
+  "Always": {
+    "Always": "Завжди"
+  },
+  "Amber": {
+    "Amber": "Бурштиновий"
+  },
+  "Animations": {
+    "Animations": "Анімації"
+  },
+  "Animations, springs and ripples": {
+    "Animations, springs and ripples": "Анімації, пружини та хвилі"
+  },
+  "Appearance": {
+    "Appearance": "Зовнішній вигляд"
+  },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": "Застосовується після повторного відкриття вікна"
+  },
+  "Apply": {
+    "Apply": "Застосувати"
+  },
+  "Attribute": {
+    "Attribute": "Атрибут"
+  },
+  "Auto": {
+    "Auto": "Авто"
+  },
+  "Auto saved": {
+    "Auto saved": "Автозбережено"
+  },
+  "Automatic": {
+    "Automatic": "Автоматично"
+  },
+  "Automatic follows Dux Shell fonts": {
+    "Automatic follows Dux Shell fonts": "Автоматично слідує за шрифтами Dux Shell"
+  },
+  "Automatic wraps prose and Markdown only": {
+    "Automatic wraps prose and Markdown only": "Автоматично переносить лише прозу та Markdown"
+  },
+  "Autosave": {
+    "Autosave": "Автозбереження"
+  },
+  "Autosave failed for %1.": {
+    "Autosave failed for %1.": "Автозбереження не вдалося для %1"
+  },
+  "Autosave, session and closing": {
+    "Autosave, session and closing": "Автозбереження, сеанс і закриття"
+  },
+  "Back": {
+    "Back": "Назад"
+  },
+  "Background Blur": {
+    "Background Blur": "Розмиття фону"
+  },
+  "Balanced": {
+    "Balanced": "Збалансований"
+  },
+  "Blue": {
+    "Blue": "Синій"
+  },
+  "Bold": {
+    "Bold": "Жирний"
+  },
+  "Bottom": {
+    "Bottom": "Низ"
+  },
+  "Browse plugins": {
+    "Browse plugins": "Перегляд розширень"
+  },
+  "Built-in": {
+    "Built-in": "Вбудовано"
+  },
+  "Bulleted list": {
+    "Bulleted list": "Маркований список"
+  },
+  "Cancel": {
+    "Cancel": "Скасувати"
+  },
+  "Cannot Save in %1": {
+    "Cannot Save in %1": "Не вдалося зберегти в %1"
+  },
+  "Cannot load: %1": {
+    "Cannot load: %1": "Не вдалося завантажити: %1"
+  },
+  "Cannot open %1.": {
+    "Cannot open %1.": "Не вдалося відкрити %1"
+  },
+  "Cannot read %1.": {
+    "Cannot read %1.": "Не вдалося прочитати %1"
+  },
+  "Cards": {
+    "Cards": "Картки"
+  },
+  "Change Case": {
+    "Change Case": "Змінити регістр"
+  },
+  "Change Color": {
+    "Change Color": "Змінити колір"
+  },
+  "Changes and Errors": {
+    "Changes and Errors": "Зміни та помилки"
+  },
+  "Check Spelling": {
+    "Check Spelling": "Перевірити правопис"
+  },
+  "Check String Literals": {
+    "Check String Literals": "Перевірити рядкові літерали"
+  },
+  "Check quoted strings in code": {
+    "Check quoted strings in code": "Перевірити цитовані рядки в коді"
+  },
+  "Chip": {
+    "Chip": "Мітка"
+  },
+  "Classic": {
+    "Classic": "Класичний"
+  },
+  "Classic uses uniform corners and simpler controls": {
+    "Classic uses uniform corners and simpler controls": "Класичний використовує однорідні кути та простіші елементи керування"
+  },
+  "Clear Recent": {
+    "Clear Recent": "Очистити нещодавні"
+  },
+  "Close": {
+    "Close": "Закрити"
+  },
+  "Close Others": {
+    "Close Others": "Закрити інші"
+  },
+  "Close Settings": {
+    "Close Settings": "Закрити налаштування"
+  },
+  "Close Window": {
+    "Close Window": "Закрити вікно"
+  },
+  "Close Window With Unsaved Changes?": {
+    "Close Window With Unsaved Changes?": "Закрити вікно із незаписаними змінами?"
+  },
+  "Close tab": {
+    "Close tab": "Закрити вкладку"
+  },
+  "Close to the Right": {
+    "Close to the Right": "Закрити праворуч"
+  },
+  "Close window": {
+    "Close window": "Закрити вікно"
+  },
+  "Closing the Window": {
+    "Closing the Window": "Закриття вікна"
+  },
+  "Code": {
+    "Code": "Код"
+  },
+  "Color": {
+    "Color": "Колір"
+  },
+  "Color Source": {
+    "Color Source": "Джерело кольору"
+  },
+  "Color for %1": {
+    "Color for %1": "Колір для %1"
+  },
+  "Comfortable": {
+    "Comfortable": "Комфортний"
+  },
+  "Comment": {
+    "Comment": "Коментар"
+  },
+  "Community": {
+    "Community": "Спільнота"
+  },
+  "Compact": {
+    "Compact": "Компактний"
+  },
+  "Compositor Title Bars": {
+    "Compositor Title Bars": "Заголовки вікон композитора"
+  },
+  "Connected": {
+    "Connected": "Підключено"
+  },
+  "Constant": {
+    "Constant": "Постійний"
+  },
+  "Converts on the next save": {
+    "Converts on the next save": "Конвертує при наступному збереженні"
+  },
+  "Copy": {
+    "Copy": "Копіювати"
+  },
+  "Copy All": {
+    "Copy All": "Копіювати все"
+  },
+  "Copy HTML": {
+    "Copy HTML": "Копіювати HTML"
+  },
+  "Copy Path": {
+    "Copy Path": "Копіювати шлях"
+  },
+  "Copy tabs and settings from DMS notepad": {
+    "Copy tabs and settings from DMS notepad": "Копіювати вкладки та налаштування з блокнота DMS"
+  },
+  "Copy the line": {
+    "Copy the line": "Копіювати рядок"
+  },
+  "Copy the whole document": {
+    "Copy the whole document": "Копіювати весь документ"
+  },
+  "Copy, delete, change or indent the selection": {
+    "Copy, delete, change or indent the selection": "Копіювати, видаляти, змінювати або робити відступ для виділення"
+  },
+  "Coral": {
+    "Coral": "Кораловий"
+  },
+  "Core": {
+    "Core": "Ядро"
+  },
+  "Corner Rounding": {
+    "Corner Rounding": "Закруглення кутів"
+  },
+  "Could not import DMS notes.": {
+    "Could not import DMS notes.": "Не вдалося імпортувати нотатки DMS"
+  },
+  "Could not move the window to the scratchpad.": {
+    "Could not move the window to the scratchpad.": "Не вдалося перемістити вікно в чернетки"
+  },
+  "Could not save %1.": {
+    "Could not save %1.": "Не вдалося зберегти %1"
+  },
+  "Could not save %1. Try again.": {
+    "Could not save %1. Try again.": "Не вдалося зберегти %1. Спробуйте ще раз"
+  },
+  "Count Words": {
+    "Count Words": "Підрахувати слова"
+  },
+  "Curves": {
+    "Curves": "Криві"
+  },
+  "Custom Colors": {
+    "Custom Colors": "Користувацькі кольори"
+  },
+  "Cut": {
+    "Cut": "Вирізати"
+  },
+  "Cyan": {
+    "Cyan": "Ціан"
+  },
+  "Cycle the Markdown preview": {
+    "Cycle the Markdown preview": "Циклічний перегляд Markdown"
+  },
+  "DMS Notes": {
+    "DMS Notes": "Нотатки DMS"
+  },
+  "Dark": {
+    "Dark": "Темний"
+  },
+  "Default": {
+    "Default": "Типове"
+  },
+  "Default view for Markdown files": {
+    "Default view for Markdown files": "Типовий вигляд для файлів Markdown"
+  },
+  "Delete Line": {
+    "Delete Line": "Видалити рядок"
+  },
+  "Delete Lines": {
+    "Delete Lines": "Видалити рядки"
+  },
+  "Delete line": {
+    "Delete line": "Видалити рядок"
+  },
+  "Delete the character": {
+    "Delete the character": "Видалити символ"
+  },
+  "Deleted Line": {
+    "Deleted Line": "Видалений рядок"
+  },
+  "Dense": {
+    "Dense": "Щільний"
+  },
+  "Detected: %1": {
+    "Detected: %1": "Виявлено: %1"
+  },
+  "Disabled while Reduce Motion is on": {
+    "Disabled while Reduce Motion is on": "Вимкнено, коли активовано «Зменшити рух»"
+  },
+  "Discard Changes": {
+    "Discard Changes": "Скасувати зміни"
+  },
+  "Discard Changes…": {
+    "Discard Changes…": "Скасувати зміни…"
+  },
+  "Discard Unsaved Changes?": {
+    "Discard Unsaved Changes?": "Скасувати незаписані зміни?"
+  },
+  "Discard and Quit": {
+    "Discard and Quit": "Відмовитися та вийти"
+  },
+  "Dismiss": {
+    "Dismiss": "Відхилити"
+  },
+  "Distance Field": {
+    "Distance Field": "Поле відстані"
+  },
+  "Docs": {
+    "Docs": "Документи"
+  },
+  "Don't Save": {
+    "Don't Save": "Не зберігати"
+  },
+  "Duplicate": {
+    "Duplicate": "Дублювати"
+  },
+  "Duplicate Line": {
+    "Duplicate Line": "Дублювати рядок"
+  },
+  "Duplicate line": {
+    "Duplicate line": "Дублювати рядок"
+  },
+  "Duration": {
+    "Duration": "Тривалість"
+  },
+  "Dux Edit could not complete the request.": {
+    "Dux Edit could not complete the request.": "Dux Edit не зміг виконати запит"
+  },
+  "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": {
+    "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": "Dux Edit знайшов %1 нотаток з блокнота DMS. Імпорт копіює їх; DMS зберігає свої власні"
+  },
+  "Dux Edit lost the connection to its core.": {
+    "Dux Edit lost the connection to its core.": "Dux Edit втратив зв'язок зі своїм ядром"
+  },
+  "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": {
+    "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": "Dux Edit втратив зв'язок зі своїм ядром. Скопіюйте незаписану роботу в інше місце перед закриттям"
+  },
+  "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": {
+    "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": "Dux Edit втратив зв'язок зі своїм ядром. Нічого неможливо зберегти: скопіюйте незаписану роботу в інше місце, а потім перезапустіть програму"
+  },
+  "Edit": {
+    "Edit": "Редагувати"
+  },
+  "Edit Anyway": {
+    "Edit Anyway": "Все одно редагувати"
+  },
+  "Editor": {
+    "Editor": "Редактор"
+  },
+  "Editor Settings": {
+    "Editor Settings": "Налаштування редактора"
+  },
+  "Emphasis": {
+    "Emphasis": "Акцент"
+  },
+  "Encoding": {
+    "Encoding": "Кодування"
+  },
+  "Error": {
+    "Error": "Помилка"
+  },
+  "Escape Sequence": {
+    "Escape Sequence": "Послідовність екранування"
+  },
+  "Every shortcut, searchable": {
+    "Every shortcut, searchable": "Кожна гаряча клавіша, доступна для пошуку"
+  },
+  "Expressive": {
+    "Expressive": "Експресивний"
+  },
+  "Fade scrollable list edges": {
+    "Fade scrollable list edges": "Затухання країв списку з прокруткою"
+  },
+  "Fallback for Auto": {
+    "Fallback for Auto": "Резервний варіант для «Авто»"
+  },
+  "Files": {
+    "Files": "Файли"
+  },
+  "Find": {
+    "Find": "Знайти"
+  },
+  "Find and Navigate": {
+    "Find and Navigate": "Пошук і навігація"
+  },
+  "Find button on the floating formatting toolbar": {
+    "Find button on the floating formatting toolbar": "Кнопка пошуку на плаваючій панелі форматування"
+  },
+  "Find next": {
+    "Find next": "Знайти наступне"
+  },
+  "Find previous": {
+    "Find previous": "Знайти попереднє"
+  },
+  "First or last line, or the line numbered before it": {
+    "First or last line, or the line numbered before it": "Перший або останній рядок, або рядок перед ним"
+  },
+  "Float Formatting Toolbar": {
+    "Float Formatting Toolbar": "Плаваюча панель форматування"
+  },
+  "Focus Ring": {
+    "Focus Ring": "Кільце фокусу"
+  },
+  "Follow %1 colors when available": {
+    "Follow %1 colors when available": "Слідувати за кольорами %1, якщо вони доступні"
+  },
+  "Follow System": {
+    "Follow System": "Слідувати за системою"
+  },
+  "Follows the theme until customized": {
+    "Follows the theme until customized": "Слідує за темою до налаштування"
+  },
+  "Font": {
+    "Font": "Шрифт"
+  },
+  "Font Family": {
+    "Font Family": "Сімейство шрифтів"
+  },
+  "Font Scale": {
+    "Font Scale": "Масштаб шрифту"
+  },
+  "Font Size": {
+    "Font Size": "Розмір шрифту"
+  },
+  "Font Weight": {
+    "Font Weight": "Насиченість шрифту"
+  },
+  "Font, wrapping and Markdown": {
+    "Font, wrapping and Markdown": "Шрифт, перенос і Markdown"
+  },
+  "Foreground Layers": {
+    "Foreground Layers": "Передні шари"
+  },
+  "Formatting Toolbar": {
+    "Formatting Toolbar": "Панель форматування"
+  },
+  "Formatting Toolbar in Simple Mode": {
+    "Formatting Toolbar in Simple Mode": "Панель форматування в простому режимі"
+  },
+  "Formatting buttons for Markdown and drafts": {
+    "Formatting buttons for Markdown and drafts": "Кнопки форматування для Markdown і чернеток"
+  },
+  "Full Screen": {
+    "Full Screen": "Повний екран"
+  },
+  "Full screen": {
+    "Full screen": "Повний екран"
+  },
+  "Function": {
+    "Function": "Функція"
+  },
+  "General": {
+    "General": "Загальні"
+  },
+  "Go": {
+    "Go": "Перейти"
+  },
+  "Go to Line": {
+    "Go to Line": "Перейти до рядка"
+  },
+  "Go to Line…": {
+    "Go to Line…": "Перейти до рядка…"
+  },
+  "Go to line": {
+    "Go to line": "Перейти до рядка"
+  },
+  "Go to tab 1 to 8": {
+    "Go to tab 1 to 8": "Перейти до вкладки з 1 по 8"
+  },
+  "Go to the first character of the line, then its start": {
+    "Go to the first character of the line, then its start": "Перейти до першого символу рядка, потім до його початку"
+  },
+  "Go to the last tab": {
+    "Go to the last tab": "Перейти до останньої вкладки"
+  },
+  "Green": {
+    "Green": "Зелений"
+  },
+  "HTML copied": {
+    "HTML copied": "HTML скопійовано"
+  },
+  "Handle": {
+    "Handle": "Ручка"
+  },
+  "Heading": {
+    "Heading": "Заголовок"
+  },
+  "Hidden": {
+    "Hidden": "Приховано"
+  },
+  "Hide": {
+    "Hide": "Приховати"
+  },
+  "Hide Formatting Tools": {
+    "Hide Formatting Tools": "Приховати інструменти форматування"
+  },
+  "High": {
+    "High": "Високий"
+  },
+  "Highlight Anyway": {
+    "Highlight Anyway": "Все одно підсвітити"
+  },
+  "Highlight Current Line": {
+    "Highlight Current Line": "Підсвітити поточний рядок"
+  },
+  "Highlighting": {
+    "Highlighting": "Підсвічування"
+  },
+  "Highlighting off for large files": {
+    "Highlighting off for large files": "Підсвічування вимкнено для великих файлів"
+  },
+  "Host": {
+    "Host": "Хост"
+  },
+  "INSERT": {
+    "INSERT": "ВСТАВИТИ"
+  },
+  "Ignore": {
+    "Ignore": "Ігнорувати"
+  },
+  "Image": {
+    "Image": "Зображення"
+  },
+  "Import": {
+    "Import": "Імпортувати"
+  },
+  "Import DMS Notes?": {
+    "Import DMS Notes?": "Імпортувати нотатки DMS?"
+  },
+  "Imported %1 DMS notes.": {
+    "Imported %1 DMS notes.": "Імпортовано %1 нотаток DMS"
+  },
+  "In Toolbar": {
+    "In Toolbar": "У панелі інструментів"
+  },
+  "Indent": {
+    "Indent": "Відступ"
+  },
+  "Indent or unindent the line": {
+    "Indent or unindent the line": "Збільшити або зменшити відступ рядка"
+  },
+  "Inline": {
+    "Inline": "Вбудовано"
+  },
+  "Inline Code": {
+    "Inline Code": "Вбудований код"
+  },
+  "Insert Image": {
+    "Insert Image": "Вставити зображення"
+  },
+  "Insert Spaces": {
+    "Insert Spaces": "Вставити пробіли"
+  },
+  "Insert a link": {
+    "Insert a link": "Вставити посилання"
+  },
+  "Inserted Line": {
+    "Inserted Line": "Вставлений рядок"
+  },
+  "Install hunspell to check spelling": {
+    "Install hunspell to check spelling": "Встановіть hunspell для перевірки правопису"
+  },
+  "Installed plugins and settings": {
+    "Installed plugins and settings": "Встановлені розширення та налаштування"
+  },
+  "Integrated": {
+    "Integrated": "Інтегровано"
+  },
+  "Interface": {
+    "Interface": "Інтерфейс"
+  },
+  "Interface Density": {
+    "Interface Density": "Щільність інтерфейсу"
+  },
+  "Interface Font": {
+    "Interface Font": "Шрифт інтерфейсу"
+  },
+  "Interface Style": {
+    "Interface Style": "Стиль інтерфейсу"
+  },
+  "Interface text only": {
+    "Interface text only": "Тільки текст інтерфейсу"
+  },
+  "Invalid regular expression": {
+    "Invalid regular expression": "Неправильний регулярний вираз"
+  },
+  "Italic": {
+    "Italic": "Курсив"
+  },
+  "Join Lines": {
+    "Join Lines": "Об'єднати рядки"
+  },
+  "Join lines": {
+    "Join lines": "Об'єднати рядки"
+  },
+  "Keep Running in Background": {
+    "Keep Running in Background": "Продовжувати роботу у фоновому режимі"
+  },
+  "Keep panels solid over a translucent window": {
+    "Keep panels solid over a translucent window": "Залишати панелі суцільними поверх напівпрозорого вікна"
+  },
+  "Keyboard": {
+    "Keyboard": "Клавіатура"
+  },
+  "Keyboard Shortcuts": {
+    "Keyboard Shortcuts": "Гарячі клавіші"
+  },
+  "Keyword": {
+    "Keyword": "Ключове слово"
+  },
+  "Language": {
+    "Language": "Мова"
+  },
+  "Language Mode": {
+    "Language Mode": "Режим мови"
+  },
+  "Language and what gets checked": {
+    "Language and what gets checked": "Мова та те, що перевіряється"
+  },
+  "Layer Opacity": {
+    "Layer Opacity": "Непрозорість шару"
+  },
+  "Left": {
+    "Left": "Ліворуч"
+  },
+  "Library": {
+    "Library": "Бібліотека"
+  },
+  "Light": {
+    "Light": "Світлий"
+  },
+  "Line Endings": {
+    "Line Endings": "Кінці рядків"
+  },
+  "Line Numbers": {
+    "Line Numbers": "Номери рядків"
+  },
+  "Line or line:column": {
+    "Line or line:column": "Рядок або рядок:стовпець"
+  },
+  "Lines": {
+    "Lines": "Рядки"
+  },
+  "Lines and Case": {
+    "Lines and Case": "Рядки та регістр"
+  },
+  "Link": {
+    "Link": "Посилання"
+  },
+  "Ln %1, Col %2": {
+    "Ln %1, Col %2": "Рядок %1, Стовпець %2"
+  },
+  "Location": {
+    "Location": "Розташування"
+  },
+  "Long": {
+    "Long": "Довгий"
+  },
+  "Longer": {
+    "Longer": "Довший"
+  },
+  "Looking up suggestions…": {
+    "Looking up suggestions…": "Пошук пропозицій…"
+  },
+  "Low": {
+    "Low": "Низький"
+  },
+  "MIT License": {
+    "MIT License": "Ліцензія MIT"
+  },
+  "Markdown": {
+    "Markdown": "Markdown"
+  },
+  "Markdown Formatting": {
+    "Markdown Formatting": "Форматування Markdown"
+  },
+  "Markdown Preview": {
+    "Markdown Preview": "Попередній перегляд Markdown"
+  },
+  "Markdown View": {
+    "Markdown View": "Вигляд Markdown"
+  },
+  "Markup": {
+    "Markup": "Розмітка"
+  },
+  "Match case": {
+    "Match case": "Враховувати регістр"
+  },
+  "Medium": {
+    "Medium": "Середній"
+  },
+  "Menu": {
+    "Menu": "Меню"
+  },
+  "Method": {
+    "Method": "Метод"
+  },
+  "Minimap": {
+    "Minimap": "Мінікарта"
+  },
+  "Minimize": {
+    "Minimize": "Згорнути"
+  },
+  "Mixed": {
+    "Mixed": "Змішаний"
+  },
+  "Mode": {
+    "Mode": "Режим"
+  },
+  "Monochrome": {
+    "Monochrome": "Монохромний"
+  },
+  "Monospace Font": {
+    "Monospace Font": "Моноширинний шрифт"
+  },
+  "More Tools": {
+    "More Tools": "Більше інструментів"
+  },
+  "More options": {
+    "More options": "Більше параметрів"
+  },
+  "Motion": {
+    "Motion": "Рух"
+  },
+  "Motion, density and focus": {
+    "Motion, density and focus": "Рух, щільність і фокус"
+  },
+  "Move Down": {
+    "Move Down": "Перемістити вниз"
+  },
+  "Move Lines Down": {
+    "Move Lines Down": "Перемістити рядки вниз"
+  },
+  "Move Lines Up": {
+    "Move Lines Up": "Перемістити рядки вгору"
+  },
+  "Move Up": {
+    "Move Up": "Перемістити вгору"
+  },
+  "Move left, down, up or right": {
+    "Move left, down, up or right": "Перемістити ліворуч, вниз, вгору або праворуч"
+  },
+  "Move lines down": {
+    "Move lines down": "Перемістити рядки вниз"
+  },
+  "Move lines up": {
+    "Move lines up": "Перемістити рядки вгору"
+  },
+  "Move tab left": {
+    "Move tab left": "Перемістити вкладку ліворуч"
+  },
+  "Move tab right": {
+    "Move tab right": "Перемістити вкладку праворуч"
+  },
+  "NORMAL": {
+    "NORMAL": "НОРМАЛЬНИЙ"
+  },
+  "Native": {
+    "Native": "Рідний"
+  },
+  "Nested chip": {
+    "Nested chip": "Вкладена мітка"
+  },
+  "Never": {
+    "Never": "Ніколи"
+  },
+  "New Window": {
+    "New Window": "Нове вікно"
+  },
+  "New document": {
+    "New document": "Новий документ"
+  },
+  "New window": {
+    "New window": "Нове вікно"
+  },
+  "Next match": {
+    "Next match": "Наступне співпадіння"
+  },
+  "Next tab": {
+    "Next tab": "Наступна вкладка"
+  },
+  "Next word, previous word or end of the word": {
+    "Next word, previous word or end of the word": "Наступне слово, попереднє слово або кінець слова"
+  },
+  "No DMS notes found.": {
+    "No DMS notes found.": "Нотаток DMS не знайдено"
+  },
+  "No dictionary for this language": {
+    "No dictionary for this language": "Для цієї мови немає словника"
+  },
+  "No file chooser is available. Install a desktop portal.": {
+    "No file chooser is available. Install a desktop portal.": "Вибір файлів недоступний. Встановіть десктопний портал"
+  },
+  "No matches": {
+    "No matches": "Збігів не знайдено"
+  },
+  "No other unsaved documents were found.": {
+    "No other unsaved documents were found.": "Інших незаписаних документів не знайдено"
+  },
+  "No plugins found. Install plugins in %1.": {
+    "No plugins found. Install plugins in %1.": "Розширень не знайдено. Встановіть розширення в %1"
+  },
+  "No shortcuts match.": {
+    "No shortcuts match.": "Жодна з гарячих клавіш не підходить"
+  },
+  "No suggestions": {
+    "No suggestions": "Немає пропозицій"
+  },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": "Область заголовка відсутня, закрийте за допомогою Ctrl+Q"
+  },
+  "Normal": {
+    "Normal": "Нормальний"
+  },
+  "Not Now": {
+    "Not Now": "Не зараз"
+  },
+  "Not Writable": {
+    "Not Writable": "Недоступно для запису"
+  },
+  "Not supported by your compositor": {
+    "Not supported by your compositor": "Не підтримується вашим композитором"
+  },
+  "Number": {
+    "Number": "Число"
+  },
+  "Numbered list": {
+    "Numbered list": "Нумерований список"
+  },
+  "OK": {
+    "OK": "Згода"
+  },
+  "OVR": {
+    "OVR": "ЗАМ"
+  },
+  "Off": {
+    "Off": "Вимкнено"
+  },
+  "Offline": {
+    "Offline": "Офлайн"
+  },
+  "Opacity": {
+    "Opacity": "Непрозорість"
+  },
+  "Open": {
+    "Open": "Відкрити"
+  },
+  "Open Large File?": {
+    "Open Large File?": "Відкрити великий файл?"
+  },
+  "Open Recent": {
+    "Open Recent": "Відкрити нещодавні"
+  },
+  "Open as Administrator": {
+    "Open as Administrator": "Відкрити від імені адміністратора"
+  },
+  "Open files": {
+    "Open files": "Відкрити файли"
+  },
+  "Open settings in": {
+    "Open settings in": "Відкрити налаштування в"
+  },
+  "Opened as administrator. This document has no crash recovery.": {
+    "Opened as administrator. This document has no crash recovery.": "Відкрито від імені адміністратора. Цей документ не має відновлення після збою"
+  },
+  "Open…": {
+    "Open…": "Відкрити…"
+  },
+  "Operator": {
+    "Operator": "Оператор"
+  },
+  "Orange": {
+    "Orange": "Помаранчевий"
+  },
+  "Outline": {
+    "Outline": "Контур"
+  },
+  "Outline the keyboard-focused control": {
+    "Outline the keyboard-focused control": "Виділити контуром елемент керування, що має фокус клавіатури"
+  },
+  "Overwrite": {
+    "Overwrite": "Перезаписати"
+  },
+  "Overwrite File?": {
+    "Overwrite File?": "Перезаписати файл?"
+  },
+  "Overwrite…": {
+    "Overwrite…": "Перезаписати…"
+  },
+  "Paste": {
+    "Paste": "Вставити"
+  },
+  "Paste after or before the cursor": {
+    "Paste after or before the cursor": "Вставити після або перед курсором"
+  },
+  "Path copied": {
+    "Path copied": "Шлях скопійовано"
+  },
+  "Permission Denied": {
+    "Permission Denied": "Доступ заборонено"
+  },
+  "Pink": {
+    "Pink": "Рожевий"
+  },
+  "Playful": {
+    "Playful": "Грайливий"
+  },
+  "Plugins": {
+    "Plugins": "Розширення"
+  },
+  "Plugins run with your permissions. Only enable ones you trust.": {
+    "Plugins run with your permissions. Only enable ones you trust.": "Розширення працюють з вашими дозволами. Увімкніть лише ті, яким довіряєте"
+  },
+  "Preprocessor": {
+    "Preprocessor": "Препроцесор"
+  },
+  "Preset": {
+    "Preset": "набір налаштувань"
+  },
+  "Preview": {
+    "Preview": "Попередній перегляд"
+  },
+  "Preview Only": {
+    "Preview Only": "Тільки попередній перегляд"
+  },
+  "Previous match": {
+    "Previous match": "Попереднє співпадіння"
+  },
+  "Previous tab": {
+    "Previous tab": "Попередня вкладка"
+  },
+  "Primary": {
+    "Primary": "Основний"
+  },
+  "Properties": {
+    "Properties": "Властивості"
+  },
+  "Punctuation": {
+    "Punctuation": "Пунктуація"
+  },
+  "Purple": {
+    "Purple": "Фіолетовий"
+  },
+  "Quality": {
+    "Quality": "Якість"
+  },
+  "Quit": {
+    "Quit": "Вийти"
+  },
+  "Quote": {
+    "Quote": "Цитата"
+  },
+  "Read-Only": {
+    "Read-Only": "Тільки читання"
+  },
+  "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": {
+    "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": "Тільки читання: кодування цього файлу не дозволяє записати деякі його байти назад. Збережіть його як UTF-8 для редагування"
+  },
+  "Recent Files": {
+    "Recent Files": "Нещодавні файли"
+  },
+  "Recover Unsaved Documents…": {
+    "Recover Unsaved Documents…": "Відновити незаписані документи…"
+  },
+  "Recreate": {
+    "Recreate": "Відтворити"
+  },
+  "Red": {
+    "Red": "Червоний"
+  },
+  "Redo": {
+    "Redo": "Повторити"
+  },
+  "Reduce Motion": {
+    "Reduce Motion": "Зменшити рух"
+  },
+  "Regular Expression": {
+    "Regular Expression": "Регулярний вираз"
+  },
+  "Regular expression": {
+    "Regular expression": "Регулярний вираз"
+  },
+  "Reload": {
+    "Reload": "Перезавантажити"
+  },
+  "Rename": {
+    "Rename": "Перейменувати"
+  },
+  "Rename Document": {
+    "Rename Document": "Перейменувати документ"
+  },
+  "Rename…": {
+    "Rename…": "Перейменувати…"
+  },
+  "Reopen": {
+    "Reopen": "Відкрити знову"
+  },
+  "Reopen Closed Tab": {
+    "Reopen Closed Tab": "Відкрити закриту вкладку"
+  },
+  "Reopen With…": {
+    "Reopen With…": "Відкрити за допомогою…"
+  },
+  "Reopen closed tab": {
+    "Reopen closed tab": "Відкрити закриту вкладку"
+  },
+  "Reopen tabs on start; unsaved work is always kept": {
+    "Reopen tabs on start; unsaved work is always kept": "Відкривати вкладки при запуску; незаписана робота завжди зберігається"
+  },
+  "Reopen with Encoding": {
+    "Reopen with Encoding": "Відкрити з кодуванням"
+  },
+  "Reopening %1 with another encoding discards your unsaved changes.": {
+    "Reopening %1 with another encoding discards your unsaved changes.": "Повторне відкриття %1 з іншим кодуванням скасує ваші незаписані зміни"
+  },
+  "Repeat the next motion or command": {
+    "Repeat the next motion or command": "Повторити наступний рух або команду"
+  },
+  "Replace": {
+    "Replace": "Замінити"
+  },
+  "Replace All": {
+    "Replace All": "Замінити все"
+  },
+  "Replace File?": {
+    "Replace File?": "Замінити файл?"
+  },
+  "Replace with": {
+    "Replace with": "Замінити на"
+  },
+  "Replaced %1 matches": {
+    "Replaced %1 matches": "Замінено %1 співпадінь"
+  },
+  "Requires opacity below 100%": {
+    "Requires opacity below 100%": "Потребує непрозорості нижче 100%"
+  },
+  "Rescan": {
+    "Rescan": "Пересканувати"
+  },
+  "Reset": {
+    "Reset": "Скинути"
+  },
+  "Reset All": {
+    "Reset All": "Скинути все"
+  },
+  "Reset All Settings": {
+    "Reset All Settings": "Скинути всі налаштування"
+  },
+  "Reset All Settings?": {
+    "Reset All Settings?": "Скинути всі налаштування?"
+  },
+  "Reset zoom": {
+    "Reset zoom": "Скинути масштаб"
+  },
+  "Reset…": {
+    "Reset…": "Скинути…"
+  },
+  "Restore": {
+    "Restore": "Відновити"
+  },
+  "Restore Session": {
+    "Restore Session": "Відновити сеанс"
+  },
+  "Restore Unsaved Documents?": {
+    "Restore Unsaved Documents?": "Відновити незаписані документи?"
+  },
+  "Revision": {
+    "Revision": "Ревізія"
+  },
+  "Right": {
+    "Right": "Праворуч"
+  },
+  "Ripple Effects": {
+    "Ripple Effects": "Ефекти хвилі"
+  },
+  "Runtime": {
+    "Runtime": "Час виконання"
+  },
+  "Save": {
+    "Save": "Зберегти"
+  },
+  "Save 2s after edits": {
+    "Save 2s after edits": "Зберігати через 2 с після редагування"
+  },
+  "Save As": {
+    "Save As": "Зберегти як"
+  },
+  "Save As…": {
+    "Save As…": "Зберегти як…"
+  },
+  "Save Changes to %1?": {
+    "Save Changes to %1?": "Зберегти зміни в %1?"
+  },
+  "Save With…": {
+    "Save With…": "Зберегти за допомогою…"
+  },
+  "Save as": {
+    "Save as": "Зберегти як"
+  },
+  "Save as Administrator": {
+    "Save as Administrator": "Зберегти від імені адміністратора"
+  },
+  "Save as UTF-8": {
+    "Save as UTF-8": "Зберегти як UTF-8"
+  },
+  "Save as UTF-8…": {
+    "Save as UTF-8…": "Зберегти як UTF-8…"
+  },
+  "Save with Encoding": {
+    "Save with Encoding": "Зберегти з кодуванням"
+  },
+  "Saved": {
+    "Saved": "Збережено"
+  },
+  "Saving your copy of %1 will overwrite the changes made on disk.": {
+    "Saving your copy of %1 will overwrite the changes made on disk.": "Збереження вашої копії %1 перезапише зміни, внесені на диску"
+  },
+  "Saving…": {
+    "Saving…": "Збереження…"
+  },
+  "Scratchpad": {
+    "Scratchpad": "Чернетки"
+  },
+  "Scroll Shadows": {
+    "Scroll Shadows": "Тіні прокручування"
+  },
+  "Scrollbars": {
+    "Scrollbars": "Смуги прокручування"
+  },
+  "Scrolling": {
+    "Scrolling": "Прокручування"
+  },
+  "Search Button": {
+    "Search Button": "Кнопка пошуку"
+  },
+  "Search shortcuts": {
+    "Search shortcuts": "Пошук гарячих клавіш"
+  },
+  "Secondary": {
+    "Secondary": "Другорядний"
+  },
+  "Select All": {
+    "Select All": "Виділити все"
+  },
+  "Select Line": {
+    "Select Line": "Виділити рядок"
+  },
+  "Select from the cursor; motions extend the selection": {
+    "Select from the cursor; motions extend the selection": "Виділити від курсора; рухи розширюють виділення"
+  },
+  "Select line": {
+    "Select line": "Виділити рядок"
+  },
+  "Separate window": {
+    "Separate window": "Окреме вікно"
+  },
+  "Settings": {
+    "Settings": "Налаштування"
+  },
+  "Short": {
+    "Short": "Короткий"
+  },
+  "Shorter": {
+    "Shorter": "Коротший"
+  },
+  "Show Formatting Tools": {
+    "Show Formatting Tools": "Показати інструменти форматування"
+  },
+  "Show On/Off Indicators": {
+    "Show On/Off Indicators": "Показати індикатори Увімк/Вимк"
+  },
+  "Show Why": {
+    "Show Why": "Показати чому"
+  },
+  "Show check and X icons on toggles": {
+    "Show check and X icons on toggles": "Показувати значки перевірки та X на перемикачах"
+  },
+  "Show or hide the formatting toolbar": {
+    "Show or hide the formatting toolbar": "Показати або приховати панель форматування"
+  },
+  "Show or hide the toolbar": {
+    "Show or hide the toolbar": "Показати або приховати панель інструментів"
+  },
+  "Side by Side": {
+    "Side by Side": "Пліч-о-пліч"
+  },
+  "Simple": {
+    "Simple": "Простий"
+  },
+  "Simple Mode": {
+    "Simple Mode": "Простий режим"
+  },
+  "Simple hides status details and single tabs": {
+    "Simple hides status details and single tabs": "Простий приховує деталі статусу та поодинокі вкладки"
+  },
+  "Smooth": {
+    "Smooth": "Плавний"
+  },
+  "Socket": {
+    "Socket": "Сокет"
+  },
+  "Sort Lines": {
+    "Sort Lines": "Сортувати рядки"
+  },
+  "Spacious": {
+    "Spacious": "Просторий"
+  },
+  "Spellcheck": {
+    "Spellcheck": "Перевірка правопису"
+  },
+  "Spellcheck Language": {
+    "Spellcheck Language": "Мова перевірки правопису"
+  },
+  "Spring": {
+    "Spring": "Пружина"
+  },
+  "Start a new line below or above and type": {
+    "Start a new line below or above and type": "Почати новий рядок нижче або вище та вводити текст"
+  },
+  "Start typing…": {
+    "Start typing…": "Почніть вводити…"
+  },
+  "Start, first character or end of the line": {
+    "Start, first character or end of the line": "Початок, перший символ або кінець рядка"
+  },
+  "Status": {
+    "Status": "Статус"
+  },
+  "Stop typing and switch to normal mode": {
+    "Stop typing and switch to normal mode": "Припинити введення та перейти в нормальний режим"
+  },
+  "Strikethrough": {
+    "Strikethrough": "Закреслення"
+  },
+  "String": {
+    "String": "Рядок"
+  },
+  "Strong Emphasis": {
+    "Strong Emphasis": "Сильний акцент"
+  },
+  "Style": {
+    "Style": "Стиль"
+  },
+  "Style, corners, window and blur": {
+    "Style, corners, window and blur": "Стиль, кути, вікно та розмиття"
+  },
+  "Support %1": {
+    "Support %1": "Підтримка %1"
+  },
+  "Surfaces": {
+    "Surfaces": "Поверхні"
+  },
+  "Syntax Highlighting": {
+    "Syntax Highlighting": "Підсвічування синтаксису"
+  },
+  "Syntax highlighting and its colors": {
+    "Syntax highlighting and its colors": "Підсвічування синтаксису та його кольори"
+  },
+  "System": {
+    "System": "Система"
+  },
+  "System theme unavailable, using dark": {
+    "System theme unavailable, using dark": "Системна тема недоступна, використовується темна"
+  },
+  "Tab Width": {
+    "Tab Width": "Ширина вкладки"
+  },
+  "Tabs": {
+    "Tabs": "Вкладки"
+  },
+  "Tag": {
+    "Tag": "Мітка"
+  },
+  "Tap to play": {
+    "Tap to play": "Натисніть, щоб відтворити"
+  },
+  "Text": {
+    "Text": "Текст"
+  },
+  "Text Rendering": {
+    "Text Rendering": "Рендеринг тексту"
+  },
+  "The document has characters this encoding cannot hold.": {
+    "The document has characters this encoding cannot hold.": "Документ містить символи, які не підтримуються цим кодуванням"
+  },
+  "The editor component's root is not EditorPluginComponent.": {
+    "The editor component's root is not EditorPluginComponent.": "Корінь компонента редактора не є EditorPluginComponent"
+  },
+  "The preview is not available": {
+    "The preview is not available": "Попередній перегляд недоступний"
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": "Незаписані зміни в %1 не вдалося зберегти для відновлення. Вихід скасує їх"
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": {
+    "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": "Незаписані зміни в %1 не вдалося зберегти для відновлення. Збережіть документ або звільніть місце на диску"
+  },
+  "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": "Незаписані зміни в %1 документах не вдалося зберегти для відновлення. Вихід скасує їх"
+  },
+  "Theme": {
+    "Theme": "Тема"
+  },
+  "Theme, surfaces and fonts": {
+    "Theme, surfaces and fonts": "Тема, поверхні та шрифти"
+  },
+  "Thickness": {
+    "Thickness": "Товщина"
+  },
+  "This document is too large to preview": {
+    "This document is too large to preview": "Цей документ занадто великий для попереднього перегляду"
+  },
+  "This file changed on disk.": {
+    "This file changed on disk.": "Цей файл змінився на диску"
+  },
+  "This file mixes line endings": {
+    "This file mixes line endings": "Цей файл має змішані кінці рядків"
+  },
+  "This file was deleted from disk.": {
+    "This file was deleted from disk.": "Цей файл було видалено з диска"
+  },
+  "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": {
+    "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": "Цей файл не був коректним UTF-8 і був прочитаний як ISO-8859-1. Збереження як UTF-8 перезапише кожен позначений символ так, як він відображається зараз"
+  },
+  "Title Case": {
+    "Title Case": "Регістр заголовка"
+  },
+  "Toggle overwrite mode": {
+    "Toggle overwrite mode": "Перемкнути режим перезапису"
+  },
+  "Toggle word wrap for this document": {
+    "Toggle word wrap for this document": "Перемкнути перенос рядків для цього документа"
+  },
+  "Toolbar": {
+    "Toolbar": "Панель інструментів"
+  },
+  "Toolbar Position": {
+    "Toolbar Position": "Позиція панелі інструментів"
+  },
+  "Toolbar in Simple Mode": {
+    "Toolbar in Simple Mode": "Панель інструментів у простому режимі"
+  },
+  "Tooltip": {
+    "Tooltip": "Підказка"
+  },
+  "Top": {
+    "Top": "Зверху"
+  },
+  "Top and Bottom": {
+    "Top and Bottom": "Зверху та знизу"
+  },
+  "Translucency and Blur": {
+    "Translucency and Blur": "Напівпрозорість і розмиття"
+  },
+  "Type": {
+    "Type": "Тип"
+  },
+  "Type at or after the cursor, or at the line's start or end": {
+    "Type at or after the cursor, or at the line's start or end": "Вводити в позиції курсора або після нього, або на початку чи в кінці рядка"
+  },
+  "Typography": {
+    "Typography": "Типографіка"
+  },
+  "UPPER CASE": {
+    "UPPER CASE": "ВЕЛИКІ ЛІТЕРИ"
+  },
+  "UPPERCASE": {
+    "UPPERCASE": "ВЕЛИКІ ЛІТЕРИ"
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": "Недоступно, коли увімкнено заголовки вікон композитора"
+  },
+  "Underline": {
+    "Underline": "Підкреслення"
+  },
+  "Undo": {
+    "Undo": "Скасувати"
+  },
+  "Unindent": {
+    "Unindent": "Зменшити відступ"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Незаписані зміни"
+  },
+  "Untitled": {
+    "Untitled": "Без назви"
+  },
+  "Untitled %1": {
+    "Untitled %1": "Без назви %1"
+  },
+  "Use a color like #3366cc.": {
+    "Use a color like #3366cc.": "Використовуйте колір на кшталт #3366cc"
+  },
+  "Use spaces for Tab": {
+    "Use spaces for Tab": "Використовувати пробіли замість Tab"
+  },
+  "Use the Theme Color": {
+    "Use the Theme Color": "Використовувати колір теми"
+  },
+  "Using %1 colors": {
+    "Using %1 colors": "Використання кольорів %1"
+  },
+  "VISUAL": {
+    "VISUAL": "ВІЗУАЛЬНИЙ"
+  },
+  "VISUAL LINE": {
+    "VISUAL LINE": "ВІЗУАЛЬНИЙ РЯДОК"
+  },
+  "Variable": {
+    "Variable": "Змінна"
+  },
+  "Version": {
+    "Version": "Версія"
+  },
+  "Version, links and runtime": {
+    "Version, links and runtime": "Версія, посилання та час виконання"
+  },
+  "Very High": {
+    "Very High": "Дуже високий"
+  },
+  "View": {
+    "View": "Вигляд"
+  },
+  "Vim Normal Mode": {
+    "Vim Normal Mode": "Нормальний режим Vim"
+  },
+  "Whole word": {
+    "Whole word": "Ціле слово"
+  },
+  "Window": {
+    "Window": "Вікно"
+  },
+  "Window Layout": {
+    "Window Layout": "Макет вікна"
+  },
+  "Word Wrap": {
+    "Word Wrap": "Перенос рядків"
+  },
+  "Wrap Lines": {
+    "Wrap Lines": "Переносити рядки"
+  },
+  "You do not have permission to change this file.": {
+    "You do not have permission to change this file.": "У вас немає дозволу на зміну цього файлу"
+  },
+  "You do not have permission to read %1.": {
+    "You do not have permission to read %1.": "У вас немає дозволу на читання %1"
+  },
+  "You do not have permission to save %1.": {
+    "You do not have permission to save %1.": "У вас немає дозволу на збереження %1"
+  },
+  "Your changes will be lost if you don't save them.": {
+    "Your changes will be lost if you don't save them.": "Ваші зміни будуть втрачені, якщо ви їх не збережете"
+  },
+  "Zoom in": {
+    "Zoom in": "Наблизити"
+  },
+  "Zoom out": {
+    "Zoom out": "Віддалити"
+  },
+  "bold text": {
+    "bold text": "жирний текст"
+  },
+  "chat server community": {
+    "chat server community": "спільнота чат-сервера"
+  },
+  "code": {
+    "code": "код"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "сервіс підключено до офлайн-сокета"
+  },
+  "daemon path unix": {
+    "daemon path unix": "шлях сервіса unix"
+  },
+  "daemon protocol": {
+    "daemon protocol": "протокол сервіса"
+  },
+  "daemon release build": {
+    "daemon release build": "реліз-збірка сервіса"
+  },
+  "documentation help manual": {
+    "documentation help manual": "документація довідник посібник"
+  },
+  "image description": {
+    "image description": "опис зображення"
+  },
+  "italic text": {
+    "italic text": "курсивний текст"
+  },
+  "link text": {
+    "link text": "текст посилання"
+  },
+  "lower case": {
+    "lower case": "малі літери"
+  },
+  "lowercase": {
+    "lowercase": "нижній регістр"
+  },
+  "source code repository issues": {
+    "source code repository issues": "проблеми репозиторію вихідного коду"
+  },
+  "struck text": {
+    "struck text": "закреслений текст"
+  },
+  "underlined text": {
+    "underlined text": "підкреслений текст"
+  }
+}
