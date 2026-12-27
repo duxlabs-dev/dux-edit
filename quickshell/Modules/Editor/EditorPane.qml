@@ -403,6 +403,40 @@ Item {
         mirror.pageX = x;
     }
 
+    function halfPageLines() {
+        return Math.max(1, Math.floor((flickable.height - coveredTop) / Math.max(1, textEdit.cursorRectangle.height) / 2));
+    }
+
+    function scrollTo(y) {
+        flickable.stopMomentum();
+        flickable.contentY = Math.max(0, Math.min(flickable.contentHeight - flickable.height, y));
+    }
+
+    function scrollLines(lines) {
+        scrollTo(flickable.contentY + lines * textEdit.cursorRectangle.height);
+    }
+
+    // "viewTop" | "viewCenter" | "viewBottom": scrolls the cursor's line there.
+    function placeCursorLine(where) {
+        const rect = textEdit.cursorRectangle;
+        const top = rect.y + textEdit.y;
+        switch (where) {
+        case "viewTop":
+            scrollTo(top - coveredTop - padding);
+            return;
+        case "viewCenter":
+            scrollTo(top + rect.height / 2 - (flickable.height + coveredTop) / 2);
+            return;
+        case "viewBottom":
+            scrollTo(top + rect.height - flickable.height + padding);
+            return;
+        }
+    }
+
+    function undoSteps() {
+        return decorations.undoSteps();
+    }
+
     function toggleWrap() {
         if (root.doc.wrapOverride === undefined)
             return;
@@ -422,6 +456,17 @@ Item {
         if (findBar?.search(forward))
             return;
         openFind(false);
+    }
+
+    // Enter goes back to the text on the match, as after Vim's "/".
+    function openSearch() {
+        openFind(false);
+        findBar.returnOnEnter = true;
+    }
+
+    function findWord(word, forward) {
+        findLoader.active = true;
+        findBar.searchWord(word, forward);
     }
 
     function wordCount() {

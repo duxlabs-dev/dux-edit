@@ -146,7 +146,7 @@
   {
     "term": "%1/%2",
     "context": "%1/%2",
-    "reference": "Modules/Editor/FindBar.qml:42",
+    "reference": "Modules/Editor/FindBar.qml:46",
     "comment": "find bar counter, current match and total"
   },
   {
@@ -240,6 +240,12 @@
     "comment": "view mode"
   },
   {
+    "term": "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too",
+    "context": "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too",
+    "reference": "Common/Shortcuts.qml:509",
+    "comment": "shortcut description, Vim keys"
+  },
+  {
     "term": "All preferences and custom colors will be restored to their default values.",
     "context": "All preferences and custom colors will be restored to their default values.",
     "reference": "Modules/MainWindow.qml:231, Modules/SettingsWindow.qml:41",
@@ -296,7 +302,7 @@
   {
     "term": "Auto",
     "context": "Auto",
-    "reference": "Modules/SettingsView.qml:138, Modules/SettingsView.qml:138, Modules/SettingsView.qml:545, Modules/SettingsView.qml:555, Modules/PropertiesSheet.qml:107, Modules/PropertiesSheet.qml:123",
+    "reference": "Modules/PropertiesSheet.qml:107, Modules/PropertiesSheet.qml:123, Modules/SettingsView.qml:138, Modules/SettingsView.qml:138, Modules/SettingsView.qml:545, Modules/SettingsView.qml:555",
     "comment": "color source | language picker entry that detects the language | spellcheck language entry that follows the system locale | theme mode"
   },
   {
@@ -358,6 +364,12 @@
     "context": "Balanced",
     "reference": "Modules/SettingsView.qml:146, Modules/SettingsView.qml:907",
     "comment": "spring bounce"
+  },
+  {
+    "term": "Before a command: use register a to z, or keep the clipboard as it is",
+    "context": "Before a command: use register a to z, or keep the clipboard as it is",
+    "reference": "Common/Shortcuts.qml:581",
+    "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Blue",
@@ -444,6 +456,18 @@
     "comment": "tooltip on a syntax color swatch"
   },
   {
+    "term": "Change the character, replace it or switch its case",
+    "context": "Change the character, replace it or switch its case",
+    "reference": "Common/Shortcuts.qml:545",
+    "comment": "shortcut description, Vim keys"
+  },
+  {
+    "term": "Change the line, or change or delete to its end",
+    "context": "Change the line, or change or delete to its end",
+    "reference": "Common/Shortcuts.qml:527",
+    "comment": "shortcut description, Vim keys"
+  },
+  {
     "term": "Changes and Errors",
     "context": "Changes and Errors",
     "reference": "Modules/Settings/HighlightPage.qml:29",
@@ -494,7 +518,7 @@
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Modules/MainWindow.qml:728, Modules/MainWindow.qml:1163, Modules/TabStrip.qml:51, Modules/Editor/FindBar.qml:379",
+    "reference": "Modules/MainWindow.qml:728, Modules/MainWindow.qml:1163, Modules/TabStrip.qml:51, Modules/Editor/FindBar.qml:411",
     "comment": "find bar button | grab handle menu item that closes the window | side panel button | tab menu item"
   },
   {
@@ -548,7 +572,7 @@
   {
     "term": "Code",
     "context": "Code",
-    "reference": "Modules/ActionBar.qml:304, Modules/ActionBar.qml:512, Modules/Settings/HighlightPage.qml:21, Modules/Editor/EditorPane.qml:112",
+    "reference": "Modules/ActionBar.qml:304, Modules/ActionBar.qml:512, Modules/Editor/EditorPane.qml:112, Modules/Settings/HighlightPage.qml:21",
     "comment": "formatting toolbar button | syntax color group"
   },
   {
@@ -650,7 +674,7 @@
   {
     "term": "Copy the line",
     "context": "Copy the line",
-    "reference": "Common/Shortcuts.qml:464",
+    "reference": "Common/Shortcuts.qml:563",
     "comment": "shortcut description, Vim keys"
   },
   {
@@ -662,7 +686,7 @@
   {
     "term": "Copy, delete, change or indent the selection",
     "context": "Copy, delete, change or indent the selection",
-    "reference": "Common/Shortcuts.qml:500",
+    "reference": "Common/Shortcuts.qml:608",
     "comment": "shortcut description, Vim keys"
   },
   {
@@ -788,7 +812,13 @@
   {
     "term": "Delete the character",
     "context": "Delete the character",
-    "reference": "Common/Shortcuts.qml:455",
+    "reference": "Common/Shortcuts.qml:536",
+    "comment": "shortcut description, Vim keys"
+  },
+  {
+    "term": "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$",
+    "context": "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$",
+    "reference": "Common/Shortcuts.qml:500",
     "comment": "shortcut description, Vim keys"
   },
   {
@@ -998,7 +1028,7 @@
   {
     "term": "Find",
     "context": "Find",
-    "reference": "Common/Shortcuts.qml:292, Modules/MainWindow.qml:962, Modules/Editor/FindBar.qml:310, Modules/Editor/FormatToolbar.qml:353",
+    "reference": "Common/Shortcuts.qml:292, Modules/MainWindow.qml:962, Modules/Editor/FindBar.qml:342, Modules/Editor/FormatToolbar.qml:353",
     "comment": "find bar placeholder | formatting toolbar button | shortcut description | window menu item"
   },
   {
@@ -1026,9 +1056,15 @@
     "comment": "shortcut description"
   },
   {
+    "term": "Find the word under the cursor, forward or back",
+    "context": "Find the word under the cursor, forward or back",
+    "reference": "Common/Shortcuts.qml:617",
+    "comment": "shortcut description, Vim keys"
+  },
+  {
     "term": "First or last line, or the line numbered before it",
     "context": "First or last line, or the line numbered before it",
-    "reference": "Common/Shortcuts.qml:437",
+    "reference": "Common/Shortcuts.qml:446",
     "comment": "shortcut description, Vim keys"
   },
   {
@@ -1200,6 +1236,12 @@
     "comment": "toast after copying the preview HTML"
   },
   {
+    "term": "Half a page down or up",
+    "context": "Half a page down or up",
+    "reference": "Common/Shortcuts.qml:473",
+    "comment": "shortcut description, Vim keys"
+  },
+  {
     "term": "Handle",
     "context": "Handle",
     "reference": "Modules/SettingsView.qml:142",
@@ -1208,7 +1250,7 @@
   {
     "term": "Heading",
     "context": "Heading",
-    "reference": "Modules/ActionBar.qml:272, Modules/ActionBar.qml:476, Modules/Settings/HighlightPage.qml:69, Modules/Editor/EditorPane.qml:92",
+    "reference": "Modules/ActionBar.qml:272, Modules/ActionBar.qml:476, Modules/Editor/EditorPane.qml:92, Modules/Settings/HighlightPage.qml:69",
     "comment": "formatting toolbar button | syntax role"
   },
   {
@@ -1316,7 +1358,7 @@
   {
     "term": "Indent or unindent the line",
     "context": "Indent or unindent the line",
-    "reference": "Common/Shortcuts.qml:482",
+    "reference": "Common/Shortcuts.qml:590",
     "comment": "shortcut description, Vim keys"
   },
   {
@@ -1334,7 +1376,7 @@
   {
     "term": "Insert Image",
     "context": "Insert Image",
-    "reference": "Modules/Editor/EditorPane.qml:625",
+    "reference": "Modules/Editor/EditorPane.qml:701",
     "comment": "file chooser title"
   },
   {
@@ -1406,7 +1448,7 @@
   {
     "term": "Invalid regular expression",
     "context": "Invalid regular expression",
-    "reference": "Modules/Editor/FindBar.qml:98",
+    "reference": "Modules/Editor/FindBar.qml:127",
     "comment": "find bar error"
   },
   {
@@ -1532,7 +1574,7 @@
   {
     "term": "Link",
     "context": "Link",
-    "reference": "Modules/ActionBar.qml:311, Modules/ActionBar.qml:520, Modules/Settings/HighlightPage.qml:81, Modules/Editor/EditorPane.qml:117",
+    "reference": "Modules/ActionBar.qml:311, Modules/ActionBar.qml:520, Modules/Editor/EditorPane.qml:117, Modules/Settings/HighlightPage.qml:81",
     "comment": "formatting toolbar button | syntax role"
   },
   {
@@ -1572,6 +1614,12 @@
     "comment": "text rendering quality"
   },
   {
+    "term": "Lowercase, uppercase or switch the case of what the next motion covers",
+    "context": "Lowercase, uppercase or switch the case of what the next motion covers",
+    "reference": "Common/Shortcuts.qml:554",
+    "comment": "shortcut description, Vim keys"
+  },
+  {
     "term": "MIT License",
     "context": "MIT License",
     "reference": "Modules/Settings/AboutPage.qml:147",
@@ -1598,7 +1646,7 @@
   {
     "term": "Markdown View",
     "context": "Markdown View",
-    "reference": "Modules/MainWindow.qml:989, Modules/ActionBar.qml:393",
+    "reference": "Modules/ActionBar.qml:393, Modules/MainWindow.qml:989",
     "comment": "tooltip on the button choosing between the editor and the Markdown preview | window menu item choosing between the editor and the Markdown preview"
   },
   {
@@ -1610,7 +1658,7 @@
   {
     "term": "Match case",
     "context": "Match case",
-    "reference": "Modules/Editor/FindBar.qml:334",
+    "reference": "Modules/Editor/FindBar.qml:366",
     "comment": "find bar toggle"
   },
   {
@@ -1622,7 +1670,7 @@
   {
     "term": "Menu",
     "context": "Menu",
-    "reference": "Modules/MainWindow.qml:553, Modules/ActionBar.qml:401",
+    "reference": "Modules/ActionBar.qml:401, Modules/MainWindow.qml:553",
     "comment": "tooltip on the window menu button"
   },
   {
@@ -1790,7 +1838,7 @@
   {
     "term": "Next match",
     "context": "Next match",
-    "reference": "Modules/Editor/FindBar.qml:364",
+    "reference": "Modules/Editor/FindBar.qml:396",
     "comment": "find bar button"
   },
   {
@@ -1826,7 +1874,7 @@
   {
     "term": "No matches",
     "context": "No matches",
-    "reference": "Modules/Editor/FindBar.qml:41",
+    "reference": "Modules/Editor/FindBar.qml:45",
     "comment": "find bar, the query matches nothing"
   },
   {
@@ -1876,6 +1924,12 @@
     "context": "Not Writable",
     "reference": "Modules/PropertiesSheet.qml:154, Modules/StatusBar.qml:378",
     "comment": "status bar state of a file the user may not write"
+  },
+  {
+    "term": "Not a command: %1",
+    "context": "Not a command: %1",
+    "reference": "Modules/Editor/VimMode.qml:245",
+    "comment": "notice after typing an unknown Vim command; %1 is what was typed"
   },
   {
     "term": "Not supported by your compositor",
@@ -1928,7 +1982,7 @@
   {
     "term": "Open",
     "context": "Open",
-    "reference": "Modules/MainWindow.qml:439, Modules/ActionBar.qml:154, Services/Documents.qml:586",
+    "reference": "Modules/ActionBar.qml:154, Modules/MainWindow.qml:439, Services/Documents.qml:586",
     "comment": "button that opens a file | file chooser title | toolbar button"
   },
   {
@@ -2024,7 +2078,7 @@
   {
     "term": "Paste after or before the cursor",
     "context": "Paste after or before the cursor",
-    "reference": "Common/Shortcuts.qml:473",
+    "reference": "Common/Shortcuts.qml:572",
     "comment": "shortcut description, Vim keys"
   },
   {
@@ -2090,8 +2144,14 @@
   {
     "term": "Previous match",
     "context": "Previous match",
-    "reference": "Modules/Editor/FindBar.qml:357",
+    "reference": "Modules/Editor/FindBar.qml:389",
     "comment": "find bar button"
+  },
+  {
+    "term": "Previous or next blank line, or the matching bracket",
+    "context": "Previous or next blank line, or the matching bracket",
+    "reference": "Common/Shortcuts.qml:464",
+    "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Previous tab",
@@ -2150,7 +2210,7 @@
   {
     "term": "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.",
     "context": "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.",
-    "reference": "Modules/PropertiesSheet.qml:155, Modules/ConflictBanner.qml:29",
+    "reference": "Modules/ConflictBanner.qml:29, Modules/PropertiesSheet.qml:155",
     "comment": "banner message for a file opened read-only because of its encoding"
   },
   {
@@ -2180,7 +2240,7 @@
   {
     "term": "Redo",
     "context": "Redo",
-    "reference": "Common/Shortcuts.qml:192, Modules/MainWindow.qml:908, Modules/ActionBar.qml:189, Modules/ActionBar.qml:424, Modules/Editor/SpellMenu.qml:207",
+    "reference": "Common/Shortcuts.qml:192, Modules/ActionBar.qml:189, Modules/ActionBar.qml:424, Modules/MainWindow.qml:908, Modules/Editor/SpellMenu.qml:207",
     "comment": "edit menu action | shortcut description | toolbar button | window menu item"
   },
   {
@@ -2198,7 +2258,7 @@
   {
     "term": "Regular expression",
     "context": "Regular expression",
-    "reference": "Modules/Editor/FindBar.qml:350",
+    "reference": "Modules/Editor/FindBar.qml:382",
     "comment": "find bar toggle"
   },
   {
@@ -2268,21 +2328,27 @@
     "comment": "dialog message; %1 is a file name"
   },
   {
+    "term": "Repeat the last change",
+    "context": "Repeat the last change",
+    "reference": "Common/Shortcuts.qml:518",
+    "comment": "shortcut description, Vim keys"
+  },
+  {
     "term": "Repeat the next motion or command",
     "context": "Repeat the next motion or command",
-    "reference": "Common/Shortcuts.qml:446",
+    "reference": "Common/Shortcuts.qml:491",
     "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Replace",
     "context": "Replace",
-    "reference": "Common/Shortcuts.qml:299, Modules/MainWindow.qml:970, Services/Documents.qml:655, Modules/Editor/FindBar.qml:373, Modules/Editor/FindBar.qml:396",
+    "reference": "Common/Shortcuts.qml:299, Modules/MainWindow.qml:970, Services/Documents.qml:655, Modules/Editor/FindBar.qml:405, Modules/Editor/FindBar.qml:428",
     "comment": "button that overwrites an existing file | find bar button | shortcut description | window menu item"
   },
   {
     "term": "Replace All",
     "context": "Replace All",
-    "reference": "Modules/Editor/FindBar.qml:404",
+    "reference": "Modules/Editor/FindBar.qml:436",
     "comment": "find bar button"
   },
   {
@@ -2294,13 +2360,13 @@
   {
     "term": "Replace with",
     "context": "Replace with",
-    "reference": "Modules/Editor/FindBar.qml:391",
+    "reference": "Modules/Editor/FindBar.qml:423",
     "comment": "find bar replacement placeholder"
   },
   {
     "term": "Replaced %1 matches",
     "context": "Replaced %1 matches",
-    "reference": "Modules/Editor/FindBar.qml:225",
+    "reference": "Modules/Editor/FindBar.qml:255",
     "comment": "find bar, after replace all"
   },
   {
@@ -2396,7 +2462,7 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "Common/Shortcuts.qml:72, Modules/MainWindow.qml:426, Modules/MainWindow.qml:877, Modules/ActionBar.qml:161",
+    "reference": "Common/Shortcuts.qml:72, Modules/ActionBar.qml:161, Modules/MainWindow.qml:426, Modules/MainWindow.qml:877",
     "comment": "button that saves a document | shortcut description | toolbar button | window menu item"
   },
   {
@@ -2414,7 +2480,7 @@
   {
     "term": "Save As…",
     "context": "Save As…",
-    "reference": "Modules/MainWindow.qml:886, Modules/ConflictBanner.qml:83, Modules/ConflictBanner.qml:129",
+    "reference": "Modules/ConflictBanner.qml:83, Modules/ConflictBanner.qml:129, Modules/MainWindow.qml:886",
     "comment": "banner button that saves the document under another name | conflict banner button that saves a separate copy | window menu item"
   },
   {
@@ -2460,6 +2526,12 @@
     "comment": "status bar encoding menu section"
   },
   {
+    "term": "Save, close, save and close, close without saving, or go to a line",
+    "context": "Save, close, save and close, close without saving, or go to a line",
+    "reference": "Common/Shortcuts.qml:626",
+    "comment": "shortcut description, Vim keys"
+  },
+  {
     "term": "Saved",
     "context": "Saved",
     "reference": "Modules/StatusBar.qml:125",
@@ -2488,6 +2560,12 @@
     "context": "Scroll Shadows",
     "reference": "Modules/SettingsView.qml:150, Modules/SettingsView.qml:1002",
     "comment": "setting name"
+  },
+  {
+    "term": "Scroll the line to the middle, top or bottom",
+    "context": "Scroll the line to the middle, top or bottom",
+    "reference": "Common/Shortcuts.qml:482",
+    "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Scrollbars",
@@ -2534,7 +2612,7 @@
   {
     "term": "Select from the cursor; motions extend the selection",
     "context": "Select from the cursor; motions extend the selection",
-    "reference": "Common/Shortcuts.qml:491",
+    "reference": "Common/Shortcuts.qml:599",
     "comment": "shortcut description, Vim keys"
   },
   {
@@ -2678,13 +2756,13 @@
   {
     "term": "Start typing…",
     "context": "Start typing…",
-    "reference": "Modules/Editor/EditorPane.qml:1404",
+    "reference": "Modules/Editor/EditorPane.qml:1481",
     "comment": "placeholder in an empty document"
   },
   {
     "term": "Start, first character or end of the line",
     "context": "Start, first character or end of the line",
-    "reference": "Common/Shortcuts.qml:428",
+    "reference": "Common/Shortcuts.qml:437",
     "comment": "shortcut description, Vim keys"
   },
   {
@@ -2820,6 +2898,12 @@
     "comment": "markdown preview, rendering failed"
   },
   {
+    "term": "The same by blanks only, or back to the end of the word before",
+    "context": "The same by blanks only, or back to the end of the word before",
+    "reference": "Common/Shortcuts.qml:428",
+    "comment": "shortcut description, Vim keys"
+  },
+  {
     "term": "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.",
     "context": "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.",
     "reference": "Services/Documents.qml:890",
@@ -2890,6 +2974,12 @@
     "context": "Title Case",
     "reference": "Modules/MainWindow.qml:1325, Modules/Editor/SpellMenu.qml:116",
     "comment": "editor context menu, change case | window menu item that capitalizes each word of the selection"
+  },
+  {
+    "term": "To or up to a character on the line, forward or back; repeat it",
+    "context": "To or up to a character on the line, forward or back; repeat it",
+    "reference": "Common/Shortcuts.qml:455",
+    "comment": "shortcut description, Vim keys"
   },
   {
     "term": "Toggle overwrite mode",
@@ -2990,7 +3080,7 @@
   {
     "term": "Undo",
     "context": "Undo",
-    "reference": "Common/Shortcuts.qml:184, Modules/MainWindow.qml:899, Modules/ActionBar.qml:181, Modules/ActionBar.qml:415, Modules/Editor/SpellMenu.qml:200",
+    "reference": "Common/Shortcuts.qml:184, Modules/ActionBar.qml:181, Modules/ActionBar.qml:415, Modules/MainWindow.qml:899, Modules/Editor/SpellMenu.qml:200",
     "comment": "edit menu action | shortcut description | toolbar button | window menu item"
   },
   {
@@ -3092,7 +3182,7 @@
   {
     "term": "Whole word",
     "context": "Whole word",
-    "reference": "Modules/Editor/FindBar.qml:342",
+    "reference": "Modules/Editor/FindBar.qml:374",
     "comment": "find bar toggle"
   },
   {
@@ -3110,7 +3200,7 @@
   {
     "term": "Word Wrap",
     "context": "Word Wrap",
-    "reference": "Modules/MainWindow.qml:997, Modules/ActionBar.qml:333, Modules/ActionBar.qml:542, Modules/Editor/FormatToolbar.qml:318",
+    "reference": "Modules/ActionBar.qml:333, Modules/ActionBar.qml:542, Modules/MainWindow.qml:997, Modules/Editor/FormatToolbar.qml:318",
     "comment": "formatting toolbar button | toolbar button | window menu item"
   },
   {
@@ -3122,7 +3212,7 @@
   {
     "term": "You do not have permission to change this file.",
     "context": "You do not have permission to change this file.",
-    "reference": "Modules/PropertiesSheet.qml:155, Modules/ConflictBanner.qml:28",
+    "reference": "Modules/ConflictBanner.qml:28, Modules/PropertiesSheet.qml:155",
     "comment": "banner message for a file the user cannot write"
   },
   {
@@ -3158,7 +3248,7 @@
   {
     "term": "bold text",
     "context": "bold text",
-    "reference": "Modules/Editor/EditorPane.qml:577",
+    "reference": "Modules/Editor/EditorPane.qml:653",
     "comment": "placeholder inserted by the bold button"
   },
   {
@@ -3170,7 +3260,7 @@
   {
     "term": "code",
     "context": "code",
-    "reference": "Modules/Editor/EditorPane.qml:589",
+    "reference": "Modules/Editor/EditorPane.qml:665",
     "comment": "placeholder inserted by the code button"
   },
   {
@@ -3206,19 +3296,19 @@
   {
     "term": "image description",
     "context": "image description",
-    "reference": "Modules/Editor/EditorPane.qml:644",
+    "reference": "Modules/Editor/EditorPane.qml:720",
     "comment": "placeholder alt text inserted by the image button"
   },
   {
     "term": "italic text",
     "context": "italic text",
-    "reference": "Modules/Editor/EditorPane.qml:580",
+    "reference": "Modules/Editor/EditorPane.qml:656",
     "comment": "placeholder inserted by the italic button"
   },
   {
     "term": "link text",
     "context": "link text",
-    "reference": "Modules/Editor/EditorPane.qml:598",
+    "reference": "Modules/Editor/EditorPane.qml:674",
     "comment": "placeholder inserted by the link button"
   },
   {
@@ -3242,13 +3332,13 @@
   {
     "term": "struck text",
     "context": "struck text",
-    "reference": "Modules/Editor/EditorPane.qml:586",
+    "reference": "Modules/Editor/EditorPane.qml:662",
     "comment": "placeholder inserted by the strikethrough button"
   },
   {
     "term": "underlined text",
     "context": "underlined text",
-    "reference": "Modules/Editor/EditorPane.qml:583",
+    "reference": "Modules/Editor/EditorPane.qml:659",
     "comment": "placeholder inserted by the underline button"
   }
 ]

@@ -13,9 +13,9 @@ QtObject {
     property real spaceWidth: 0
 
     readonly property bool active: SettingsData.vimKeys
-    readonly property var state: VimKeys.create(active ? "normal" : "insert")
+    readonly property var state: VimKeys.createShared(active ? "normal" : "insert")
     property string mode: state.mode
-    // A count or prefix waiting for its next key, such as "2d" or "g".
+    // An unfinished command, such as "2d" or ":w".
     property string pending: ""
     readonly property bool blockCursor: active && mode === "normal"
     readonly property bool visual: active && VimKeys.isVisual(mode)
@@ -27,36 +27,128 @@ QtObject {
     readonly property int textVersion: blockCursor ? editor.doc.version : -1
     readonly property real tabStop: blockCursor ? field.tabStopDistance : -1
 
-    readonly property Timer pendingTimer: Timer {
-        interval: EditorMetrics.vimPrefixDelay
-        onTriggered: {
-            VimKeys.clearPending(root.state);
-            root.sync();
-        }
-    }
+    // Undo positions one command spans, as {from, to, cursor}, so u takes back a whole change with what was typed.
+    readonly property var history: ({
+            "groups": [],
+            "open": null,
+            "moved": false
+        })
+    readonly property bool untouched: !field.canUndo && !field.canRedo
+    readonly property var host: ({
+            "context": () => root.context(),
+            "apply": action => root.apply(action)
+        })
 
     function handleKey(event: var): bool {
         if (!active || field.inputMethodComposing)
             return false;
         const key = keyName(event);
-        if (key === "" || (key === "Esc" && editor.findOpen))
+        // Resting in normal mode, Esc closes the find bar.
+        if (key === "" || (key === "Esc" && editor.findOpen && mode === "normal" && pending === ""))
             return false;
-        const action = VimKeys.feed(state, key, context());
+        const typing = state.mode === "insert";
+        const steps = editor.undoSteps();
+        const cursor = field.cursorPosition;
+        const taken = VimKeys.press(state, key, host);
         sync();
-        if (action === null)
+        if (!taken)
             return false;
-        apply(action);
+        recordChange(typing, steps, cursor);
         event.accepted = true;
         return true;
     }
 
-    // Modifiers pass through, apart from Ctrl+R; dead keys and keys without text go to the editor as usual.
+    function recordChange(typing: bool, steps: int, cursor: int): void {
+        const moved = history.moved;
+        history.moved = false;
+        if (!typing)
+            history.open = {
+                "from": steps,
+                "cursor": cursor
+            };
+        if (state.mode === "insert" || moved)
+            return;
+        const open = history.open;
+        const to = editor.undoSteps();
+        history.open = null;
+        if (!open || to <= open.from)
+            return;
+        const groups = history.groups;
+        while (groups.length > 0 && groups[groups.length - 1].to > open.from)
+            groups.pop();
+        open.to = to;
+        groups.push(open);
+    }
+
+    function undo(count: int): void {
+        let cursor = -1;
+        for (let i = 0; i < count && editor.canUndo; i++) {
+            const at = editor.undoSteps();
+            const group = history.groups.find(entry => entry.from < at && at <= entry.to);
+            do
+                editor.undo();
+            while (group && editor.canUndo && editor.undoSteps() > group.from);
+            cursor = group ? group.cursor : field.cursorPosition;
+        }
+        rest(cursor);
+    }
+
+    function redo(count: int): void {
+        let cursor = -1;
+        for (let i = 0; i < count && editor.canRedo; i++) {
+            const at = editor.undoSteps();
+            const group = history.groups.find(entry => entry.from <= at && at < entry.to);
+            do
+                editor.redo();
+            while (group && editor.canRedo && editor.undoSteps() < group.to);
+            cursor = group ? group.cursor : field.cursorPosition;
+        }
+        rest(cursor);
+    }
+
+    function rest(cursor: int): void {
+        history.moved = true;
+        if (cursor >= 0)
+            place(VimKeys.restingOffset(editor.mirror.index, cursor));
+    }
+
+    // Other modifiers pass through; dead keys and keys without text go to the editor as usual.
     function keyName(event: var): string {
         const mods = event.modifiers & (Qt.ControlModifier | Qt.ShiftModifier | Qt.AltModifier | Qt.MetaModifier);
-        if (mods === Qt.ControlModifier && event.key === Qt.Key_R)
-            return "Ctrl+R";
+        if (mods === Qt.ControlModifier) {
+            switch (event.key) {
+            case Qt.Key_R:
+                return "Ctrl+R";
+            case Qt.Key_D:
+                return "Ctrl+D";
+            case Qt.Key_U:
+                return "Ctrl+U";
+            case Qt.Key_BracketLeft:
+                return "Esc";
+            }
+        }
         if ((mods & ~Qt.ShiftModifier) !== 0)
             return "";
+        if (mods === 0) {
+            switch (event.key) {
+            case Qt.Key_Left:
+                return "Left";
+            case Qt.Key_Right:
+                return "Right";
+            case Qt.Key_Up:
+                return "Up";
+            case Qt.Key_Down:
+                return "Down";
+            case Qt.Key_Home:
+                return "Home";
+            case Qt.Key_End:
+                return "End";
+            case Qt.Key_PageUp:
+                return "PageUp";
+            case Qt.Key_PageDown:
+                return "PageDown";
+            }
+        }
         switch (event.key) {
         case Qt.Key_Escape:
             return "Esc";
@@ -84,6 +176,7 @@ QtObject {
             "editable": editor.editable(),
             "indentUnit": editor.indentUnit,
             "indentWidth": editor.indentWidth,
+            "halfPage": editor.halfPageLines(),
             "clipboard": () => Quickshell.clipboardText
         };
     }
@@ -93,12 +186,14 @@ QtObject {
             Quickshell.clipboardText = action.yank;
         if (action.edit)
             editor.replaceRange(action.edit.start, action.edit.end, action.edit.text);
+        if (action.scroll)
+            editor.scrollLines(action.scroll);
         if (action.select)
             field.select(action.select[0], action.select[1]);
         else if (action.cursor !== undefined)
             place(action.cursor);
         if (action.run)
-            run(action.run, action.count ?? 1);
+            run(action.run, action.count ?? 1, action.word ?? "");
     }
 
     function place(offset: int): void {
@@ -108,18 +203,46 @@ QtObject {
             field.cursorPosition = offset;
     }
 
-    function run(id: string, count: int): void {
+    function run(id: string, count: int, word: string): void {
+        const doc = editor.doc;
         switch (id) {
         case "undo":
-            for (let i = 0; i < count && editor.canUndo; i++)
-                editor.undo();
+            undo(count);
             return;
         case "redo":
-            for (let i = 0; i < count && editor.canRedo; i++)
-                editor.redo();
+            redo(count);
             return;
         case "find":
-            editor.openFind(false);
+            editor.openSearch();
+            return;
+        case "wordNext":
+        case "wordPrevious":
+            editor.findWord(word, id === "wordNext");
+            return;
+        case "closeFind":
+            editor.closeFind();
+            return;
+        case "viewTop":
+        case "viewCenter":
+        case "viewBottom":
+            editor.placeCursorLine(id);
+            return;
+        case "save":
+            Documents.save(doc, null);
+            return;
+        // Closing destroys this pane, so it waits until the key is handled.
+        case "close":
+        case "closeForce":
+            Qt.callLater(() => Documents.closeTab(Documents.tabs.indexOf(doc), id === "closeForce"));
+            return;
+        case "saveClose":
+            Qt.callLater(() => Documents.saveAndClose(doc));
+            return;
+        case "newTab":
+            Documents.newDraft();
+            return;
+        case "unknown":
+            ToastService.showInfo(I18n.tr("Not a command: %1", "notice after typing an unknown Vim command; %1 is what was typed").arg(word));
             return;
         case "findNext":
             editor.findNext();
@@ -141,11 +264,7 @@ QtObject {
 
     function sync(): void {
         mode = state.mode;
-        pending = state.count + state.pending;
-        if (pending !== "")
-            pendingTimer.restart();
-        else
-            pendingTimer.stop();
+        pending = VimKeys.pendingText(state);
     }
 
     // A line end or a wrapped edge takes a space.
@@ -185,7 +304,13 @@ QtObject {
         if (visual)
             Qt.callLater(root.checkVisual);
     }
+    // Loading or reloading the text starts a new undo history.
+    onUntouchedChanged: {
+        if (untouched)
+            history.groups = [];
+    }
     onActiveChanged: {
+        history.open = null;
         VimKeys.reset(state, active ? "normal" : "insert");
         sync();
     }

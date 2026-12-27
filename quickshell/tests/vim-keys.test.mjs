@@ -5,34 +5,34 @@ import { load } from "./load.mjs";
 const vim = load("../Common/VimKeys.js");
 const { create } = load("../Common/LineIndex.js");
 
-const NAMES = { "<Esc>": "Esc", "<BS>": "Backspace", "<Del>": "Delete", "<CR>": "Return", "<Tab>": "Tab", "<C-r>": "Ctrl+R" };
+const NAMES = {
+    "<Esc>": "Esc", "<BS>": "Backspace", "<Del>": "Delete", "<CR>": "Return", "<Tab>": "Tab", "<C-r>": "Ctrl+R",
+    "<C-d>": "Ctrl+D", "<C-u>": "Ctrl+U", "<Down>": "Down", "<Right>": "Right", "<lt>": "<"
+};
 
 // Feeds keys like "3dd<Esc>" to a document written with "|" at the cursor, applying each action the way the
-// editor does. `shown` puts the cursor back as "|", or the selection as "[" ... "]".
+// editor does and typing the keys insert mode passes on. `shown` puts the cursor back as "|", or the selection
+// as "[" ... "]".
 function session(marked, mode = "normal", options = {}) {
     let cursor = marked.indexOf("|");
     let text = marked.replace("|", "");
     let selection = [cursor, cursor];
-    const state = vim.create(mode);
-    const result = { clip: options.clip ?? "", runs: [], passed: [], edits: 0 };
-    result.keys = sequence => {
-        for (const raw of sequence.match(/<[^>]+>|[\s\S]/g)) {
-            const key = NAMES[raw] ?? raw;
-            const action = vim.feed(state, key, {
-                index: create(text),
-                read: (start, end) => text.slice(start, end),
-                cursor: cursor,
-                selectionStart: Math.min(...selection),
-                selectionEnd: Math.max(...selection),
-                editable: options.editable ?? true,
-                indentUnit: "    ",
-                indentWidth: 4,
-                clipboard: () => result.clip
-            });
-            if (action === null) {
-                result.passed.push(key);
-                continue;
-            }
+    const state = vim.create(mode, options.memory);
+    const result = { clip: options.clip ?? "", runs: [], words: [], passed: [], edits: 0, scrolled: 0 };
+    const host = {
+        context: () => ({
+            index: create(text),
+            read: (start, end) => text.slice(start, end),
+            cursor: cursor,
+            selectionStart: Math.min(...selection),
+            selectionEnd: Math.max(...selection),
+            editable: options.editable ?? true,
+            indentUnit: "    ",
+            indentWidth: 4,
+            halfPage: 2,
+            clipboard: () => result.clip
+        }),
+        apply: action => {
             if (action.yank !== undefined)
                 result.clip = action.yank;
             if (action.edit) {
@@ -40,14 +40,39 @@ function session(marked, mode = "normal", options = {}) {
                 result.edits++;
             }
             if (action.select) {
-                selection = action.select.slice();
+                selection = Array.from(action.select);
                 cursor = action.select[1];
             } else if (action.cursor !== undefined) {
                 cursor = action.cursor;
                 selection = [cursor, cursor];
             }
+            result.scrolled += action.scroll ?? 0;
+            if (action.word !== undefined)
+                result.words.push(action.word);
             if (action.run)
                 result.runs.push(action.count > 1 ? action.run + ":" + action.count : action.run);
+        }
+    };
+    result.type = typed => {
+        text = text.slice(0, cursor) + typed + text.slice(cursor);
+        cursor += typed.length;
+        selection = [cursor, cursor];
+    };
+    result.keys = sequence => {
+        for (const raw of sequence.match(/<[^<>]+>|[\s\S]/g)) {
+            const key = NAMES[raw] ?? raw;
+            if (vim.press(state, key, host))
+                continue;
+            result.passed.push(key);
+            if (state.mode !== "insert")
+                continue;
+            if (key === "Backspace") {
+                text = text.slice(0, cursor - 1) + text.slice(cursor);
+                cursor--;
+                selection = [cursor, cursor];
+            } else {
+                result.type(key === "Return" ? "\n" : key);
+            }
         }
         return result;
     };
@@ -59,8 +84,10 @@ function session(marked, mode = "normal", options = {}) {
             return text.slice(0, cursor) + "|" + text.slice(cursor);
         }
     });
+    Object.defineProperty(result, "text", { get: () => text });
+    Object.defineProperty(result, "cursor", { get: () => cursor });
     Object.defineProperty(result, "mode", { get: () => state.mode });
-    Object.defineProperty(result, "pending", { get: () => state.count + state.pending });
+    Object.defineProperty(result, "pending", { get: () => vim.pendingText(state) });
     return result;
 }
 
@@ -72,7 +99,7 @@ test("insert mode only takes Esc, which steps back onto the last character", () 
     assert.deepEqual(s.passed, ["j", "x"]);
     s.keys("<Esc>");
     assert.equal(s.mode, "normal");
-    assert.equal(s.shown, "ab|c");
+    assert.equal(s.shown, "abcj|x");
     assert.equal(after("|abc", "<Esc>", "insert"), "|abc");
     assert.equal(after("a\n|", "<Esc>", "insert"), "a\n|");
 });
@@ -193,7 +220,8 @@ test("u and Ctrl+R run undo and redo with their counts", () => {
 });
 
 test("J, >> and << reuse the line commands", () => {
-    assert.equal(after("a|  \n   b\nc", "J"), "a| b\nc");
+    assert.equal(after("a|\n   b\nc", "J"), "a| b\nc");
+    assert.equal(after("f(a|\n)", "J"), "f(a|)");
     assert.equal(after("|a\nb\nc\nd", "3J"), "a b| c\nd");
     assert.equal(after("last|", "J"), "last|");
     assert.equal(after("a|b\nc", ">>"), "    |ab\nc");
@@ -218,8 +246,8 @@ test("prefixes and counts wait for the next key and show as pending", () => {
     assert.equal(s.shown, "|a\nb");
     s.keys("g<Esc>");
     assert.equal(s.pending, "");
-    s.keys("dw");
-    assert.equal(s.shown, "|a\nb");
+    s.keys("\"a2d3i");
+    assert.equal(s.pending, "\"a2d3i");
 });
 
 test("v extends a characterwise selection and y, d, c act on it", () => {
@@ -252,7 +280,7 @@ test("V selects whole lines; d, y, >, < and J work on them", () => {
     assert.equal(after("|a\nb\nc", "VjJ"), "a| b\nc");
     const change = session("x\n  a|b\nc");
     change.keys("Vc");
-    assert.equal(change.shown, "x\n|\nc");
+    assert.equal(change.shown, "x\n  |\nc");
     assert.equal(change.mode, "insert");
 });
 
@@ -327,4 +355,221 @@ test("visualIntact rejects offsets past a shortened document", () => {
     const moved = vim.feed(state, "h", shortCtx);
     assert.equal(state.mode, "normal");
     assert.equal(moved.cursor, 1);
+});
+
+test("operators take motions, with counts on either side", () => {
+    assert.equal(after("|foo bar baz", "dw"), "|bar baz");
+    assert.equal(after("|foo bar baz", "d2w"), "|baz");
+    assert.equal(after("|a b c d e f g", "2d3w"), "|g");
+    assert.equal(after("foo |bar\nbaz", "dw"), "foo| \nbaz");
+    assert.equal(after("foo b|ar baz", "d$"), "foo |b");
+    assert.equal(after("foo b|ar baz", "d0"), "|ar baz");
+    assert.equal(after("foo b|ar baz", "db"), "foo |ar baz");
+    assert.equal(after("|foo bar", "de"), "| bar");
+    assert.equal(after("a\nb|b\nc\nd", "dj"), "a\n|d");
+    assert.equal(after("a\nb\nc|c\nd", "dk"), "a\n|d");
+    assert.equal(after("a\nb|b\nc\nd", "dG"), "|a");
+    assert.equal(after("a\nb\nc|c\nd", "dgg"), "|d");
+    assert.equal(after("f(|a, b) c", "d%"), "f|, b) c");
+    assert.equal(after("|one\ntwo\n\nthree", "d}"), "|\nthree");
+    assert.equal(after("|foo bar", "yw$p"), "foo barfoo| ");
+    assert.equal(after("|foo bar", "gUw"), "|FOO bar");
+    assert.equal(after("|a\nb\nc", ">j"), "    |a\n    b\nc");
+});
+
+test("a failed or unknown motion cancels the operator", () => {
+    const s = session("fo|o\nbar");
+    s.keys("dfzdQdzzyi");
+    s.keys("<Esc>");
+    assert.equal(s.shown, "fo|o\nbar");
+    assert.equal(s.edits, 0);
+    assert.equal(s.pending, "");
+    assert.equal(after("a\n|b", "dj"), "a\n|b");
+});
+
+test("c changes text and types; cw keeps the blank after the word", () => {
+    assert.equal(after("|foo bar", "cwnew<Esc>"), "ne|w bar");
+    assert.equal(after("|foo bar", "2cwnew<Esc>"), "ne|w");
+    assert.equal(after("foo b|ar baz", "c$X<Esc>"), "foo b|X");
+    assert.equal(after("foo b|ar baz", "CX<Esc>"), "foo b|X");
+    assert.equal(after("a\n  b|b\nc", "ccnew<Esc>"), "a\n  ne|w\nc");
+    assert.equal(after("a\n  b|b\nc", "Snew<Esc>"), "a\n  ne|w\nc");
+    assert.equal(after("|a\nb\nc", "2ccX<Esc>"), "|X\nc");
+    assert.equal(after("a|bc", "sX<Esc>"), "a|Xc");
+    const s = session("a\n  b|b\nc");
+    s.keys("cc");
+    assert.equal(s.clip, "  bb\n");
+    assert.equal(s.mode, "insert");
+});
+
+test("f, F, t and T find characters on the line; ; and , repeat them", () => {
+    assert.equal(after("|a.b.c.d", "f."), "a|.b.c.d");
+    assert.equal(after("|a.b.c.d", "2f."), "a.b|.c.d");
+    assert.equal(after("|a.b.c.d", "f.;;,"), "a.b|.c.d");
+    assert.equal(after("|a.b.c.d", "t.;"), "a.|b.c.d");
+    assert.equal(after("a.b.c|.d", "F."), "a.b|.c.d");
+    assert.equal(after("a.b.c|d", "T."), "a.b.|cd");
+    assert.equal(after("|call(x, y)", "dt("), "|(x, y)");
+    assert.equal(after("|call(x, y)", "df("), "|x, y)");
+    assert.equal(after("|a😀b", "f😀x"), "a|b");
+});
+
+test("WORD, line and paragraph motions", () => {
+    assert.equal(after("|foo.bar baz", "W"), "foo.bar |baz");
+    assert.equal(after("|foo.bar baz", "E"), "foo.ba|r baz");
+    assert.equal(after("x foo.ba|r", "B"), "x |foo.bar");
+    assert.equal(after("foo ba|r", "ge"), "fo|o bar");
+    assert.equal(after("a|b\n  cd", "+"), "ab\n  |cd");
+    assert.equal(after("  ab\nc|d", "-"), "  |ab\ncd");
+    assert.equal(after("|abcdef", "4|"), "abc|def");
+    assert.equal(after("|a\n\nb\n\nc", "}}"), "a\n\nb\n|\nc");
+    assert.equal(after("a\n\nb\n\n|c", "{"), "a\n\nb\n|\nc");
+    assert.equal(after("i|f (a[1])", "%"), "if (a[1]|)");
+    assert.equal(after("if (a[1]|)", "%"), "if |(a[1])");
+});
+
+test("text objects work with every operator", () => {
+    assert.equal(after("foo b|ar baz", "diw"), "foo | baz");
+    assert.equal(after("foo b|ar baz", "daw"), "foo |baz");
+    assert.equal(after("foo b|ar", "daw"), "fo|o");
+    assert.equal(after("a x.|y b", "diW"), "a | b");
+    assert.equal(after("say \"h|i\" now", "ci\"yo<Esc>"), "say \"y|o\" now");
+    assert.equal(after("s|ay \"hi\" now", "di\""), "say \"|\" now");
+    assert.equal(after("say \"h|i\" now", "da\""), "say |now");
+    assert.equal(after("f(a, g(|b), c)", "di("), "f(a, g(|), c)");
+    assert.equal(after("f(a, g(|b), c)", "2di("), "f(|)");
+    assert.equal(after("f(a, g(|b), c)", "dab"), "f(a, g|, c)");
+    assert.equal(after("f|(a)", "ci)x<Esc>"), "f(|x)");
+    assert.equal(after("f|oo(a)", "di("), "foo(|)");
+    assert.equal(after("if {\n  a|a\n  b\n}", "diB"), "if {\n|}");
+    assert.equal(after("if {\n  a|a\n}", "ci{x<Esc>"), "if {\n  |x\n}");
+    assert.equal(after("a\n\nb|b\ncc\n\nd", "dip"), "a\n\n|\nd");
+    assert.equal(after("a\n\nb|b\ncc\n\nd", "dap"), "a\n\n|d");
+    assert.equal(session("foo b|ar").keys("yiw").clip, "bar");
+});
+
+test("short commands stand for an operator and a motion", () => {
+    assert.equal(after("ab|cd", "X"), "a|cd");
+    assert.equal(after("ab|cd", "D"), "a|b");
+    assert.equal(session("a|b\nc").keys("Y").clip, "ab\n");
+    assert.equal(after("a|bc", "~"), "aB|c");
+    assert.equal(after("a|bcd", "3~"), "aBC|D");
+    assert.equal(after("a|bcd", "2rx"), "ax|xd");
+    assert.equal(after("a|bcd", "9rx"), "a|bcd");
+    assert.equal(after("  a|bcd", "r<CR>"), "  a\n | cd");
+    assert.equal(after("a|b\n  c", "gJ"), "ab|  c");
+    assert.equal(after("|foo Bar", "g~~"), "|FOO bAR");
+    assert.equal(after("fo|o", "gUU"), "|FOO");
+    assert.equal(after("FO|O", "guiw"), "|foo");
+});
+
+test(". repeats the last change, typed text included", () => {
+    assert.equal(after("|a b c d", "dw."), "|c d");
+    assert.equal(after("|a b c d", "dw2."), "|d");
+    assert.equal(after("|foo foo foo", "cwbar<Esc>w."), "bar ba|r foo");
+    assert.equal(after("|a\nb\nc", "A;<Esc>j.j."), "a;\nb;\nc|;");
+    assert.equal(after("|a\nb", "ox<Esc>."), "a\nx\n|x\nb");
+    assert.equal(after("|a\nb\nc\nd", "dd."), "|c\nd");
+    assert.equal(after("|a\nb\nc", ">>j."), "    a\n    |b\nc");
+    assert.equal(after("|abc", "x."), "|c");
+    assert.equal(after("(|a) (b)", "ci(z<Esc>f(."), "(z) (|z)");
+    assert.equal(after("|abcdef", "vld."), "|ef");
+    assert.equal(after("|a\nb\nc\nd\ne", "Vjd."), "|e");
+    assert.equal(after("|abc", "yl."), "|abc");
+});
+
+test("a count repeats typed text, and an unused indent goes away", () => {
+    assert.equal(after("|x", "3iab<Esc>"), "ababa|bx");
+    assert.equal(after("|x", "2oy<Esc>"), "x\ny\n|y");
+    assert.equal(after("  |x", "o<Esc>"), "  x\n|");
+    assert.equal(after("|x", "iab<BS><Esc>"), "|ax");
+});
+
+test("registers keep text apart from the clipboard", () => {
+    const s = session("|one\ntwo\nthree");
+    s.keys("\"ayyj\"_dd");
+    assert.equal(s.clip, "");
+    assert.equal(s.shown, "one\n|three");
+    s.keys("\"ap");
+    assert.equal(s.shown, "one\nthree\n|one");
+    assert.equal(session("|one\ntwo").keys("yyjdd\"0P").shown, "|one\none");
+    assert.equal(session("|ab\ncd").keys("\"ayyj\"Ayy\"ap").text, "ab\ncd\nab\ncd");
+    assert.equal(session("|ab").keys("\"+yy").clip, "ab\n");
+    const memory = vim.create("normal").memory;
+    session("|ab", "normal", { memory }).keys("\"qyy");
+    assert.equal(session("|x", "normal", { memory }).keys("\"qp").shown, "x\n|ab");
+});
+
+test("text objects, o, case, r, p and gv in visual mode", () => {
+    assert.equal(after("foo b|ar baz", "viw"), "foo [bar] baz");
+    assert.equal(after("foo b|ar baz", "vaw"), "foo [bar ]baz");
+    assert.equal(after("|foo bar baz", "viwaw"), "[foo bar] baz");
+    assert.equal(after("f(g(|a, b))", "vi(i("), "f([g(a, b)])");
+    assert.equal(after("a\n\nb|b\nc\n\nd", "vip"), "a\n\n[bb\nc\n]\nd");
+    assert.equal(after("ab|cd", "vlohd"), "|a");
+    assert.equal(after("|abc", "vlU"), "|ABc");
+    assert.equal(after("|abc", "vl~"), "|ABc");
+    assert.equal(after("|abc", "vlrx"), "|xxc");
+    assert.equal(after("|abc\nd", "v$d"), "|d");
+    assert.equal(session("|foo bar", "normal", { clip: "new" }).keys("viwp").shown, "ne|w bar");
+    assert.equal(session("|foo bar", "normal", { clip: "new" }).keys("viwP").clip, "new");
+    assert.equal(session("a|b\nc", "normal", { clip: "new\n" }).keys("Vp").shown, "|new\nc");
+    assert.equal(after("|abc", "vl<Esc>$gv"), "[ab]c");
+    assert.equal(after("|a\nb", "V2>"), "        |a\nb");
+    assert.equal(after("a|b\ncd", "vD"), "|cd");
+});
+
+test("half pages move the cursor and the view", () => {
+    const s = session("|a\nb\nc\nd\ne\nf");
+    s.keys("<C-d>");
+    assert.equal(s.shown, "a\nb\n|c\nd\ne\nf");
+    assert.equal(s.scrolled, 2);
+    s.keys("<C-u>");
+    assert.equal(s.shown, "|a\nb\nc\nd\ne\nf");
+});
+
+test("arrows stay the editor's own outside a command", () => {
+    const s = session("|abc\ndef");
+    s.keys("<Down>");
+    assert.deepEqual(s.passed, ["Down"]);
+    s.keys("d<Right>");
+    assert.equal(s.shown, "|bc\ndef");
+    assert.equal(after("|abc\ndef", "v<Right>"), "[ab]c\ndef");
+});
+
+test("* and # search for the word under the cursor", () => {
+    const s = session("foo b|ar");
+    s.keys("*#");
+    assert.deepEqual(s.runs, ["wordNext", "wordPrevious"]);
+    assert.deepEqual(s.words, ["bar", "bar"]);
+    assert.equal(s.shown, "foo |bar");
+});
+
+test("the : line runs commands and goes to lines", () => {
+    const s = session("|a\n  b\nc");
+    s.keys(":w");
+    assert.equal(s.pending, ":w");
+    s.keys("<CR>:wq<CR>:q!<CR>");
+    assert.deepEqual(s.runs, ["save", "saveClose", "closeForce"]);
+    s.keys(":2<CR>");
+    assert.equal(s.shown, "a\n  |b\nc");
+    s.keys(":$<CR>");
+    assert.equal(s.shown, "a\n  b\n|c");
+    s.keys(":wx<BS><CR>:x<Esc>:<BS>");
+    assert.deepEqual(s.runs.slice(3), ["save"]);
+    assert.equal(s.pending, "");
+    s.keys(":constructor<CR>");
+    assert.equal(s.runs.at(-1), "unknown");
+    assert.deepEqual(s.words, ["constructor"]);
+});
+
+test("moving the cursor by other means drops an unfinished command", () => {
+    const state = vim.create("normal");
+    const at = cursor => ({
+        index: create("abc def"), read: () => "", cursor, selectionStart: cursor, selectionEnd: cursor,
+        editable: true, indentUnit: " ", indentWidth: 1, halfPage: 1, clipboard: () => ""
+    });
+    vim.feed(state, "d", at(0));
+    assert.equal(vim.pendingText(state), "d");
+    assert.equal(vim.feed(state, "w", at(2)).edit, undefined);
 });

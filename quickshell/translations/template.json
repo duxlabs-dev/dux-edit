@@ -280,6 +280,13 @@
     "comment": ""
   },
   {
+    "term": "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "All preferences and custom colors will be restored to their default values.",
     "translation": "",
     "context": "dialog message confirming resetting every setting",
@@ -420,6 +427,13 @@
     "comment": ""
   },
   {
+    "term": "Before a command: use register a to z, or keep the clipboard as it is",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Blue",
     "translation": "",
     "context": "color palette name",
@@ -514,6 +528,20 @@
     "term": "Change Color",
     "translation": "",
     "context": "tooltip on a syntax color swatch",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Change the character, replace it or switch its case",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Change the line, or change or delete to its end",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
     "reference": "",
     "comment": ""
   },
@@ -924,6 +952,13 @@
     "comment": ""
   },
   {
+    "term": "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Deleted Line",
     "translation": "",
     "context": "syntax role",
@@ -1197,6 +1232,13 @@
     "comment": ""
   },
   {
+    "term": "Find the word under the cursor, forward or back",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "First or last line, or the line numbered before it",
     "translation": "",
     "context": "shortcut description, Vim keys",
@@ -1396,6 +1438,13 @@
     "term": "HTML copied",
     "translation": "",
     "context": "toast after copying the preview HTML",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Half a page down or up",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
     "reference": "",
     "comment": ""
   },
@@ -1834,6 +1883,13 @@
     "comment": ""
   },
   {
+    "term": "Lowercase, uppercase or switch the case of what the next motion covers",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "MIT License",
     "translation": "",
     "context": "about page license footer link",
@@ -2191,6 +2247,13 @@
     "comment": ""
   },
   {
+    "term": "Not a command: %1",
+    "translation": "",
+    "context": "notice after typing an unknown Vim command; %1 is what was typed",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Not supported by your compositor",
     "translation": "",
     "context": "hint shown instead of the background blur toggle",
@@ -2443,6 +2506,13 @@
     "comment": ""
   },
   {
+    "term": "Previous or next blank line, or the matching bracket",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Previous tab",
     "translation": "",
     "context": "shortcut description",
@@ -2642,6 +2712,13 @@
     "term": "Reopening %1 with another encoding discards your unsaved changes.",
     "translation": "",
     "context": "dialog message; %1 is a file name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Repeat the last change",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
     "reference": "",
     "comment": ""
   },
@@ -2870,6 +2947,13 @@
     "comment": ""
   },
   {
+    "term": "Save, close, save and close, close without saving, or go to a line",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Saved",
     "translation": "",
     "context": "status bar save state",
@@ -2901,6 +2985,13 @@
     "term": "Scroll Shadows",
     "translation": "",
     "context": "setting name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Scroll the line to the middle, top or bottom",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
     "reference": "",
     "comment": ""
   },
@@ -3290,6 +3381,13 @@
     "comment": ""
   },
   {
+    "term": "The same by blanks only, or back to the end of the word before",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.",
     "translation": "",
     "context": "dialog message; %1 is a file name",
@@ -3370,6 +3468,13 @@
     "term": "Title Case",
     "translation": "",
     "context": "editor context menu, change case | window menu item that capitalizes each word of the selection",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "To or up to a character on the line, forward or back; repeat it",
+    "translation": "",
+    "context": "shortcut description, Vim keys",
     "reference": "",
     "comment": ""
   },

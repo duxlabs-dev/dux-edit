@@ -419,6 +419,15 @@ Singleton {
             "label": I18n.tr("Next word, previous word or end of the word", "shortcut description, Vim keys")
         },
         {
+            "id": "vimBigWords",
+            "group": "vim",
+            "keys": [],
+            "vim": ["W", "B", "E", "ge"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("The same by blanks only, or back to the end of the word before", "shortcut description, Vim keys")
+        },
+        {
             "id": "vimLineEdges",
             "group": "vim",
             "keys": [],
@@ -437,6 +446,42 @@ Singleton {
             "label": I18n.tr("First or last line, or the line numbered before it", "shortcut description, Vim keys")
         },
         {
+            "id": "vimFindCharacter",
+            "group": "vim",
+            "keys": [],
+            "vim": ["f", "t", "F", "T", ";", ","],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("To or up to a character on the line, forward or back; repeat it", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimParagraphs",
+            "group": "vim",
+            "keys": [],
+            "vim": ["{", "}", "%"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Previous or next blank line, or the matching bracket", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimHalfPage",
+            "group": "vim",
+            "keys": [],
+            "vim": ["Ctrl+D", "Ctrl+U"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Half a page down or up", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimScroll",
+            "group": "vim",
+            "keys": [],
+            "vim": ["zz", "zt", "zb"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Scroll the line to the middle, top or bottom", "shortcut description, Vim keys")
+        },
+        {
             "id": "vimCount",
             "group": "vim",
             "keys": [],
@@ -446,6 +491,42 @@ Singleton {
             "label": I18n.tr("Repeat the next motion or command", "shortcut description, Vim keys")
         },
         {
+            "id": "vimOperators",
+            "group": "vim",
+            "keys": [],
+            "vim": ["d", "c", "y", ">", "<"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimObjects",
+            "group": "vim",
+            "keys": [],
+            "vim": ["iw", "aw", "ip", "i(", "i\"", "…"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimRepeat",
+            "group": "vim",
+            "keys": [],
+            "vim": ["."],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Repeat the last change", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimChangeLine",
+            "group": "vim",
+            "keys": [],
+            "vim": ["cc", "C", "D"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Change the line, or change or delete to its end", "shortcut description, Vim keys")
+        },
+        {
             "id": "vimDeleteCharacter",
             "group": "vim",
             "keys": [],
@@ -453,6 +534,24 @@ Singleton {
             "unbound": true,
             "vimOnly": true,
             "label": I18n.tr("Delete the character", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimReplace",
+            "group": "vim",
+            "keys": [],
+            "vim": ["s", "r", "~"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Change the character, replace it or switch its case", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimCase",
+            "group": "vim",
+            "keys": [],
+            "vim": ["gu", "gU", "g~"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Lowercase, uppercase or switch the case of what the next motion covers", "shortcut description, Vim keys")
         },
         {
             "id": "vimCopyLine",
@@ -471,6 +570,15 @@ Singleton {
             "unbound": true,
             "vimOnly": true,
             "label": I18n.tr("Paste after or before the cursor", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimRegister",
+            "group": "vim",
+            "keys": [],
+            "vim": ["\"a", "\"_"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Before a command: use register a to z, or keep the clipboard as it is", "shortcut description, Vim keys")
         },
         {
             "id": "vimIndent",
@@ -498,6 +606,24 @@ Singleton {
             "unbound": true,
             "vimOnly": true,
             "label": I18n.tr("Copy, delete, change or indent the selection", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimSearchWord",
+            "group": "vim",
+            "keys": [],
+            "vim": ["*", "#"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Find the word under the cursor, forward or back", "shortcut description, Vim keys")
+        },
+        {
+            "id": "vimCommands",
+            "group": "vim",
+            "keys": [],
+            "vim": [":w", ":q", ":wq", ":q!", ":42"],
+            "unbound": true,
+            "vimOnly": true,
+            "label": I18n.tr("Save, close, save and close, close without saving, or go to a line", "shortcut description, Vim keys")
         }
     ]
 

@@ -18,7 +18,6 @@ Singleton {
     readonly property int previewDelay: Timing.settle
     readonly property int autosaveDelay: Timing.hold
     readonly property int pluginWriteDelay: Timing.debounceSlow
-    readonly property int vimPrefixDelay: Timing.settleSlow
 
     readonly property int windowMinWidth: 360
     readonly property int windowMinHeight: 320

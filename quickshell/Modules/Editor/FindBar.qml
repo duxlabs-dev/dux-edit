@@ -28,6 +28,10 @@ Item {
     // Find next (1) or previous (-1) asked for before the matches arrived.
     property int pendingStep: 0
     property int requestSeq: 0
+    // Set after open(): Enter in the query selects the match and gives the focus back to the editor.
+    property bool returnOnEnter: false
+    // The whole word option came from searchWord() and goes with the next open().
+    property bool wordBorrowed: false
 
     readonly property var options: ({
             "regex": regexButton.checked,
@@ -47,6 +51,10 @@ Item {
 
     function open(withReplace, prefill) {
         opened = true;
+        returnOnEnter = false;
+        if (wordBorrowed)
+            wordButton.checked = false;
+        wordBorrowed = false;
         replaceVisible = withReplace;
         if (prefill !== "")
             findField.text = prefill;
@@ -68,6 +76,27 @@ Item {
         pendingStep = forward ? 1 : -1;
         query();
         return true;
+    }
+
+    // Finds the next or previous whole `word` from the editor, keeping the focus there.
+    function searchWord(word, forward) {
+        if (!wordButton.checked)
+            wordBorrowed = true;
+        wordButton.checked = true;
+        regexButton.checked = false;
+        findField.text = word;
+        opened = true;
+        jumpOnResult = false;
+        pendingStep = forward ? 1 : -1;
+        query();
+    }
+
+    function acceptQuery() {
+        if (queryTimer.running)
+            query();
+        else if (!jumpOnResult && current < 0)
+            step(true);
+        editor.focusEditor();
     }
 
     function close() {
@@ -154,7 +183,8 @@ Item {
             return;
         const hasSelection = editor.selectionEnd > editor.selectionStart;
         if (forward) {
-            const i = firstFrom(hasSelection ? editor.selectionStart + 1 : editor.cursorPosition);
+            // A Vim cursor sits on a character, so the match it is on is not the next one.
+            const i = firstFrom(hasSelection || editor.vimMode === "normal" ? editor.selectionStart + 1 : editor.cursorPosition);
             select(i < matchCount ? i : 0);
             return;
         }
@@ -246,6 +276,8 @@ Item {
         case Qt.Key_Enter:
             if (replaceField.activeFocus)
                 root.replaceCurrent();
+            else if (root.returnOnEnter && findField.inputFocused && !(event.modifiers & Qt.ShiftModifier))
+                root.acceptQuery();
             else
                 root.step(!(event.modifiers & Qt.ShiftModifier));
             event.accepted = true;
