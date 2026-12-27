@@ -1179,8 +1179,6 @@ Item {
     onHighlightRequestedChanged: resendViews()
     onWrappingChanged: Qt.callLater(root.refreshView, true)
     onLineHighlightOnChanged: placeLineHighlight()
-    onFontFamilyChanged: refreshView(true)
-    onFontSizeChanged: refreshView(true)
     onPaddingChanged: refreshView(true)
 
     Component.onCompleted: root.doc.editor = root
@@ -1396,6 +1394,7 @@ Item {
                     root.mirror.revealCursor = false;
                     root.revealRect(cursorRectangle);
                 }
+                onFontChanged: root.refreshView(true)
                 onTabStopDistanceChanged: root.refreshView(true)
                 onLeftPaddingChanged: root.refreshView(true)
                 onRightPaddingChanged: root.refreshView(true)
