@@ -50,7 +50,7 @@ var Methods = spec.Methods{
 	{Name: "highlight.lexers", Group: "highlight", Desc: "Every lexer, for the language picker"},
 
 	{Name: "search.find", Group: "search", Desc: "Find matches", Params: queryParams(opt("limit", "most ranges to return (default 10000)"), opt("seq", "UI find counter; an older find answers SUPERSEDED"))},
-	{Name: "search.replaceAll", Group: "search", Desc: "One edit that replaces every match", Params: queryParams(req("replacement", "replacement, $1 expands in regex mode"))},
+	{Name: "search.replaceAll", Group: "search", Desc: "One edit that replaces every match", Params: queryParams(req("replacement", "replacement, $1 and \\n expand in regex mode"))},
 	{Name: "search.expand", Group: "search", Desc: "Replacement text for one match", Params: queryParams(req("replacement", "replacement"), req("start", "match offset"), req("length", "match length"))},
 
 	{Name: "spell.configure", Group: "spell", Desc: "Turn spellcheck on or off and pick the language", Params: []spec.Param{req("enabled", "check spelling"), opt("language", "dictionary code or auto"), opt("strings", "also check spaced string literals")}},
