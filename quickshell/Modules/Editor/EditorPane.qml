@@ -194,6 +194,8 @@ Item {
             "sentFirst": -1,
             "sentLast": -1,
             "cursorLine": -1,
+            "pageCursor": -1,
+            "pageX": 0,
             "spellSent": "",
             "pairs": 0,
             "decorated": new Map(),
@@ -378,6 +380,29 @@ Item {
             textEdit.cursorPosition = target;
     }
 
+    function movePage(down, extend) {
+        const rect = textEdit.cursorRectangle;
+        const step = Math.max(rect.height, flickable.height - coveredTop - rect.height);
+        const first = textEdit.topPadding + 1;
+        const last = Math.max(first, textEdit.topPadding + textEdit.contentHeight - 1);
+        const y = Math.max(first, Math.min(last, rect.y + rect.height / 2 + (down ? step : -step)));
+        const x = mirror.pageCursor === textEdit.cursorPosition ? mirror.pageX : rect.x;
+        let target = textEdit.positionAt(x, y);
+        let top = textEdit.positionToRectangle(target).y;
+        if (top === rect.y) {
+            target = down ? textEdit.length : 0;
+            top = textEdit.positionToRectangle(target).y;
+        }
+        flickable.stopMomentum();
+        flickable.contentY = Math.max(0, Math.min(flickable.contentHeight - flickable.height, flickable.contentY + top - rect.y));
+        if (extend)
+            textEdit.moveCursorSelection(target, TextEdit.SelectCharacters);
+        else
+            textEdit.cursorPosition = target;
+        mirror.pageCursor = target;
+        mirror.pageX = x;
+    }
+
     function toggleWrap() {
         if (root.doc.wrapOverride === undefined)
             return;
@@ -423,6 +448,12 @@ Item {
             if (!plain)
                 return;
             smartHome(mods === Qt.ShiftModifier);
+            break;
+        case Qt.Key_PageUp:
+        case Qt.Key_PageDown:
+            if (!plain)
+                return;
+            movePage(event.key === Qt.Key_PageDown, mods === Qt.ShiftModifier);
             break;
         case Qt.Key_Insert:
             if (mods !== 0)
@@ -807,6 +838,8 @@ Item {
         const pos = textEdit.cursorPosition;
         const line = mirror.index.lineAt(pos);
         const doc = root.doc;
+        if (pos !== mirror.pageCursor)
+            mirror.pageCursor = -1;
         doc.cursorPosition = pos;
         doc.cursorLine = line + 1;
         doc.cursorColumn = pos - mirror.index.startOf(line) + 1;
