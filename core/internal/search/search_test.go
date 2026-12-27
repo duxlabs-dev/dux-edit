@@ -93,3 +93,32 @@ func TestExpand(t *testing.T) {
 	_, err = Expand(b, Query{Text: `(\w)=(\d)`, Regex: true}, "$2$1", 4, 2)
 	assert.ErrorIs(t, err, ErrNoMatch)
 }
+
+func TestReplacementEscapes(t *testing.T) {
+	cases := []struct {
+		name        string
+		text        string
+		q           Query
+		replacement string
+		want        string
+	}{
+		{"newline", "a=", Query{Text: "(.+)=", Regex: true}, `$1\n`, "a\n"},
+		{"tab", "a=", Query{Text: "(.+)=", Regex: true}, `$1\tb`, "a\tb"},
+		{"carriage returns are line breaks", "a=", Query{Text: "(.+)=", Regex: true}, `$1\r\n\r`, "a\n\n"},
+		{"escaped backslash", "a=", Query{Text: "(.+)=", Regex: true}, `$1\\n`, `a\n`},
+		{"unknown escape is kept", "a=", Query{Text: "(.+)=", Regex: true}, `$1\d\`, `a\d\`},
+		{"captured text is not unescaped", `\n=`, Query{Text: "(.+)=", Regex: true}, "$1", `\n`},
+		{"literal search", "a=", Query{Text: "a="}, `$1\n`, `$1\n`},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			all, err := ReplaceAll(tc.text, tc.q, tc.replacement)
+			require.NoError(t, err)
+			assert.Equal(t, tc.want, all.Text)
+
+			one, err := Expand(tc.text, tc.q, tc.replacement, 0, len(tc.text))
+			require.NoError(t, err)
+			assert.Equal(t, tc.want, one)
+		})
+	}
+}

@@ -208,7 +208,10 @@ func Find(text string, q Query) (Matches, error) {
 	return result, nil
 }
 
-// ReplaceAll expands $1 and ${name} in replacement when q.Regex is set.
+// escapes decodes the backslash escapes of a regex replacement. Every line break is \n in a document, so \r is one too.
+var escapes = strings.NewReplacer(`\\`, `\`, `\r\n`, "\n", `\n`, "\n", `\r`, "\n", `\t`, "\t")
+
+// ReplaceAll expands $1, ${name} and backslash escapes in replacement when q.Regex is set.
 func ReplaceAll(text string, q Query, replacement string) (Replacement, error) {
 	mt, err := compile(q)
 	if err != nil {
@@ -217,6 +220,9 @@ func ReplaceAll(text string, q Query, replacement string) (Replacement, error) {
 	found := mt.matches(text, q.WholeWord, -1, nil)
 	if len(found) == 0 {
 		return Replacement{OK: true}, nil
+	}
+	if q.Regex {
+		replacement = escapes.Replace(replacement)
 	}
 	first, last := found[0][0], found[len(found)-1][1]
 	var out strings.Builder
@@ -254,6 +260,9 @@ func Expand(text string, q Query, replacement string, start, length int) (string
 			break
 		}
 		if m[0] == from && m[1] == to {
+			if q.Regex {
+				replacement = escapes.Replace(replacement)
+			}
 			return expand(mt, q, replacement, text, m), nil
 		}
 	}
