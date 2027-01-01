@@ -168,6 +168,13 @@
     "comment": ""
   },
   {
+    "term": "%1%",
+    "translation": "",
+    "context": "status bar zoom level; %1 is a number",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "%1/%2",
     "translation": "",
     "context": "find bar counter, current match and total",
@@ -2781,7 +2788,7 @@
   {
     "term": "Reset",
     "translation": "",
-    "context": "settings section",
+    "context": "settings section | zoom popup button that returns to 100%",
     "reference": "",
     "comment": ""
   },
@@ -3769,6 +3776,27 @@
     "term": "Your changes will be lost if you don't save them.",
     "translation": "",
     "context": "dialog message when closing a tab with unsaved changes",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Zoom",
+    "translation": "",
+    "context": "zoom popup field and status bar tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Zoom In",
+    "translation": "",
+    "context": "zoom popup button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Zoom Out",
+    "translation": "",
+    "context": "zoom popup button",
     "reference": "",
     "comment": ""
   },

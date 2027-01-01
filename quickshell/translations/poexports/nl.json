@@ -71,6 +71,9 @@
   "%1 words": {
     "%1 words": "%1 woorden"
   },
+  "%1%": {
+    "%1%": ""
+  },
   "%1/%2": {
     "%1/%2": "%1/%2"
   },
@@ -118,6 +121,9 @@
   },
   "Advanced": {
     "Advanced": "Geavanceerd"
+  },
+  "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too": {
+    "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too": ""
   },
   "All preferences and custom colors will be restored to their default values.": {
     "All preferences and custom colors will be restored to their default values.": "Alle voorkeuren en aangepaste kleuren worden teruggezet naar hun standaardwaarden."
@@ -179,6 +185,9 @@
   "Balanced": {
     "Balanced": "Gebalanceerd"
   },
+  "Before a command: use register a to z, or keep the clipboard as it is": {
+    "Before a command: use register a to z, or keep the clipboard as it is": ""
+  },
   "Blue": {
     "Blue": "Blauw"
   },
@@ -220,6 +229,12 @@
   },
   "Change Color": {
     "Change Color": "Kleur wijzigen"
+  },
+  "Change the character, replace it or switch its case": {
+    "Change the character, replace it or switch its case": ""
+  },
+  "Change the line, or change or delete to its end": {
+    "Change the line, or change or delete to its end": ""
   },
   "Changes and Errors": {
     "Changes and Errors": "Wijzigingen en fouten"
@@ -395,6 +410,9 @@
   "Delete the character": {
     "Delete the character": "Het teken verwijderen"
   },
+  "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$": {
+    "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$": ""
+  },
   "Deleted Line": {
     "Deleted Line": "Verwijderde regel"
   },
@@ -512,6 +530,9 @@
   "Find previous": {
     "Find previous": "Vorige zoeken"
   },
+  "Find the word under the cursor, forward or back": {
+    "Find the word under the cursor, forward or back": ""
+  },
   "First or last line, or the line numbered before it": {
     "First or last line, or the line numbered before it": "Eerste of laatste regel, of de regel met het ervoor getypte nummer"
   },
@@ -598,6 +619,9 @@
   },
   "HTML copied": {
     "HTML copied": "HTML gekopieerd"
+  },
+  "Half a page down or up": {
+    "Half a page down or up": ""
   },
   "Handle": {
     "Handle": "Greep"
@@ -785,6 +809,9 @@
   "Low": {
     "Low": "Laag"
   },
+  "Lowercase, uppercase or switch the case of what the next motion covers": {
+    "Lowercase, uppercase or switch the case of what the next motion covers": ""
+  },
   "MIT License": {
     "MIT License": "MIT-licentie"
   },
@@ -938,6 +965,9 @@
   "Not Writable": {
     "Not Writable": "Niet schrijfbaar"
   },
+  "Not a command: %1": {
+    "Not a command: %1": ""
+  },
   "Not supported by your compositor": {
     "Not supported by your compositor": "Niet ondersteund door je compositor"
   },
@@ -1046,6 +1076,9 @@
   "Previous match": {
     "Previous match": "Vorige overeenkomst"
   },
+  "Previous or next blank line, or the matching bracket": {
+    "Previous or next blank line, or the matching bracket": ""
+  },
   "Previous tab": {
     "Previous tab": "Vorig tabblad"
   },
@@ -1132,6 +1165,9 @@
   },
   "Reopening %1 with another encoding discards your unsaved changes.": {
     "Reopening %1 with another encoding discards your unsaved changes.": "Als je %1 heropent met een andere codering, gaan je niet-opgeslagen wijzigingen verloren."
+  },
+  "Repeat the last change": {
+    "Repeat the last change": ""
   },
   "Repeat the next motion or command": {
     "Repeat the next motion or command": "De volgende beweging of opdracht herhalen"
@@ -1229,6 +1265,9 @@
   "Save with Encoding": {
     "Save with Encoding": "Opslaan met codering"
   },
+  "Save, close, save and close, close without saving, or go to a line": {
+    "Save, close, save and close, close without saving, or go to a line": ""
+  },
   "Saved": {
     "Saved": "Opgeslagen"
   },
@@ -1243,6 +1282,9 @@
   },
   "Scroll Shadows": {
     "Scroll Shadows": "Schuifschaduwen"
+  },
+  "Scroll the line to the middle, top or bottom": {
+    "Scroll the line to the middle, top or bottom": ""
   },
   "Scrollbars": {
     "Scrollbars": "Schuifbalken"
@@ -1409,6 +1451,9 @@
   "The preview is not available": {
     "The preview is not available": "Het voorbeeld is niet beschikbaar"
   },
+  "The same by blanks only, or back to the end of the word before": {
+    "The same by blanks only, or back to the end of the word before": ""
+  },
   "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": {
     "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": "De niet-opgeslagen wijzigingen in %1 konden niet worden bewaard voor herstel. Bij afsluiten gaan ze verloren."
   },
@@ -1444,6 +1489,9 @@
   },
   "Title Case": {
     "Title Case": "Elk Woord Met Hoofdletter"
+  },
+  "To or up to a character on the line, forward or back; repeat it": {
+    "To or up to a character on the line, forward or back; repeat it": ""
   },
   "Toggle overwrite mode": {
     "Toggle overwrite mode": "Overschrijfmodus in-/uitschakelen"
@@ -1570,6 +1618,15 @@
   },
   "Your changes will be lost if you don't save them.": {
     "Your changes will be lost if you don't save them.": "Je wijzigingen gaan verloren als je ze niet opslaat."
+  },
+  "Zoom": {
+    "Zoom": ""
+  },
+  "Zoom In": {
+    "Zoom In": ""
+  },
+  "Zoom Out": {
+    "Zoom Out": ""
   },
   "Zoom in": {
     "Zoom in": "Inzoomen"

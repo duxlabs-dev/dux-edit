@@ -34,6 +34,9 @@ LANGUAGES = {
     "es": "es.json",
     "tr": "tr.json",
     "uk": "uk.json",
+    "zh-Hans": "zh_CN.json",
+    "zh-Hant": "zh_TW.json",
+    "it": "it.json",
 }
 
 

@@ -71,6 +71,9 @@
   "%1 words": {
     "%1 words": "%1 sözcük"
   },
+  "%1%": {
+    "%1%": ""
+  },
   "%1/%2": {
     "%1/%2": "%1/%2"
   },
@@ -118,6 +121,9 @@
   },
   "Advanced": {
     "Advanced": "Gelişmiş"
+  },
+  "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too": {
+    "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too": ""
   },
   "All preferences and custom colors will be restored to their default values.": {
     "All preferences and custom colors will be restored to their default values.": "Tüm tercihler ve özel renkler varsayılan değerlerine geri yüklenecek."
@@ -179,6 +185,9 @@
   "Balanced": {
     "Balanced": "Dengeli"
   },
+  "Before a command: use register a to z, or keep the clipboard as it is": {
+    "Before a command: use register a to z, or keep the clipboard as it is": ""
+  },
   "Blue": {
     "Blue": "Mavi"
   },
@@ -220,6 +229,12 @@
   },
   "Change Color": {
     "Change Color": "Rengi Değiştir"
+  },
+  "Change the character, replace it or switch its case": {
+    "Change the character, replace it or switch its case": ""
+  },
+  "Change the line, or change or delete to its end": {
+    "Change the line, or change or delete to its end": ""
   },
   "Changes and Errors": {
     "Changes and Errors": "Değişiklikler ve Hatalar"
@@ -395,6 +410,9 @@
   "Delete the character": {
     "Delete the character": "Karakteri sil"
   },
+  "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$": {
+    "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$": ""
+  },
   "Deleted Line": {
     "Deleted Line": "Silinen Satır"
   },
@@ -512,6 +530,9 @@
   "Find previous": {
     "Find previous": "Öncekini bul"
   },
+  "Find the word under the cursor, forward or back": {
+    "Find the word under the cursor, forward or back": ""
+  },
   "First or last line, or the line numbered before it": {
     "First or last line, or the line numbered before it": "İlk veya son satır ya da öncesinde numarası girilen satır"
   },
@@ -598,6 +619,9 @@
   },
   "HTML copied": {
     "HTML copied": "HTML kopyalandı"
+  },
+  "Half a page down or up": {
+    "Half a page down or up": ""
   },
   "Handle": {
     "Handle": "Tutamak"
@@ -785,6 +809,9 @@
   "Low": {
     "Low": "Düşük"
   },
+  "Lowercase, uppercase or switch the case of what the next motion covers": {
+    "Lowercase, uppercase or switch the case of what the next motion covers": ""
+  },
   "MIT License": {
     "MIT License": "MIT Lisansı"
   },
@@ -938,6 +965,9 @@
   "Not Writable": {
     "Not Writable": "Yazılamaz"
   },
+  "Not a command: %1": {
+    "Not a command: %1": ""
+  },
   "Not supported by your compositor": {
     "Not supported by your compositor": "Kompozitörünüz tarafından desteklenmiyor"
   },
@@ -1046,6 +1076,9 @@
   "Previous match": {
     "Previous match": "Önceki eşleşme"
   },
+  "Previous or next blank line, or the matching bracket": {
+    "Previous or next blank line, or the matching bracket": ""
+  },
   "Previous tab": {
     "Previous tab": "Önceki sekme"
   },
@@ -1132,6 +1165,9 @@
   },
   "Reopening %1 with another encoding discards your unsaved changes.": {
     "Reopening %1 with another encoding discards your unsaved changes.": "%1 dosyasını başka bir kodlamayla yeniden açmak kaydedilmemiş değişikliklerinizi siler."
+  },
+  "Repeat the last change": {
+    "Repeat the last change": ""
   },
   "Repeat the next motion or command": {
     "Repeat the next motion or command": "Sonraki hareketi veya komutu yinele"
@@ -1229,6 +1265,9 @@
   "Save with Encoding": {
     "Save with Encoding": "Kodlamayla Kaydet"
   },
+  "Save, close, save and close, close without saving, or go to a line": {
+    "Save, close, save and close, close without saving, or go to a line": ""
+  },
   "Saved": {
     "Saved": "Kaydedildi"
   },
@@ -1243,6 +1282,9 @@
   },
   "Scroll Shadows": {
     "Scroll Shadows": "Kaydırma Gölgeleri"
+  },
+  "Scroll the line to the middle, top or bottom": {
+    "Scroll the line to the middle, top or bottom": ""
   },
   "Scrollbars": {
     "Scrollbars": "Kaydırma Çubukları"
@@ -1409,6 +1451,9 @@
   "The preview is not available": {
     "The preview is not available": "Önizleme kullanılamıyor"
   },
+  "The same by blanks only, or back to the end of the word before": {
+    "The same by blanks only, or back to the end of the word before": ""
+  },
   "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": {
     "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": "%1 belgesindeki kaydedilmemiş değişiklikler kurtarma için saklanamadı. Çıkmak bunları siler."
   },
@@ -1444,6 +1489,9 @@
   },
   "Title Case": {
     "Title Case": "Başlık Düzeni"
+  },
+  "To or up to a character on the line, forward or back; repeat it": {
+    "To or up to a character on the line, forward or back; repeat it": ""
   },
   "Toggle overwrite mode": {
     "Toggle overwrite mode": "Üzerine yazma modunu aç/kapat"
@@ -1570,6 +1618,15 @@
   },
   "Your changes will be lost if you don't save them.": {
     "Your changes will be lost if you don't save them.": "Kaydetmezseniz değişiklikleriniz kaybolacak."
+  },
+  "Zoom": {
+    "Zoom": ""
+  },
+  "Zoom In": {
+    "Zoom In": ""
+  },
+  "Zoom Out": {
+    "Zoom Out": ""
   },
   "Zoom in": {
     "Zoom in": "Yakınlaştır"
