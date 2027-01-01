@@ -71,6 +71,9 @@
   "%1 words": {
     "%1 words": "%1 Wörter"
   },
+  "%1%": {
+    "%1%": ""
+  },
   "%1/%2": {
     "%1/%2": "%1/%2"
   },
@@ -118,6 +121,9 @@
   },
   "Advanced": {
     "Advanced": "Erweitert"
+  },
+  "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too": {
+    "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too": ""
   },
   "All preferences and custom colors will be restored to their default values.": {
     "All preferences and custom colors will be restored to their default values.": "Alle Präferenzen und benutzerdefinierten Farben werden auf deren Vorgabewerte zurückgesetzt."
@@ -179,6 +185,9 @@
   "Balanced": {
     "Balanced": "Ausgewogen"
   },
+  "Before a command: use register a to z, or keep the clipboard as it is": {
+    "Before a command: use register a to z, or keep the clipboard as it is": ""
+  },
   "Blue": {
     "Blue": "Blau"
   },
@@ -220,6 +229,12 @@
   },
   "Change Color": {
     "Change Color": "Farbe ändern"
+  },
+  "Change the character, replace it or switch its case": {
+    "Change the character, replace it or switch its case": ""
+  },
+  "Change the line, or change or delete to its end": {
+    "Change the line, or change or delete to its end": ""
   },
   "Changes and Errors": {
     "Changes and Errors": "Änderungen und Fehler"
@@ -395,6 +410,9 @@
   "Delete the character": {
     "Delete the character": "Zeichen löschen"
   },
+  "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$": {
+    "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$": ""
+  },
   "Deleted Line": {
     "Deleted Line": "Gelöschte Zeile"
   },
@@ -512,6 +530,9 @@
   "Find previous": {
     "Find previous": "Vorheriges finden"
   },
+  "Find the word under the cursor, forward or back": {
+    "Find the word under the cursor, forward or back": ""
+  },
   "First or last line, or the line numbered before it": {
     "First or last line, or the line numbered before it": "Erste oder letzte Zeile oder die davor nummerierte Zeile"
   },
@@ -598,6 +619,9 @@
   },
   "HTML copied": {
     "HTML copied": "HTML kopiert"
+  },
+  "Half a page down or up": {
+    "Half a page down or up": ""
   },
   "Handle": {
     "Handle": "Handle"
@@ -785,6 +809,9 @@
   "Low": {
     "Low": "Niedrig"
   },
+  "Lowercase, uppercase or switch the case of what the next motion covers": {
+    "Lowercase, uppercase or switch the case of what the next motion covers": ""
+  },
   "MIT License": {
     "MIT License": "MIT-Lizenz"
   },
@@ -921,7 +948,7 @@
     "No plugins found. Install plugins in %1.": "Keine Plugins gefunden. Installieren Sie Plugins in %1."
   },
   "No shortcuts match.": {
-    "No shortcuts match.": "Keine übereinstimmenden Shortcuts."
+    "No shortcuts match.": "Keine Shortcuts stimmen überein."
   },
   "No suggestions": {
     "No suggestions": "Keine Vorschläge"
@@ -937,6 +964,9 @@
   },
   "Not Writable": {
     "Not Writable": "Nicht beschreibbar"
+  },
+  "Not a command: %1": {
+    "Not a command: %1": ""
   },
   "Not supported by your compositor": {
     "Not supported by your compositor": "Von Ihrem Compositor nicht unterstützt"
@@ -1046,6 +1076,9 @@
   "Previous match": {
     "Previous match": "Vorherige Übereinstimmung"
   },
+  "Previous or next blank line, or the matching bracket": {
+    "Previous or next blank line, or the matching bracket": ""
+  },
   "Previous tab": {
     "Previous tab": "Vorheriger Tab"
   },
@@ -1132,6 +1165,9 @@
   },
   "Reopening %1 with another encoding discards your unsaved changes.": {
     "Reopening %1 with another encoding discards your unsaved changes.": "Durch erneutes Öffnen von %1 mit einer anderen Kodierung werden Ihre nicht gespeicherten Änderungen verworfen."
+  },
+  "Repeat the last change": {
+    "Repeat the last change": ""
   },
   "Repeat the next motion or command": {
     "Repeat the next motion or command": "Wiederholen der nächsten Bewegung oder des nächsten Befehls"
@@ -1229,6 +1265,9 @@
   "Save with Encoding": {
     "Save with Encoding": "Mit Kodierung speichern"
   },
+  "Save, close, save and close, close without saving, or go to a line": {
+    "Save, close, save and close, close without saving, or go to a line": ""
+  },
   "Saved": {
     "Saved": "Gespeichert"
   },
@@ -1243,6 +1282,9 @@
   },
   "Scroll Shadows": {
     "Scroll Shadows": "Scroll-Schatten"
+  },
+  "Scroll the line to the middle, top or bottom": {
+    "Scroll the line to the middle, top or bottom": ""
   },
   "Scrollbars": {
     "Scrollbars": "Scrollbalken"
@@ -1347,7 +1389,7 @@
     "Status": "Status"
   },
   "Stop typing and switch to normal mode": {
-    "Stop typing and switch to normal mode": "Tippen stoppen und in den Normalmodus wechseln"
+    "Stop typing and switch to normal mode": "Tippen stoppen und in Normalmodus wechseln"
   },
   "Strikethrough": {
     "Strikethrough": "Durchgestrichen"
@@ -1409,6 +1451,9 @@
   "The preview is not available": {
     "The preview is not available": "Die Vorschau ist nicht verfügbar"
   },
+  "The same by blanks only, or back to the end of the word before": {
+    "The same by blanks only, or back to the end of the word before": ""
+  },
   "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": {
     "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": "Die nicht gespeicherten Änderungen in %1 konnten nicht zur Wiederherstellung gespeichert werden. Beenden verwirft diese."
   },
@@ -1444,6 +1489,9 @@
   },
   "Title Case": {
     "Title Case": "Title Case"
+  },
+  "To or up to a character on the line, forward or back; repeat it": {
+    "To or up to a character on the line, forward or back; repeat it": ""
   },
   "Toggle overwrite mode": {
     "Toggle overwrite mode": "Überschreibmodus umschalten"
@@ -1485,7 +1533,7 @@
     "UPPER CASE": "GROSSSCHREIBUNG"
   },
   "UPPERCASE": {
-    "UPPERCASE": "Großbuchstabe (ABCD ...)"
+    "UPPERCASE": "GROSSBUCHSTABE (ABCD ...)"
   },
   "Unavailable while compositor title bars are on": {
     "Unavailable while compositor title bars are on": "Nicht verfügbar, solange die Titelleisten des Compositors eingeschaltet sind"
@@ -1518,7 +1566,7 @@
     "Use the Theme Color": "Verwenden der Theme-Farbe"
   },
   "Using %1 colors": {
-    "Using %1 colors": "Unter Verwendung von %1 Farben"
+    "Using %1 colors": "Unter Verwendung der %1-Farben"
   },
   "VISUAL": {
     "VISUAL": "VISUELL"
@@ -1571,6 +1619,15 @@
   "Your changes will be lost if you don't save them.": {
     "Your changes will be lost if you don't save them.": "Ihre Änderungen gehen verloren, wenn Sie diese nicht speichern."
   },
+  "Zoom": {
+    "Zoom": ""
+  },
+  "Zoom In": {
+    "Zoom In": ""
+  },
+  "Zoom Out": {
+    "Zoom Out": ""
+  },
   "Zoom in": {
     "Zoom in": "Heranzoomen"
   },
@@ -1617,7 +1674,7 @@
     "lowercase": "kleinbuchstabe (abcd ...)"
   },
   "source code repository issues": {
-    "source code repository issues": "Quelle Code Repositories Probleme"
+    "source code repository issues": "Quellcode Repository Probleme"
   },
   "struck text": {
     "struck text": "Durchgestrichener Text"

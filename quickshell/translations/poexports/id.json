@@ -71,6 +71,9 @@
   "%1 words": {
     "%1 words": "%1 kata"
   },
+  "%1%": {
+    "%1%": ""
+  },
   "%1/%2": {
     "%1/%2": "%1/%2"
   },
@@ -118,6 +121,9 @@
   },
   "Advanced": {
     "Advanced": "Lanjutan"
+  },
+  "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too": {
+    "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too": ""
   },
   "All preferences and custom colors will be restored to their default values.": {
     "All preferences and custom colors will be restored to their default values.": "Semua preferensi dan warna khusus akan dikembalikan seperti bawaan."
@@ -179,6 +185,9 @@
   "Balanced": {
     "Balanced": "Imbang"
   },
+  "Before a command: use register a to z, or keep the clipboard as it is": {
+    "Before a command: use register a to z, or keep the clipboard as it is": ""
+  },
   "Blue": {
     "Blue": "Biru"
   },
@@ -220,6 +229,12 @@
   },
   "Change Color": {
     "Change Color": "Ubah Warna"
+  },
+  "Change the character, replace it or switch its case": {
+    "Change the character, replace it or switch its case": ""
+  },
+  "Change the line, or change or delete to its end": {
+    "Change the line, or change or delete to its end": ""
   },
   "Changes and Errors": {
     "Changes and Errors": "Perubahan dan Error"
@@ -395,6 +410,9 @@
   "Delete the character": {
     "Delete the character": "Hapus karakter"
   },
+  "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$": {
+    "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$": ""
+  },
   "Deleted Line": {
     "Deleted Line": "Baris yang Dihapus"
   },
@@ -512,6 +530,9 @@
   "Find previous": {
     "Find previous": "Cari sebelumnya"
   },
+  "Find the word under the cursor, forward or back": {
+    "Find the word under the cursor, forward or back": ""
+  },
   "First or last line, or the line numbered before it": {
     "First or last line, or the line numbered before it": "Baris pertama atau terakhir, atau ke nomor baris sesuai angka sebelumnya"
   },
@@ -598,6 +619,9 @@
   },
   "HTML copied": {
     "HTML copied": "HTML disalin"
+  },
+  "Half a page down or up": {
+    "Half a page down or up": ""
   },
   "Handle": {
     "Handle": "Handle"
@@ -785,6 +809,9 @@
   "Low": {
     "Low": "Rendah"
   },
+  "Lowercase, uppercase or switch the case of what the next motion covers": {
+    "Lowercase, uppercase or switch the case of what the next motion covers": ""
+  },
   "MIT License": {
     "MIT License": "Lisensi MIT"
   },
@@ -938,6 +965,9 @@
   "Not Writable": {
     "Not Writable": "Tidak Bisa Ditulis"
   },
+  "Not a command: %1": {
+    "Not a command: %1": ""
+  },
   "Not supported by your compositor": {
     "Not supported by your compositor": "Tidak didukung oleh kompositormu"
   },
@@ -1046,6 +1076,9 @@
   "Previous match": {
     "Previous match": "Pencocokan sebelumnya"
   },
+  "Previous or next blank line, or the matching bracket": {
+    "Previous or next blank line, or the matching bracket": ""
+  },
   "Previous tab": {
     "Previous tab": "Tab sebelumnya"
   },
@@ -1132,6 +1165,9 @@
   },
   "Reopening %1 with another encoding discards your unsaved changes.": {
     "Reopening %1 with another encoding discards your unsaved changes.": "Membuka %1 lagi dengan encoding lain akan membuang perubahan yang belum tersimpan."
+  },
+  "Repeat the last change": {
+    "Repeat the last change": ""
   },
   "Repeat the next motion or command": {
     "Repeat the next motion or command": "Ulangi perpindahan atau perintah selanjutnya"
@@ -1229,6 +1265,9 @@
   "Save with Encoding": {
     "Save with Encoding": "Simpan dengan Enkoding"
   },
+  "Save, close, save and close, close without saving, or go to a line": {
+    "Save, close, save and close, close without saving, or go to a line": ""
+  },
   "Saved": {
     "Saved": "Tersimpan"
   },
@@ -1243,6 +1282,9 @@
   },
   "Scroll Shadows": {
     "Scroll Shadows": "Bayangan Scroll"
+  },
+  "Scroll the line to the middle, top or bottom": {
+    "Scroll the line to the middle, top or bottom": ""
   },
   "Scrollbars": {
     "Scrollbars": "Scrollbar"
@@ -1409,6 +1451,9 @@
   "The preview is not available": {
     "The preview is not available": "Pratinjau tidak tersedia"
   },
+  "The same by blanks only, or back to the end of the word before": {
+    "The same by blanks only, or back to the end of the word before": ""
+  },
   "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": {
     "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": "Perubahan yang belum tersimpan di %1 tidak bisa disimpan untuk pemulihan. Kalau keluar, perubahannya akan dibuang."
   },
@@ -1444,6 +1489,9 @@
   },
   "Title Case": {
     "Title Case": "Kapitalisasi Judul"
+  },
+  "To or up to a character on the line, forward or back; repeat it": {
+    "To or up to a character on the line, forward or back; repeat it": ""
   },
   "Toggle overwrite mode": {
     "Toggle overwrite mode": "Nyalakan/matikan mode timpa teks (overwrite)"
@@ -1570,6 +1618,15 @@
   },
   "Your changes will be lost if you don't save them.": {
     "Your changes will be lost if you don't save them.": "Perubahanmu akan hilang jika Anda tidak menyimpannya."
+  },
+  "Zoom": {
+    "Zoom": ""
+  },
+  "Zoom In": {
+    "Zoom In": ""
+  },
+  "Zoom Out": {
+    "Zoom Out": ""
   },
   "Zoom in": {
     "Zoom in": "Besarkan"

@@ -1,0 +1,1685 @@
+{
+  "%1 (%2)": {
+    "%1 (%2)": "%1（%2）"
+  },
+  "%1 (Recovered)": {
+    "%1 (Recovered)": "%1（已恢复）"
+  },
+  "%1 (U+%2) cannot be written in this encoding.": {
+    "%1 (U+%2) cannot be written in this encoding.": "%1（U+%2）无法使用此编码写入。"
+  },
+  "%1 already exists. Replacing it overwrites its contents.": {
+    "%1 already exists. Replacing it overwrites its contents.": "%1 已存在。替换它将覆盖其内容。"
+  },
+  "%1 characters": {
+    "%1 characters": "%1 个字符"
+  },
+  "%1 characters, %2 lines": {
+    "%1 characters, %2 lines": "%1 字符，%2 行"
+  },
+  "%1 chars": {
+    "%1 chars": "%1 字"
+  },
+  "%1 documents have unsaved changes from an earlier session.": {
+    "%1 documents have unsaved changes from an earlier session.": "%1 个文档包含来自先前会话的未保存更改。"
+  },
+  "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": {
+    "%1 documents have unsaved changes. Closing this window keeps them as drafts for Recover Unsaved Documents in the main window.": "%1 个文档包含未保存更改。关闭这个窗口会将它们保存为草稿，以便在主菜单恢复未保存的文档。"
+  },
+  "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": {
+    "%1 documents were opened as administrator and have no crash recovery. Quitting discards their unsaved changes.": "%1 个文档是以管理身份打开的，没有崩溃复原。退出会取消它们的未保存更改。"
+  },
+  "%1 goes back to the version on disk. Your unsaved changes are lost.": {
+    "%1 goes back to the version on disk. Your unsaved changes are lost.": "%1 退回到硬盘上的版本。你未保存的改变已丢失。"
+  },
+  "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": {
+    "%1 has unsaved changes. Closing this window keeps them as a draft for Recover Unsaved Documents in the main window.": "%1 包含未保存更改。关闭这个窗口会将它们保存为草稿，以便在主菜单恢复未保存的文档。"
+  },
+  "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": {
+    "%1 is %2 MB. Large files use a lot of memory and open without highlighting.": "%1 有 %2 MB。大文件会占用大量内存，打开时不会高亮显示。"
+  },
+  "%1 is a binary file.": {
+    "%1 is a binary file.": "%1 是二进制文件。"
+  },
+  "%1 is a folder.": {
+    "%1 is a folder.": "%1 是文件夹。"
+  },
+  "%1 is open in another Dux Edit window.": {
+    "%1 is open in another Dux Edit window.": "%1 已经在另一个 Dux Edit 窗口打开了。"
+  },
+  "%1 is too large to open.": {
+    "%1 is too large to open.": "%1 太大，无法打开。"
+  },
+  "%1 keys": {
+    "%1 keys": "%1 键位"
+  },
+  "%1 no longer exists.": {
+    "%1 no longer exists.": "%1 已经不存在。"
+  },
+  "%1 not found, using %2": {
+    "%1 not found, using %2": "未找到 %1，使用 %2"
+  },
+  "%1 of %2 characters": {
+    "%1 of %2 characters": "%2 中的 %1 个字符"
+  },
+  "%1 was deleted from disk.": {
+    "%1 was deleted from disk.": "%1 已从磁盘删除。"
+  },
+  "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": {
+    "%1 was opened as administrator and has no crash recovery. Quitting discards its unsaved changes.": "%1 是以管理身份打开的，没有崩溃复原。退出会取消其未保存更改。"
+  },
+  "%1 words": {
+    "%1 words": "%1 单词"
+  },
+  "%1%": {
+    "%1%": ""
+  },
+  "%1/%2": {
+    "%1/%2": "%1/%2"
+  },
+  "%1/%2 chars": {
+    "%1/%2 chars": "%1/%2 字符"
+  },
+  "%1:%2": {
+    "%1:%2": "%1:%2"
+  },
+  "1 document has unsaved changes from an earlier session.": {
+    "1 document has unsaved changes from an earlier session.": "1 个文档包含来自先前会话的未保存更改。"
+  },
+  "1 word": {
+    "1 word": "1 词"
+  },
+  "50 is the %1 default": {
+    "50 is the %1 default": "50 为 %1 默认"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "关于"
+  },
+  "Accessibility": {
+    "Accessibility": "无障碍"
+  },
+  "Action bar under the tabs": {
+    "Action bar under the tabs": "标签页下方的操作栏"
+  },
+  "Add to Dictionary": {
+    "Add to Dictionary": "添加到词典"
+  },
+  "Administrator access is not available inside a sandbox.": {
+    "Administrator access is not available inside a sandbox.": "沙盒内无法使用管理员权限。"
+  },
+  "Administrator access is not available.": {
+    "Administrator access is not available.": "无法使用管理员权限。"
+  },
+  "Administrator access needs pkexec, which is not installed.": {
+    "Administrator access needs pkexec, which is not installed.": "管理员权限需要 pkexec，但它尚未安装。"
+  },
+  "Administrator access needs the installed polkit policy.": {
+    "Administrator access needs the installed polkit policy.": "管理员权限需要已安装的 polkit 策略。"
+  },
+  "Advanced": {
+    "Advanced": "高级"
+  },
+  "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too": {
+    "After those or in a selection: a word, paragraph, or what brackets or quotes hold; a takes the edges too": ""
+  },
+  "All preferences and custom colors will be restored to their default values.": {
+    "All preferences and custom colors will be restored to their default values.": "所有偏好设置和自定义颜色都将恢复为默认值。"
+  },
+  "Always": {
+    "Always": "总是"
+  },
+  "Amber": {
+    "Amber": "琥珀色"
+  },
+  "Animations": {
+    "Animations": "动画"
+  },
+  "Animations, springs and ripples": {
+    "Animations, springs and ripples": "动画、弹性与涟漪"
+  },
+  "Appearance": {
+    "Appearance": "外观"
+  },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": "窗口重新打开后生效"
+  },
+  "Apply": {
+    "Apply": "应用"
+  },
+  "Attribute": {
+    "Attribute": "属性"
+  },
+  "Auto": {
+    "Auto": "自动"
+  },
+  "Auto saved": {
+    "Auto saved": "已自动保存"
+  },
+  "Automatic": {
+    "Automatic": "自动"
+  },
+  "Automatic follows Dux Shell fonts": {
+    "Automatic follows Dux Shell fonts": "自动模式会跟随 Dux Shell 字体"
+  },
+  "Automatic wraps prose and Markdown only": {
+    "Automatic wraps prose and Markdown only": "自动模式仅对正文和 Markdown 换行"
+  },
+  "Autosave": {
+    "Autosave": "自动保存"
+  },
+  "Autosave failed for %1.": {
+    "Autosave failed for %1.": "%1 自动保存失败。"
+  },
+  "Autosave, session and closing": {
+    "Autosave, session and closing": "自动保存、会话与关闭"
+  },
+  "Back": {
+    "Back": "返回"
+  },
+  "Background Blur": {
+    "Background Blur": "背景模糊"
+  },
+  "Balanced": {
+    "Balanced": "平衡"
+  },
+  "Before a command: use register a to z, or keep the clipboard as it is": {
+    "Before a command: use register a to z, or keep the clipboard as it is": ""
+  },
+  "Blue": {
+    "Blue": "蓝色"
+  },
+  "Bold": {
+    "Bold": "粗体"
+  },
+  "Bottom": {
+    "Bottom": "底部"
+  },
+  "Browse plugins": {
+    "Browse plugins": "浏览插件"
+  },
+  "Built-in": {
+    "Built-in": "内置"
+  },
+  "Bulleted list": {
+    "Bulleted list": "项目符号列表"
+  },
+  "Cancel": {
+    "Cancel": "取消"
+  },
+  "Cannot Save in %1": {
+    "Cannot Save in %1": "无法以 %1 保存"
+  },
+  "Cannot load: %1": {
+    "Cannot load: %1": "无法加载 %1。"
+  },
+  "Cannot open %1.": {
+    "Cannot open %1.": "无法打开 %1。"
+  },
+  "Cannot read %1.": {
+    "Cannot read %1.": "无法读取 %1。"
+  },
+  "Cards": {
+    "Cards": "卡片"
+  },
+  "Change Case": {
+    "Change Case": "更改大小写"
+  },
+  "Change Color": {
+    "Change Color": "更改颜色"
+  },
+  "Change the character, replace it or switch its case": {
+    "Change the character, replace it or switch its case": ""
+  },
+  "Change the line, or change or delete to its end": {
+    "Change the line, or change or delete to its end": ""
+  },
+  "Changes and Errors": {
+    "Changes and Errors": "变更与错误"
+  },
+  "Check Spelling": {
+    "Check Spelling": "检查拼写"
+  },
+  "Check String Literals": {
+    "Check String Literals": "检查字符串字面量"
+  },
+  "Check quoted strings in code": {
+    "Check quoted strings in code": "检查代码中的带引号字符串"
+  },
+  "Chip": {
+    "Chip": "标签块"
+  },
+  "Classic": {
+    "Classic": "经典"
+  },
+  "Classic uses uniform corners and simpler controls": {
+    "Classic uses uniform corners and simpler controls": "经典风格使用统一的圆角和更简洁的控件"
+  },
+  "Clear Recent": {
+    "Clear Recent": "清除最近记录"
+  },
+  "Close": {
+    "Close": "关闭"
+  },
+  "Close Others": {
+    "Close Others": "关闭其他"
+  },
+  "Close Settings": {
+    "Close Settings": "关闭设置"
+  },
+  "Close Window": {
+    "Close Window": "关闭窗口"
+  },
+  "Close Window With Unsaved Changes?": {
+    "Close Window With Unsaved Changes?": "关闭含有未保存更改的窗口？"
+  },
+  "Close tab": {
+    "Close tab": "关闭标签页"
+  },
+  "Close to the Right": {
+    "Close to the Right": "关闭右侧标签页"
+  },
+  "Close window": {
+    "Close window": "关闭窗口"
+  },
+  "Closing the Window": {
+    "Closing the Window": "关闭窗口"
+  },
+  "Code": {
+    "Code": "代码"
+  },
+  "Color": {
+    "Color": "颜色"
+  },
+  "Color Source": {
+    "Color Source": "颜色来源"
+  },
+  "Color for %1": {
+    "Color for %1": "%1 的颜色"
+  },
+  "Comfortable": {
+    "Comfortable": "舒适"
+  },
+  "Comment": {
+    "Comment": "注释"
+  },
+  "Community": {
+    "Community": "社区"
+  },
+  "Compact": {
+    "Compact": "紧凑"
+  },
+  "Compositor Title Bars": {
+    "Compositor Title Bars": "使用合成器标题栏"
+  },
+  "Connected": {
+    "Connected": "已连接"
+  },
+  "Constant": {
+    "Constant": "常量"
+  },
+  "Converts on the next save": {
+    "Converts on the next save": "在下次保存时转换"
+  },
+  "Copy": {
+    "Copy": "复制"
+  },
+  "Copy All": {
+    "Copy All": "复制所有"
+  },
+  "Copy HTML": {
+    "Copy HTML": "复制 HTML"
+  },
+  "Copy Path": {
+    "Copy Path": "复制路径"
+  },
+  "Copy tabs and settings from DMS notepad": {
+    "Copy tabs and settings from DMS notepad": "从 Dux 便签复制标签页和设置"
+  },
+  "Copy the line": {
+    "Copy the line": "复制该行"
+  },
+  "Copy the whole document": {
+    "Copy the whole document": "复制整个文档"
+  },
+  "Copy, delete, change or indent the selection": {
+    "Copy, delete, change or indent the selection": "复制、删除、更改或缩进所选内容"
+  },
+  "Coral": {
+    "Coral": "珊瑚色"
+  },
+  "Core": {
+    "Core": "核心"
+  },
+  "Corner Rounding": {
+    "Corner Rounding": "圆角"
+  },
+  "Could not import DMS notes.": {
+    "Could not import DMS notes.": "无法导入 Dux 便签。"
+  },
+  "Could not move the window to the scratchpad.": {
+    "Could not move the window to the scratchpad.": "无法将窗口移至暂存区。"
+  },
+  "Could not save %1.": {
+    "Could not save %1.": "无法保存 %1。"
+  },
+  "Could not save %1. Try again.": {
+    "Could not save %1. Try again.": "无法保存 %1，请重试。"
+  },
+  "Count Words": {
+    "Count Words": "统计字数"
+  },
+  "Curves": {
+    "Curves": "曲线"
+  },
+  "Custom Colors": {
+    "Custom Colors": "自定义颜色"
+  },
+  "Cut": {
+    "Cut": "剪切"
+  },
+  "Cyan": {
+    "Cyan": "青色"
+  },
+  "Cycle the Markdown preview": {
+    "Cycle the Markdown preview": "切换 Markdown 预览"
+  },
+  "DMS Notes": {
+    "DMS Notes": "Dux 便签"
+  },
+  "Dark": {
+    "Dark": "深色"
+  },
+  "Default": {
+    "Default": "默认"
+  },
+  "Default view for Markdown files": {
+    "Default view for Markdown files": "Markdown 文件的默认视图"
+  },
+  "Delete Line": {
+    "Delete Line": "删除行"
+  },
+  "Delete Lines": {
+    "Delete Lines": "删除多行"
+  },
+  "Delete line": {
+    "Delete line": "删除行"
+  },
+  "Delete the character": {
+    "Delete the character": "删除字符"
+  },
+  "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$": {
+    "Delete, change, copy, indent or unindent what the next motion covers, as in dw or c$": ""
+  },
+  "Deleted Line": {
+    "Deleted Line": "已删除行"
+  },
+  "Dense": {
+    "Dense": "密集"
+  },
+  "Detected: %1": {
+    "Detected: %1": "已检测到：%1"
+  },
+  "Disabled while Reduce Motion is on": {
+    "Disabled while Reduce Motion is on": "启用“减少动效”时禁用"
+  },
+  "Discard Changes": {
+    "Discard Changes": "放弃更改"
+  },
+  "Discard Changes…": {
+    "Discard Changes…": "放弃更改…"
+  },
+  "Discard Unsaved Changes?": {
+    "Discard Unsaved Changes?": "放弃未保存的更改？"
+  },
+  "Discard and Quit": {
+    "Discard and Quit": "放弃并退出"
+  },
+  "Dismiss": {
+    "Dismiss": "忽略"
+  },
+  "Distance Field": {
+    "Distance Field": "距离场"
+  },
+  "Docs": {
+    "Docs": "文档"
+  },
+  "Don't Save": {
+    "Don't Save": "不保存"
+  },
+  "Duplicate": {
+    "Duplicate": "创建副本"
+  },
+  "Duplicate Line": {
+    "Duplicate Line": "复制行"
+  },
+  "Duplicate line": {
+    "Duplicate line": "复制行"
+  },
+  "Duration": {
+    "Duration": "时长"
+  },
+  "Dux Edit could not complete the request.": {
+    "Dux Edit could not complete the request.": "Dux Edit 无法完成该请求。"
+  },
+  "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": {
+    "Dux Edit found %1 notes from the DMS notepad. Importing copies them; DMS keeps its own.": "Dux Edit 在 Dux 便签中发现了 %1 条笔记。导入会复制这些笔记；Dux 会保留其自身副本。"
+  },
+  "Dux Edit lost the connection to its core.": {
+    "Dux Edit lost the connection to its core.": "Dux Edit 与核心进程的连接已断开。"
+  },
+  "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": {
+    "Dux Edit lost the connection to its core. Copy your unsaved work elsewhere before closing.": "Dux Edit 与核心进程的连接已断开。关闭前请将未保存的工作复制到别处。"
+  },
+  "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": {
+    "Dux Edit lost the connection to its core. Nothing can be saved: copy your unsaved work elsewhere, then restart the app.": "Dux Edit 与核心进程的连接已断开。此时无法保存任何内容：请将未保存的工作复制到别处，然后重启应用。"
+  },
+  "Edit": {
+    "Edit": "编辑"
+  },
+  "Edit Anyway": {
+    "Edit Anyway": "仍要编辑"
+  },
+  "Editor": {
+    "Editor": "编辑器"
+  },
+  "Editor Settings": {
+    "Editor Settings": "编辑器设置"
+  },
+  "Emphasis": {
+    "Emphasis": "强调"
+  },
+  "Encoding": {
+    "Encoding": "编码"
+  },
+  "Error": {
+    "Error": "错误"
+  },
+  "Escape Sequence": {
+    "Escape Sequence": "转义序列"
+  },
+  "Every shortcut, searchable": {
+    "Every shortcut, searchable": "可搜索的所有快捷键"
+  },
+  "Expressive": {
+    "Expressive": "表现力"
+  },
+  "Fade scrollable list edges": {
+    "Fade scrollable list edges": "淡化可滚动列表的边缘"
+  },
+  "Fallback for Auto": {
+    "Fallback for Auto": "“自动”的回退项"
+  },
+  "Files": {
+    "Files": "文件"
+  },
+  "Find": {
+    "Find": "查找"
+  },
+  "Find and Navigate": {
+    "Find and Navigate": "查找与导航"
+  },
+  "Find button on the floating formatting toolbar": {
+    "Find button on the floating formatting toolbar": "浮动格式工具栏上的查找按钮"
+  },
+  "Find next": {
+    "Find next": "查找下一个"
+  },
+  "Find previous": {
+    "Find previous": "查找上一个"
+  },
+  "Find the word under the cursor, forward or back": {
+    "Find the word under the cursor, forward or back": ""
+  },
+  "First or last line, or the line numbered before it": {
+    "First or last line, or the line numbered before it": "首行或末行，或它之前编号的那一行"
+  },
+  "Float Formatting Toolbar": {
+    "Float Formatting Toolbar": "浮动格式工具栏"
+  },
+  "Focus Ring": {
+    "Focus Ring": "焦点环"
+  },
+  "Follow %1 colors when available": {
+    "Follow %1 colors when available": "可用时跟随 %1 颜色"
+  },
+  "Follow System": {
+    "Follow System": "跟随系统"
+  },
+  "Follows the theme until customized": {
+    "Follows the theme until customized": "在自定义之前跟随主题"
+  },
+  "Font": {
+    "Font": "字体"
+  },
+  "Font Family": {
+    "Font Family": "字体族"
+  },
+  "Font Scale": {
+    "Font Scale": "字体缩放"
+  },
+  "Font Size": {
+    "Font Size": "字体大小"
+  },
+  "Font Weight": {
+    "Font Weight": "字重"
+  },
+  "Font, wrapping and Markdown": {
+    "Font, wrapping and Markdown": "字体、换行与 Markdown"
+  },
+  "Foreground Layers": {
+    "Foreground Layers": "前景层"
+  },
+  "Formatting Toolbar": {
+    "Formatting Toolbar": "格式工具栏"
+  },
+  "Formatting Toolbar in Simple Mode": {
+    "Formatting Toolbar in Simple Mode": "简洁模式下的格式工具栏"
+  },
+  "Formatting buttons for Markdown and drafts": {
+    "Formatting buttons for Markdown and drafts": "用于 Markdown 和草稿的格式按钮"
+  },
+  "Full Screen": {
+    "Full Screen": "全屏"
+  },
+  "Full screen": {
+    "Full screen": "全屏"
+  },
+  "Function": {
+    "Function": "函数"
+  },
+  "General": {
+    "General": "通用"
+  },
+  "Go": {
+    "Go": "转到"
+  },
+  "Go to Line": {
+    "Go to Line": "转到行"
+  },
+  "Go to Line…": {
+    "Go to Line…": "转到行…"
+  },
+  "Go to line": {
+    "Go to line": "转到行"
+  },
+  "Go to tab 1 to 8": {
+    "Go to tab 1 to 8": "转到标签页 1 至 8"
+  },
+  "Go to the first character of the line, then its start": {
+    "Go to the first character of the line, then its start": "转到该行的第一个字符，再到行首"
+  },
+  "Go to the last tab": {
+    "Go to the last tab": "转到最后一个标签页"
+  },
+  "Green": {
+    "Green": "绿色"
+  },
+  "HTML copied": {
+    "HTML copied": "已复制 HTML"
+  },
+  "Half a page down or up": {
+    "Half a page down or up": ""
+  },
+  "Handle": {
+    "Handle": "把手"
+  },
+  "Heading": {
+    "Heading": "标题"
+  },
+  "Hidden": {
+    "Hidden": "隐藏"
+  },
+  "Hide": {
+    "Hide": "隐藏"
+  },
+  "Hide Formatting Tools": {
+    "Hide Formatting Tools": "隐藏格式工具"
+  },
+  "High": {
+    "High": "高"
+  },
+  "Highlight Anyway": {
+    "Highlight Anyway": "仍要高亮"
+  },
+  "Highlight Current Line": {
+    "Highlight Current Line": "高亮当前行"
+  },
+  "Highlighting": {
+    "Highlighting": "语法高亮"
+  },
+  "Highlighting off for large files": {
+    "Highlighting off for large files": "大文件已关闭高亮"
+  },
+  "Host": {
+    "Host": "宿主"
+  },
+  "INSERT": {
+    "INSERT": "INSERT"
+  },
+  "Ignore": {
+    "Ignore": "忽略"
+  },
+  "Image": {
+    "Image": "图片"
+  },
+  "Import": {
+    "Import": "导入"
+  },
+  "Import DMS Notes?": {
+    "Import DMS Notes?": "导入 Dux 便签？"
+  },
+  "Imported %1 DMS notes.": {
+    "Imported %1 DMS notes.": "已导入 %1 条 Dux 便签。"
+  },
+  "In Toolbar": {
+    "In Toolbar": "在工具栏中"
+  },
+  "Indent": {
+    "Indent": "缩进"
+  },
+  "Indent or unindent the line": {
+    "Indent or unindent the line": "缩进或取消缩进该行"
+  },
+  "Inline": {
+    "Inline": "内嵌"
+  },
+  "Inline Code": {
+    "Inline Code": "行内代码"
+  },
+  "Insert Image": {
+    "Insert Image": "插入图片"
+  },
+  "Insert Spaces": {
+    "Insert Spaces": "插入空格"
+  },
+  "Insert a link": {
+    "Insert a link": "插入链接"
+  },
+  "Inserted Line": {
+    "Inserted Line": "已插入行"
+  },
+  "Install hunspell to check spelling": {
+    "Install hunspell to check spelling": "安装 hunspell 以检查拼写"
+  },
+  "Installed plugins and settings": {
+    "Installed plugins and settings": "已安装的插件与设置"
+  },
+  "Integrated": {
+    "Integrated": "集成"
+  },
+  "Interface": {
+    "Interface": "界面"
+  },
+  "Interface Density": {
+    "Interface Density": "界面密度"
+  },
+  "Interface Font": {
+    "Interface Font": "界面字体"
+  },
+  "Interface Style": {
+    "Interface Style": "界面风格"
+  },
+  "Interface text only": {
+    "Interface text only": "仅界面文字"
+  },
+  "Invalid regular expression": {
+    "Invalid regular expression": "无效的正则表达式"
+  },
+  "Italic": {
+    "Italic": "斜体"
+  },
+  "Join Lines": {
+    "Join Lines": "合并行"
+  },
+  "Join lines": {
+    "Join lines": "合并行"
+  },
+  "Keep Running in Background": {
+    "Keep Running in Background": "在后台继续运行"
+  },
+  "Keep panels solid over a translucent window": {
+    "Keep panels solid over a translucent window": "半透明窗口下保持面板不透明"
+  },
+  "Keyboard": {
+    "Keyboard": "键盘"
+  },
+  "Keyboard Shortcuts": {
+    "Keyboard Shortcuts": "键盘快捷键"
+  },
+  "Keyword": {
+    "Keyword": "关键字"
+  },
+  "Language": {
+    "Language": "语言"
+  },
+  "Language Mode": {
+    "Language Mode": "语言模式"
+  },
+  "Language and what gets checked": {
+    "Language and what gets checked": "语言与检查项"
+  },
+  "Layer Opacity": {
+    "Layer Opacity": "前景层不透明度"
+  },
+  "Left": {
+    "Left": "左侧"
+  },
+  "Library": {
+    "Library": "库"
+  },
+  "Light": {
+    "Light": "浅色"
+  },
+  "Line Endings": {
+    "Line Endings": "换行符"
+  },
+  "Line Numbers": {
+    "Line Numbers": "行号"
+  },
+  "Line or line:column": {
+    "Line or line:column": "行号或行:列"
+  },
+  "Lines": {
+    "Lines": "行"
+  },
+  "Lines and Case": {
+    "Lines and Case": "行与大小写"
+  },
+  "Link": {
+    "Link": "链接"
+  },
+  "Ln %1, Col %2": {
+    "Ln %1, Col %2": "行 %1，列 %2"
+  },
+  "Location": {
+    "Location": "位置"
+  },
+  "Long": {
+    "Long": "长"
+  },
+  "Longer": {
+    "Longer": "更长"
+  },
+  "Looking up suggestions…": {
+    "Looking up suggestions…": "正在查找建议…"
+  },
+  "Low": {
+    "Low": "低"
+  },
+  "Lowercase, uppercase or switch the case of what the next motion covers": {
+    "Lowercase, uppercase or switch the case of what the next motion covers": ""
+  },
+  "MIT License": {
+    "MIT License": "MIT 许可证"
+  },
+  "Markdown": {
+    "Markdown": "Markdown"
+  },
+  "Markdown Formatting": {
+    "Markdown Formatting": "Markdown 格式"
+  },
+  "Markdown Preview": {
+    "Markdown Preview": "Markdown 预览"
+  },
+  "Markdown View": {
+    "Markdown View": "Markdown 视图"
+  },
+  "Markup": {
+    "Markup": "标记"
+  },
+  "Match case": {
+    "Match case": "区分大小写"
+  },
+  "Medium": {
+    "Medium": "中等"
+  },
+  "Menu": {
+    "Menu": "菜单"
+  },
+  "Method": {
+    "Method": "方法"
+  },
+  "Minimap": {
+    "Minimap": "代码地图"
+  },
+  "Minimize": {
+    "Minimize": "最小化"
+  },
+  "Mixed": {
+    "Mixed": "混合"
+  },
+  "Mode": {
+    "Mode": "模式"
+  },
+  "Monochrome": {
+    "Monochrome": "单色"
+  },
+  "Monospace Font": {
+    "Monospace Font": "等宽字体"
+  },
+  "More Tools": {
+    "More Tools": "更多工具"
+  },
+  "More options": {
+    "More options": "更多选项"
+  },
+  "Motion": {
+    "Motion": "动效"
+  },
+  "Motion, density and focus": {
+    "Motion, density and focus": "动效、密度与焦点"
+  },
+  "Move Down": {
+    "Move Down": "下移"
+  },
+  "Move Lines Down": {
+    "Move Lines Down": "向下移动行"
+  },
+  "Move Lines Up": {
+    "Move Lines Up": "向上移动行"
+  },
+  "Move Up": {
+    "Move Up": "上移"
+  },
+  "Move left, down, up or right": {
+    "Move left, down, up or right": "向左、下、上或右移动"
+  },
+  "Move lines down": {
+    "Move lines down": "向下移动行"
+  },
+  "Move lines up": {
+    "Move lines up": "向上移动行"
+  },
+  "Move tab left": {
+    "Move tab left": "将标签页左移"
+  },
+  "Move tab right": {
+    "Move tab right": "将标签页右移"
+  },
+  "NORMAL": {
+    "NORMAL": "NORMAL"
+  },
+  "Native": {
+    "Native": "原生"
+  },
+  "Nested chip": {
+    "Nested chip": "嵌套标签块"
+  },
+  "Never": {
+    "Never": "从不"
+  },
+  "New Window": {
+    "New Window": "新建窗口"
+  },
+  "New document": {
+    "New document": "新建文档"
+  },
+  "New window": {
+    "New window": "新建窗口"
+  },
+  "Next match": {
+    "Next match": "下一个匹配项"
+  },
+  "Next tab": {
+    "Next tab": "下一个标签页"
+  },
+  "Next word, previous word or end of the word": {
+    "Next word, previous word or end of the word": "下一个词、上一个词或词尾"
+  },
+  "No DMS notes found.": {
+    "No DMS notes found.": "未找到 Dux 便签。"
+  },
+  "No dictionary for this language": {
+    "No dictionary for this language": "此语言没有词典"
+  },
+  "No file chooser is available. Install a desktop portal.": {
+    "No file chooser is available. Install a desktop portal.": "没有可用的文件选择器。请安装桌面门户。"
+  },
+  "No matches": {
+    "No matches": "未找到匹配项"
+  },
+  "No other unsaved documents were found.": {
+    "No other unsaved documents were found.": "未找到其他未保存的文档。"
+  },
+  "No plugins found. Install plugins in %1.": {
+    "No plugins found. Install plugins in %1.": "未找到插件。请在 %1 中安装插件。"
+  },
+  "No shortcuts match.": {
+    "No shortcuts match.": "没有匹配的快捷键。"
+  },
+  "No suggestions": {
+    "No suggestions": "无建议"
+  },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": "无标题栏区域，按 Ctrl+Q 关闭"
+  },
+  "Normal": {
+    "Normal": "正常"
+  },
+  "Not Now": {
+    "Not Now": "暂不"
+  },
+  "Not Writable": {
+    "Not Writable": "不可写"
+  },
+  "Not a command: %1": {
+    "Not a command: %1": ""
+  },
+  "Not supported by your compositor": {
+    "Not supported by your compositor": "你的合成器不支持"
+  },
+  "Number": {
+    "Number": "数字"
+  },
+  "Numbered list": {
+    "Numbered list": "编号列表"
+  },
+  "OK": {
+    "OK": "确定"
+  },
+  "OVR": {
+    "OVR": "OVR"
+  },
+  "Off": {
+    "Off": "关闭"
+  },
+  "Offline": {
+    "Offline": "离线"
+  },
+  "Opacity": {
+    "Opacity": "不透明度"
+  },
+  "Open": {
+    "Open": "打开"
+  },
+  "Open Large File?": {
+    "Open Large File?": "打开大文件？"
+  },
+  "Open Recent": {
+    "Open Recent": "打开最近文件"
+  },
+  "Open as Administrator": {
+    "Open as Administrator": "以管理员身份打开"
+  },
+  "Open files": {
+    "Open files": "打开文件"
+  },
+  "Open settings in": {
+    "Open settings in": "设置打开位置"
+  },
+  "Opened as administrator. This document has no crash recovery.": {
+    "Opened as administrator. This document has no crash recovery.": "已以管理员身份打开。此文档没有崩溃恢复。"
+  },
+  "Open…": {
+    "Open…": "打开…"
+  },
+  "Operator": {
+    "Operator": "运算符"
+  },
+  "Orange": {
+    "Orange": "橙色"
+  },
+  "Outline": {
+    "Outline": "轮廓"
+  },
+  "Outline the keyboard-focused control": {
+    "Outline the keyboard-focused control": "为拥有键盘焦点的控件显示轮廓"
+  },
+  "Overwrite": {
+    "Overwrite": "覆盖"
+  },
+  "Overwrite File?": {
+    "Overwrite File?": "覆盖文件？"
+  },
+  "Overwrite…": {
+    "Overwrite…": "覆盖…"
+  },
+  "Paste": {
+    "Paste": "粘贴"
+  },
+  "Paste after or before the cursor": {
+    "Paste after or before the cursor": "在光标之后或之前粘贴"
+  },
+  "Path copied": {
+    "Path copied": "已复制路径"
+  },
+  "Permission Denied": {
+    "Permission Denied": "权限不足"
+  },
+  "Pink": {
+    "Pink": "粉色"
+  },
+  "Playful": {
+    "Playful": "活泼"
+  },
+  "Plugins": {
+    "Plugins": "插件"
+  },
+  "Plugins run with your permissions. Only enable ones you trust.": {
+    "Plugins run with your permissions. Only enable ones you trust.": "插件以你的权限运行。请仅启用你信任的插件。"
+  },
+  "Preprocessor": {
+    "Preprocessor": "预处理"
+  },
+  "Preset": {
+    "Preset": "预设"
+  },
+  "Preview": {
+    "Preview": "预览"
+  },
+  "Preview Only": {
+    "Preview Only": "仅预览"
+  },
+  "Previous match": {
+    "Previous match": "上一个匹配项"
+  },
+  "Previous or next blank line, or the matching bracket": {
+    "Previous or next blank line, or the matching bracket": ""
+  },
+  "Previous tab": {
+    "Previous tab": "上一个标签页"
+  },
+  "Primary": {
+    "Primary": "主色"
+  },
+  "Properties": {
+    "Properties": "属性"
+  },
+  "Punctuation": {
+    "Punctuation": "标点"
+  },
+  "Purple": {
+    "Purple": "紫色"
+  },
+  "Quality": {
+    "Quality": "质量"
+  },
+  "Quit": {
+    "Quit": "退出"
+  },
+  "Quote": {
+    "Quote": "引用"
+  },
+  "Read-Only": {
+    "Read-Only": "只读"
+  },
+  "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": {
+    "Read-only: this file's encoding cannot write some of its bytes back. Save it as UTF-8 to edit it.": "只读：此文件的编码无法将其中部分字节写回。请将其另存为 UTF-8 后再编辑。"
+  },
+  "Recent Files": {
+    "Recent Files": "最近文件"
+  },
+  "Recover Unsaved Documents…": {
+    "Recover Unsaved Documents…": "恢复未保存的文档…"
+  },
+  "Recreate": {
+    "Recreate": "重新创建"
+  },
+  "Red": {
+    "Red": "红色"
+  },
+  "Redo": {
+    "Redo": "重做"
+  },
+  "Reduce Motion": {
+    "Reduce Motion": "减少动效"
+  },
+  "Regular Expression": {
+    "Regular Expression": "正则表达式"
+  },
+  "Regular expression": {
+    "Regular expression": "正则表达式"
+  },
+  "Reload": {
+    "Reload": "重新加载"
+  },
+  "Rename": {
+    "Rename": "重命名"
+  },
+  "Rename Document": {
+    "Rename Document": "重命名文档"
+  },
+  "Rename…": {
+    "Rename…": "重命名…"
+  },
+  "Reopen": {
+    "Reopen": "重新打开"
+  },
+  "Reopen Closed Tab": {
+    "Reopen Closed Tab": "重新打开已关闭的标签页"
+  },
+  "Reopen With…": {
+    "Reopen With…": "用其他方式重新打开…"
+  },
+  "Reopen closed tab": {
+    "Reopen closed tab": "重新打开已关闭的标签页"
+  },
+  "Reopen tabs on start; unsaved work is always kept": {
+    "Reopen tabs on start; unsaved work is always kept": "启动时重新打开标签页；未保存的工作始终保留"
+  },
+  "Reopen with Encoding": {
+    "Reopen with Encoding": "使用其他编码重新打开"
+  },
+  "Reopening %1 with another encoding discards your unsaved changes.": {
+    "Reopening %1 with another encoding discards your unsaved changes.": "使用其他编码重新打开 %1 将丢弃你未保存的更改。"
+  },
+  "Repeat the last change": {
+    "Repeat the last change": ""
+  },
+  "Repeat the next motion or command": {
+    "Repeat the next motion or command": "重复下一个动作或命令"
+  },
+  "Replace": {
+    "Replace": "替换"
+  },
+  "Replace All": {
+    "Replace All": "全部替换"
+  },
+  "Replace File?": {
+    "Replace File?": "替换文件？"
+  },
+  "Replace with": {
+    "Replace with": "替换为"
+  },
+  "Replaced %1 matches": {
+    "Replaced %1 matches": "已替换 %1 个匹配项"
+  },
+  "Requires opacity below 100%": {
+    "Requires opacity below 100%": "需要不透明度低于 100%"
+  },
+  "Rescan": {
+    "Rescan": "重新扫描"
+  },
+  "Reset": {
+    "Reset": "重置"
+  },
+  "Reset All": {
+    "Reset All": "全部重置"
+  },
+  "Reset All Settings": {
+    "Reset All Settings": "重置所有设置"
+  },
+  "Reset All Settings?": {
+    "Reset All Settings?": "重置所有设置？"
+  },
+  "Reset zoom": {
+    "Reset zoom": "重置缩放"
+  },
+  "Reset…": {
+    "Reset…": "重置…"
+  },
+  "Restore": {
+    "Restore": "还原"
+  },
+  "Restore Session": {
+    "Restore Session": "恢复会话"
+  },
+  "Restore Unsaved Documents?": {
+    "Restore Unsaved Documents?": "恢复未保存的文档？"
+  },
+  "Revision": {
+    "Revision": "修订版本"
+  },
+  "Right": {
+    "Right": "右侧"
+  },
+  "Ripple Effects": {
+    "Ripple Effects": "涟漪效果"
+  },
+  "Runtime": {
+    "Runtime": "运行时"
+  },
+  "Save": {
+    "Save": "保存"
+  },
+  "Save 2s after edits": {
+    "Save 2s after edits": "编辑后 2 秒保存"
+  },
+  "Save As": {
+    "Save As": "另存为"
+  },
+  "Save As…": {
+    "Save As…": "另存为…"
+  },
+  "Save Changes to %1?": {
+    "Save Changes to %1?": "保存对 %1 的更改？"
+  },
+  "Save With…": {
+    "Save With…": "用其他编码保存…"
+  },
+  "Save as": {
+    "Save as": "另存为"
+  },
+  "Save as Administrator": {
+    "Save as Administrator": "以管理员身份保存"
+  },
+  "Save as UTF-8": {
+    "Save as UTF-8": "另存为 UTF-8"
+  },
+  "Save as UTF-8…": {
+    "Save as UTF-8…": "另存为 UTF-8…"
+  },
+  "Save with Encoding": {
+    "Save with Encoding": "使用其他编码保存"
+  },
+  "Save, close, save and close, close without saving, or go to a line": {
+    "Save, close, save and close, close without saving, or go to a line": ""
+  },
+  "Saved": {
+    "Saved": "已保存"
+  },
+  "Saving your copy of %1 will overwrite the changes made on disk.": {
+    "Saving your copy of %1 will overwrite the changes made on disk.": "保存你的 %1 副本将覆盖磁盘上所做的更改。"
+  },
+  "Saving…": {
+    "Saving…": "正在保存…"
+  },
+  "Scratchpad": {
+    "Scratchpad": "暂存区"
+  },
+  "Scroll Shadows": {
+    "Scroll Shadows": "滚动阴影"
+  },
+  "Scroll the line to the middle, top or bottom": {
+    "Scroll the line to the middle, top or bottom": ""
+  },
+  "Scrollbars": {
+    "Scrollbars": "滚动条"
+  },
+  "Scrolling": {
+    "Scrolling": "滚动"
+  },
+  "Search Button": {
+    "Search Button": "搜索按钮"
+  },
+  "Search shortcuts": {
+    "Search shortcuts": "搜索快捷键"
+  },
+  "Secondary": {
+    "Secondary": "辅色"
+  },
+  "Select All": {
+    "Select All": "全选"
+  },
+  "Select Line": {
+    "Select Line": "选择行"
+  },
+  "Select from the cursor; motions extend the selection": {
+    "Select from the cursor; motions extend the selection": "从光标处开始选择；动作会扩展选区"
+  },
+  "Select line": {
+    "Select line": "选择行"
+  },
+  "Separate window": {
+    "Separate window": "独立窗口"
+  },
+  "Settings": {
+    "Settings": "设置"
+  },
+  "Short": {
+    "Short": "短"
+  },
+  "Shorter": {
+    "Shorter": "更短"
+  },
+  "Show Formatting Tools": {
+    "Show Formatting Tools": "显示格式工具"
+  },
+  "Show On/Off Indicators": {
+    "Show On/Off Indicators": "显示开关状态指示"
+  },
+  "Show Why": {
+    "Show Why": "显示原因"
+  },
+  "Show check and X icons on toggles": {
+    "Show check and X icons on toggles": "在开关上显示对勾和叉号图标"
+  },
+  "Show or hide the formatting toolbar": {
+    "Show or hide the formatting toolbar": "显示或隐藏格式工具栏"
+  },
+  "Show or hide the toolbar": {
+    "Show or hide the toolbar": "显示或隐藏工具栏"
+  },
+  "Side by Side": {
+    "Side by Side": "并排"
+  },
+  "Simple": {
+    "Simple": "简洁"
+  },
+  "Simple Mode": {
+    "Simple Mode": "简洁模式"
+  },
+  "Simple hides status details and single tabs": {
+    "Simple hides status details and single tabs": "简洁模式会隐藏状态详情，单个标签页也不显示"
+  },
+  "Smooth": {
+    "Smooth": "平滑"
+  },
+  "Socket": {
+    "Socket": "套接字"
+  },
+  "Sort Lines": {
+    "Sort Lines": "排序行"
+  },
+  "Spacious": {
+    "Spacious": "宽松"
+  },
+  "Spellcheck": {
+    "Spellcheck": "拼写检查"
+  },
+  "Spellcheck Language": {
+    "Spellcheck Language": "拼写检查语言"
+  },
+  "Spring": {
+    "Spring": "弹性"
+  },
+  "Start a new line below or above and type": {
+    "Start a new line below or above and type": "在下方或上方新起一行并输入"
+  },
+  "Start typing…": {
+    "Start typing…": "开始输入…"
+  },
+  "Start, first character or end of the line": {
+    "Start, first character or end of the line": "行首、第一个字符或行尾"
+  },
+  "Status": {
+    "Status": "状态"
+  },
+  "Stop typing and switch to normal mode": {
+    "Stop typing and switch to normal mode": "停止输入并切换到普通模式"
+  },
+  "Strikethrough": {
+    "Strikethrough": "删除线"
+  },
+  "String": {
+    "String": "字符串"
+  },
+  "Strong Emphasis": {
+    "Strong Emphasis": "着重强调"
+  },
+  "Style": {
+    "Style": "风格"
+  },
+  "Style, corners, window and blur": {
+    "Style, corners, window and blur": "风格、圆角、窗口与模糊"
+  },
+  "Support %1": {
+    "Support %1": "支持 %1"
+  },
+  "Surfaces": {
+    "Surfaces": "表面"
+  },
+  "Syntax Highlighting": {
+    "Syntax Highlighting": "语法高亮"
+  },
+  "Syntax highlighting and its colors": {
+    "Syntax highlighting and its colors": "语法高亮及其颜色"
+  },
+  "System": {
+    "System": "系统"
+  },
+  "System theme unavailable, using dark": {
+    "System theme unavailable, using dark": "系统主题不可用，正在使用深色"
+  },
+  "Tab Width": {
+    "Tab Width": "制表符宽度"
+  },
+  "Tabs": {
+    "Tabs": "标签页"
+  },
+  "Tag": {
+    "Tag": "标签"
+  },
+  "Tap to play": {
+    "Tap to play": "点击以播放"
+  },
+  "Text": {
+    "Text": "文本"
+  },
+  "Text Rendering": {
+    "Text Rendering": "文本渲染"
+  },
+  "The document has characters this encoding cannot hold.": {
+    "The document has characters this encoding cannot hold.": "文档包含此编码无法表示的字符。"
+  },
+  "The editor component's root is not EditorPluginComponent.": {
+    "The editor component's root is not EditorPluginComponent.": "编辑器组件的根节点不是 EditorPluginComponent。"
+  },
+  "The preview is not available": {
+    "The preview is not available": "预览不可用"
+  },
+  "The same by blanks only, or back to the end of the word before": {
+    "The same by blanks only, or back to the end of the word before": ""
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 could not be stored for recovery. Quitting discards them.": "%1 中未保存的更改无法存储以用于恢复。退出将丢弃这些更改。"
+  },
+  "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": {
+    "The unsaved changes in %1 could not be stored for recovery. Save the document, or free some disk space.": "%1 中未保存的更改无法存储以用于恢复。请保存文档，或释放一些磁盘空间。"
+  },
+  "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": {
+    "The unsaved changes in %1 documents could not be stored for recovery. Quitting discards them.": "%1 个文档中未保存的更改无法存储以用于恢复。退出将丢弃这些更改。"
+  },
+  "Theme": {
+    "Theme": "主题"
+  },
+  "Theme, surfaces and fonts": {
+    "Theme, surfaces and fonts": "主题、表面与字体"
+  },
+  "Thickness": {
+    "Thickness": "粗细"
+  },
+  "This document is too large to preview": {
+    "This document is too large to preview": "此文档过大，无法预览"
+  },
+  "This file changed on disk.": {
+    "This file changed on disk.": "此文件已在磁盘上更改。"
+  },
+  "This file mixes line endings": {
+    "This file mixes line endings": "此文件混用了多种换行符"
+  },
+  "This file was deleted from disk.": {
+    "This file was deleted from disk.": "此文件已从磁盘删除。"
+  },
+  "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": {
+    "This file was not valid UTF-8 and was read as ISO-8859-1. Saving as UTF-8 rewrites every accented character as it is shown now.": "此文件不是有效的 UTF-8，已按 ISO-8859-1 读取。另存为 UTF-8 会将每个带重音的字符改写为当前显示的形式。"
+  },
+  "Title Case": {
+    "Title Case": "标题首字母大写"
+  },
+  "To or up to a character on the line, forward or back; repeat it": {
+    "To or up to a character on the line, forward or back; repeat it": ""
+  },
+  "Toggle overwrite mode": {
+    "Toggle overwrite mode": "切换覆盖模式"
+  },
+  "Toggle word wrap for this document": {
+    "Toggle word wrap for this document": "切换此文档的自动换行"
+  },
+  "Toolbar": {
+    "Toolbar": "工具栏"
+  },
+  "Toolbar Position": {
+    "Toolbar Position": "工具栏位置"
+  },
+  "Toolbar in Simple Mode": {
+    "Toolbar in Simple Mode": "简洁模式下的工具栏"
+  },
+  "Tooltip": {
+    "Tooltip": "工具提示"
+  },
+  "Top": {
+    "Top": "顶部"
+  },
+  "Top and Bottom": {
+    "Top and Bottom": "上下排列"
+  },
+  "Translucency and Blur": {
+    "Translucency and Blur": "半透明与模糊"
+  },
+  "Type": {
+    "Type": "类型"
+  },
+  "Type at or after the cursor, or at the line's start or end": {
+    "Type at or after the cursor, or at the line's start or end": "在光标处、光标之后，或行首、行尾输入"
+  },
+  "Typography": {
+    "Typography": "字体排版"
+  },
+  "UPPER CASE": {
+    "UPPER CASE": "全大写"
+  },
+  "UPPERCASE": {
+    "UPPERCASE": "全大写"
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": "启用合成器标题栏时不可用"
+  },
+  "Underline": {
+    "Underline": "下划线"
+  },
+  "Undo": {
+    "Undo": "撤销"
+  },
+  "Unindent": {
+    "Unindent": "取消缩进"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "未保存更改"
+  },
+  "Untitled": {
+    "Untitled": "未命名"
+  },
+  "Untitled %1": {
+    "Untitled %1": "未命名 %1"
+  },
+  "Use a color like #3366cc.": {
+    "Use a color like #3366cc.": "请使用类似 #3366cc 的颜色值。"
+  },
+  "Use spaces for Tab": {
+    "Use spaces for Tab": "用空格代替制表符"
+  },
+  "Use the Theme Color": {
+    "Use the Theme Color": "使用主题颜色"
+  },
+  "Using %1 colors": {
+    "Using %1 colors": "正在使用 %1 颜色"
+  },
+  "VISUAL": {
+    "VISUAL": "VISUAL"
+  },
+  "VISUAL LINE": {
+    "VISUAL LINE": "VISUAL LINE"
+  },
+  "Variable": {
+    "Variable": "变量"
+  },
+  "Version": {
+    "Version": "版本"
+  },
+  "Version, links and runtime": {
+    "Version, links and runtime": "版本、链接与运行时"
+  },
+  "Very High": {
+    "Very High": "极高"
+  },
+  "View": {
+    "View": "视图"
+  },
+  "Vim Normal Mode": {
+    "Vim Normal Mode": "Vim 普通模式"
+  },
+  "Whole word": {
+    "Whole word": "全词匹配"
+  },
+  "Window": {
+    "Window": "窗口"
+  },
+  "Window Layout": {
+    "Window Layout": "窗口布局"
+  },
+  "Word Wrap": {
+    "Word Wrap": "自动换行"
+  },
+  "Wrap Lines": {
+    "Wrap Lines": "自动换行"
+  },
+  "You do not have permission to change this file.": {
+    "You do not have permission to change this file.": "你没有更改此文件的权限。"
+  },
+  "You do not have permission to read %1.": {
+    "You do not have permission to read %1.": "你没有读取 %1 的权限。"
+  },
+  "You do not have permission to save %1.": {
+    "You do not have permission to save %1.": "你没有保存 %1 的权限。"
+  },
+  "Your changes will be lost if you don't save them.": {
+    "Your changes will be lost if you don't save them.": "如果不保存，你的更改将丢失。"
+  },
+  "Zoom": {
+    "Zoom": ""
+  },
+  "Zoom In": {
+    "Zoom In": ""
+  },
+  "Zoom Out": {
+    "Zoom Out": ""
+  },
+  "Zoom in": {
+    "Zoom in": "放大"
+  },
+  "Zoom out": {
+    "Zoom out": "缩小"
+  },
+  "bold text": {
+    "bold text": "粗体文本"
+  },
+  "chat server community": {
+    "chat server community": "聊天 服务器 社区 chat server community"
+  },
+  "code": {
+    "code": "代码"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "守护进程 已连接 离线 套接字 daemon connected offline socket"
+  },
+  "daemon path unix": {
+    "daemon path unix": "守护进程 路径 unix daemon path unix"
+  },
+  "daemon protocol": {
+    "daemon protocol": "守护进程 协议 daemon protocol"
+  },
+  "daemon release build": {
+    "daemon release build": "守护进程 发布 构建 daemon release build"
+  },
+  "documentation help manual": {
+    "documentation help manual": "文档 帮助 手册 documentation help manual"
+  },
+  "image description": {
+    "image description": "图片描述"
+  },
+  "italic text": {
+    "italic text": "斜体文本"
+  },
+  "link text": {
+    "link text": "链接文字"
+  },
+  "lower case": {
+    "lower case": "小写"
+  },
+  "lowercase": {
+    "lowercase": "小写"
+  },
+  "source code repository issues": {
+    "source code repository issues": "源代码 仓库 问题 source code repository issues"
+  },
+  "struck text": {
+    "struck text": "删除线文本"
+  },
+  "underlined text": {
+    "underlined text": "下划线文本"
+  }
+}
