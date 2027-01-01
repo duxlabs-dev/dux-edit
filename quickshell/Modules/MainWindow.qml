@@ -338,13 +338,13 @@ FloatingWindow {
             cyclePreview();
             return;
         case "zoomIn":
-            zoom(1);
+            SessionData.zoomBy(1);
             return;
         case "zoomOut":
-            zoom(-1);
+            SessionData.zoomBy(-1);
             return;
         case "zoomReset":
-            zoom(0);
+            SessionData.resetZoom();
             return;
         case "settings":
             settingsOpen = !settingsOpen;
@@ -359,10 +359,6 @@ FloatingWindow {
             return;
         }
         SettingsData.viewMode = "simple";
-    }
-
-    function zoom(step) {
-        SettingsData.setFontSize(step === 0 ? SettingsData.defaultFontSize : SettingsData.fontSize + step);
     }
 
     title: doc ? doc.title : I18n.tr("Editor", "main window title")

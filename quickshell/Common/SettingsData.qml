@@ -92,7 +92,6 @@ Singleton {
     property alias textRenderType: adapter.textRenderType
     property alias textRenderQuality: adapter.textRenderQuality
 
-    readonly property int defaultFontSize: 14
     readonly property int minFontSize: 8
     readonly property int maxFontSize: 48
     readonly property int minTabWidth: 1

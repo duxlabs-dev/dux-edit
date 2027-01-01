@@ -174,7 +174,7 @@ Item {
             selectionColor: Style.primary
             selectedTextColor: Style.onPrimary
             font.family: Style.fontFamily
-            font.pixelSize: SettingsData.fontSize
+            font.pixelSize: SessionData.zoomedFontSize
             onLinkActivated: link => root.openLink(link)
 
             HoverHandler {

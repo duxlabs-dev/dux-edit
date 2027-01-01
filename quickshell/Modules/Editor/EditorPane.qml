@@ -12,6 +12,7 @@ import "../../Common/LineIndex.js" as LineIndex
 import "../../Common/TextOps.js" as TextOps
 import "../../Common/BracketMatch.js" as BracketMatch
 import "../../DCommon/Common/Contrast.js" as Contrast
+import "../../DCommon/Common/WheelInput.js" as WheelInput
 
 // One loaded tab's editing surface, exposed through doc.editor.
 Item {
@@ -49,7 +50,7 @@ Item {
     property real wrapWidth: 0
     readonly property int resizeDelay: Timing.settleShort
     readonly property string fontFamily: SettingsData.fontFamily || (SettingsData.useMonospace ? Style.monoFontFamily : Style.fontFamily)
-    readonly property int fontSize: SettingsData.fontSize
+    readonly property int fontSize: SessionData.zoomedFontSize
     readonly property real padding: EditorMetrics.padding
     readonly property bool gutterShown: SettingsData.showLineNumbers
     readonly property real screenWidth: Math.max(1, Screen.width)
@@ -1627,6 +1628,25 @@ Item {
 
         sourceComponent: MarkdownPreview {
             doc: root.doc
+        }
+    }
+
+    Item {
+        anchors.fill: parent
+        z: 1
+
+        WheelHandler {
+            property real wheelDistance: 0
+
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+            acceptedModifiers: Qt.ControlModifier
+            onWheel: event => {
+                event.accepted = true;
+                const res = WheelInput.verticalNotchSteps(event, wheelDistance);
+                wheelDistance = res.distance;
+                if (res.steps !== 0)
+                    SessionData.zoomBy(res.steps);
+            }
         }
     }
 

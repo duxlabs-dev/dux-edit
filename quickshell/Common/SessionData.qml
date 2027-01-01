@@ -22,6 +22,14 @@ Singleton {
     property int windowHeight: 720
     property var recentFiles: []
     property bool dmsImportOffered: false
+    // Percent over the Font Size setting.
+    property int zoom: defaultZoom
+
+    readonly property int defaultZoom: 100
+    readonly property int minZoom: 50
+    readonly property int maxZoom: 300
+    readonly property int zoomStep: 10
+    readonly property int zoomedFontSize: Math.max(1, Math.round(SettingsData.fontSize * zoom / 100))
 
     readonly property var persistedState: ({
             "tabs": tabs,
@@ -29,10 +37,23 @@ Singleton {
             "windowWidth": windowWidth,
             "windowHeight": windowHeight,
             "recentFiles": recentFiles,
-            "dmsImportOffered": dmsImportOffered
+            "dmsImportOffered": dmsImportOffered,
+            "zoom": zoom
         })
 
     property bool _applying: false
+
+    function setZoom(percent: int): void {
+        zoom = Math.max(minZoom, Math.min(maxZoom, percent));
+    }
+
+    function zoomBy(steps: int): void {
+        setZoom(zoom + steps * zoomStep);
+    }
+
+    function resetZoom(): void {
+        zoom = defaultZoom;
+    }
 
     function addRecent(path: string): void {
         if (path === "" || recentFiles[0] === path)

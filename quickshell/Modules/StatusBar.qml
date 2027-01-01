@@ -167,9 +167,11 @@ CardSegment {
     readonly property string summary: {
         if (!hasDoc)
             return "";
-        const spell = Spell.available && SettingsData.spellcheckEnabled ? Spell.language : "";
-        return [encodingLabel, eolLabel, doc.lexer, spell].filter(part => part !== "").join(" · ");
+        const encoding = doc.encoding === "utf-8" && !doc.bom ? "" : encodingLabel;
+        const eol = eolLabel === "LF" ? "" : eolLabel;
+        return [encoding, eol, doc.lexer].filter(part => part !== "").join(" · ");
     }
+    readonly property bool zoomed: SessionData.zoom !== SessionData.defaultZoom
 
     property bool propertiesOpen: false
     property real swapOpacity: 1
@@ -419,6 +421,23 @@ CardSegment {
 
         Info {
             text: root.position
+        }
+
+        Chip {
+            id: zoomChip
+
+            visible: root.zoomed || !root.compact || zoomMenu.visible
+            label: I18n.tr("%1%", "status bar zoom level; %1 is a number").arg(SessionData.zoom)
+            contentColor: root.zoomed ? Style.primary : Style.onSurfaceVariant
+            tooltipText: I18n.tr("Zoom", "zoom popup field and status bar tooltip")
+            onClicked: zoomMenu.openPopup()
+
+            ZoomMenu {
+                id: zoomMenu
+
+                x: (zoomChip.width - width) / 2
+                y: -height - Style.spacingS
+            }
         }
     }
 
